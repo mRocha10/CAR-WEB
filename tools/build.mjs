@@ -23,9 +23,8 @@ function publish(options) {
 
 const raw = json("data/car-data.json");
 const content = { brands: json("content/brands.json"), types: json("content/types.json"), components: json("content/components.json") };
-const NAMES = { mclaren: "McLaren", mercedes: "Mercedes-Benz", mini: "MINI", "rolls-royce": "Rolls-Royce", skoda: "Škoda" };
 const slugKey = (slug) => slug.replace(/-/g, "");
-const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slugKey(slug), name: NAMES[slug] || text.h1, text }));
+const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slugKey(slug), name: text.name, text }));
 
 const cars = brands.flatMap((brand) => {
     const entry = raw[brand.key];
@@ -202,52 +201,79 @@ ${CLOSE}`
 
 /* ---------- Brand pages ---------- */
 
+// The figures inside the brand texts come from the data, so they cannot drift apart.
+//   {XF price}                    a figure of a model of this brand
+//   {lexus/ES price}              the same for another brand
+//   {Stelvio vs Giulia lbs}       the difference between two models
+//   {XF low price}, {XF high hp}  the model's name; the build stops if it is not the lowest or highest of its brand
+const SAY = {
+    price: (v) => `$${v.toLocaleString("en-US")}`, hp: (v) => `${v.toLocaleString("en-US")} hp`, torque: (v) => `${v.toLocaleString("en-US")} lb-ft`,
+    sec: (v) => `${v.toFixed(1)} seconds`, mpg: (v) => `${Math.round(v)} mpg`, range: (v) => `${v} miles`,
+    cargo: (v) => `${v} cu ft`, lbs: (v) => `${v.toLocaleString("en-US")} lb`, L: (v) => inches(v), H: (v) => inches(v)
+};
+const TOKEN = new RegExp(`\\{([^{}]+?) (?:(low|high) )?(${Object.keys(SAY).join("|")})\\}`, "g");
+function modelOf(name, brand) {
+    const [slug, model] = name.includes("/") ? name.split("/") : [brand.slug, name];
+    const car = cars.find((entry) => entry.slug === slug && entry.model === model);
+    if (!car) throw new Error(`${brand.slug}: no model called "${name}"`);
+    return car;
+}
+function fill(value, brand, list) {
+    const text = value.replace(TOKEN, (token, name, edge, key) => {
+        const [first, second] = name.split(" vs ").map((entry) => modelOf(entry, brand));
+        const figures = [first, second].filter(Boolean).map((car) => car[key]);
+        if (figures.some((figure) => figure === null)) throw new Error(`${brand.slug}: no figure for ${token}`);
+        if (edge) {
+            const all = list.map((car) => car[key]).filter((figure) => figure !== null);
+            if (first[key] !== Math[edge === "low" ? "min" : "max"](...all)) throw new Error(`${brand.slug}: ${token} is not true`);
+            return first.model;
+        }
+        return SAY[key](second ? Math.round(Math.abs(figures[0] - figures[1]) * 10) / 10 : figures[0]);
+    });
+    if (/[{}]/.test(text)) throw new Error(`${brand.slug}: unread token in "${text}"`);
+    return text;
+}
+
 for (const brand of brands) {
     const { text } = brand;
     const from = `/subPages/brands/${brand.slug}.html`;
     const list = cars.filter((car) => car.b === brand.key);
+    // Models whose figures were announced and never sold stay out of the headline figures.
+    const sold = list.filter((car) => !text.aside?.includes(car.model));
+    const say = (value) => fill(value, brand, sold);
     const priced = [...list].sort((a, b) => a.price - b.price);
-    const quick = pick("sec", list);
-    const room = pick("cargo", list);
-    const frugal = pick("mpg", list);
-    const far = pick("range", list);
+    const cheapest = pick("price", sold);
+    const quick = pick("sec", sold);
+    const room = pick("cargo", sold);
+    const frugal = pick("mpg", sold);
+    const far = pick("range", sold);
     const glance = [
-        ["Lowest starting price", `${priced[0].model}, ${show("price", priced[0])}`],
+        ["Lowest starting price", `${cheapest.model}, ${show("price", cheapest)}`],
         ["Quickest to 60 mph", `${quick.model}, ${show("sec", quick)}`],
-        far ? ["Longest electric range", `${far.model}, ${show("range", far)}`] : frugal ? ["Best fuel economy", `${frugal.model}, ${show("mpg", frugal)}`] : ["Most powerful", `${pick("hp", list).model}, ${show("hp", pick("hp", list))}`],
+        far ? ["Longest electric range", `${far.model}, ${show("range", far)}`] : frugal ? ["Best fuel economy", `${frugal.model}, ${show("mpg", frugal)}`] : ["Most powerful", `${pick("hp", sold).model}, ${show("hp", pick("hp", sold))}`],
         ["Most cargo space", `${room.model}, ${show("cargo", room)}`]
     ];
-    const first = find(text, /^What matters first/);
-    const yes = find(text, /^Shortlist .* if/);
-    const no = find(text, /^Pause before/);
-    const know = [
-        [/^What matters most about/, "In one paragraph"], [/^What the badge usually promises/, "What the name promises"], [/^Where the brand is (best known|strongest)$/, "Where it is strongest"],
-        [/^Where to search first/, "Where to start looking"], [/looks stronger or weaker/, "What people get wrong"]
-    ].map(([pattern, heading]) => [text.blocks.filter((block) => pattern.test(block.h)).pop(), heading]).filter(([block]) => block).map(([block, heading]) => ({ ...block, h: heading, p: block.p.map((line) => line.replace(/^Context still matters because .*? today\. /, "")) }))
-        // Some brand texts repeat the summary or hold only a slogan. Those rows stay out until they are written properly.
-        .filter((block, index, all) => !/in the model examples below|^[A-Z][\w -]+: \S+/.test(block.p[0] || "") && all.findIndex((other) => (other.p[0] || "").slice(0, 80) === (block.p[0] || "").slice(0, 80)) === index);
-    const start = text.blocks.findIndex((block) => /history and model context/.test(block.h));
-    const end = text.blocks.findIndex((block) => /^Where to go next/.test(block.h));
-    const story = (start >= 0 ? text.blocks.slice(start + 1, end) : []).map((block) => ({ ...block, h: block.h.replace(/^Brand History$/, "History").replace(/^Current Brand Focus$/, "What it builds now").replace(/^Model examples.*/, "Model examples") }));
-    const next = find(text, /^Good comparisons/);
-    const links = [...(next ? next.items : []), ...(find(text, /^Where to go next/)?.items || [])].filter((item) => item.href);
-    const unique = related(links, from);
+    const bullets = (lines) => lines.map((line) => ({ text: say(line) }));
+    const know = text.know.map(([heading, body]) => ({ h: say(heading), p: [say(body)], items: [] }));
+    const asked = text.faq.map(([q, a]) => ({ q: say(q), a: say(a) }));
+    const links = related(text.links.map(([place, note]) => ({ href: `/subPages/${place}.html`, note: say(note) })), from);
+    const [own, rival] = text.versus.map((name) => modelOf(name, brand));
     const trail = [["Home", "/"], ["Brands", "/subPages/brands.html"], [brand.name, ""]];
 
     publish({
-        path: from, ads: true, trail, data: [faqData(text.faq)],
+        path: from, ads: true, trail, data: [faqData(asked)],
         title: title(`${brand.name} Models Compared: Price, Power, MPG | Engine Starters`, `${brand.name} Models Compared | Engine Starters`),
-        description: trimmed(`${brand.name} models side by side: ${list.map((car) => car.model).join(", ")}. Prices from ${show("price", priced[0])}, power, economy and size, plus who should buy one.`),
+        description: trimmed(`${brand.name} models side by side: ${list.map((car) => car.model).join(", ")}. Prices from ${show("price", cheapest)}, power, economy and size, plus who should buy one.`),
         main: `${crumbs([trail[0], trail[1], [brand.name]])}
-<section class="wrap open open--split"><div class="open__in"><div class="open__text"><h1>${esc(brand.name)}</h1><p class="lead">${esc(text.lead)}</p>${button(compareUrl(priced.slice(0, 2)), `Compare ${esc(priced[0].model)} and ${esc(priced[1].model)}`)}</div><div class="open__logo"><img src="/images/logos/${brand.slug}.webp" alt="${esc(brand.name)} logo" decoding="async"></div></div></section>
+<section class="wrap open open--split"><div class="open__in"><div class="open__text"><h1>${esc(brand.name)}</h1><p class="lead">${esc(say(text.lead))}</p>${button(compareUrl([own, rival]), `Compare ${esc(own.model)} and ${esc(rival.name)}`)}</div><div class="open__logo"><img src="/images/logos/${brand.slug}.webp" alt="${esc(brand.name)} logo" decoding="async"></div></div></section>
 <section class="section surface"><div class="wrap"><div class="section__head"><h2>The ${esc(brand.name)} models we compare</h2></div>
 <div class="lineup">${list.filter((car) => car.L).map((car) => `<a href="${compareUrl([car])}" style="--len:${car.L}"><div class="lineup__car">${draw(car, "ink")}</div><b>${esc(car.model)}</b><span>${inches(car.L)}</span></a>`).join("")}</div>
 <dl class="glance" style="margin-block:3rem 2rem">${glance.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
 ${modelTable(priced)}${GUIDE_NOTE}</div></section>
-${section(`Is ${/^[AEIOU]/.test(brand.name) && !/^(SEAT)/.test(brand.name) ? "an" : "a"} ${esc(brand.name)} right for you?`, `${verdicts(yes.items, "Yes, if", no.items, "Look again, if")}${first?.items.length ? `<div style="margin-top:3.5rem">${steps(first.items)}</div>` : ""}`)}
+${section(`Is ${/^[AEIOU]/.test(brand.name) && !/^(SEAT)/.test(brand.name) ? "an" : "a"} ${esc(brand.name)} right for you?`, verdicts(bullets(text.yes), "Yes, if", bullets(text.no), "Look again, if"))}
 ${section(`What to know about ${esc(brand.name)}`, rows(know, from), { cls: "surface" })}
-${section("", `<div class="split"><h2>More on ${esc(brand.name)}</h2><div>${story.length ? folds(story, from) : ""}${faq(text.faq)}</div></div>`)}
-${section("What to check next", linkCards(unique, from), { cls: "surface", lead: next?.p[0] || "" })}
+${questions(asked, `Questions about ${esc(brand.name)}`)}
+${section("What to check next", linkCards(links, from), { cls: "surface" })}
 ${CLOSE}`
     });
 }
