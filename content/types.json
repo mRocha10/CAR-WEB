@@ -5,7 +5,6 @@
   "h1": "Compact Cars",
   "lead": "Easy to park, cheap to run and light on fuel. The trade is space: the back seat and the boot fill up fast.",
   "image": "../../images/types/editorial-compact.jpg",
-  "alt": "Representative vehicle in the compact cars category",
   "faq": [
    {
     "q": "What is the difference between a compact car and a hatchback?",
@@ -227,7 +226,6 @@
   "h1": "Convertibles",
   "lead": "You buy a convertible for the days with the roof down. The question is what it asks of you on all the others.",
   "image": "../../images/types/editorial-convertible.jpg",
-  "alt": "Representative vehicle in the convertibles category",
   "faq": [
    {
     "q": "Soft top or hard top?",
@@ -449,7 +447,6 @@
   "h1": "Crossovers",
   "lead": "A crossover is a taller hatchback more than a small off-roader. It earns its price when the height makes your day easier.",
   "image": "../../images/types/editorial-crossover.jpg",
-  "alt": "Representative vehicle in the crossovers category",
   "faq": [
    {
     "q": "Is a crossover better than a hatchback?",
@@ -767,7 +764,6 @@
   "h1": "Electric Vehicles (EVs)",
   "lead": "An electric car suits a routine more than a personality. If you can charge at home or at work, most of the difficulty disappears.",
   "image": "../../images/types/editorial-electric.jpg",
-  "alt": "Representative vehicle in the electric vehicles (evs) category",
   "faq": [
    {
     "q": "How much range do I need?",
@@ -1085,7 +1081,6 @@
   "h1": "Hatchbacks",
   "lead": "Small outside, useful inside. A hatchback carries more than its size suggests because the whole back opens.",
   "image": "../../images/types/editorial-hatchback.jpg",
-  "alt": "Representative vehicle in the hatchbacks category",
   "faq": [
    {
     "q": "Hatchback or crossover?",
@@ -1307,7 +1302,6 @@
   "h1": "Luxury Cars",
   "lead": "You are paying for quiet, comfort and materials. They are worth it if you spend hours in the car, and easy to overpay for if you do not.",
   "image": "../../images/types/editorial-luxury.jpg",
-  "alt": "Representative vehicle in the luxury cars category",
   "faq": [
    {
     "q": "Is a used luxury car a good idea?",
@@ -1529,7 +1523,6 @@
   "h1": "Minivans",
   "lead": "Nothing else moves six or seven people and their luggage this easily. Image is the only reason most buyers skip it.",
   "image": "../../images/types/editorial-minivan.jpg",
-  "alt": "Representative vehicle in the minivans category",
   "faq": [
    {
     "q": "Minivan or seven-seat SUV?",
@@ -1751,7 +1744,6 @@
   "h1": "Muscle Cars",
   "lead": "A big engine, a long bonnet and rear-wheel drive. You buy the sound and the shove, and you accept what they cost to feed.",
   "image": "../../images/types/editorial-muscle.jpg",
-  "alt": "Representative vehicle in the muscle cars category",
   "faq": [
    {
     "q": "Muscle car or sports car?",
@@ -1973,7 +1965,6 @@
   "h1": "Pickup Trucks",
   "lead": "A pickup is a tool. If you tow, haul or work outdoors it repays its size every week; if not, you pay for that size every day.",
   "image": "../../images/types/editorial-pickup.jpg",
-  "alt": "Representative vehicle in the pickup trucks category",
   "faq": [
    {
     "q": "How much towing capacity do I need?",
@@ -2234,7 +2225,6 @@
   "h1": "Sedans",
   "lead": "Low, quiet and efficient. If you spend your time on the road and not loading furniture, a sedan still makes the most sense.",
   "image": "../../images/types/editorial-sedan.jpg",
-  "alt": "Representative vehicle in the sedans category",
   "faq": [
    {
     "q": "Sedan or crossover?",
@@ -2552,7 +2542,6 @@
   "h1": "Sports Cars",
   "lead": "Everything here serves the drive. Comfort, luggage and passengers come second, so be sure that is the deal you want.",
   "image": "../../images/types/editorial-sports.jpg",
-  "alt": "Representative vehicle in the sports cars category",
   "faq": [
    {
     "q": "Does more power make a better sports car?",
@@ -2774,7 +2763,6 @@
   "h1": "Sport Utility Vehicles (SUVs)",
   "lead": "Height, space and confidence on bad roads. Make sure you need at least two of the three, because you pay for all of them.",
   "image": "../../images/types/editorial-suv.jpg",
-  "alt": "Representative vehicle in the sport utility vehicles (suvs) category",
   "faq": [
    {
     "q": "SUV or crossover?",

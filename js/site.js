@@ -1,5 +1,5 @@
 // Behaviour shared by every page: menu, search, car picker, shortlist and small page helpers.
-import { carSvg } from "./profile.js";
+import { thumb } from "./photo.js";
 import { icon } from "./icons.js";
 import { show } from "./specs.js";
 
@@ -95,7 +95,7 @@ async function fill(text) {
         const foundCars = query ? rank(free, (car) => car.name, (car) => `${car.model} ${car.engine} ${STYLE[car.shape]}`).slice(0, 40) : onPick ? free : [];
         const foundPages = onPick ? [] : query ? rank(pages, (entry) => entry[1], (entry) => entry[0]).slice(0, 8) : pages.filter((entry) => entry[0] === "Body style" || entry[0] === "Guide");
         const carHit = (car) => {
-            const inner = `<div class="hit__draw" style="--len:${car.L || 0}">${car.L ? carSvg(car.shape, car.L, car.H, { colour: "ink" }) : ""}</div><span>${onPick && !query ? car.model : car.name}<small>${STYLE[car.shape]}, ${show("price", car)}</small></span>`;
+            const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${STYLE[car.shape]}, ${show("price", car)}</small></span>`;
             return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${compareUrl([car])}">${inner}${icon.arrow}</a>`;
         };
         const pageHit = ([kind, name, href]) => `<a class="hit" role="option" href="${href}"><span>${name}<small>${kind}</small></span>${icon.arrow}</a>`;
@@ -194,7 +194,7 @@ const filter = $("[data-filter]");
 filter?.addEventListener("input", () => {
     const query = plain(filter.value).replace(/ /g, "");
     let left = 0;
-    $$("[data-logos] .logo").forEach((logo) => {
+    $$("[data-logos] > a").forEach((logo) => {
         const match = plain(logo.dataset.name).replace(/ /g, "").includes(query);
         logo.hidden = !match;
         left += match;

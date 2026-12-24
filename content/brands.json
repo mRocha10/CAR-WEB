@@ -34,6 +34,7 @@
   "aston-martin": {
     "name": "Aston Martin",
     "lead": "Every Aston Martin here is a fast two-door. The {Vantage low price} opens the range at {Vantage price}. Spend more and what changes is the engine and how few were made.",
+    "walk": ["DBS"],
     "versus": ["Vantage", "audi/R8"],
     "yes": [
       "You want a grand tourer: engine in front, a proper cabin and long trips in mind.",
@@ -66,6 +67,7 @@
   "audi": {
     "name": "Audi",
     "lead": "Audi is at its best in the middle of the range: quiet, well-finished sedans and SUVs. The A4 and the Q5 share a {A4 hp} engine, so start by choosing the shape.",
+    "walk": ["R8"],
     "versus": ["A4", "mercedes/C-Class"],
     "yes": [
       "You want a calm cabin and good materials more than sharp steering.",
@@ -163,6 +165,7 @@
   "byd": {
     "name": "BYD",
     "lead": "A battery maker that learned to build cars. The five here are electric, cost between {Yuan Plus price} and {Tang price}, and go from {Tang range} to {Han range} on the European test.",
+    "walk": ["Seal"],
     "versus": ["Seal", "tesla/Model 3"],
     "yes": [
       "You can charge at home or at work and want a lot of electric car for the money.",
@@ -228,6 +231,7 @@
   "chevrolet": {
     "name": "Chevrolet",
     "lead": "Trucks for work, one of the best sports cars for the money, and little in between. The Corvette reaches 60 mph in {Corvette sec} and costs {Corvette price}.",
+    "walk": ["Corvette"],
     "versus": ["Silverado", "ford/F-150"],
     "yes": [
       "You need a pickup or a full-size SUV and a dealer in every town.",
@@ -326,6 +330,7 @@
   "geely": {
     "name": "Geely",
     "lead": "Modern small SUVs for the price of a basic hatchback. The {Emgrand low price} sedan starts at {Emgrand price} and nothing here goes past {Monjaro price}.",
+    "walk": ["Tugella"],
     "versus": ["Coolray", "great-wall/Haval H6"],
     "yes": [
       "You want a new car with a warranty for the price of a used one.",
@@ -358,6 +363,7 @@
   "great-wall": {
     "name": "Great Wall",
     "lead": "A pickup and SUV company from China that sells each kind of car under its own name: Haval, Tank, WEY, ORA and Poer. Look for those badges, not for Great Wall.",
+    "walk": ["Tank 300"],
     "versus": ["Haval H6", "saic/MG HS"],
     "yes": [
       "You want a family SUV or a pickup and price is the first condition.",
@@ -422,6 +428,7 @@
   "jaguar": {
     "name": "Jaguar",
     "lead": "Every Jaguar on this page is a used car, or soon will be. The brand has ended its whole range to start again with electric cars. That makes the price the interesting part.",
+    "walk": ["I-PACE"],
     "versus": ["F-PACE", "land-rover/Range Rover Velar"],
     "yes": [
       "You like the look and accept that this is the end of a line.",
@@ -551,6 +558,7 @@
   "lotus": {
     "name": "Lotus",
     "lead": "Small, light sports cars. The {Elise low lbs} weighs {Elise lbs}, not much more than half a family SUV, and that is why {Elise hp} is enough to reach 60 mph in {Elise sec}.",
+    "walk": ["Emira"],
     "versus": ["Emira", "chevrolet/Corvette"],
     "yes": [
       "You want the purest steering your money can buy.",
@@ -583,6 +591,7 @@
   "mazda": {
     "name": "Mazda",
     "lead": "Ordinary prices, a cabin that feels a class above and steering that somebody cared about. Four of our five cost {CX-5 price} or less.",
+    "walk": ["MX-5 Miata"],
     "versus": ["CX-5", "honda/CR-V"],
     "yes": [
       "You want a normal car that is nice to drive and to sit in.",
@@ -615,6 +624,7 @@
   "mclaren": {
     "name": "McLaren",
     "lead": "Two seats, the engine behind you and a carbon-fibre tub: every McLaren follows the same recipe. The slowest one here reaches 60 mph in {GT sec}.",
+    "walk": ["Artura"],
     "versus": ["GT", "aston-martin/DB11"],
     "yes": [
       "Driving is the point, and you have a road or a track that deserves it.",
@@ -647,6 +657,7 @@
   "mercedes": {
     "name": "Mercedes-Benz",
     "lead": "Four sedans, one idea, four sizes. A, C, E and S go from {A-Class price} to {S-Class price}, and each step up buys more quiet and more rear seat.",
+    "walk": ["S-Class"],
     "versus": ["S-Class", "bmw/7 Series"],
     "yes": [
       "You travel long distances and want to arrive rested.",
@@ -712,6 +723,7 @@
   "mitsubishi": {
     "name": "Mitsubishi",
     "lead": "Low prices and simple cars. The {Mirage low price} costs {Mirage price} and averages {Mirage mpg}. The Outlander is the one most families should look at.",
+    "walk": ["Eclipse Cross"],
     "versus": ["Outlander", "nissan/Rogue"],
     "yes": [
       "The monthly payment is the first condition.",
@@ -744,6 +756,7 @@
   "nio": {
     "name": "NIO",
     "lead": "Electric cars whose battery can be swapped for a full one in a few minutes. It is a clever answer to charging, as long as there is a swap station on your route.",
+    "walk": ["ET5"],
     "versus": ["ET5", "tesla/Model 3"],
     "yes": [
       "There is a NIO swap station near home or on your usual trip.",
@@ -777,6 +790,7 @@
   "nissan": {
     "name": "Nissan",
     "lead": "A family brand with one famous exception. The Rogue has a {Rogue cargo} boot and costs {Rogue price}. The GT-R reaches 60 mph in {GT-R sec} and costs four times as much.",
+    "walk": ["GT-R"],
     "versus": ["Rogue", "honda/CR-V"],
     "yes": [
       "You want an easy family car and will bargain for it.",
@@ -842,6 +856,7 @@
   "renault": {
     "name": "Renault",
     "lead": "Cheap to buy and very cheap to run. The {Clio low price} costs {Clio price} and averages {Clio mpg}, the best figure of any petrol car on this site.",
+    "walk": ["Captur"],
     "versus": ["Captur", "peugeot/2008"],
     "yes": [
       "You count every litre. Three of these five average 40 mpg or more.",
@@ -970,6 +985,7 @@
   "skoda": {
     "name": "Škoda",
     "lead": "The most room for the money in the Volkswagen Group. The Superb has a {Superb cargo} boot and the Octavia {Octavia cargo}, and neither asks a premium price.",
+    "walk": ["Kodiaq"],
     "versus": ["Kodiaq", "seat/Tarraco"],
     "yes": [
       "Boot and rear seat come first, and badges last.",
@@ -1003,6 +1019,7 @@
   "subaru": {
     "name": "Subaru",
     "lead": "All-wheel drive as standard on all five, and none of them expensive. Made for snow, dirt roads and dogs, and in no hurry: the Crosstrek needs {Crosstrek sec} to reach 60 mph.",
+    "walk": ["WRX"],
     "versus": ["Forester", "toyota/RAV4"],
     "yes": [
       "You live with snow, mud or steep wet roads.",
@@ -1035,11 +1052,7 @@
   "tesla": {
     "name": "Tesla",
     "lead": "The easiest electric car to live with, because the charging network and the route planner come with it. For most people the choice is between two: Model 3 and Model Y.",
-  "showroom": {
-   "alt": "A dark garage. A steel Cybertruck stands under a light frame, with four Teslas under white covers in a row behind it.",
-   "spots": { "Model S": [9.4, 66], "Model 3": [26.1, 66], "Model X": [41.7, 66], "Model Y": [56.2, 66], "Cybertruck": [79, 74] },
-   "turn": { "model": "Cybertruck", "frames": 36, "rival": "ford/F-150" }
-  },
+    "walk": ["Model Y"],
     "versus": ["Model Y", "ford/Mustang Mach-E"],
     "yes": [
       "You can charge at home, or a Supercharger is on your way.",
@@ -1072,6 +1085,7 @@
   "toyota": {
     "name": "Toyota",
     "lead": "The safe choice, and often the right one. The {Corolla low price} starts at {Corolla price}. The catch is that everybody knows it, so used ones are rarely cheap.",
+    "walk": ["Highlander"],
     "versus": ["Corolla", "honda/Civic"],
     "yes": [
       "You want a car you do not have to think about.",
@@ -1104,6 +1118,7 @@
   "volkswagen": {
     "name": "Volkswagen",
     "lead": "Solid cars that sit between the ordinary and the premium. The Golf is the famous one, and the Tiguan is the one most families end up buying.",
+    "walk": ["Tiguan"],
     "versus": ["Tiguan", "mazda/CX-5"],
     "yes": [
       "You want a car that feels solid and do not need a premium badge.",
@@ -1137,6 +1152,7 @@
   "xpeng": {
     "name": "Xpeng",
     "lead": "Electric cars from China that put software first. They run from {P5 price} for a sedan to {X9 price} for a seven-seat minivan, something few electric brands offer.",
+    "walk": ["X9"],
     "versus": ["P7", "byd/Seal"],
     "yes": [
       "You like technology and will really use it.",

@@ -8,7 +8,7 @@ const issues = [];
 const pages = [];
 (function visit(folder) {
     for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
-        if (entry.name.startsWith(".") || ["content", "tools", "node_modules"].includes(entry.name)) continue;
+        if (entry.name.startsWith(".") || ["content", "tools", "prueba", "node_modules"].includes(entry.name)) continue;
         const file = path.join(folder, entry.name);
         if (entry.isDirectory()) visit(file);
         else if (entry.name.endsWith(".html")) pages.push(file);

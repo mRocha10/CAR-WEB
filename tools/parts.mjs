@@ -1,9 +1,9 @@
 // Shared pieces of every page: head, header, footer, icons and small helpers.
-import { carSvg } from "../js/profile.js";
 import { icon } from "../js/icons.js";
 
 export { icon };
 export { slot, inches } from "../js/slot.js";
+export { photoOf, card, thumb } from "../js/photo.js";
 
 export const SITE = "https://enginestarters.org";
 export const MAIL = "contact@enginestarters.org";
@@ -32,10 +32,10 @@ const header = (path) => `<a class="skip" href="#main">Skip to main content</a>
 
 const footer = `<footer class="foot dark"><div class="wrap">
 <div class="foot__grid">
-<div><a class="brand" href="/">${mark}Engine Starters</a><p>Side-by-side car comparisons, drawn to scale, with plain buying and ownership advice.</p></div>
+<div><a class="brand" href="/">${mark}Engine Starters</a><p>A buyer's guide to cars: side-by-side comparisons, real photos and plain ownership advice.</p></div>
 <div><h2>Find a car</h2><ul><li><a href="/subPages/car-comparison.html">Compare cars</a></li><li><a href="/subPages/car-types.html">Body styles</a></li><li><a href="/subPages/brands.html">Brands</a></li></ul></div>
 <div><h2>Learn</h2><ul><li><a href="/subPages/blog.html">Guides</a></li><li><a href="/subPages/components.html">Components</a></li><li><a href="/subPages/about.html">About</a></li></ul></div>
-<div><h2>Trust</h2><ul><li><a href="/subPages/editorial-policy.html">Editorial policy</a></li><li><a href="/subPages/privacy-policy.html">Privacy</a></li><li><a href="/subPages/terms-and-conditions.html">Terms</a></li><li><a href="/subPages/contact.html">Contact</a></li></ul></div>
+<div><h2>Trust</h2><ul><li><a href="/subPages/editorial-policy.html">Editorial policy</a></li><li><a href="/subPages/photo-credits.html">Photo credits</a></li><li><a href="/subPages/privacy-policy.html">Privacy</a></li><li><a href="/subPages/terms-and-conditions.html">Terms</a></li><li><a href="/subPages/contact.html">Contact</a></li></ul></div>
 </div>
 <div class="foot__base"><p>&copy; <span data-year>2026</span> Engine Starters</p><p>Prices and figures are a guide. Confirm them with the manufacturer before you buy.</p></div>
 </div></footer>`;
@@ -50,7 +50,7 @@ const crumbData = (trail, path) => ({
 });
 export const faqData = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map((entry) => ({ "@type": "Question", name: entry.q, acceptedAnswer: { "@type": "Answer", text: entry.a } })) });
 
-export function page({ path, title, description, main, trail, data = [], image = "/images/share.png", ads = false, scripts = [], noindex = false }) {
+export function page({ path, title, description, main, trail, data = [], image = "/images/share.jpg", ads = false, scripts = [], noindex = false, dark = false }) {
     const graph = [...(trail ? [crumbData(trail, path)] : []), ...data];
     const url = SITE + (path === "/index.html" ? "/" : path);
     return `<!DOCTYPE html>
@@ -61,7 +61,7 @@ export function page({ path, title, description, main, trail, data = [], image =
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? "noindex" : "index, follow, max-image-preview:large"}">
-${noindex ? "" : `<link rel="canonical" href="${url}">\n`}<meta name="theme-color" content="#eef0f1">
+${noindex ? "" : `<link rel="canonical" href="${url}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#eef0f1"}">
 <link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/logo/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,7 +77,7 @@ ${noindex ? "" : `<link rel="canonical" href="${url}">\n`}<meta name="theme-colo
 <meta name="twitter:card" content="summary_large_image">
 ${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="module" src="/js/site.js"></script>
 ${scripts.map((src) => `<script type="module" src="${src}"></script>\n`).join("")}${ads ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="/js/ads.js"></script>\n' : ""}</head>
-<body>
+<body${dark ? ' class="on-dark"' : ""}>
 ${header(path)}
 <main id="main">
 ${main}
@@ -97,4 +97,3 @@ export function photo(name, alt, { eager = false, sizes = "(max-width: 760px) 92
 }
 
 export const faq = (entries) => `<div class="faq">${entries.map((entry) => `<details><summary>${esc(entry.q)}${icon.plus}</summary><p>${esc(entry.a)}</p></details>`).join("")}</div>`;
-export const draw = (car, colour) => (car.L ? carSvg(car.shape, car.L, car.H, { colour }) : "");

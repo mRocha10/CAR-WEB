@@ -1,4 +1,4 @@
-// Body shape of every model in data/car-data.json, used for the to-scale drawings and the body-style pages.
+// Body shape of every model in data/car-data.json, used for the outlines on the comparison page and the body-style pages.
 // The key is the model id; anything not listed falls back to the photo category in the data file.
 export const FROM_IMAGE = {
     "suv.png": "suv", "sedan.png": "sedan", "hatchback.png": "hatch", "sports-car.png": "sports", "convertible.png": "convertible",

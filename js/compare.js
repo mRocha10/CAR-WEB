@@ -9,7 +9,7 @@ import { icon } from "./icons.js";
 const root = $('[data-stage="compare"]');
 const tools = $("[data-tools]");
 const results = $("[data-results]");
-const stage = createStage(root, { removable: true });
+const stage = createStage(root, { removable: true, sizes: "(max-width: 760px) 92vw, 46vw" });
 
 let cars;
 try {
@@ -93,7 +93,7 @@ function overlay(group) {
         long[0].L - long.at(-1).L < 0.5 ? "They are the same length to within half an inch." : `The ${long[0].name} is ${gap(long[0].L - long.at(-1).L)} longer than the ${long.at(-1).name}.`,
         tall[0].H - tall.at(-1).H < 0.5 ? "They stand equally tall." : `The ${tall[0].name} stands ${gap(tall[0].H - tall.at(-1).H)} taller${sized.length > 2 ? ` than the ${tall.at(-1).name}` : ""}.`
     ];
-    return `<section class="section dark"><div class="wrap"><div class="section__head section__head--split"><h2>One on top of the other</h2><p class="lead">${say.join(" ")}</p></div><div class="overlay"><svg viewBox="-2 -2 ${length + 4} ${height + 5}" role="img" aria-label="Outlines of ${list(sized.map((car) => car.name))} at the same scale">${traced}<path d="M-2 ${height + 1}H${length + 2}" stroke="#525c62" stroke-width="2"/></svg><ul class="overlay__key">${sized.map((car) => `<li><i style="background:${strokes[group.indexOf(car)]}"></i>${car.name}</li>`).join("")}</ul></div></div></section>`;
+    return `<section class="section dark"><div class="wrap"><div class="section__head section__head--split"><h2>One on top of the other</h2><p class="lead">${say.join(" ")}</p></div><div class="overlay"><svg viewBox="-2 -2 ${length + 4} ${height + 5}" role="img" aria-label="Outlines of ${list(sized.map((car) => car.name))} at their real length and height">${traced}<path d="M-2 ${height + 1}H${length + 2}" stroke="#525c62" stroke-width="2"/></svg><ul class="overlay__key">${sized.map((car) => `<li><i style="background:${strokes[group.indexOf(car)]}"></i>${car.name}</li>`).join("")}</ul></div></div></section>`;
 }
 
 function details(group) {
@@ -117,7 +117,7 @@ function update(next, { replace = false } = {}) {
 ${overlay(next)}
 <section class="section"><div class="wrap"><div class="section__head"><h2>Everything else</h2></div>${details(next)}<p class="note" style="margin-top:1.25rem">Figures are a guide and include past models. Cargo is with the rear seats up and any third row folded. They change with year, market and trim, so confirm them with the manufacturer or dealer.</p></div></section>`
         : "";
-    document.title = next.length > 1 ? `${next.map((car) => car.name).join(" vs ")} | Engine Starters` : "Compare Cars Side by Side, to Scale | Free Comparison Tool";
+    document.title = next.length > 1 ? `${next.map((car) => car.name).join(" vs ")} | Engine Starters` : "Compare Cars Side by Side | Free Comparison Tool";
     if (window.location.pathname + window.location.search !== compareUrl(next)) window.history[replace ? "replaceState" : "pushState"](null, "", compareUrl(next));
 }
 
@@ -153,4 +153,3 @@ tools.addEventListener("click", async (event) => {
 });
 window.addEventListener("popstate", () => update(fromAddress().map((id) => byId[id]), { replace: true }));
 update(fromAddress().map((id) => byId[id]), { replace: true });
-root.classList.add("drive");

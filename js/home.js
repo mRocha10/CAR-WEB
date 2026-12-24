@@ -1,7 +1,7 @@
 // Home page: the two cars you can change, and the chart of every model.
 import { $, $$, getCars, openSheet, compareUrl, readList, toggle } from "./site.js";
 import { createStage } from "./stage.js";
-import { carSvg } from "./profile.js";
+import { card as photo } from "./photo.js";
 import { headline, show, economy, economyLabel, metric } from "./specs.js";
 import { icon } from "./icons.js";
 
@@ -10,13 +10,18 @@ const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
 
 /* The two cars */
 const root = $('[data-stage="home"]');
-const stage = createStage(root);
+const stage = createStage(root, { sizes: "(max-width: 760px) 92vw, 46vw" });
 stage.adopt($$(".slot", root).map((node) => byId[node.dataset.slot]));
 
+const COUNT = ["none", "one", "two", "three", "four"];
+function verdict(pair) {
+    const { index, wins, total } = headline(pair);
+    return index === null ? "Yellow marks the better figure. These two come out level." : `Yellow marks the better figure. The ${pair[index].name} leads on ${wins[index] === total ? `all ${COUNT[total]}` : `${COUNT[wins[index]]} of the ${COUNT[total]}`}.`;
+}
 function swap(next) {
     stage.change(next);
     $("[data-stage-link]").href = compareUrl(next);
-    $("[data-stage-note]").textContent = headline(next).index === null ? "Yellow marks the better figure. These two come out level." : "Yellow marks the better figure. The yellow car leads on more of them.";
+    $("[data-stage-note]").textContent = verdict(next);
     $$("[data-try]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.try === next.map((car) => car.id).join(","))));
 }
 root.addEventListener("click", (event) => {
@@ -40,8 +45,7 @@ const PRICES = [20000, 50000, 100000, 200000, 500000, 1000000, 2000000];
 const plot = $("[data-plot]");
 const card = $("[data-card]");
 const note = $("[data-map-note]");
-const state = { view: "hp", style: "", id: "toyota.supra" };
-if (!byId[state.id]) state.id = "ford.mustang";
+const state = { view: "hp", style: "", id: "chevrolet.corvette" };
 let points = [];
 
 function frontier(list, low) {
@@ -100,7 +104,7 @@ function focus(id) {
     $("text", group).setAttribute("x", 10);
     $("text", group).setAttribute("y", 19);
     const added = readList().includes(id);
-    card.innerHTML = `<h3>${name}</h3><div class="map__car" style="--len:${car.L || 0}">${car.L ? carSvg(car.shape, car.L, car.H, { colour: "yellow" }) : ""}</div><dl>${[["Price", show("price", car)], ["Power", show("hp", car)], ["0-60 mph", show("sec", car)], [economyLabel(car), economy(car)], ["Cargo", show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}Remove from comparison` : `${icon.plus}Add to comparison`}</button>`;
+    card.innerHTML = `<h3>${name}</h3><div class="map__car">${photo(car, { sizes: "340px" })}</div><dl>${[["Price", show("price", car)], ["Power", show("hp", car)], ["0-60 mph", show("sec", car)], [economyLabel(car), economy(car)], ["Cargo", show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}Remove from comparison` : `${icon.plus}Add to comparison`}</button>`;
 }
 
 const nearest = (event) => {
