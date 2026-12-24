@@ -2,7 +2,7 @@
 import { $, $$, getCars, openSheet, compareUrl, readList, toggle } from "./site.js";
 import { createStage } from "./stage.js";
 import { carSvg } from "./profile.js";
-import { headline, show, economy, metric } from "./specs.js";
+import { headline, show, economy, economyLabel, metric } from "./specs.js";
 import { icon } from "./icons.js";
 
 const cars = await getCars();
@@ -100,7 +100,7 @@ function focus(id) {
     $("text", group).setAttribute("x", 10);
     $("text", group).setAttribute("y", 19);
     const added = readList().includes(id);
-    card.innerHTML = `<h3>${name}</h3><div class="map__car" style="--len:${car.L || 0}">${car.L ? carSvg(car.shape, car.L, car.H, { colour: "yellow" }) : ""}</div><dl>${[["Price", show("price", car)], ["Power", show("hp", car)], ["0-60 mph", show("sec", car)], ["Economy", economy(car)], ["Cargo", show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}Remove from comparison` : `${icon.plus}Add to comparison`}</button>`;
+    card.innerHTML = `<h3>${name}</h3><div class="map__car" style="--len:${car.L || 0}">${car.L ? carSvg(car.shape, car.L, car.H, { colour: "yellow" }) : ""}</div><dl>${[["Price", show("price", car)], ["Power", show("hp", car)], ["0-60 mph", show("sec", car)], [economyLabel(car), economy(car)], ["Cargo", show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}Remove from comparison` : `${icon.plus}Add to comparison`}</button>`;
 }
 
 const nearest = (event) => {

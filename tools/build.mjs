@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readSpecs, metric, show, economy, headline, colours } from "../js/specs.js";
+import { readSpecs, metric, show, economy, economyLabel, headline, colours } from "../js/specs.js";
 import { SHAPE, FROM_IMAGE, styles } from "./shapes.mjs";
 import { page, crumbs, faqData, faq, more, button, ad, photo, draw, slot, icon, esc, inches, SITE, MAIL } from "./parts.mjs";
 
@@ -33,9 +33,10 @@ const cars = brands.flatMap((brand) => {
         const spec = entry.specs[id];
         const car = {
             id: `${brand.key}.${id}`, b: brand.key, m: id, slug: brand.slug, brand: brand.name, model: name, name: name.startsWith(brand.name) ? name : `${brand.name} ${name}`,
-            engine: spec.engine, gearbox: spec.transmission, assist: spec.driverAssist, warranty: spec.warranty, tank: /(\d+) kWh/.test(spec.fuelTank) ? spec.fuelTank.replace(/.*?(\d+) kWh.*/, "$1 kWh battery") : /gal/i.test(spec.fuelTank) ? spec.fuelTank : null, economy: spec.mpg,
+            engine: spec.engine, gearbox: spec.transmission, assist: spec.driverAssist, warranty: spec.warranty, version: spec.version, tank: /([\d.]+) kWh/.test(spec.fuelTank) ? spec.fuelTank.replace(/.*?([\d.]+) kWh.*/, "$1 kWh battery") : /gal/i.test(spec.fuelTank) ? spec.fuelTank : null, economy: spec.mpg,
             ev: (/electric/i.test(spec.engine) && !/hybrid|V6/i.test(spec.engine)) || /range|mpge/i.test(spec.mpg), shape: SHAPE[id] || FROM_IMAGE[spec.image.split("/").pop()], ...readSpecs(spec)
         };
+        if (car.range !== null && !car.test) throw new Error(`${car.id}: the range does not say its test (EPA, WLTP or CLTC)`);
         car.styles = styles(car);
         return car;
     });
@@ -52,15 +53,17 @@ const pick = (key, list) => {
 
 /* ---------- Pieces that need the data ---------- */
 
-function modelTable(list, { withBrand = false, sortable = false } = {}) {
+function modelTable(list, { withBrand = false, sortable = false, drawn = true } = {}) {
     const columns = [["price", "Price"], ["hp", "Power"], ["sec", "0-60 mph"], ["economy", "Economy"], ["cargo", "Cargo"]];
     const head = columns.map(([key, label]) => `<th scope="col"${sortable && key === "price" ? ' aria-sort="ascending"' : ""}>${sortable && key !== "economy" ? `<button type="button" data-sort="${key}">${label}</button>` : label}</th>`).join("");
     return `<div class="table-box"><table class="table models"${sortable ? " data-sortable" : ""}><thead><tr><th scope="col">Model</th>${head}<th scope="col"><span class="sr">Shortlist</span></th></tr></thead><tbody>${list.map((car) => {
         const name = withBrand ? car.name : car.model;
-        return `<tr><th scope="row"><div class="cell-car"><div class="cell-car__draw" style="--len:${car.L || 0}">${draw(car, "ink")}</div><div>${esc(name)}<small>${esc(car.engine)}</small></div></div></th>${columns.map(([key, label]) => `<td data-label="${label}"${key !== "economy" ? ` data-value="${car[key] ?? ""}"` : ""}>${key === "economy" ? economy(car) : show(key, car)}</td>`).join("")}<td><button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="Add ${esc(car.name)} to comparison">Compare</button></td></tr>`;
+        return `<tr><th scope="row"><div class="cell-car">${drawn ? `<div class="cell-car__draw" style="--len:${car.L || 0}">${draw(car, "ink")}</div>` : ""}<div>${esc(name)}<small>${esc(car.engine)}</small></div></div></th>${columns.map(([key, label]) => `<td data-label="${key === "economy" ? economyLabel(car) : label}"${key !== "economy" ? ` data-value="${car[key] ?? ""}"` : ""}>${key === "economy" ? economy(car) : show(key, car)}</td>`).join("")}<td><button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="Add ${esc(car.name)} to comparison">Compare</button></td></tr>`;
     }).join("")}</tbody></table></div>`;
 }
-const GUIDE_NOTE = '<p class="note" style="margin-top:1.25rem">Figures are a guide and include past models. They change with year, market and trim, so confirm them with the manufacturer. Drawings show the body shape at the listed length and height, not the exact car.</p>';
+const guideNote = (pictures) => `<p class="note" style="margin-top:1.25rem">Figures are a guide and include past models. They change with year, market and trim, so confirm them with the manufacturer. Cargo is with the rear seats up and any third row folded. Electric ranges name their test. ${pictures}</p>`;
+const GUIDE_NOTE = guideNote("Drawings show the body shape at the listed length and height, not the exact car.");
+const SHOWROOM_NOTE = guideNote("The uncovered car is our own simplified 3D model. The covered ones show the real size only: we have not modelled them yet.");
 
 const resolve = (href, from) => {
     if (/^(https?:|mailto:|#)/.test(href)) return href;
@@ -209,7 +212,7 @@ ${CLOSE}`
 const SAY = {
     price: (v) => `$${v.toLocaleString("en-US")}`, hp: (v) => `${v.toLocaleString("en-US")} hp`, torque: (v) => `${v.toLocaleString("en-US")} lb-ft`,
     sec: (v) => `${v.toFixed(1)} seconds`, mpg: (v) => `${Math.round(v)} mpg`, range: (v) => `${v} miles`,
-    cargo: (v) => `${v} cu ft`, lbs: (v) => `${v.toLocaleString("en-US")} lb`, L: (v) => inches(v), H: (v) => inches(v)
+    cargo: (v) => `${v} cu ft`, cargo3: (v) => `${v} cu ft`, lbs: (v) => `${v.toLocaleString("en-US")} lb`, L: (v) => inches(v), H: (v) => inches(v)
 };
 const TOKEN = new RegExp(`\\{([^{}]+?) (?:(low|high) )?(${Object.keys(SAY).join("|")})\\}`, "g");
 function modelOf(name, brand) {
@@ -234,6 +237,31 @@ function fill(value, brand, list) {
     return text;
 }
 
+// A brand with a rendered garage opens with it, and one of its cars turns on a platform.
+// The renders are in images/showroom/<brand>: garage.webp and 00.webp to 35.webp, one every ten degrees.
+function showroom(brand, trail, lead, action) {
+    const { alt, spots, turn } = brand.text.showroom;
+    const folder = `/images/showroom/${brand.slug}`;
+    const star = modelOf(turn.model, brand);
+    const rival = modelOf(turn.rival, brand);
+    const files = ["garage", ...Array.from({ length: turn.frames }, (_, i) => String(i).padStart(2, "0"))];
+    files.forEach((name) => { if (!fs.existsSync(path.join(root, `${folder}/${name}.webp`))) throw new Error(`${brand.slug}: no ${folder}/${name}.webp`); });
+    const tags = Object.entries(spots).map(([name, [x, y]]) => {
+        const car = modelOf(name, brand);
+        return `<a class="spot"${car === star ? " data-star" : ""} style="--x:${x}%;--y:${y}%" href="${car === star ? "#turn" : compareUrl([car])}"><b>${esc(name)}</b><span>${show("price", car)}</span></a>`;
+    }).join("");
+    const facts = [["Price", show("price", star)], ["0-60 mph", show("sec", star)], ["Power", show("hp", star)], [economyLabel(star), economy(star)], [star.bed ? "Bed" : "Cargo", show("cargo", star)], ["Length", inches(star.L)]];
+    return `<section class="hall dark" aria-label="${esc(brand.name)} showroom">
+<div class="hall__trail">${trail}</div>
+<div class="hall__pan" data-pan><div class="hall__scene"><img src="${folder}/garage.webp" width="1760" height="990" alt="${esc(alt)}" fetchpriority="high">${tags}</div></div>
+<div class="wrap hall__text"><h1>${esc(brand.name)}</h1><p class="lead">${lead}</p>${action}</div>
+</section>
+<section class="turn dark" id="turn"><div class="wrap turn__in">
+<div class="turn__stage" data-turn="${folder}" data-frames="${turn.frames}"><img src="${folder}/00.webp" width="960" height="540" alt="${esc(star.name)} on a round platform" loading="lazy" decoding="async"></div>
+<div class="turn__text"><h2>${esc(star.model)}</h2><p class="lead">${esc(star.version || star.engine)}.</p><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>${button(compareUrl([star, rival]), `Compare with ${esc(rival.name)}`)}</div>
+</div></section>`;
+}
+
 for (const brand of brands) {
     const { text } = brand;
     const from = `/subPages/brands/${brand.slug}.html`;
@@ -246,11 +274,13 @@ for (const brand of brands) {
     const quick = pick("sec", sold);
     const room = pick("cargo", sold);
     const frugal = pick("mpg", sold);
-    const far = pick("range", sold);
+    // Ranges from different tests are not comparable, so the longest one is picked among the cars of the most common test.
+    const tested = Object.values(Object.groupBy(sold.filter((car) => car.range !== null), (car) => car.test)).sort((a, b) => b.length - a.length)[0];
+    const far = pick("range", tested || []);
     const glance = [
         ["Lowest starting price", `${cheapest.model}, ${show("price", cheapest)}`],
         ["Quickest to 60 mph", `${quick.model}, ${show("sec", quick)}`],
-        far ? ["Longest electric range", `${far.model}, ${show("range", far)}`] : frugal ? ["Best fuel economy", `${frugal.model}, ${show("mpg", frugal)}`] : ["Most powerful", `${pick("hp", sold).model}, ${show("hp", pick("hp", sold))}`],
+        far ? [`Longest electric range (${far.test})`, `${far.model}, ${show("range", far)}`] : frugal ? ["Best fuel economy", `${frugal.model}, ${show("mpg", frugal)}`] : ["Most powerful", `${pick("hp", sold).model}, ${show("hp", pick("hp", sold))}`],
         ["Most cargo space", `${room.model}, ${show("cargo", room)}`]
     ];
     const bullets = (lines) => lines.map((line) => ({ text: say(line) }));
@@ -259,17 +289,21 @@ for (const brand of brands) {
     const links = related(text.links.map(([place, note]) => ({ href: `/subPages/${place}.html`, note: say(note) })), from);
     const [own, rival] = text.versus.map((name) => modelOf(name, brand));
     const trail = [["Home", "/"], ["Brands", "/subPages/brands.html"], [brand.name, ""]];
+    const crumbTrail = crumbs([trail[0], trail[1], [brand.name]]);
+    const lead = esc(say(text.lead));
+    const action = button(compareUrl([own, rival]), `Compare ${esc(own.model)} and ${esc(rival.name)}`);
+    const hall = Boolean(text.showroom);
 
     publish({
-        path: from, ads: true, trail, data: [faqData(asked)],
+        path: from, ads: true, trail, data: [faqData(asked)], scripts: hall ? ["/js/showroom.js"] : [],
         title: title(`${brand.name} Models Compared: Price, Power, MPG | Engine Starters`, `${brand.name} Models Compared | Engine Starters`),
         description: trimmed(`${brand.name} models side by side: ${list.map((car) => car.model).join(", ")}. Prices from ${show("price", cheapest)}, power, economy and size, plus who should buy one.`),
-        main: `${crumbs([trail[0], trail[1], [brand.name]])}
-<section class="wrap open open--split"><div class="open__in"><div class="open__text"><h1>${esc(brand.name)}</h1><p class="lead">${esc(say(text.lead))}</p>${button(compareUrl([own, rival]), `Compare ${esc(own.model)} and ${esc(rival.name)}`)}</div><div class="open__logo"><img src="/images/logos/${brand.slug}.webp" alt="${esc(brand.name)} logo" decoding="async"></div></div></section>
+        main: `${hall ? showroom(brand, crumbTrail, lead, action) : `${crumbTrail}
+<section class="wrap open open--split"><div class="open__in"><div class="open__text"><h1>${esc(brand.name)}</h1><p class="lead">${lead}</p>${action}</div><div class="open__logo"><img src="/images/logos/${brand.slug}.webp" alt="${esc(brand.name)} logo" decoding="async"></div></div></section>`}
 <section class="section surface"><div class="wrap"><div class="section__head"><h2>The ${esc(brand.name)} models we compare</h2></div>
-<div class="lineup">${list.filter((car) => car.L).map((car) => `<a href="${compareUrl([car])}" style="--len:${car.L}"><div class="lineup__car">${draw(car, "ink")}</div><b>${esc(car.model)}</b><span>${inches(car.L)}</span></a>`).join("")}</div>
-<dl class="glance" style="margin-block:3rem 2rem">${glance.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-${modelTable(priced)}${GUIDE_NOTE}</div></section>
+${hall ? "" : `<div class="lineup">${list.filter((car) => car.L).map((car) => `<a href="${compareUrl([car])}" style="--len:${car.L}"><div class="lineup__car">${draw(car, "ink")}</div><b>${esc(car.model)}</b><span>${inches(car.L)}</span></a>`).join("")}</div>
+`}<dl class="glance" style="margin-block:3rem 2rem">${glance.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+${modelTable(priced, { drawn: !hall })}${hall ? SHOWROOM_NOTE : GUIDE_NOTE}</div></section>
 ${section(`Is ${/^[AEIOU]/.test(brand.name) && !/^(SEAT)/.test(brand.name) ? "an" : "a"} ${esc(brand.name)} right for you?`, verdicts(bullets(text.yes), "Yes, if", bullets(text.no), "Look again, if"))}
 ${section(`What to know about ${esc(brand.name)}`, rows(know, from), { cls: "surface" })}
 ${questions(asked, `Questions about ${esc(brand.name)}`)}
@@ -387,7 +421,7 @@ ${CLOSE}`
 
 const compareFaq = [
     { q: "Can I share a comparison?", a: "Yes. The page address changes with the cars you choose, so you can bookmark it or send it to someone." },
-    { q: "Why is fuel economy sometimes not ranked?", a: "Miles per gallon, MPG-equivalent and electric range measure different things. A petrol car and an electric car are shown on their own scales instead of being forced into one winner." },
+    { q: "Why is fuel economy sometimes not ranked?", a: "Miles per gallon, MPG-equivalent and electric range measure different things. A petrol car and an electric car are shown on their own scales instead of being forced into one winner. Electric ranges are ranked only when they come from the same test, because the European one (WLTP) reads higher than the American one (EPA)." },
     { q: "Are the drawings accurate?", a: "The length and height are the listed figures, at the same scale for every car. The outline shows the body style, not the exact model." },
     { q: "Are these prices current?", a: "Treat them as a guide. Prices and equipment change with year, market and trim, and the list includes some past models. Confirm with the manufacturer or dealer before you decide." }
 ];

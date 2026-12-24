@@ -11,7 +11,8 @@ function readSpecs(raw) {
     const figures = (economy.match(/\d+(\.\d+)?/g) || []).map(Number);
     const isRange = /range/i.test(economy);
     const isMpge = /mpge|equivalent/i.test(economy);
-    const pair = figures.length > 1 ? (figures[0] + figures[1]) / 2 : null;
+    const pair = figures.length > 1 ? (figures[0] + figures[1]) / 2 : /combined/i.test(economy) ? figures[0] : null;
+    const everySeat = String(raw.cargoCapacity || "").match(/([\d.]+) cu ft \(all seats up\)/);
     const seconds = String(raw.acceleration || "").match(/(\d+(?:\.\d+)?)\s*sec/i);
     const size = String(raw.dimensions || "").match(/([\d.]+)" L x ([\d.]+)" W x ([\d.]+)" H/);
 
@@ -22,11 +23,16 @@ function readSpecs(raw) {
         sec: seconds ? parseFloat(seconds[1]) : null,
         top: number(raw.topSpeed),
         lbs: number(raw.weight),
+        // Boot space with five seats in use. With three rows that means the last one folded; cargo3 is what is left with every seat up.
         cargo: number(raw.cargoCapacity),
+        cargo3: everySeat ? parseFloat(everySeat[1]) : null,
+        bed: /\(bed\)/.test(raw.cargoCapacity),
         // Petrol economy, MPG-equivalent and electric range measure different things and stay apart.
         mpg: !isRange && !isMpge ? pair : null,
         mpge: isMpge ? pair : null,
         range: isRange ? figures[0] : null,
+        // The same car goes further in the Chinese test (CLTC) than in the European one (WLTP), and further in that than in the American one (EPA).
+        test: isRange ? (economy.match(/EPA|WLTP|CLTC/) || [null])[0] : null,
         L: size ? parseFloat(size[1]) : null,
         W: size ? parseFloat(size[2]) : null,
         H: size ? parseFloat(size[3]) : null
@@ -64,10 +70,13 @@ function winners(key, cars) {
 const show = (key, car) => (car[key] === null || car[key] === undefined ? "n/a" : metric(key).show(car[key]));
 
 // Economy in whichever unit the car has.
-const economy = (car) => (car.range !== null ? `${car.range} mi range` : car.mpge !== null ? show("mpge", car) : car.mpg !== null ? show("mpg", car) : "n/a");
+const economy = (car) => (car.range !== null ? `${show("range", car)}${car.test ? ` (${car.test})` : ""}` : car.mpge !== null ? show("mpge", car) : car.mpg !== null ? show("mpg", car) : "n/a");
+
+const economyLabel = (car) => (car.range !== null ? "Range" : "Economy");
 
 // The one economy unit every car in the group shares, or null when they cannot be ranked against each other.
-const economyKey = (cars) => ["mpg", "range", "mpge"].find((key) => cars.every((car) => car[key] !== null)) || null;
+// Ranges only rank when they come from the same test.
+const economyKey = (cars) => ["mpg", "range", "mpge"].find((key) => cars.every((car) => car[key] !== null && car.test === cars[0].test)) || null;
 
 // The car that wins the most figures. Null when two cars draw level.
 function leader(keys, cars) {
@@ -89,15 +98,15 @@ const colours = (lead, count) => {
 function headline(cars) {
     const fuel = economyKey(cars);
     const keys = ["price", "sec", fuel, "cargo"];
-    const labels = ["Price", "0-60 mph", "Economy", "Cargo"];
+    const labels = ["Price", "0-60 mph", null, "Cargo"];
     return {
         ...leader(keys, cars),
         facts: cars.map((car, index) => keys.map((key, i) => ({
-            label: labels[i], text: i === 2 ? economy(car) : show(key, car), best: Boolean(key) && winners(key, cars).includes(index)
+            label: i === 2 ? economyLabel(car) : labels[i], text: i === 2 ? economy(car) : show(key, car), best: Boolean(key) && winners(key, cars).includes(index)
         })))
     };
 }
 
 const metres = (inches) => `${(inches * 0.0254).toFixed(2)} m`;
 
-export { readSpecs, METRICS, metric, winners, metres, show, economy, economyKey, leader, colours, headline };
+export { readSpecs, METRICS, metric, winners, metres, show, economy, economyLabel, economyKey, leader, colours, headline };

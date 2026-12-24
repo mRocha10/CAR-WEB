@@ -30,6 +30,12 @@ function fromAddress() {
 
 const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]);
 
+// The tests behind the electric ranges, when every car has a range and the tests differ.
+const tests = (group) => {
+    const names = [...new Set(group.map((car) => car.test))];
+    return group.every((car) => car.range !== null) && names.length > 1 ? names : null;
+};
+
 function sentences(group) {
     const say = [];
     const fuel = economyKey(group);
@@ -53,7 +59,8 @@ function sentences(group) {
     }
     const roomy = [...group].filter((car) => car.cargo !== null).sort((a, b) => b.cargo - a.cargo);
     if (roomy.length > 1 && roomy[0].cargo - roomy.at(-1).cargo >= 1) say.push(`The ${roomy[0].name} has ${(roomy[0].cargo - roomy.at(-1).cargo).toFixed(1)} cu ft more cargo space than the ${roomy.at(-1).name}.`);
-    if (!fuel && group.filter((car) => economy(car) !== "n/a").length > 1) say.push("Their economy is measured in different units, so we do not pick a winner there.");
+    if (tests(group)) say.push(`Their ranges come from different tests (${list(tests(group))}), so we do not pick a winner there.`);
+    else if (!fuel && group.filter((car) => economy(car) !== "n/a").length > 1) say.push("Their economy is measured in different units, so we do not pick a winner there.");
     return say;
 }
 
@@ -66,7 +73,7 @@ function bars(group) {
         const low = metric(key).better === "low";
         return `<div class="bar"><h3>${metric(key).label}<small>${low ? "Less is better" : "More is better"}</small></h3><ul>${group.map((car, index) => `<li${best.includes(index) ? ' class="is-best"' : ""}><span>${car.name}</span>${car[key] === null ? '<span class="bar__none">Not listed</span>' : `<div class="bar__track"><div class="bar__fill" style="--v:${(car[key] / top).toFixed(4)}"></div><b>${show(key, car)}</b></div>`}</li>`).join("")}</ul></div>`;
     };
-    const mixed = `<div class="bar"><h3>Economy<small>Different units</small></h3><ul>${group.map((car) => `<li><span>${car.name}</span><div class="bar__track"><b>${economy(car)}</b></div></li>`).join("")}</ul></div>`;
+    const mixed = `<div class="bar"><h3>${tests(group) ? "Electric range<small>Different tests" : "Economy<small>Different units"}</small></h3><ul>${group.map((car) => `<li><span>${car.name}</span><div class="bar__track"><b>${economy(car)}</b></div></li>`).join("")}</ul></div>`;
     const html = keys.map(row);
     if (!fuel) html.splice(5, 0, mixed);
     return `<div class="bars">${html.join("")}</div>`;
@@ -90,10 +97,11 @@ function overlay(group) {
 }
 
 function details(group) {
-    const rows = [["Engine", "engine"], ["Transmission", "gearbox"], ["Driver assistance", "assist"], ["Warranty", "warranty"], ["Tank or battery", "tank"]];
+    const rows = [["Version", "version"], ["Engine", "engine"], ["Transmission", "gearbox"], ["Driver assistance", "assist"], ["Warranty", "warranty"], ["Tank or battery", "tank"]];
     const size = (car) => (car.L ? `${inches(car.L)} long, ${inches(car.W)} wide, ${inches(car.H)} high` : "Not listed");
+    const boot = (car) => (car.cargo === null ? "Not listed" : car.cargo3 !== null ? `${car.cargo} cu ft with the third row folded, ${car.cargo3} cu ft with every seat up` : `${car.cargo} cu ft${car.bed ? " in the bed" : ""}`);
     const cell = (value) => (!value || value === "N/A" ? "Not listed" : value);
-    return `<div class="table-box"><table class="table detail-table" style="--cars:${group.length}"><thead><tr><th scope="col"><span class="sr">Detail</span></th>${group.map((car) => `<th scope="col">${car.name}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, key]) => `<tr><th scope="row">${label}</th>${group.map((car) => `<td data-label="${car.name}">${cell(car[key])}</td>`).join("")}</tr>`).join("")}<tr><th scope="row">Size</th>${group.map((car) => `<td data-label="${car.name}">${size(car)}</td>`).join("")}</tr></tbody></table></div>`;
+    return `<div class="table-box"><table class="table detail-table" style="--cars:${group.length}"><thead><tr><th scope="col"><span class="sr">Detail</span></th>${group.map((car) => `<th scope="col">${car.name}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, key]) => `<tr><th scope="row">${label}</th>${group.map((car) => `<td data-label="${car.name}">${cell(car[key])}</td>`).join("")}</tr>`).join("")}${[["Cargo", boot], ["Size", size]].map(([label, text]) => `<tr><th scope="row">${label}</th>${group.map((car) => `<td data-label="${car.name}">${text(car)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 function update(next, { replace = false } = {}) {
@@ -107,7 +115,7 @@ function update(next, { replace = false } = {}) {
         ? `<section class="section"><div class="wrap"><div class="section__head"><h2>What the figures say</h2></div><div class="said">${sentences(next).map((text) => `<p>${text.replace(/(Model|Class|Series) (?=\w)/g, "$1\u00a0").replace(/[\w.]+-[\w-]+/g, '<span class="keep">$&</span>')}</p>`).join("")}</div></div></section>
 <section class="section surface"><div class="wrap"><div class="section__head section__head--split"><h2>Figure by figure</h2><p class="lead">The better figure is in yellow. When there is no yellow, they are level or cannot be ranked.</p></div>${bars(next)}</div></section>
 ${overlay(next)}
-<section class="section"><div class="wrap"><div class="section__head"><h2>Everything else</h2></div>${details(next)}<p class="note" style="margin-top:1.25rem">Figures are a guide and include past models. They change with year, market and trim, so confirm them with the manufacturer or dealer.</p></div></section>`
+<section class="section"><div class="wrap"><div class="section__head"><h2>Everything else</h2></div>${details(next)}<p class="note" style="margin-top:1.25rem">Figures are a guide and include past models. Cargo is with the rear seats up and any third row folded. They change with year, market and trim, so confirm them with the manufacturer or dealer.</p></div></section>`
         : "";
     document.title = next.length > 1 ? `${next.map((car) => car.name).join(" vs ")} | Engine Starters` : "Compare Cars Side by Side, to Scale | Free Comparison Tool";
     if (window.location.pathname + window.location.search !== compareUrl(next)) window.history[replace ? "replaceState" : "pushState"](null, "", compareUrl(next));
