@@ -23,16 +23,18 @@ function readSpecs(raw) {
         sec: seconds ? parseFloat(seconds[1]) : null,
         top: number(raw.topSpeed),
         lbs: number(raw.weight),
-        // Boot space with five seats in use. With three rows that means the last one folded; cargo3 is what is left with every seat up.
+        // Cargo space with five seats in use. With three rows that means the last one folded; cargo3 is what is left with every seat up.
         cargo: number(raw.cargoCapacity),
         cargo3: everySeat ? parseFloat(everySeat[1]) : null,
         bed: /\(bed\)/.test(raw.cargoCapacity),
-        // Petrol economy, MPG-equivalent and electric range measure different things and stay apart.
+        // Gas economy, MPG-equivalent and electric range measure different things and stay apart.
         mpg: !isRange && !isMpge ? pair : null,
         mpge: isMpge ? pair : null,
         range: isRange ? figures[0] : null,
         // The same car goes further in the Chinese test (CLTC) than in the European one (WLTP), and further in that than in the American one (EPA).
         test: isRange ? (economy.match(/EPA|WLTP|CLTC/) || [null])[0] : null,
+        // kWh every 100 miles in the American test, charging losses included.
+        kwh: raw.kwh ?? null,
         L: size ? parseFloat(size[1]) : null,
         W: size ? parseFloat(size[2]) : null,
         H: size ? parseFloat(size[3]) : null
@@ -87,14 +89,8 @@ function leader(keys, cars) {
     return { wins, total: keys.filter(Boolean).length, index: most > 0 && wins.lastIndexOf(most) === first ? first : null };
 }
 
-// Yellow is kept for the leader, so the colour always means the same thing.
-const colours = (lead, count) => {
-    const rest = lead === null ? ["ink", "steel", "white"] : ["ink", "steel"];
-    return Array.from({ length: count }, (_, index) => (index === lead ? "yellow" : rest.shift()));
-};
-
 // The four figures shown under each car. They also decide the leader everywhere on the site:
-// power, torque and top speed rise together, so counting them all would favour fast cars three times over.
+// power, torque and top speed rise together, so counting them all would favor fast cars three times over.
 function headline(cars) {
     const fuel = economyKey(cars);
     const keys = ["price", "sec", fuel, "cargo"];
@@ -109,4 +105,4 @@ function headline(cars) {
 
 const metres = (inches) => `${(inches * 0.0254).toFixed(2)} m`;
 
-export { readSpecs, METRICS, metric, winners, metres, show, economy, economyLabel, economyKey, leader, colours, headline };
+export { readSpecs, METRICS, metric, winners, metres, show, economy, economyLabel, economyKey, leader, headline };

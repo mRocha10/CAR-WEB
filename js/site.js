@@ -1,7 +1,8 @@
 // Behaviour shared by every page: menu, search, car picker, shortlist and small page helpers.
-import { thumb } from "./photo.js";
+import { thumb, carUrl } from "./photo.js";
 import { icon } from "./icons.js";
 import { show } from "./specs.js";
+import { search, plain, STYLE } from "./search.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -30,20 +31,6 @@ menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-o
 window.matchMedia("(min-width: 1101px)").addEventListener("change", (event) => event.matches && setMenu(false));
 
 /* Search sheet: finds pages and cars, or picks a car for the comparison */
-const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const STYLE = { hatch: "Hatchback", sedan: "Sedan", suv: "SUV", offroad: "Off-road SUV", pickup: "Pickup", minivan: "Minivan", sports: "Sports car", coupe: "Coupe", convertible: "Convertible" };
-
-function score(query, title, extra = "") {
-    const name = plain(title);
-    const tight = name.replace(/ /g, "");
-    const all = `${name} ${tight} ${plain(extra)}`;
-    if (!query.split(" ").every((word) => all.includes(word)) && !tight.includes(query.replace(/ /g, ""))) return 0;
-    if (name === query || tight === query.replace(/ /g, "")) return 5;
-    if (name.startsWith(query)) return 4;
-    if (name.split(" ").some((word) => word.startsWith(query.split(" ")[0]))) return 3;
-    return 1;
-}
-
 let sheet;
 let onPick;
 let taken = [];
@@ -90,21 +77,22 @@ async function fill(text) {
     const query = plain(text);
     try {
         const [cars, pages] = await Promise.all([getCars(), onPick ? [] : getPages()]);
-        const rank = (items, name, extra) => items.map((item) => [score(query, name(item), extra(item)), item]).filter(([value]) => value).sort((a, b) => b[0] - a[0]).map(([, item]) => item);
         const free = cars.filter((car) => !taken.includes(car.id));
-        const foundCars = query ? rank(free, (car) => car.name, (car) => `${car.model} ${car.engine} ${STYLE[car.shape]}`).slice(0, 40) : onPick ? free : [];
-        const foundPages = onPick ? [] : query ? rank(pages, (entry) => entry[1], (entry) => entry[0]).slice(0, 8) : pages.filter((entry) => entry[0] === "Body style" || entry[0] === "Guide");
         const carHit = (car) => {
             const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${STYLE[car.shape]}, ${show("price", car)}</small></span>`;
-            return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${compareUrl([car])}">${inner}${icon.arrow}</a>`;
+            return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${carUrl(car)}">${inner}${icon.arrow}</a>`;
         };
         const pageHit = ([kind, name, href]) => `<a class="hit" role="option" href="${href}"><span>${name}<small>${kind}</small></span>${icon.arrow}</a>`;
-        let html = foundPages.map(pageHit).join("");
-        if (onPick && !query) {
-            const groups = Object.groupBy ? Object.groupBy(foundCars, (car) => car.brand) : foundCars.reduce((all, car) => ({ ...all, [car.brand]: [...(all[car.brand] || []), car] }), {});
+        let html;
+        if (query) {
+            const items = [...pages.map((entry) => [entry[0], entry[1], entry[3] || "", pageHit(entry)]), ...free.map((car) => ["Car", car.name, `${car.engine} ${STYLE[car.shape]} ${car.styles.join(" ")} ${car.fuel}`, carHit(car)])];
+            html = search(text, items).slice(0, 40).join("");
+        } else if (onPick) {
+            const groups = {};
+            free.forEach((car) => (groups[car.brand] ||= []).push(car));
             html = Object.entries(groups).map(([brand, group]) => `<h3>${brand}</h3>${group.map(carHit).join("")}`).join("");
         } else {
-            html += foundCars.map(carHit).join("");
+            html = pages.filter((entry) => ["Page", "Body style", "Guide"].includes(entry[0])).map(pageHit).join("");
         }
         // The visitor may have typed more while the data was loading.
         if (query !== plain($("input", sheet).value)) return;
@@ -217,6 +205,13 @@ $$("[data-sortable]").forEach((table) => table.addEventListener("click", (event)
         if (x === null || y === null) return (x === null) - (y === null);
         return up ? x - y : y - x;
     }).forEach((row) => table.tBodies[0].append(row));
+}));
+
+$$("[data-all]").forEach((button) => button.addEventListener("click", () => {
+    const box = button.previousElementSibling;
+    box.classList.remove("is-short");
+    button.remove();
+    $("tbody tr:nth-child(13) a", box)?.focus({ preventScroll: true });
 }));
 
 const toc = $("[data-toc]");

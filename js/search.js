@@ -1,0 +1,75 @@
+// How the search box finds things: other names people use, small typing mistakes and a sensible order.
+const plain = (text) => String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const tight = (text) => plain(text).replace(/ /g, "");
+const STYLE = { hatch: "Hatchback", wagon: "Wagon", sedan: "Sedan", suv: "SUV", offroad: "Off-road SUV", pickup: "Pickup", minivan: "Minivan", sports: "Sports car", coupe: "Coupe", convertible: "Convertible" };
+
+const ALIAS = {
+    vw: "volkswagen", chevy: "chevrolet", merc: "mercedes", benz: "mercedes", mb: "mercedes", beemer: "bmw", bimmer: "bmw", caddy: "cadillac", landy: "land rover", rolls: "rolls royce",
+    jag: "jaguar", lambo: "lamborghini", alfa: "alfa romeo", aston: "aston martin", mitsu: "mitsubishi", subie: "subaru", vette: "corvette", stang: "mustang", miata: "mx 5", mg: "saic", gwm: "great wall",
+    truck: "pickup", van: "minivan", ev: "electric", evs: "electric", cabrio: "convertible", roadster: "convertible", saloon: "sedan", estate: "wagon", "4x4": "off road", suvs: "suv", hibrid: "hybrid", petrol: "gas"
+};
+
+// How many letters have to change, move, appear or go to turn one word into the other. Stops counting past the limit.
+function typos(a, b, limit) {
+    if (Math.abs(a.length - b.length) > limit) return limit + 1;
+    let before = [];
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i += 1) {
+        const next = [i];
+        for (let j = 1; j <= b.length; j += 1) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + cost);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+        }
+        [before, row] = [row, next];
+    }
+    return row[b.length];
+}
+
+// How well one word of the search matches the words of a name. 0 means it does not.
+function word(query, words, loose) {
+    if (words.includes(query)) return 5;
+    if (words.some((entry) => entry.startsWith(query))) return 4;
+    if (query.length > 2 && words.some((entry) => entry.includes(query))) return 2;
+    const limit = query.length > 6 ? 2 : query.length > 3 ? 1 : 0;
+    if (loose && limit && words.some((entry) => entry.length > 3 && (typos(query, entry, limit) <= limit || (entry.length > query.length && typos(query, entry.slice(0, query.length), 1) <= 1)))) return 1;
+    return 0;
+}
+
+function score(text, name, extra, loose) {
+    const query = plain(text);
+    const title = plain(name);
+    const [joined, joinedTitle] = [query.replace(/ /g, ""), tight(name)];
+    if (joined === joinedTitle) return 100;
+    const words = [...title.split(" "), joinedTitle];
+    const more = plain(extra).split(" ");
+    let total = 0;
+    for (const part of query.split(" ")) {
+        // Another name for the same thing counts as much as the name itself: "vw" is Volkswagen.
+        const options = [part, ...(ALIAS[part] ? [ALIAS[part]] : [])];
+        const best = Math.max(...options.map((option) => {
+            const pieces = option.split(" ");
+            const inName = pieces.map((piece) => word(piece, words, loose));
+            if (inName.every(Boolean)) return 10 * Math.min(...inName);
+            const anywhere = pieces.map((piece) => word(piece, [...words, ...more], loose && piece.length > 4));
+            return anywhere.every(Boolean) ? 2 * Math.min(...anywhere) : 0;
+        }));
+        // "golfgti" and "cx5" have no space where the name has one.
+        if (!best) return joined.length > 2 && joinedTitle.includes(joined) ? 30 : 0;
+        total += best;
+    }
+    return total / query.split(" ").length + (joinedTitle.startsWith(joined) ? 20 : 0);
+}
+
+const ORDER = { "Body style": 6, Brand: 6, Car: 4, Page: 1, Guide: 0, Component: 0 };
+// items: [kind, name, extra words, whatever the caller wants back]
+function search(text, items) {
+    if (!plain(text)) return [];
+    for (const loose of [false, true]) {
+        const found = items.map(([kind, name, extra, value]) => [score(text, name, extra, loose), ORDER[kind] || 0, value]).filter(([points]) => points > 0);
+        if (found.length) return found.sort((a, b) => b[0] + b[1] - a[0] - a[1]).map(([, , value]) => value);
+    }
+    return [];
+}
+
+export { search, plain, STYLE };

@@ -5,7 +5,7 @@
     "versus": ["Giulia", "audi/A4"],
     "yes": [
       "You want a sports sedan or SUV and would rather not buy the obvious German one.",
-      "You drive for pleasure and can live with a small boot: the Giulia holds {Giulia cargo}.",
+      "You drive for pleasure and can live with a small trunk: the Giulia holds {Giulia cargo}.",
       "There is a dealer or an independent Alfa specialist within easy reach."
     ],
     "no": [
@@ -14,15 +14,15 @@
       "The nearest workshop that knows the brand is a long drive away."
     ],
     "know": [
-      ["Giulia or Stelvio", "Same 2.0-litre turbo, same 8-speed automatic. The Stelvio weighs {Stelvio vs Giulia lbs} more, so the Giulia is quicker to 60 mph ({Giulia sec} against {Stelvio sec}) and burns less. Pay the extra {Stelvio vs Giulia price} only if you need the taller seat or the bigger boot."],
-      ["The Tonale has a plug", "It combines a petrol engine and an electric motor for {Tonale hp}. Charged, it covers about 33 miles on electricity, and with the battery flat it averages {Tonale mpg}. That pays off if you can charge at home and most of your trips are short. Without a socket you carry the weight of a battery and get little back."],
+      ["Giulia or Stelvio", "Same 2.0-liter turbo, same 8-speed automatic. The Stelvio weighs {Stelvio vs Giulia lbs} more, so the Giulia is quicker to 60 mph ({Giulia sec} against {Stelvio sec}) and burns less. Pay the extra {Stelvio vs Giulia price} only if you need the taller seat or the bigger cargo area."],
+      ["The Tonale has a plug", "It combines a gas engine and an electric motor for {Tonale hp}. Charged, it covers about 33 miles on electricity, and with the battery flat it averages {Tonale mpg}. That pays off if you can charge at home and most of your trips are short. Without a socket you carry the weight of a battery and get little back."],
       ["Two that are only used now", "The 4C ended in 2019 and the Giulietta at the end of 2020. The 4C is a {4C lbs} two-seater with {4C cargo} for luggage, so treat it as a weekend car. The Giulietta is the ordinary hatchback of the family."],
       ["A short history", "Founded in Milan in 1910. Alfa Romeo cars took the first two Formula One drivers' titles, in 1950 and 1951. Today the brand belongs to Stellantis, the group that also owns Fiat, Jeep and Peugeot."]
     ],
     "faq": [
       ["Which Alfa Romeo should I look at first?", "The Giulia, unless you need an SUV. It has the same engine as the Stelvio, costs less and is the quicker of the two."],
-      ["Is the Tonale an electric car?", "No. It is a plug-in hybrid: short trips on electricity if you keep it charged, and petrol for the rest."],
-      ["What should I check on a used Alfa Romeo?", "The service book first, then every screen, sensor and window. Ask for an inspection by someone who works on the brand every week, and walk away if the seller objects."]
+      ["Is the Tonale an electric car?", "No. It is a plug-in hybrid: short trips on electricity if you keep it charged, and gas for the rest."],
+      ["What should I check on a used Alfa Romeo?", "The service records first, then every screen, sensor and window. Ask for an inspection by someone who works on the brand every week, and walk away if the seller objects."]
     ],
     "links": [
       ["brands/bmw", "The usual rival for the Giulia, with more engines to choose from."],
@@ -34,7 +34,9 @@
   "aston-martin": {
     "name": "Aston Martin",
     "lead": "Every Aston Martin here is a fast two-door. The {Vantage low price} opens the range at {Vantage price}. Spend more and what changes is the engine and how few were made.",
-    "walk": ["DBS"],
+    "walk": [
+      "DBS"
+    ],
     "versus": ["Vantage", "audi/R8"],
     "yes": [
       "You want a grand tourer: engine in front, a proper cabin and long trips in mind.",
@@ -42,20 +44,20 @@
       "A specialist has inspected the car, or will before you pay."
     ],
     "no": [
-      "The budget ends at the purchase. Insurance, tyres and servicing are priced for a car of this value.",
+      "The budget ends at the purchase. Insurance, tires and servicing are priced for a car of this value.",
       "Adults will sit in the back. The Vantage has no rear seats, and those in the DB11 and DBS are tiny.",
-      "It has to do the school run and the city car park every day."
+      "It has to do the school drop-off and the city parking garage every day."
     ],
     "know": [
-      ["Vantage or DB11", "Both use a 4.0-litre twin-turbo V8 with {Vantage hp}. The Vantage is {DB11 vs Vantage lbs} lighter, quicker to 60 mph and {DB11 vs Vantage price} cheaper. The DB11 is longer and calmer, and it has two small seats behind."],
-      ["What the V12 costs", "The DBS swaps the V8 for a 5.2-litre V12 with {DBS hp}. It gains {DBS vs DB11 sec} to 60 mph over the DB11 and averages {DBS mpg}. The price is {DBS price}, and most of the difference pays for the engine."],
-      ["The two you will hardly see", "Only 24 Vulcans were built, for track use only. The Valhalla is a mid-engined hybrid with {Valhalla hp}, limited to 999 cars, and the first ones were delivered at the end of 2025. We show no boot figure for either because we do not have one we trust."],
+      ["Vantage or DB11", "Both use a 4.0-liter twin-turbo V8 with {Vantage hp}. The Vantage is {DB11 vs Vantage lbs} lighter, quicker to 60 mph and {DB11 vs Vantage price} cheaper. The DB11 is longer and calmer, and it has two small seats behind."],
+      ["What the V12 costs", "The DBS swaps the V8 for a 5.2-liter V12 with {DBS hp}. It gains {DBS vs DB11 sec} to 60 mph over the DB11 and averages {DBS mpg}. The price is {DBS price}, and most of the difference pays for the engine."],
+      ["The two you will hardly see", "Only 24 Vulcans were built, for track use only. The Valhalla is a mid-engined hybrid with {Valhalla hp}, limited to 999 cars, and the first ones were delivered at the end of 2025. We show no cargo figure for either because we do not have one we trust."],
       ["A short history", "Lionel Martin and Robert Bamford started the company in London in 1913. The letters DB come from David Brown, who bought it in 1947. An Aston Martin DBR1 won Le Mans in 1959."]
     ],
     "faq": [
       ["What is the cheapest Aston Martin here?", "The {Vantage low price}, from {Vantage price}. It is also lighter and quicker than the DB11, which costs far more."],
-      ["Can I still buy a new DB11?", "No. The DB12 replaced it in 2023. A DB11 is a used car now, so year, mileage and service book matter more than the original price."],
-      ["Can you use one every day?", "The gearbox is automatic and a Vantage averages about {Vantage mpg}, so nothing stops you. The limits are the {Vantage cargo} boot, tight parking and the price of a scratch."]
+      ["Can I still buy a new DB11?", "No. The DB12 replaced it in 2023. A DB11 is a used car now, so year, mileage and service records matter more than the original price."],
+      ["Can you use one every day?", "The transmission is automatic and a Vantage averages about {Vantage mpg}, so nothing stops you. The limits are the {Vantage cargo} of cargo space, tight parking and the price of a scratch."]
     ],
     "links": [
       ["brands/bentley", "Heavier and quieter, with four proper seats."],
@@ -67,7 +69,9 @@
   "audi": {
     "name": "Audi",
     "lead": "Audi is at its best in the middle of the range: quiet, well-finished sedans and SUVs. The A4 and the Q5 share a {A4 hp} engine, so start by choosing the shape.",
-    "walk": ["R8"],
+    "walk": [
+      "R8"
+    ],
     "versus": ["A4", "mercedes/C-Class"],
     "yes": [
       "You want a calm cabin and good materials more than sharp steering.",
@@ -80,14 +84,14 @@
       "You are after the last drop of steering feel. Drive a BMW the same day."
     ],
     "know": [
-      ["A4 or Q5", "The Q5 costs {Q5 vs A4 price} more and doubles the boot, from {A4 cargo} to {Q5 cargo}. In return it is {Q5 vs A4 sec} slower to 60 mph and uses a little more fuel. For a couple, the A4 is enough. For a family with a buggy, it is not."],
-      ["What the A6 adds", "A V6 with {A6 hp} and a longer body. The boot barely grows, to {A6 cargo}. You pay for the rear seat and for silence on the motorway, so try both before you sign for the bigger one."],
+      ["A4 or Q5", "The Q5 costs {Q5 vs A4 price} more and doubles the cargo space, from {A4 cargo} to {Q5 cargo}. In return it is {Q5 vs A4 sec} slower to 60 mph and uses a little more fuel. For a couple, the A4 is enough. For a family with a stroller, it is not."],
+      ["What the A6 adds", "A V6 with {A6 hp} and a longer body. The trunk barely grows, to {A6 cargo}. You pay for the rear seat and for silence on the highway, so try both before you sign for the bigger one."],
       ["The first electric Audi", "The e-tron in our table is the early car: {e-Tron range} of range and {e-Tron lbs}. Audi later renamed it Q8 e-tron. For a used one, ask for a battery health report and drive the longest trip you do."],
       ["Names that changed", "The A5 took the place of the A4 for 2025, so an A4 is now a used car or old stock. The R8 ended in March 2024 with its {R8 hp} V10 and nothing has replaced it."],
       ["A short history", "August Horch founded Audi in 1909. The four rings stand for Audi, DKW, Horch and Wanderer, which merged in 1932. The quattro coupe made all-wheel drive famous in 1980. Audi is part of the Volkswagen Group."]
     ],
     "faq": [
-      ["Which Audi suits a small family?", "The Q5. It has the engine of the A4 and twice the boot. If you rarely fill the car, the A4 does the same job for less."],
+      ["Which Audi suits a small family?", "The Q5. It has the engine of the A4 and twice the cargo space. If you rarely fill the car, the A4 does the same job for less."],
       ["Is every Audi all-wheel drive?", "No. Quattro is standard on some versions and optional or missing on others, and it changes with the market. Check the exact car."],
       ["Is a used e-tron a good buy?", "It can be, if {e-Tron range} covers your week with room to spare. That figure was measured new, so ask how far the car goes today."]
     ],
@@ -108,7 +112,7 @@
       "You have a figure for insurance and servicing, in writing."
     ],
     "no": [
-      "You worry about fuel. The most frugal one here averages {Continental GT mpg}.",
+      "You worry about fuel. The most frugal one here averages {Bentayga mpg}.",
       "Your garage is short. The Flying Spur is {Flying Spur L} long.",
       "The car is old, cheap for a Bentley and comes without a full history."
     ],
@@ -119,7 +123,7 @@
       ["A short history", "W. O. Bentley founded the company in 1919 and his cars won Le Mans five times between 1924 and 1930. It shared an owner with Rolls-Royce for most of the last century. Volkswagen has owned it since 1998."]
     ],
     "faq": [
-      ["Which Bentley is the easiest to live with?", "The Bentayga: the highest seat, the biggest boot at {Bentayga cargo} and the lowest price here."],
+      ["Which Bentley is the easiest to live with?", "The Bentayga: the highest seat, the biggest cargo area at {Bentayga cargo} and the lowest price here."],
       ["Is a Bentley faster than a Rolls-Royce?", "In our figures, yes. The Continental GT reaches 60 mph in {Continental GT sec}. No Rolls-Royce we list gets below four."],
       ["What makes an old Bentley expensive?", "Air suspension, brakes, electronics and the hours needed to reach them. Pay a specialist to inspect it before you agree a price."]
     ],
@@ -137,7 +141,7 @@
     "yes": [
       "Steering and balance matter to you more than a soft ride.",
       "You will compare trims with patience. The right engine matters more than the biggest one.",
-      "You have checked the price of tyres in the size the car wears."
+      "You have checked the price of tires in the size the car wears."
     ],
     "no": [
       "You mostly want quiet. Try a Lexus or a Mercedes-Benz before you decide.",
@@ -145,15 +149,15 @@
       "A long options list would push you over budget."
     ],
     "know": [
-      ["The family one", "The X5 has the biggest boot here, {X5 cargo}, and {X5 hp} from a six-cylinder engine. It costs {7 Series vs X5 price} less than a 7 Series with the same power."],
+      ["The family one", "The X5 has the biggest cargo area here, {X5 cargo}, and {X5 hp} from a six-cylinder engine. It costs {7 Series vs X5 price} less than a 7 Series with the same power."],
       ["Which i4 is ours", "The entry one, the eDrive40, with one motor, {i4 hp} and {i4 range} on the American test. The i4 M50 has two motors, far more power and a higher price. Check which of the two you are being quoted."],
       ["Fast, faster, last", "The {M3 low sec} is the quickest at {M3 sec} to 60 mph and the thirstiest at {M3 mpg}. The Z4 roadster reached the end of its production in 2026, so look for a used one or leftover stock."],
       ["A short history", "BMW began in 1916 with aircraft engines. Motorcycles followed in 1923 and cars in 1928. It also owns MINI and Rolls-Royce."]
     ],
     "faq": [
-      ["Which BMW is best for every day?", "For a family, the X5. If you can charge at home, the i4: it needs no petrol and loads through a hatch, although the boot is only {i4 cargo} with the seats up. The M3 is a sports car with four doors."],
-      ["Is the M3 hard to live with?", "It seats four and has a {M3 cargo} boot. In return you get a firm ride, a big bill for tyres and about {M3 mpg}."],
-      ["Why do two BMWs of the same model cost so differently?", "Engine, trim and options. Ask for the equipment list by chassis number and compare that, not the badge on the boot."]
+      ["Which BMW is best for every day?", "For a family, the X5. If you can charge at home, the i4: it needs no gas and loads through a hatch, although it holds only {i4 cargo} with the seats up. The M3 is a sports car with four doors."],
+      ["Is the M3 hard to live with?", "It seats four and has {M3 cargo} of cargo space. In return you get a firm ride, a big bill for tires and about {M3 mpg}."],
+      ["Why do two BMWs of the same model cost so differently?", "Engine, trim and options. Ask for the equipment list by chassis number and compare that, not the badge on the trunk lid."]
     ],
     "links": [
       ["brands/mercedes", "Softer, and just as broad a range."],
@@ -165,7 +169,9 @@
   "byd": {
     "name": "BYD",
     "lead": "A battery maker that learned to build cars. The five here are electric, cost between {Yuan Plus price} and {Tang price}, and go from {Tang range} to {Han range} on the European test.",
-    "walk": ["Seal"],
+    "walk": [
+      "Seal"
+    ],
     "versus": ["Seal", "tesla/Model 3"],
     "yes": [
       "You can charge at home or at work and want a lot of electric car for the money.",
@@ -178,14 +184,14 @@
       "Resale value matters. The brand is new in many markets, so there is little history to go by."
     ],
     "know": [
-      ["Check which test the range comes from", "The {Han high range} leads at {Han range}, almost level with the Seal. Ours come from the European test, which reads higher than the American one used for a Tesla. Chinese adverts use a third test that reads higher still, so ask which one you are being quoted."],
+      ["Check which test the range comes from", "The {Han high range} leads at {Han range}, almost level with the Seal. Ours come from the European test, which reads higher than the American one used for a Tesla. Chinese ads use a third test that reads higher still, so ask which one you are being quoted."],
       ["Same car, another name", "The Yuan Plus is sold as the Atto 3 in many countries, and the Song Plus as the Seal U in Europe. Look for both names when you read tests or search for a used one."],
-      ["Where to start", "For a family on a budget, the {Yuan Plus low price}: the lowest price and a {Yuan Plus cargo} boot. For long trips, the Han. The Tang is the big SUV with three rows, and holds {Tang cargo} with the last one folded."],
-      ["A short history", "Founded in 1995 to make rechargeable batteries. It bought a car maker in 2003 and stopped building petrol-only cars in 2022. It still makes its own battery cells."]
+      ["Where to start", "For a family on a budget, the {Yuan Plus low price}: the lowest price and {Yuan Plus cargo} of cargo space. For long trips, the Han. The Tang is the big SUV with three rows, and holds {Tang cargo} with the last one folded."],
+      ["A short history", "Founded in 1995 to make rechargeable batteries. It bought a car maker in 2003 and stopped building gas-only cars in 2022. It still makes its own battery cells."]
     ],
     "faq": [
       ["Can I buy a BYD in the United States?", "Not a passenger car. Tariffs and the rules on Chinese software in connected cars keep the brand out."],
-      ["Does BYD only make electric cars?", "It also sells plug-in hybrids, which burn petrol once the battery runs down. The five models we compare are the electric ones."],
+      ["Does BYD only make electric cars?", "It also sells plug-in hybrids, which burn gas once the battery runs down. The five models we compare are the electric ones."],
       ["Is the Seal a rival for the Tesla Model 3?", "It is the closest one here: a sedan of similar size with {Seal hp}. Compare the range on the same test and the chargers on your usual routes."]
     ],
     "links": [
@@ -210,16 +216,16 @@
       "You want the widest choice of used cars and parts abroad."
     ],
     "know": [
-      ["Escalade or Tahoe", "They share their bones. The Escalade adds a bigger V8, {Escalade hp} against {chevrolet/Tahoe hp}, and a far better cabin for {Escalade vs chevrolet/Tahoe price} more. The boot behind the third row is the same {Escalade cargo3}."],
+      ["Escalade or Tahoe", "They share their bones. The Escalade adds a bigger V8, {Escalade hp} against {chevrolet/Tahoe hp}, and a far better cabin for {Escalade vs chevrolet/Tahoe price} more. The space behind the third row is the same {Escalade cargo3}."],
       ["The CT5-V in our table", "With {CT5-V hp} it is the Blackwing, the version with the supercharged V8. There is a milder CT5-V that costs much less, so read the badge before you compare prices."],
-      ["The electric one", "The Lyriq offers {Lyriq range} of range and a {Lyriq cargo} boot. Ours is the version with one motor and rear-wheel drive. Compare it with the Tesla Model Y before you decide."],
+      ["The electric one", "The Lyriq offers {Lyriq range} of range and {Lyriq cargo} of cargo space. Ours is the version with one motor and rear-wheel drive. Compare it with the Tesla Model Y before you decide."],
       ["One that has gone", "Production of the XT4 ended in January 2025. If you want one, it is old stock or used, and that is a reason to bargain."],
       ["A short history", "Founded in Detroit in 1902 and part of General Motors since 1909. In 1912 it was the first to fit an electric starter as standard, which put an end to the crank handle."]
     ],
     "faq": [
       ["What is the cheapest Cadillac here?", "The {CT4 low price}, a small sedan from {CT4 price}."],
-      ["Is the Escalade worth more than a Tahoe?", "You get a stronger engine and a much nicer cabin. You do not get more boot space or a different size of car. Drive both on the same day."],
-      ["Can you take a CT5-V on a family trip?", "Yes, with four adults and an {CT5-V cargo} boot. Expect about {CT5-V mpg}, and less if you enjoy it."]
+      ["Is the Escalade worth more than a Tahoe?", "You get a stronger engine and a much nicer cabin. You do not get more cargo space or a different size of car. Drive both on the same day."],
+      ["Can you take a CT5-V on a family trip?", "Yes, with four adults and {CT5-V cargo} of cargo space. Expect about {CT5-V mpg}, and less if you enjoy it."]
     ],
     "links": [
       ["brands/chevrolet", "Same group, same big SUV, lower price."],
@@ -231,7 +237,9 @@
   "chevrolet": {
     "name": "Chevrolet",
     "lead": "Trucks for work, one of the best sports cars for the money, and little in between. The Corvette reaches 60 mph in {Corvette sec} and costs {Corvette price}.",
-    "walk": ["Corvette"],
+    "walk": [
+      "Corvette"
+    ],
     "versus": ["Silverado", "ford/F-150"],
     "yes": [
       "You need a pickup or a full-size SUV and a dealer in every town.",
@@ -244,14 +252,14 @@
       "You only carry people. A crossover does that with less car."
     ],
     "know": [
-      ["Silverado or Tahoe", "Same 5.3-litre V8 with {Silverado hp}. One gives you a bed, the other a third row and a roof. The Tahoe costs {Tahoe vs Silverado price} more and is {Silverado vs Tahoe L} shorter."],
+      ["Silverado or Tahoe", "Same 5.3-liter V8 with {Silverado hp}. One gives you a bed, the other a third row and a roof. The Tahoe costs {Tahoe vs Silverado price} more and is {Silverado vs Tahoe L} shorter."],
       ["The Corvette is the bargain", "It is quicker to 60 mph than the {Camaro hp} Camaro in our table and costs {Camaro vs Corvette price} less. The engine sits behind you and there are only two seats."],
       ["Which Camaro?", "Ours is the ZL1, the supercharged one. Ordinary Camaros had far less power and cost far less. The last one was built in December 2023, so every Camaro is a used car now."],
-      ["Two different Bolts", "Our figures, {Bolt EV range} and {Bolt EV price}, belong to the first Bolt, sold until 2023. A new Bolt came back for 2027 from $28,995. Check which one an advert means."],
+      ["Two different Bolts", "Our figures, {Bolt EV range} and {Bolt EV price}, belong to the first Bolt, sold until 2023. A new Bolt came back for 2027 from $28,995. Check which one an ad means."],
       ["A short history", "Racing driver Louis Chevrolet and William Durant founded it in 1911. It joined General Motors in 1918. The Corvette arrived in 1953 and moved its engine behind the driver for 2020."]
     ],
     "faq": [
-      ["Is the Corvette practical?", "More than most cars this fast. It has {Corvette cargo} for luggage in two boots, an automatic gearbox and about {Corvette mpg}."],
+      ["Is the Corvette practical?", "More than most cars this fast. It has {Corvette cargo} for luggage in two trunks, an automatic transmission and about {Corvette mpg}."],
       ["Which Chevrolet should a big family look at?", "The Tahoe if you need three rows and tow. With all seats up it leaves {Tahoe cargo3} for bags, and {Tahoe cargo} with the last row folded, so count the suitcases."],
       ["What should I check on a used Bolt?", "Whether the battery recall was done. Early cars were recalled over a fire risk and many got a new pack. The dealer can confirm it with the chassis number."]
     ],
@@ -268,7 +276,7 @@
     "versus": ["Charger", "ford/Mustang"],
     "yes": [
       "You want a V8 and know that the good ones are used now.",
-      "You need a muscle car with four doors: the Charger has a {Charger cargo} boot.",
+      "You need a muscle car with four doors: the Charger has {Charger cargo} of cargo space.",
       "You have an insurance quote in hand. For these cars it can decide the purchase."
     ],
     "no": [
@@ -285,8 +293,8 @@
     ],
     "faq": [
       ["Can I still buy a new V8 Dodge?", "Not a Challenger or a Charger: production of the V8 cars ended in December 2023. The Durango has kept the V8 for longer, so ask a dealer about the current one."],
-      ["Charger or Challenger?", "The Charger if anyone rides in the back: four doors and almost the same boot. The Challenger if you want the coupe."],
-      ["What should I look at on a used one?", "Tyres, brakes, clutch or gearbox, and the paint under the front bumper. They tell you how it was driven. Then check the engine against the chassis number."]
+      ["Charger or Challenger?", "The Charger if anyone rides in the back: four doors and almost the same trunk. The Challenger if you want the coupe."],
+      ["What should I look at on a used one?", "Tires, brakes, clutch or transmission, and the paint under the front bumper. They tell you how it was driven. Then check the engine against the chassis number."]
     ],
     "links": [
       ["types/muscle", "All the muscle cars, sorted by price."],
@@ -295,9 +303,44 @@
       ["blog/used-car-prepurchase-inspection-checklist", "Do not buy a used V8 without it."]
     ]
   },
+  "ferrari": {
+    "name": "Ferrari",
+    "lead": "Every Ferrari is quick, so speed will not choose for you. How many seats, which engine and how you will use it will. The {Roma low price} opens the range at {Roma price}.",
+    "walk": [
+      "296 GTB"
+    ],
+    "versus": ["296 GTB", "lamborghini/Huracán EVO"],
+    "yes": [
+      "You have driven one, on a road like yours, and not only sat in it.",
+      "You have a specialist close by and a yearly figure for service, tires and insurance.",
+      "You will use it. Long months standing still do these cars no good."
+    ],
+    "no": [
+      "You need four real seats and have not looked at the Purosangue.",
+      "You want a new one soon. Orders can take a long time and dealers choose who gets the rare ones.",
+      "You are buying it to make money. A few models rise, most do not."
+    ],
+    "know": [
+      ["Roma or 296 GTB", "The Roma has the engine in front, small rear seats and {Roma cargo} of trunk. The 296 GTB has two seats, the engine behind you and {296 GTB hp}. It costs {296 GTB vs Roma price} more. For traveling, take the Roma. For the drive itself, the 296."],
+      ["The hybrids", "The 296 GTB and the SF90 Stradale plug in and can cover a few miles without the engine. The SF90 is the {SF90 Stradale high hp} of the group, with {SF90 Stradale hp} and four-wheel drive, and has almost no room for luggage."],
+      ["Which ones have been replaced", "The 812 Superfast gave way to the 12Cilindri, the Roma to the Amalfi and the SF90 to the 849 Testarossa. Ours are the earlier cars, so you will find them used."],
+      ["A short history", "Enzo Ferrari ran a racing team from 1929 and built the first car with his own name, the 125 S, in Maranello in 1947. He sold road cars to pay for the racing."]
+    ],
+    "faq": [
+      ["Which Ferrari can carry four people?", "The Purosangue. It has four doors, four seats and {Purosangue cargo} of cargo space. The rear seats of the Roma are for small children or a jacket."],
+      ["What should I check on a used Ferrari?", "The service book with dates, not only miles, the condition of the ceramic brakes and the age of the tires. Pay an independent specialist to look at it before you pay the seller."],
+      ["Are the hybrid ones harder to own?", "They add a battery and electric motors to the list of things to check. Ask what the battery warranty covers and until when, in writing."]
+    ],
+    "links": [
+      ["brands/lamborghini", "The rival, louder in every sense."],
+      ["brands/mclaren", "Two seats and carbon fiber."],
+      ["brands/porsche", "The 911: slower on paper, easier every day."],
+      ["types/sports", "Every sports car, side by side."]
+    ]
+  },
   "ford": {
     "name": "Ford",
-    "lead": "A truck, a family SUV and an off-roader, all three between {F-150 price} and {Bronco price}. Decide the job first and the model picks itself.",
+    "lead": "A truck, a family SUV and an off-roader, all three between {Explorer price} and {F-150 price}. Decide the job first and the model picks itself.",
     "versus": ["F-150", "dodge/Ram 1500"],
     "yes": [
       "You tow, carry tools or need a bed. The F-150 is what Ford does best.",
@@ -310,8 +353,8 @@
       "The price you saw is for the base engine and you need the strong one."
     ],
     "know": [
-      ["What {F-150 price} buys", "The F-150 has a {F-150 cargo} bed, and the Explorer three rows with {Explorer cargo3} behind them. The Bronco, with a body made for mud, costs {Bronco vs F-150 price} more once you add the V6 and the automatic gearbox it needs. The F-150 in our table has the 3.5-litre V6. Ask which engine the advertised price includes."],
-      ["The Bronco is not a family SUV", "It averages {Bronco mpg}, against {Explorer mpg} for the Explorer, and it is louder on the motorway. Buy it if you will leave the road. Otherwise the Explorer does more."],
+      ["What the money buys", "The F-150 has a {F-150 cargo} bed, and the Explorer three rows with {Explorer cargo3} behind them. The Bronco, with a body made for mud, costs {F-150 vs Bronco price} less than the truck, V6 and automatic transmission included. The F-150 in our table has the 3.5-liter V6, which costs extra. Ask which engine the advertised price includes."],
+      ["The Bronco is not a family SUV", "It averages {Bronco mpg}, against {Explorer mpg} for the Explorer, and it is louder on the highway. Buy it if you will leave the road. Otherwise the Explorer does more."],
       ["Two cars called Mustang", "The Mustang is a coupe with a {Mustang hp} V8. The Mustang Mach-E is an electric SUV, and ours is the entry version with {Mustang Mach-E range} of range. They share a name and a badge, and nothing under the skin."],
       ["A short history", "Henry Ford founded the company in 1903. The Model T arrived in 1908 and the moving assembly line in 1913, which made cars cheap enough for the people who built them. The first Mustang went on sale in 1964."]
     ],
@@ -330,7 +373,9 @@
   "geely": {
     "name": "Geely",
     "lead": "Modern small SUVs for the price of a basic hatchback. The {Emgrand low price} sedan starts at {Emgrand price} and nothing here goes past {Monjaro price}.",
-    "walk": ["Tugella"],
+    "walk": [
+      "Tugella"
+    ],
     "versus": ["Coolray", "great-wall/Haval H6"],
     "yes": [
       "You want a new car with a warranty for the price of a used one.",
@@ -343,9 +388,9 @@
       "Your choice depends on a long list of screens. Check that each one works in your language."
     ],
     "know": [
-      ["Where to start", "The Coolray. It is the most economical one at {Coolray mpg}, has {Coolray hp} and costs {Coolray price}. The boot is small, {Coolray cargo}, so try it with your own luggage."],
-      ["If you need seven seats", "The Okavango is the one with three rows. It has a three-cylinder engine with {Okavango hp}, so take it for a drive with the family inside, uphill if you can. With every seat up, the boot is only {Okavango cargo3}."],
-      ["If you want more car", "The {Tugella low sec} is the quickest, with a sloping roof that costs rear headroom. The Monjaro is roomier, with {Monjaro cargo} in the boot, for {Monjaro vs Tugella price} more."],
+      ["Where to start", "The Coolray. It is the most economical one at {Coolray mpg}, has {Coolray hp} and costs {Coolray price}. The cargo area is small, {Coolray cargo}, so try it with your own luggage."],
+      ["If you need seven seats", "The Okavango is the one with three rows. It has a three-cylinder engine with {Okavango hp}, so take it for a drive with the family inside, uphill if you can. With every seat up, the cargo area is only {Okavango cargo3}."],
+      ["If you want more car", "The {Tugella low sec} is the quickest, with a sloping roof that costs rear headroom. The Monjaro is roomier, with {Monjaro cargo} of cargo space, for {Monjaro vs Tugella price} more."],
       ["A short history", "Li Shufu founded Geely in 1986 to make refrigerator parts. Cars came in the late 1990s. The group bought Volvo Cars in 2010 and took control of Lotus in 2017."]
     ],
     "faq": [
@@ -363,7 +408,9 @@
   "great-wall": {
     "name": "Great Wall",
     "lead": "A pickup and SUV company from China that sells each kind of car under its own name: Haval, Tank, WEY, ORA and Poer. Look for those badges, not for Great Wall.",
-    "walk": ["Tank 300"],
+    "walk": [
+      "Tank 300"
+    ],
     "versus": ["Haval H6", "saic/MG HS"],
     "yes": [
       "You want a family SUV or a pickup and price is the first condition.",
@@ -376,7 +423,7 @@
       "You want sharp acceleration. The quickest here, the {ORA Good Cat low sec}, needs {ORA Good Cat sec} to reach 60 mph."
     ],
     "know": [
-      ["Where to start", "The {Haval H6 low price}, from {Haval H6 price}. It is a normal family SUV with a {Haval H6 cargo} boot and the best fuel figure of the petrol cars here, {Haval H6 mpg}."],
+      ["Where to start", "The {Haval H6 low price}, from {Haval H6 price}. It is a normal family SUV with {Haval H6 cargo} of cargo space and the best fuel figure of the gas cars here, {Haval H6 mpg}."],
       ["The one with character", "The Tank 300 is square, tall and made to leave the road, with {Tank 300 hp}. It averages {Tank 300 mpg}. A Jeep Wrangler has more power and a longer record, at a price that is close: {jeep/Wrangler price}."],
       ["The electric one", "The ORA Good Cat is a small hatchback with {ORA Good Cat hp}. With the larger battery it goes {ORA Good Cat range} on the European test. In some countries it is sold as the ORA 03."],
       ["A short history", "Founded in Baoding in 1984. It grew with pickups in the 1990s and made Haval a separate SUV brand in 2013. WEY, ORA and Tank came later."]
@@ -384,7 +431,7 @@
     "faq": [
       ["Are Haval and Great Wall the same?", "Haval is the SUV brand of Great Wall Motor. The dealer, the warranty and the parts may differ by country, so ask who answers for the car."],
       ["Is the Poer good for work?", "It has {Poer hp}, {Poer torque} of torque and an eight-speed automatic. Compare payload and towing on paper with a Toyota Hilux or a Ford Ranger sold near you."],
-      ["Is the ORA enough for daily trips?", "For the city, yes: it is {ORA Good Cat L} long and easy to park. The boot is only {ORA Good Cat cargo}, less than in a smaller car such as the Renault Clio."]
+      ["Is the ORA enough for daily trips?", "For the city, yes: it is {ORA Good Cat L} long and easy to park. The cargo area is only {ORA Good Cat cargo}, less than in a smaller car such as the Renault Clio."]
     ],
     "links": [
       ["brands/geely", "Similar money, with smaller SUVs."],
@@ -395,26 +442,26 @@
   },
   "honda": {
     "name": "Honda",
-    "lead": "Sensible cars that are still pleasant to drive. The two sedans average {Civic mpg}, and the CR-V has the boot most families need.",
+    "lead": "Sensible cars that are still pleasant to drive. The two sedans average {Civic mpg}, and the CR-V has the cargo space most families need.",
     "versus": ["CR-V", "toyota/RAV4"],
     "yes": [
       "You want one car for everything and plan to keep it for years.",
-      "Fuel and boot space matter more to you than power.",
+      "Fuel and cargo space matter more to you than power.",
       "You will pay a fair price for a used one, because everybody else wants it too."
     ],
     "no": [
-      "You want a hybrid. Honda sells them, but the figures here are for the petrol cars.",
-      "Road noise tires you. Take the test drive on a motorway.",
+      "You want a hybrid. Honda sells them, but the figures here are for the gas cars.",
+      "Road noise tires you. Take the test drive on a highway.",
       "You assume it is the best deal because it is a Honda. Get a price for a Mazda too."
     ],
     "know": [
       ["Civic or Accord", "The Accord costs {Accord vs Civic price} more, adds {Accord vs Civic hp} and has a bigger back seat. Both average {Accord mpg}. If you carry adults behind you, it is money well spent."],
       ["CR-V or HR-V", "The HR-V costs {CR-V vs HR-V price} less and is slow: {HR-V sec} to 60 mph. The CR-V is quicker, bigger and the better family car."],
-      ["What fits behind the seats", "The HR-V holds {HR-V cargo} and the CR-V {CR-V cargo}. The Pilot holds {Pilot cargo} with its third row folded, but only {Pilot cargo3} with every seat up, less than half the boot of a CR-V."],
+      ["What fits behind the seats", "The HR-V holds {HR-V cargo} and the CR-V {CR-V cargo}. The Pilot holds {Pilot cargo} with its third row folded, but only {Pilot cargo3} with every seat up, less than half the cargo space of a CR-V."],
       ["A short history", "Soichiro Honda founded the company in 1948 to make motorcycles. The first cars came in 1963 and the Civic in 1972. Honda makes more engines than any other company, from lawnmowers to jets."]
     ],
     "faq": [
-      ["Which Honda is best for a first car?", "The Civic. It starts at {Civic price}, averages {Civic mpg} and parts are easy to find. A used one with a complete service book is a safe choice."],
+      ["Which Honda is best for a first car?", "The Civic. It starts at {Civic price}, averages {Civic mpg} and parts are easy to find. A used one with complete service records is a safe choice."],
       ["Do I need the Pilot?", "Only if you use three rows. It costs {Pilot vs CR-V price} more than a CR-V and averages {Pilot mpg}."],
       ["Is the CR-V better than the RAV4?", "On paper they are level: {CR-V price} and {CR-V mpg} against {toyota/RAV4 price} and {toyota/RAV4 mpg}. Sit in both. The seats and the noise will decide it."]
     ],
@@ -425,10 +472,47 @@
       ["blog/used-car-prepurchase-inspection-checklist", "A good name does not replace a check."]
     ]
   },
+  "hyundai": {
+    "name": "Hyundai",
+    "lead": "More equipment and a longer warranty than most rivals at the same price. The {Elantra low price} starts at {Elantra price}, and the electric Ioniq 5 is one of the best family EVs here.",
+    "walk": [
+      "Ioniq 5"
+    ],
+    "versus": ["Tucson", "kia/Sportage"],
+    "yes": [
+      "You want a long list of equipment without paying for the top trim.",
+      "You are the first owner, so the ten-year powertrain cover is yours.",
+      "You need three rows and do not want a minivan."
+    ],
+    "no": [
+      "You buy used and count on the ten-year cover. The second owner gets less.",
+      "Resale value decides for you. Look at Toyota and Honda.",
+      "You want a sporty drive. A Mazda will please you more."
+    ],
+    "know": [
+      ["Tucson or Santa Fe", "The Tucson has two rows and {Tucson cargo} of cargo space. The Santa Fe costs {Santa Fe vs Tucson price} more, adds a small third row and has {Santa Fe hp}. If you rarely carry more than four, the Tucson is enough."],
+      ["Santa Fe or Palisade", "The Palisade is {Palisade vs Santa Fe L} longer and leaves {Palisade cargo3} behind the third row, against {Santa Fe cargo3} in the Santa Fe. The price is close. Adults in the last row will thank you for the Palisade."],
+      ["The Ioniq 5", "It goes {Ioniq 5 range} on the American test in the version we list. Hyundai quotes 18 minutes from 10 to 80 percent, but only on the fastest chargers. The price has come down since, so ask for the current one."],
+      ["A short history", "Chung Ju-yung founded Hyundai Motor in 1967. The Pony of 1975 was the first car developed in South Korea, and the Excel took the brand to the United States in 1986."]
+    ],
+    "faq": [
+      ["Is the Hyundai warranty really ten years?", "The powertrain cover is, up to 100,000 miles, for the first owner. The rest of the car has five years or 60,000 miles. Read the booklet for the exact terms."],
+      ["What should I check on a used Hyundai?", "The service history, recalls by chassis number and, on cars that start with a metal key, whether the free anti-theft software has been installed."],
+      ["Hyundai or Kia?", "They belong to the same group and share engines and platforms. The Tucson and the Sportage both have {Tucson hp}. Compare the cabin, the dealer and the offer of the day."]
+    ],
+    "links": [
+      ["brands/kia", "The same engineering in other clothes."],
+      ["brands/toyota", "Stronger resale and simple hybrids."],
+      ["brands/mazda", "Less equipment and a better drive."],
+      ["types/electric", "The Ioniq 5 against the other EVs."]
+    ]
+  },
   "jaguar": {
     "name": "Jaguar",
     "lead": "Every Jaguar on this page is a used car, or soon will be. The brand has ended its whole range to start again with electric cars. That makes the price the interesting part.",
-    "walk": ["I-PACE"],
+    "walk": [
+      "I-PACE"
+    ],
     "versus": ["F-PACE", "land-rover/Range Rover Velar"],
     "yes": [
       "You like the look and accept that this is the end of a line.",
@@ -449,8 +533,8 @@
     ],
     "faq": [
       ["Is it risky to buy a Jaguar now?", "The main risk is resale. The company is still in business and shares many parts with Land Rover. Pay a used-car price and keep it for years."],
-      ["Which Jaguar is the best family car?", "The F-PACE. It has the biggest boot, {F-PACE cargo}, and the easiest shape to load."],
-      ["Can I daily drive an F-Type?", "It is a two-seater with a {F-Type cargo} boot and about {F-Type mpg}. As a second car it is a joy. As the only one, try living with that boot first."]
+      ["Which Jaguar is the best family car?", "The F-PACE. It has the biggest cargo area, {F-PACE cargo}, and the easiest shape to load."],
+      ["Can I daily drive an F-Type?", "It is a two-seater with {F-Type cargo} of cargo space and about {F-Type mpg}. As a second car it is a joy. As the only one, try living with that trunk first."]
     ],
     "links": [
       ["brands/land-rover", "Same company, and the twin of the F-PACE."],
@@ -461,7 +545,7 @@
   },
   "jeep": {
     "name": "Jeep",
-    "lead": "Two Jeeps are built for the trail and three for the school run. The Wrangler and the Gladiator belong to the first group. The Compass, Cherokee and Grand Cherokee to the second.",
+    "lead": "Two Jeeps are built for the trail and three for the school drop-off. The Wrangler and the Gladiator belong to the first group. The Compass, Cherokee and Grand Cherokee to the second.",
     "versus": ["Wrangler", "ford/Bronco"],
     "yes": [
       "You will leave the road at least now and then.",
@@ -469,12 +553,12 @@
       "You need a family SUV with some ground clearance, and the Grand Cherokee fits the budget."
     ],
     "no": [
-      "You only drive on tarmac. A Wrangler is loud and thirsty there.",
+      "You only drive on pavement. A Wrangler is loud and thirsty there.",
       "Fuel matters. The best figure here is {Compass mpg}.",
       "You want a small, cheap SUV. A Mazda CX-5 costs {mazda/CX-5 vs Compass price} more than a Compass and is a nicer drive."
     ],
     "know": [
-      ["Wrangler or Grand Cherokee", "They cost {Grand Cherokee vs Wrangler price} apart and do opposite jobs. The Wrangler climbs rocks. The Grand Cherokee is quicker, quieter and has a {Grand Cherokee cargo} boot. Most people need the second."],
+      ["Wrangler or Grand Cherokee", "They cost {Grand Cherokee vs Wrangler price} apart and do opposite jobs. The Wrangler climbs rocks. The Grand Cherokee is quicker, quieter and has {Grand Cherokee cargo} of cargo space. Most people need the second."],
       ["Gladiator: a Wrangler with a bed", "Same {Gladiator hp} V6, but {Gladiator L} long. It is the only Jeep that carries a motorbike. Check your parking space before you fall in love."],
       ["Two generations of Cherokee", "Our figures are for the older one with the V6. After a gap, a new Cherokee arrived for 2026 as a hybrid only, so do not mix their numbers."],
       ["A short history", "Willys-Overland built the first Jeeps for the US Army in 1941 and sold a civilian one from 1945. The Cherokee of 1984 set the pattern for the modern SUV. Jeep belongs to Stellantis."]
@@ -491,6 +575,76 @@
       ["blog/used-car-prepurchase-inspection-checklist", "For any Jeep that has seen mud."]
     ]
   },
+  "kia": {
+    "name": "Kia",
+    "lead": "Bold design, a long warranty and one of the few minivans left. The Telluride is the one everybody asks about, and the {K5 low price} and the Sportage both start around {K5 price}.",
+    "walk": [
+      "EV6"
+    ],
+    "versus": ["Telluride", "hyundai/Palisade"],
+    "yes": [
+      "You need three rows. The Telluride and the Carnival are both strong.",
+      "You are the first owner and will keep the car for years.",
+      "You like a design that does not hide."
+    ],
+    "no": [
+      "The dealer adds a markup. A popular Kia at the wrong price stops being a good deal.",
+      "You want the best resale in the class. Look at Toyota or Honda.",
+      "You buy used and expect the ten-year cover. It shrinks for the second owner."
+    ],
+    "know": [
+      ["Telluride or Carnival", "The Telluride looks better in the driveway. The Carnival has {Carnival cargo3} behind the third row against {Telluride cargo3}, sliding doors and a lower floor. For a big family the minivan is the sensible one, and it costs {Telluride vs Carnival price} less."],
+      ["Sportage or K5", "They cost almost the same. The K5 is the better drive and uses less gas, {K5 mpg} against {Sportage mpg}. The Sportage has far more room for luggage."],
+      ["The EV6", "It goes {EV6 range} on the American test and shares its base with the Hyundai Ioniq 5. The EV6 is lower and sportier and has less space in the back."],
+      ["A short history", "Kia began in 1944 making steel tubes and bicycle parts. It has belonged to the Hyundai group since 1998 and changed its logo in 2021, the one many people read as KN."]
+    ],
+    "faq": [
+      ["Which Kia is best for a family?", "The Carnival if space decides, the Telluride if you want an SUV with three rows. For four people the Sportage is enough, with {Sportage cargo} of cargo space."],
+      ["Is the Telluride the same as the Hyundai Palisade?", "Under the skin, nearly. Both have a V6 with {Telluride hp}. The cabin, the look and the trims differ, so sit in both."],
+      ["What should I check on a used Kia?", "Oil changes with receipts, recalls by chassis number and, on cars with a metal key, whether the free anti-theft software has been installed."]
+    ],
+    "links": [
+      ["brands/hyundai", "The sister brand, often a little calmer."],
+      ["brands/honda", "The Pilot and the CR-V, with better resale."],
+      ["types/minivan", "The Carnival and the other minivan."],
+      ["types/suv", "The Telluride among its rivals."]
+    ]
+  },
+  "lamborghini": {
+    "name": "Lamborghini",
+    "lead": "Theater first, and speed to match. Four of the five here have two seats and the engine behind them. The {Urus low price}, an SUV at {Urus price}, is the one people use every day.",
+    "walk": [
+      "Huracán EVO"
+    ],
+    "versus": ["Urus", "ferrari/Purosangue"],
+    "yes": [
+      "You enjoy being looked at. It will happen at every stop.",
+      "You want a V10 or a V12 without turbos while they still exist.",
+      "You have a specialist nearby and a budget for tires and brakes."
+    ],
+    "no": [
+      "You want to go unnoticed.",
+      "Your street has speed bumps and you have not asked for the front lift.",
+      "You need luggage space and have not looked at the Urus."
+    ],
+    "know": [
+      ["Huracán or Temerario", "The Huracán has a V10 without turbos and {Huracán EVO hp}. Its successor, the Temerario, is a plug-in hybrid with a V8 and {Temerario hp}. The new one is quicker. Many buyers want the old one for the sound."],
+      ["Aventador or Revuelto", "Both have a V12. The Revuelto adds three electric motors and reaches {Revuelto hp}, against {Aventador S hp} in the Aventador S. The Aventador is out of production, so you buy it used."],
+      ["The Urus", "Five seats, {Urus cargo} of cargo space and 60 mph in {Urus sec}. It is also {Urus vs Huracán EVO lbs} heavier than the Huracán. New ones are plug-in hybrids now, and ours is the earlier gas one."],
+      ["A short history", "Ferruccio Lamborghini made tractors before he founded the car company in 1963, near Bologna. The Miura of 1966 put the engine behind the seats and set the pattern. Audi has owned the brand since 1998."]
+    ],
+    "faq": [
+      ["Which Lamborghini is the easiest to live with?", "The Urus, by a distance. It has five seats, four doors and a normal driving position."],
+      ["What should I check on a used Lamborghini?", "The full service history, clutch wear on older cars, the underside for scrapes and the age of the tires. Have a specialist put it on a lift."],
+      ["Are the new ones all hybrids?", "Yes. The Revuelto, the Temerario and the current Urus all plug in. If you want one without a battery, look for a used one."]
+    ],
+    "links": [
+      ["brands/ferrari", "The rival, less than an hour away."],
+      ["brands/mclaren", "Lighter and less loud."],
+      ["brands/porsche", "The Cayenne and the 911, for less."],
+      ["types/sports", "Every sports car, side by side."]
+    ]
+  },
   "land-rover": {
     "name": "Land Rover",
     "lead": "Go-anywhere cars with a fine cabin, from {Range Rover Evoque price} to {Range Rover price}. Three carry the Range Rover name, and only one of them is the big one.",
@@ -503,13 +657,13 @@
     "no": [
       "You need a car that never sees the workshop. Read owners' reports for the exact year.",
       "Theft and insurance are a problem where you live. Get the quote first.",
-      "You will never leave the tarmac. You would pay for hardware you do not use."
+      "You will never leave the pavement. You would pay for hardware you do not use."
     ],
     "know": [
-      ["Defender or Discovery", "Close in price: {Defender vs Discovery price} apart. The Defender is the tougher one and the quicker, with {Defender hp}. The Discovery carries more, {Discovery cargo} with its third row folded, and is the better long-distance family car."],
-      ["Three Range Rovers", "The Evoque is a compact SUV with a {Range Rover Evoque cargo} boot. The Velar is a size up and looks the part. The Range Rover itself has a V8 with {Range Rover hp} here and costs twice as much as an Evoque."],
-      ["Is the Velar worth it?", "It shares its base and engine with the Jaguar F-PACE, which costs {jaguar/F-PACE vs Range Rover Velar price} less and has the same size of boot. You pay for the design and the cabin."],
-      ["A short history", "The first Land Rover appeared in 1948 as a farm car with aluminium panels, because steel was rationed. The Range Rover followed in 1970. Tata Motors has owned the company since 2008."]
+      ["Defender or Discovery", "The Defender in our table is the tougher one and the quicker, with {Defender hp}, and costs {Defender vs Discovery price} more. The Discovery carries more, {Discovery cargo} with its third row folded, and is the better long-distance family car."],
+      ["Three Range Rovers", "The Evoque is a compact SUV with {Range Rover Evoque cargo} of cargo space. The Velar is a size up and looks the part. The Range Rover itself has a V8 with {Range Rover hp} here and costs more than twice as much as an Evoque."],
+      ["Is the Velar worth it?", "It shares its base and engine with the Jaguar F-PACE, which costs {jaguar/F-PACE vs Range Rover Velar price} less and has a cargo area of the same size. You pay for the design and the cabin."],
+      ["A short history", "The first Land Rover appeared in 1948 as a farm car with aluminum panels, because steel was rationed. The Range Rover followed in 1970. Tata Motors has owned the company since 2008."]
     ],
     "faq": [
       ["Which Land Rover is the cheapest?", "The {Range Rover Evoque low price}, from {Range Rover Evoque price}. It is also the shortest and the easiest to park."],
@@ -529,7 +683,7 @@
     "versus": ["ES", "toyota/Camry"],
     "yes": [
       "You want a premium car that does not become a hobby.",
-      "You keep cars for a long time. A full service book is worth money later.",
+      "You keep cars for a long time. Full service records are worth money later.",
       "Comfort matters more to you than lap times."
     ],
     "no": [
@@ -538,7 +692,7 @@
       "You have not driven the Toyota it is related to."
     ],
     "know": [
-      ["IS or ES", "They cost almost the same and feel nothing alike. The IS is smaller, sporty and driven by the rear wheels, with a {IS cargo} boot. The ES is long and soft, with {ES hp} and {ES cargo}. For the family, the ES."],
+      ["IS or ES", "They cost almost the same and feel nothing alike. The IS is smaller, sporty and driven by the rear wheels, with {IS cargo} of cargo space. The ES is long and soft, with {ES hp} and {ES cargo}. For the family, the ES."],
       ["Is it a dressed-up Toyota?", "In part. The ES has the same base as the Camry, and the LX the same as the Land Cruiser. You pay for silence, materials and the way the dealer treats you. Drive both and see if you notice."],
       ["The small one", "The {UX low price} is the entry at {UX price} and the most frugal at {UX mpg}. It is also slow, at {UX sec} to 60 mph, and tight behind. Think of it as a tall hatchback."],
       ["A short history", "Toyota launched Lexus in 1989 with the LS 400, a sedan aimed at Mercedes-Benz. The RX of 1998 was one of the first luxury crossovers, and its hybrid version came in 2005."]
@@ -546,7 +700,7 @@
     "faq": [
       ["Is a Lexus worth more than a Toyota?", "If you spend hours in the car, the quiet is worth paying for. The ES costs {ES vs toyota/Camry price} more than a Camry, so decide after driving them back to back."],
       ["RX or LX?", "The RX, for almost everyone. The LX makes sense if you tow or cross rough country. It costs {LX vs RX price} more."],
-      ["Should I choose the hybrid?", "If you drive in town, yes: that is where it saves most. Our figures are for the petrol versions, so ask for the numbers of the exact car."]
+      ["Should I choose the hybrid?", "If you drive in town, yes: that is where it saves most. Our figures are for the gas versions, so ask for the numbers of the exact car."]
     ],
     "links": [
       ["brands/toyota", "The same roots, for less."],
@@ -558,7 +712,9 @@
   "lotus": {
     "name": "Lotus",
     "lead": "Small, light sports cars. The {Elise low lbs} weighs {Elise lbs}, not much more than half a family SUV, and that is why {Elise hp} is enough to reach 60 mph in {Elise sec}.",
-    "walk": ["Emira"],
+    "walk": [
+      "Emira"
+    ],
     "versus": ["Emira", "chevrolet/Corvette"],
     "yes": [
       "You want the purest steering your money can buy.",
@@ -567,19 +723,19 @@
     ],
     "no": [
       "You are tall or your back complains. Getting in is an exercise.",
-      "It would be your only car. The biggest boot here is {Evora cargo}.",
+      "It would be your only car. The biggest cargo area here is {Evora cargo}.",
       "You want power figures to show. A Corvette beats most of these for less money."
     ],
     "know": [
-      ["What you can buy new", "The Elise, Exige and Evora ended together in December 2021. The Emira replaced all three. If the advert says Elise, it is a used car, whatever its mileage."],
-      ["Emira or a used Evora", "The Emira is newer and has a cabin you can use every day. The Evora has {Evora hp} and small rear seats that fit a bag better than a person. Both use the same kind of supercharged V6 with a manual gearbox."],
+      ["What you can buy new", "The Elise, Exige and Evora ended together in December 2021. The Emira replaced all three. If the ad says Elise, it is a used car, whatever its mileage."],
+      ["Emira or a used Evora", "The Emira is newer and has a cabin you can use every day. The Evora has {Evora hp} and small rear seats that fit a bag better than a person. Both use the same kind of supercharged V6 with a manual transmission."],
       ["The Evija is another world", "An electric car with {Evija hp} and a price of {Evija price}. It is here because it is a Lotus. It has little to tell you about the others."],
       ["A short history", "Colin Chapman built his first car in 1948 and founded the company in 1952. His rule was to add lightness, and it won seven Formula One constructors' titles. Geely has controlled Lotus since 2017."]
     ],
     "faq": [
       ["Which Lotus should I start with?", "A used Elise, if you want the idea at its purest. The Emira, if you want to use it on weekdays too."],
-      ["Are they expensive to run?", "Less than most cars this quick: they are light, so they are easy on tyres and brakes. Body repairs are the costly part, so inspect every panel."],
-      ["What should I check on an old Elise?", "Accident damage to the bonded aluminium chassis, before anything else. It is hard to repair, and a new coat of paint can hide it."]
+      ["Are they expensive to run?", "Less than most cars this quick: they are light, so they are easy on tires and brakes. Body repairs are the costly part, so inspect every panel."],
+      ["What should I check on an old Elise?", "Accident damage to the bonded aluminum chassis, before anything else. It is hard to repair, and a new coat of paint can hide it."]
     ],
     "links": [
       ["brands/mclaren", "Light too, with far more power and a far higher price."],
@@ -590,8 +746,10 @@
   },
   "mazda": {
     "name": "Mazda",
-    "lead": "Ordinary prices, a cabin that feels a class above and steering that somebody cared about. Four of our five cost {CX-5 price} or less.",
-    "walk": ["MX-5 Miata"],
+    "lead": "Ordinary prices, a cabin that feels a class above and steering that somebody cared about. Four of our five cost {MX-5 Miata price} or less.",
+    "walk": [
+      "MX-5 Miata"
+    ],
     "versus": ["CX-5", "honda/CR-V"],
     "yes": [
       "You want a normal car that is nice to drive and to sit in.",
@@ -599,18 +757,18 @@
       "You want a small convertible that starts every morning: the MX-5."
     ],
     "no": [
-      "You need the biggest boot. The CR-V holds {honda/CR-V vs CX-5 cargo} more than the CX-5.",
+      "You need the biggest cargo area. The CR-V holds {honda/CR-V vs CX-5 cargo} more than the CX-5.",
       "You want a hybrid at a low price. Toyota has more of them.",
       "Tall children will sit in the back of the Mazda3. Take them to the test."
     ],
     "know": [
-      ["One engine, three cars", "The Mazda3, the Mazda6 and the CX-5 share a 2.5-litre petrol engine with about {CX-5 hp}. You choose the body: hatchback, sedan or SUV. The {Mazda3 low price} costs the least, {Mazda3 price}."],
-      ["The MX-5 Miata", "It has {MX-5 Miata hp}, weighs {MX-5 Miata lbs} and reaches 60 mph in {MX-5 Miata sec}. The boot is {MX-5 Miata cargo} and there are two seats. Few cars give so much pleasure for {MX-5 Miata price}."],
+      ["One engine, three cars", "The Mazda3, the Mazda6 and the CX-5 share a 2.5-liter gas engine with about {CX-5 hp}. You choose the body: hatchback, sedan or SUV. The {Mazda3 low price} costs the least, {Mazda3 price}."],
+      ["The MX-5 Miata", "It has {MX-5 Miata hp}, weighs {MX-5 Miata lbs} and reaches 60 mph in {MX-5 Miata sec}. The trunk is {MX-5 Miata cargo} and there are two seats. Few cars give so much pleasure for {MX-5 Miata price}."],
       ["Two that have left", "The Mazda6 was dropped in the United States after 2021. The CX-9 ended there after 2023 and the CX-90 took its place. With three rows up, a CX-9 leaves {CX-9 cargo3} for bags."],
       ["A short history", "It began in Hiroshima in 1920 making cork, under the name Toyo Cork Kogyo. The first car, the R360, came in 1960. Mazda won Le Mans in 1991 with a rotary engine and launched the MX-5 in 1989."]
     ],
     "faq": [
-      ["Mazda3 or CX-5?", "The CX-5 if you carry children or a buggy: its boot holds {CX-5 cargo} against {Mazda3 cargo}. If not, the Mazda3 is cheaper, quicker and uses less fuel."],
+      ["Mazda3 or CX-5?", "The CX-5 if you carry children or a stroller: it holds {CX-5 cargo} against {Mazda3 cargo}. If not, the Mazda3 is cheaper, quicker and uses less fuel."],
       ["Is the MX-5 practical?", "For two people and two soft bags, yes. It averages {MX-5 Miata mpg} and is easy to park. It cannot be the only car of a family."],
       ["Is a Mazda as good as an Audi?", "The cabin comes close for much less money. Audi gives you more engines, more technology and all-wheel drive on more models."]
     ],
@@ -624,28 +782,30 @@
   "mclaren": {
     "name": "McLaren",
     "lead": "Two seats, the engine behind you and a carbon-fibre tub: every McLaren follows the same recipe. The slowest one here reaches 60 mph in {GT sec}.",
-    "walk": ["Artura"],
+    "walk": [
+      "Artura"
+    ],
     "versus": ["GT", "aston-martin/DB11"],
     "yes": [
       "Driving is the point, and you have a road or a track that deserves it.",
-      "You have a figure for service, tyres and insurance for the first two years.",
+      "You have a figure for service, tires and insurance for the first two years.",
       "The dealer is close. You do not want to send this car on a truck each time."
     ],
     "no": [
-      "You need rear seats or a normal boot. Look at Aston Martin or Bentley.",
+      "You need rear seats or a normal trunk. Look at Aston Martin or Bentley.",
       "You hope to make money with it. Most supercars lose value like any other car.",
       "Your street has speed bumps and your garage has a ramp."
     ],
     "know": [
-      ["GT or Artura", "The GT is the one for travelling, with {GT cargo} for luggage. The Artura is a hybrid with a V6 and {Artura hp}. It costs {Artura vs GT price} more, uses less fuel and can leave home on electricity."],
-      ["720S or 765LT", "Both need {720S sec} to reach 60 mph. The 765LT is {720S vs 765LT lbs} lighter and {765LT vs 720S price} dearer, and it is made for the track. On the road the 720S is the easier car. The 750S has replaced it."],
+      ["GT or Artura", "The GT is the one for traveling, with {GT cargo} for luggage. The Artura is a hybrid with a V6 and {Artura hp}. It costs {Artura vs GT price} more, uses less fuel and can leave home on electricity."],
+      ["720S or 765LT", "One reaches 60 mph in {720S sec}, the other in {765LT sec}. The 765LT is {720S vs 765LT lbs} lighter and {765LT vs 720S price} more expensive, and it is made for the track. On the road the 720S is the easier car. The 750S has replaced it."],
       ["The Senna", "It has {Senna hp}, weighs {Senna lbs} and costs {Senna price}. McLaren built 500 and sold them all. It is named after Ayrton Senna, who won three titles with the team."],
       ["A short history", "Bruce McLaren founded his racing team in 1963. The company built the F1 road car in the 1990s and has made road cars without a break since 2011."]
     ],
     "faq": [
       ["Which McLaren is the easiest to live with?", "The GT. It rides more softly than the others and has the biggest luggage space, {GT cargo}."],
-      ["What should I check on a used McLaren?", "The full dealer history, the state of the carbon tub and the brakes, and the date of the tyres. Pay a specialist: the inspection costs far less than a set of brakes."],
-      ["Is the Artura an electric car?", "No. It is a plug-in hybrid. It can cover short trips on the battery, and the petrol engine does the rest."]
+      ["What should I check on a used McLaren?", "The full dealer history, the state of the carbon tub and the brakes, and the date of the tires. Pay a specialist: the inspection costs far less than a set of brakes."],
+      ["Is the Artura an electric car?", "No. It is a plug-in hybrid. It can cover short trips on the battery, and the gas engine does the rest."]
     ],
     "links": [
       ["brands/aston-martin", "A front engine and more comfort."],
@@ -657,7 +817,9 @@
   "mercedes": {
     "name": "Mercedes-Benz",
     "lead": "Four sedans, one idea, four sizes. A, C, E and S go from {A-Class price} to {S-Class price}, and each step up buys more quiet and more rear seat.",
-    "walk": ["S-Class"],
+    "walk": [
+      "S-Class"
+    ],
     "versus": ["S-Class", "bmw/7 Series"],
     "yes": [
       "You travel long distances and want to arrive rested.",
@@ -670,13 +832,13 @@
       "You buy for steering feel. Try a BMW or an Alfa Romeo."
     ],
     "know": [
-      ["A-Class or C-Class", "The A-Class gets you the badge for {C-Class vs A-Class price} less, with front-wheel drive and an {A-Class cargo} boot. The C-Class is the first one that feels like a big Mercedes. Both average {C-Class mpg}."],
+      ["A-Class or C-Class", "The A-Class gets you the badge for {C-Class vs A-Class price} less, with front-wheel drive and {A-Class cargo} of cargo space. The C-Class is the first one that feels like a big Mercedes. Both average about {C-Class mpg}."],
       ["Where to stop", "Our S-Class is the S 450, with the same {S-Class hp} as the E-Class. The E-Class is lighter, reaches 60 mph sooner, in {E-Class sec}, and costs {S-Class vs E-Class price} less. For the person at the wheel, the S-Class adds little. For the person in the back, it adds a lot."],
-      ["The SUV", "The GLE has the engine of the E-Class and a {GLE cargo} boot, more than twice as big. It costs {GLE vs E-Class price} more and weighs {GLE lbs}."],
-      ["A short history", "Karl Benz patented the first petrol car in 1886. His company and Daimler joined in 1926 under the name Mercedes-Benz. Mercedes was the daughter of a customer who raced the early cars."]
+      ["The SUV", "The GLE has the engine of the E-Class and {GLE cargo} of cargo space, more than twice as big. It costs {GLE vs E-Class price} more and weighs {GLE lbs}."],
+      ["A short history", "Karl Benz patented the first gas car in 1886. His company and Daimler joined in 1926 under the name Mercedes-Benz. Mercedes was the daughter of a customer who raced the early cars."]
     ],
     "faq": [
-      ["Which Mercedes suits a family?", "The GLE for space. If you prefer a sedan, the E-Class seats adults behind and has a {E-Class cargo} boot."],
+      ["Which Mercedes suits a family?", "The GLE for space. If you prefer a sedan, the E-Class seats adults behind and has {E-Class cargo} of cargo space."],
       ["Is the A-Class a real Mercedes?", "It has the screens and the style, on a smaller front-wheel-drive car. If you want the quiet the brand is known for, start at the C-Class."],
       ["Is a used S-Class a good idea?", "It loses value quickly, so the price tempts. The parts still cost what they cost on a {S-Class price} car. Keep money aside, or buy a newer E-Class."]
     ],
@@ -702,16 +864,16 @@
       "The list of extras is long. It adds up faster here than on most small cars."
     ],
     "know": [
-      ["Which size", "The Cooper is the original idea: three doors and an {Cooper cargo} boot. The Countryman is the family one, with {Countryman cargo} and real rear seats, for {Countryman vs Cooper price} more. Twice the boot for half as much money again."],
-      ["The Clubman is a used car now", "It had almost the same boot as the Countryman in a lower body. The last one left the Oxford factory in February 2024. If you like it, look for a late one with few miles."],
+      ["Which size", "The Cooper is the original idea: three doors and {Cooper cargo} of cargo space. The Countryman is the family one, with {Countryman cargo} and real rear seats, for {Countryman vs Cooper price} more. Twice the cargo space for about 60 percent more money."],
+      ["The Clubman is a used car now", "It had almost the same cargo space as the Countryman in a lower body. The last one left the Oxford factory in February 2024. If you like it, look for a late one with few miles."],
       ["Electric, but which one?", "Ours is the first MINI Electric, rated at {Electric range} on the American test. That is a city car. The later electric Cooper goes much further, so check the year."],
-      ["John Cooper Works", "The name covers several cars. Ours is the small hatch with a manual gearbox and {John Cooper Works hp}. The Countryman that wears the same badge reaches 301 hp. Ask for the power of the car in front of you."],
+      ["John Cooper Works", "The name covers several cars. Ours is the small hatch with a manual transmission and {John Cooper Works hp}. The Countryman that wears the same badge reaches 301 hp. Ask for the power of the car in front of you."],
       ["A short history", "Alec Issigonis designed the first Mini, sold from 1959, with the engine placed sideways to leave more room for people. Most small cars have copied it since. BMW relaunched the brand in 2001."]
     ],
     "faq": [
       ["Can a MINI be the only family car?", "The Countryman can, with one or two children. The Cooper is a car for two that takes four now and then."],
       ["Is the electric one enough for my commute?", "If you drive under 60 miles a day and can charge at home, yes. In winter the range drops, so leave a margin."],
-      ["What should I check on a used Cooper?", "Service history, cold start and gearbox. Some cars from around 2007 to 2010 had timing-chain trouble, so listen for a rattle in the first seconds."]
+      ["What should I check on a used Cooper?", "Service history, cold start and transmission. Some cars from around 2007 to 2010 had timing-chain trouble, so listen for a rattle in the first seconds."]
     ],
     "links": [
       ["brands/mazda", "More car for the same money."],
@@ -723,12 +885,14 @@
   "mitsubishi": {
     "name": "Mitsubishi",
     "lead": "Low prices and simple cars. The {Mirage low price} costs {Mirage price} and averages {Mirage mpg}. The Outlander is the one most families should look at.",
-    "walk": ["Eclipse Cross"],
+    "walk": [
+      "Eclipse Cross"
+    ],
     "versus": ["Outlander", "nissan/Rogue"],
     "yes": [
       "The monthly payment is the first condition.",
       "You want a warranty longer than the usual three years.",
-      "You need a simple car and do not mind if the neighbour's is newer."
+      "You need a simple car and do not mind if the neighbor's is newer."
     ],
     "no": [
       "You join fast roads every day. The Mirage needs {Mirage sec} to reach 60 mph.",
@@ -736,19 +900,19 @@
       "You want a wide choice of new models. The range is short."
     ],
     "know": [
-      ["The Outlander has a cousin", "The current Outlander is built on the same base as the Nissan Rogue, with the same {Outlander hp}. They cost about the same. The Outlander adds a small third row, the Rogue a bigger boot."],
-      ["Outlander or Eclipse Cross", "The Eclipse Cross costs {Outlander vs Eclipse Cross price} less, with {Eclipse Cross hp} and a {Eclipse Cross cargo} boot. For a couple it is enough. With children, pay for the Outlander and its {Outlander cargo}."],
+      ["The Outlander has a cousin", "The current Outlander is built on the same base as the Nissan Rogue, with the same {Outlander hp}. They cost about the same. The Outlander adds a small third row, the Rogue a bigger cargo area."],
+      ["Outlander or Eclipse Cross", "The Eclipse Cross costs {Outlander vs Eclipse Cross price} less, with {Eclipse Cross hp} and {Eclipse Cross cargo} of cargo space. For a couple it is enough. With children, pay for the Outlander and its {Outlander cargo}."],
       ["Three from the past", "The last Pajero was built in 2021. The Lancer left most markets around 2017. The Mirage was dropped in the United States after 2024. Treat all three as used cars and look at condition first."],
       ["A short history", "Mitsubishi built the Model A in 1917, one of the first Japanese cars made in series. The Pajero won the Dakar Rally twelve times. Nissan bought a large stake in 2016 and the two share platforms."]
     ],
     "faq": [
       ["Is the Mirage a good first car?", "It is cheap to buy, to insure and to fuel, and small enough to park anywhere. It is also slow and basic. Compare it with a used Honda Civic at the same price."],
-      ["Outlander or Nissan Rogue?", "The Outlander if you need the extra seats now and then, the Rogue if you prefer boot space. Compare the warranty offered in your country too."],
+      ["Outlander or Nissan Rogue?", "The Outlander if you need the extra seats now and then, the Rogue if you prefer cargo space. Compare the warranty offered in your country too."],
       ["Is an old Pajero worth buying?", "If you need a tough diesel off-roader, yes. Look for rust under the car, check the four-wheel drive and ask what it towed."]
     ],
     "links": [
       ["brands/nissan", "The Rogue is the Outlander's cousin."],
-      ["brands/toyota", "Dearer, and easier to sell later."],
+      ["brands/toyota", "More expensive, and easier to sell later."],
       ["types/crossover", "The Outlander among its rivals."],
       ["types/compact", "Other cheap small cars."]
     ]
@@ -756,7 +920,9 @@
   "nio": {
     "name": "NIO",
     "lead": "Electric cars whose battery can be swapped for a full one in a few minutes. It is a clever answer to charging, as long as there is a swap station on your route.",
-    "walk": ["ET5"],
+    "walk": [
+      "ET5"
+    ],
     "versus": ["ET5", "tesla/Model 3"],
     "yes": [
       "There is a NIO swap station near home or on your usual trip.",
@@ -789,30 +955,32 @@
   },
   "nissan": {
     "name": "Nissan",
-    "lead": "A family brand with one famous exception. The Rogue has a {Rogue cargo} boot and costs {Rogue price}. The GT-R reaches 60 mph in {GT-R sec} and costs four times as much.",
-    "walk": ["GT-R"],
+    "lead": "A family brand with one famous exception. The Rogue has {Rogue cargo} of cargo space and costs {Rogue price}. The GT-R reaches 60 mph in {GT-R sec} and costs four times as much.",
+    "walk": [
+      "GT-R"
+    ],
     "versus": ["Rogue", "honda/CR-V"],
     "yes": [
       "You want an easy family car and will bargain for it.",
-      "Boot space matters: the Rogue and the Pathfinder have plenty.",
+      "Cargo space matters: the Rogue and the Pathfinder have plenty.",
       "You find a good offer on a used one with a full history."
     ],
     "no": [
-      "You dislike the drone of a CVT gearbox. Most Nissans have one.",
+      "You dislike the drone of a CVT transmission. Most Nissans have one.",
       "You want the most frugal family SUV. Look at the hybrids from Toyota.",
-      "The used car has no proof of gearbox service."
+      "The used car has no proof of transmission service."
     ],
     "know": [
-      ["Altima or Rogue", "The Altima averages {Altima mpg} and the Rogue {Rogue mpg}. The Rogue costs {Rogue vs Altima price} more and has more than twice the boot. That is why families buy the SUV."],
+      ["Altima or Rogue", "The Altima averages {Altima mpg} and the Rogue {Rogue mpg}. The Rogue costs {Rogue vs Altima price} more and has more than twice the cargo space. That is why families buy the SUV."],
       ["Do you need the Pathfinder?", "It has three rows, a {Pathfinder hp} V6 and a normal nine-speed automatic. It costs {Pathfinder vs Rogue price} more than a Rogue. If you fill five seats and no more, save the money."],
-      ["About the CVT", "Nissan extended the warranty on this gearbox for several older models after complaints. On a used one, ask for the fluid change invoices and feel for shudder when you pull away."],
+      ["About the CVT", "Nissan extended the warranty on this transmission for several older models after complaints. On a used one, ask for the fluid change invoices and feel for shudder when you pull away."],
       ["Two that ended", "The Maxima was dropped after 2023. The last GT-R left the factory in August 2025, after 18 years. Its price now depends on condition and history."],
       ["A short history", "Founded in 1933 and known abroad as Datsun until the 1980s. The Skyline GT-R made its name on the track. Nissan has worked in an alliance with Renault since 1999."]
     ],
     "faq": [
       ["Which Nissan is best for a family?", "The Rogue for four or five people, the Pathfinder for six or seven."],
       ["Is the CVT a reason to avoid a Nissan?", "Not by itself. It is a reason to check. Drive it for half an hour until it is hot, and walk away if it shudders or whines."],
-      ["Can you use a GT-R every day?", "It has four seats and an {GT-R cargo} boot, so you can. The service, the tyres and the {GT-R mpg} will remind you what it is."]
+      ["Can you use a GT-R every day?", "It has four seats and {GT-R cargo} of cargo space, so you can. The service, the tires and the {GT-R mpg} will remind you what it is."]
     ],
     "links": [
       ["brands/honda", "The CR-V is the rival to beat."],
@@ -832,52 +1000,89 @@
     ],
     "no": [
       "You are looking at a used 1.2 PureTech with no proof of belt service.",
-      "You need the biggest boot for your money. Škoda is better at that.",
+      "You need the most cargo space for your money. Škoda is better at that.",
       "You live in the United States. Peugeot does not sell cars there."
     ],
     "know": [
-      ["208 or 2008", "The 2008 is the same idea, taller. It costs {2008 vs 208 price} more and takes the boot from {208 cargo} to {2008 cargo}. If you do not carry a buggy, the 208 is lighter and cheaper to run."],
-      ["The belt to ask about", "Older 1.0 and 1.2 PureTech petrol engines have a timing belt that runs in oil and can wear early. Stellantis has extended the cover on them to 10 years, with a mileage limit and conditions. Ask for the invoices and check with a dealer before you pay."],
-      ["308 or 3008", "The 308 is the hatchback, with {308 hp} and {308 mpg}. The 3008 is the family SUV, {3008 vs 308 price} dearer, with a {3008 cargo} boot. The 508 sedan was due to end in December 2024."],
+      ["208 or 2008", "The 2008 is the same idea, taller. It costs {2008 vs 208 price} more and takes the cargo space from {208 cargo} to {2008 cargo}. If you do not carry a stroller, the 208 is lighter and cheaper to run."],
+      ["The belt to ask about", "Older 1.0 and 1.2 PureTech gas engines have a timing belt that runs in oil and can wear early. Stellantis has extended the cover on them to 10 years, with a mileage limit and conditions. Ask for the invoices and check with a dealer before you pay."],
+      ["308 or 3008", "The 308 is the hatchback, with {308 hp} and {308 mpg}. The 3008 is the family SUV, {3008 vs 308 price} more expensive, with {3008 cargo} of cargo space. The 508 sedan was due to end in December 2024."],
       ["A short history", "The Peugeot family has made things in eastern France since 1810: saw blades, coffee mills, bicycles. Its first car, from 1889, ran on steam. The brand has been part of Stellantis since 2021."]
     ],
     "faq": [
-      ["Which Peugeot is best for a new driver?", "The 208: {208 L} long, cheap on fuel and easy to park. Choose one with a complete service book."],
+      ["Which Peugeot is best for a new driver?", "The 208: {208 L} long, cheap on fuel and easy to park. Choose one with complete service records."],
       ["Is the PureTech engine a reason to say no?", "Not always. Later versions were changed, and many older ones have already had the work done. Without paper proof, look at another car."],
       ["What if I cannot see the dials?", "Move the seat up and the wheel down and try again. If the rim still covers them, choose another brand. You will not get used to it."]
     ],
     "links": [
       ["brands/renault", "The other French choice, for less."],
       ["blog/timing-belt-vs-timing-chain-maintenance-guide", "Why a worn belt can end an engine."],
-      ["brands/skoda", "More boot for the same money."],
+      ["brands/skoda", "More space for the same money."],
       ["types/hatchback", "The 208 and the 308 among the rest."]
+    ]
+  },
+  "porsche": {
+    "name": "Porsche",
+    "lead": "Sports cars you can use every day, and two SUVs that pay for them. The {Macan low price} is the way in at {Macan price}. Options push the price up quickly, so read the list twice.",
+    "walk": [
+      "911"
+    ],
+    "versus": ["911", "chevrolet/Corvette"],
+    "yes": [
+      "You want one car for the weekend and for Monday.",
+      "You will choose options with a calculator next to you.",
+      "You care about resale. The 911 holds its value better than most."
+    ],
+    "no": [
+      "Your budget ends at the starting price. Almost no Porsche leaves the factory without options.",
+      "You want the most power for the money. A Corvette gives you more for less.",
+      "You need a quiet family car. A Lexus or a Volvo is calmer."
+    ],
+    "know": [
+      ["911 or 718 Boxster", "The 911 has six cylinders, {911 hp} and two tiny rear seats. The Boxster has two seats, a roof that folds and costs {911 vs 718 Boxster price} less. Porsche no longer builds this Boxster, so look at used ones."],
+      ["Macan or Cayenne", "The Cayenne is {Cayenne vs Macan L} longer and has {Cayenne cargo} of cargo space against {Macan cargo}. The Macan is easier to park and {Cayenne vs Macan price} cheaper. Both come with a gas engine in the versions we list."],
+      ["The Taycan", "The version we list goes {Taycan range} on the American test, which is short. Cars built since the 2025 update go much further, so check the year before you compare."],
+      ["A short history", "Ferdinand Porsche opened his design office in Stuttgart in 1931. The first car with the family name, the 356, arrived in 1948, and the 911 was shown in 1963. The engine has been at the back ever since."]
+    ],
+    "faq": [
+      ["Which Porsche is best for every day?", "The Macan for most people. If you want two doors, the 911 is one of the few sports cars that is happy in traffic."],
+      ["Is a used Porsche a good idea?", "It can be, with papers. Ask for the service history and pay for an inspection by a specialist. Parts and labor cost what they cost on a new one."],
+      ["Why do two 911s cost so differently?", "There are many versions, and options weigh a lot. Compare cars by the full equipment list, never by the badge alone."]
+    ],
+    "links": [
+      ["brands/audi", "The same group, with more room and less drama."],
+      ["brands/bmw", "The M cars, for less money."],
+      ["brands/chevrolet", "The Corvette, the rival on value."],
+      ["types/sports", "The 911 and the Boxster among the rest."]
     ]
   },
   "renault": {
     "name": "Renault",
-    "lead": "Cheap to buy and very cheap to run. The {Clio low price} costs {Clio price} and averages {Clio mpg}, the best figure of any petrol car on this site.",
-    "walk": ["Captur"],
+    "lead": "Cheap to buy and very cheap to run. The {Clio low price} costs {Clio price} and averages {Clio mpg}, one of the best figures of any gas car on this site.",
+    "walk": [
+      "Captur"
+    ],
     "versus": ["Captur", "peugeot/2008"],
     "yes": [
-      "You count every litre. Three of these five average 40 mpg or more.",
+      "You count every liter. Four of these five average {Captur mpg} or more.",
       "You want a small car that rides softly.",
-      "You like a hatchback boot you can use: the Clio holds {Clio cargo}."
+      "You park in tight streets: the Clio is {Clio L} long and still has five doors."
     ],
     "no": [
-      "You often drive on motorways with a full car. The Clio has {Clio hp}.",
+      "You often drive on highways with a full car. The Clio has {Clio hp}.",
       "You want a car with a high resale price.",
       "You live in the United States. Renault left in the 1980s."
     ],
     "know": [
       ["Clio or Captur", "The Captur is a Clio on longer legs. It costs {Captur vs Clio price} more, holds {Captur cargo} and is quicker, with {Captur hp}. Take the Clio unless you want the higher seat."],
-      ["The Mégane in our table", "It is the petrol hatchback, with {Mégane hp} and {Mégane mpg}. The newer Megane E-Tech has the same name and is a different car, fully electric."],
+      ["The Mégane in our table", "It is the gas hatchback, with {Mégane hp} and {Mégane mpg}. The newer Megane E-Tech has the same name and is a different car, fully electric."],
       ["Two that ended", "The Talisman sedan stopped in 2022 and nothing took its place. The Kadjar gave way to the Austral the same year. Both can be good used buys, because few people look for them."],
       ["A short history", "Louis Renault and his brothers founded the company in 1899. Renault made the hatchback popular with the R4 of 1961 and the R5 of 1972, and the family minivan with the Espace of 1984."]
     ],
     "faq": [
-      ["Is the Clio big enough for a family?", "For two adults and one child, yes. With two child seats and a buggy, look at the Captur or the Kadjar."],
+      ["Is the Clio big enough for a family?", "For two adults and one child, yes. With two child seats and a stroller, look at the Captur or the Kadjar."],
       ["Which Renault is the cheapest to run?", "The {Clio high mpg}, at about {Clio mpg}. The price of that is pace: {Clio sec} to 60 mph."],
-      ["Are French cars hard to repair?", "In Europe, no: parts are cheap and every garage knows them. Outside Europe, ask how long a common part takes to arrive."]
+      ["Are French cars hard to repair?", "In Europe, no: parts are cheap and every repair shop knows them. Outside Europe, ask how long a common part takes to arrive."]
     ],
     "links": [
       ["brands/peugeot", "More style, for a little more money."],
@@ -901,7 +1106,7 @@
       "You found a cheap one. With these cars, cheap means that a bill is waiting."
     ],
     "know": [
-      ["Phantom or Ghost", "Both have a 6.75-litre V12 with {Phantom hp}. The Phantom costs {Phantom vs Ghost price} more and is the grander car, with the rear seat as the best place in it. The Ghost is easier to drive yourself."],
+      ["Phantom or Ghost", "Both have a 6.75-liter V12 with {Phantom hp}. The Phantom costs {Phantom vs Ghost price} more and is the grander car, with the rear seat as the best place in it. The Ghost is easier to drive yourself."],
       ["The SUV", "The {Cullinan low price} is the cheapest here at {Cullinan price}, and the one with the most luggage space, {Cullinan cargo}. It is {Cullinan H} tall, so the view is part of the price."],
       ["Two that have left", "The Wraith coupe and the Dawn convertible ended in 2023. The electric Spectre is now the two-door of the range. For an open Rolls-Royce, the Dawn is the most recent choice."],
       ["A short history", "Charles Rolls met Henry Royce in Manchester in 1904. The Silver Ghost made their name and the first Phantom followed in 1925. BMW has built the cars at Goodwood, in England, since 2003."]
@@ -909,7 +1114,7 @@
     "faq": [
       ["What does a Rolls-Royce really cost?", "More than the figure in our table. Few leave the factory without personal options, and those can add as much as an ordinary car, or several."],
       ["Is a used one a sensible buy?", "Only with a complete history and an inspection by a specialist. Compare late cars still under warranty: they cost more and surprise you less."],
-      ["Do they use a lot of fuel?", "Yes. All of ours average between {Phantom mpg} and {Ghost mpg}."]
+      ["Do they use a lot of fuel?", "Yes. The Phantom and the Ghost both average about {Phantom mpg}, and more than two tons have to move every time."]
     ],
     "links": [
       ["brands/bentley", "As grand, and livelier to drive."],
@@ -920,7 +1125,7 @@
   },
   "saic": {
     "name": "SAIC",
-    "lead": "You may not know SAIC, but you know MG. This Chinese group builds MG, Roewe and Maxus, and its appeal is simple: a new car with a warranty from {MG ZS price}.",
+    "lead": "You may not know SAIC, but you know MG. This Chinese group builds MG, Roewe and Maxus, and its appeal is simple: a new car with a warranty from {MG5 price}.",
     "versus": ["MG ZS", "geely/Coolray"],
     "yes": [
       "You want new, not used, and the budget is tight.",
@@ -933,15 +1138,15 @@
       "You will change it in two years. Ask what a used one fetches."
     ],
     "know": [
-      ["ZS or HS", "The {MG ZS low price} is the cheapest, at {MG ZS price}. The HS costs {MG HS vs MG ZS price} more, has the same {MG HS hp} and reaches 60 mph sooner. The boots are close, so the reason to pay more is the bigger cabin."],
-      ["Watch the name MG5", "Ours is the petrol sedan, the most frugal here at {MG5 mpg}. In parts of Europe the MG5 was an electric estate, a different car. Check which one an advert means."],
-      ["Maxus and Roewe", "The Maxus D90 is a big SUV with a {Maxus D90 cargo} boot, for {Maxus D90 price}. The Roewe RX5 has the most power here, {Roewe RX5 hp}. You will find both mainly in China and a few other countries."],
+      ["ZS or HS", "In our table they cost almost the same, because the ZS is a well-equipped automatic and the HS a basic manual. The HS has {MG HS hp} against {MG ZS hp}, reaches 60 mph sooner and has the bigger cabin. The ZS is shorter and burns less."],
+      ["Watch the name MG5", "Ours is the gas sedan, the most frugal here at {MG5 mpg}. In parts of Europe the MG5 was an electric wagon, a different car. Check which one an ad means."],
+      ["Maxus and Roewe", "The Maxus D90 is a big SUV with {Maxus D90 cargo} of cargo space, for {Maxus D90 price}. The Roewe RX5 has the most power here, {Roewe RX5 hp}. You will find both mainly in China and a few other countries."],
       ["A short history", "MG began in Oxford in 1924 and made Britain's best-loved small sports cars. After the collapse of MG Rover in 2005 the name went to China, and SAIC has owned it since 2007. SAIC also builds cars with Volkswagen and General Motors."]
     ],
     "faq": [
       ["Is an MG still a British car?", "The badge is. The cars are designed in China and Britain and mostly built in China."],
       ["Which one is best for a family?", "The MG HS, unless you need the size of the Maxus. Take the child seats with you and try them in the back."],
-      ["Are there electric MGs?", "Yes, and they are the best-known cars of the brand in Europe. We only compare the petrol ones here for now."]
+      ["Are there electric MGs?", "Yes, and they are the best-known cars of the brand in Europe. We only compare the gas ones here for now."]
     ],
     "links": [
       ["brands/geely", "The Coolray is the closest rival of the ZS."],
@@ -960,20 +1165,20 @@
       "You live in Europe, where parts and garages are everywhere."
     ],
     "no": [
-      "You want the softest ride or the biggest boot. Škoda does both better.",
+      "You want the softest ride or the biggest cargo area. Škoda does both better.",
       "You are waiting for new models. The group now puts its effort into Cupra.",
       "You live in the United States, where SEAT does not sell cars."
     ],
     "know": [
       ["Ibiza or Arona", "The Arona is an Ibiza on stilts. It costs {Arona vs Ibiza price} more, has almost the same power and uses more fuel: {Arona mpg} against {Ibiza mpg}. The only good reason to choose it is the higher seat."],
-      ["The León", "The one to try first. It has {León hp}, averages {León mpg} and costs {León price}. The Škoda Octavia has the same engine and more boot, so choose between looks and space."],
-      ["Ateca or Tarraco", "Same engine, same {Ateca hp}. The Tarraco has a third row and, with it folded, a {Tarraco cargo} boot, for {Tarraco vs Ateca price} more. It has no direct successor, because the Cupra Terramar takes its place."],
+      ["The León", "The one to try first. It has {León hp}, averages {León mpg} and costs {León price}. The Škoda Octavia has a stronger version of the same engine and more cargo space, so choose between price and space."],
+      ["Ateca or Tarraco", "Same engine, same {Ateca hp}. The Tarraco has a third row and, with it folded, {Tarraco cargo} of cargo space, for {Tarraco vs Ateca price} more. It has no direct successor, because the Cupra Terramar takes its place."],
       ["A short history", "SEAT was founded in Spain in 1950 and put the country on wheels with the 600, a Fiat built in Barcelona. The first Ibiza came in 1984 and Volkswagen took over in 1986. Cupra became a separate brand in 2018."]
     ],
     "faq": [
-      ["Is a SEAT the same as a Volkswagen?", "Under the skin, nearly: same engines, gearboxes and platforms. The looks, the set-up of the suspension and the price are different."],
+      ["Is a SEAT the same as a Volkswagen?", "Under the skin, nearly: same engines, transmissions and platforms. The looks, the setup of the suspension and the price are different."],
       ["What happened to Cupra?", "It was the sporty version of SEAT and is now its own brand, with its own models. The dealer is usually the same."],
-      ["Which SEAT is best in the city?", "The Ibiza. It is {Ibiza L} long, averages {Ibiza mpg} and still has a {Ibiza cargo} boot."]
+      ["Which SEAT is best in the city?", "The Ibiza. It is {Ibiza L} long, averages {Ibiza mpg} and still has {Ibiza cargo} of cargo space."]
     ],
     "links": [
       ["brands/skoda", "The same parts with more space."],
@@ -984,11 +1189,13 @@
   },
   "skoda": {
     "name": "Škoda",
-    "lead": "The most room for the money in the Volkswagen Group. The Superb has a {Superb cargo} boot and the Octavia {Octavia cargo}, and neither asks a premium price.",
-    "walk": ["Kodiaq"],
+    "lead": "The most room for the money in the Volkswagen Group. The Superb has {Superb cargo} of cargo space and the Octavia {Octavia cargo}, and neither asks a premium price.",
+    "walk": [
+      "Kodiaq"
+    ],
     "versus": ["Kodiaq", "seat/Tarraco"],
     "yes": [
-      "Boot and rear seat come first, and badges last.",
+      "Cargo space and rear seat come first, and badges last.",
       "You drive many miles and want a calm, simple car.",
       "You are looking at a Volkswagen and wonder what else the money buys."
     ],
@@ -998,14 +1205,14 @@
       "You compare base prices only. Add the options and look again."
     ],
     "know": [
-      ["Where to start", "The Octavia. It has {Octavia hp}, averages {Octavia mpg} and costs {Octavia price}. It looks like a sedan, but the whole rear window lifts with the boot lid, so a pushchair goes in without a fight."],
-      ["The Superb", "It has {Superb hp} here and reaches 60 mph in {Superb sec}, with a rear seat made for tall adults. It costs {Superb vs Octavia price} more than an Octavia."],
-      ["Kodiaq or Tarraco", "The SEAT Tarraco is the same car underneath, with the same {Kodiaq hp}, and costs {Kodiaq vs seat/Tarraco price} less in our figures. The Kodiaq has the bigger boot. Ask for both quotes."],
+      ["Where to start", "The Octavia. It has {Octavia hp}, averages {Octavia mpg} and costs {Octavia price}. It looks like a sedan, but the whole rear window lifts with the trunk lid, so a stroller goes in without a fight."],
+      ["The Superb", "It has {Superb hp} here and reaches 60 mph in {Superb sec}, with a rear seat made for tall adults. An Octavia costs less and is enough for most families."],
+      ["Kodiaq or Tarraco", "The SEAT Tarraco is the same car underneath, with the same {Kodiaq hp}, and costs {Kodiaq vs seat/Tarraco price} less in our figures. The Kodiaq has the bigger cargo area. Ask for both quotes."],
       ["The small ones", "The {Fabia low price} costs {Fabia price} and averages {Fabia mpg}. The Kamiq is a little longer and sits higher, for {Kamiq vs Fabia price} more."],
       ["A short history", "Václav Laurin and Václav Klement began with bicycles in 1895 and built their first car in 1905, in Mladá Boleslav. Škoda joined the Volkswagen Group in 1991."]
     ],
     "faq": [
-      ["Octavia or Volkswagen Golf?", "The Octavia is longer and has the bigger boot. The Golf is easier to park. The engines and gearboxes come from the same shelf."],
+      ["Octavia or Volkswagen Golf?", "The Octavia is longer and has the bigger cargo area. The Golf is easier to park. The engines and transmissions come from the same shelf."],
       ["Which Škoda is best for a family of five?", "The Superb if you like sedans, the Kodiaq if you want the higher seat. The Superb is quicker and cheaper to run."],
       ["Is the manual or the DSG better?", "The DSG automatic is easier in traffic and works well. On a used one, ask for proof of its oil changes."]
     ],
@@ -1019,7 +1226,9 @@
   "subaru": {
     "name": "Subaru",
     "lead": "All-wheel drive as standard on all five, and none of them expensive. Made for snow, dirt roads and dogs, and in no hurry: the Crosstrek needs {Crosstrek sec} to reach 60 mph.",
-    "walk": ["WRX"],
+    "walk": [
+      "WRX"
+    ],
     "versus": ["Forester", "toyota/RAV4"],
     "yes": [
       "You live with snow, mud or steep wet roads.",
@@ -1032,13 +1241,13 @@
       "You want a quiet, rich cabin. Try a Mazda."
     ],
     "know": [
-      ["Outback or Forester", "Same engine, same {Forester hp}, almost the same boot. The Outback is a long, low estate for motorways. The Forester is shorter, taller and {Outback vs Forester price} cheaper, and easier to get in and out of."],
+      ["Outback or Forester", "Same engine, same {Forester hp}, almost the same cargo space. The Outback is a long, low wagon for highways. The Forester is shorter, taller and {Outback vs Forester price} cheaper, and easier to get in and out of."],
       ["The cheap way in", "The {Crosstrek low price} costs {Crosstrek price} and has the all-wheel drive of the others. The engine is small, {Crosstrek hp}, so try it on a hill with people inside."],
-      ["The other two", "The Ascent has three rows and {Ascent hp}, with {Ascent cargo3} left behind the last one. The WRX is the sports sedan, manual, with {WRX sec} to 60 mph. Our WRX figures are for the 2.0-litre car sold until 2021."],
-      ["A short history", "The company dates from 1953 and is named after the Pleiades, the stars on its badge. It has used flat boxer engines since 1966 and sold an estate with four-wheel drive from 1972."]
+      ["The other two", "The Ascent has three rows and {Ascent hp}, with {Ascent cargo3} left behind the last one. The WRX is the sports sedan, manual, with {WRX sec} to 60 mph. Our WRX figures are for the 2.0-liter car sold until 2021."],
+      ["A short history", "The company dates from 1953 and is named after the Pleiades, the stars on its badge. It has used flat boxer engines since 1966 and sold a wagon with four-wheel drive from 1972."]
     ],
     "faq": [
-      ["Is all-wheel drive enough for winter?", "It helps you pull away. It does not help you stop. Good winter tyres do, so keep money for them."],
+      ["Is all-wheel drive enough for winter?", "It helps you pull away. It does not help you stop. Good winter tires do, so keep money for them."],
       ["What is a boxer engine?", "One whose cylinders lie flat, facing each other. It sits low, which helps in corners. On older ones, ask about oil use and head gasket repairs."],
       ["Which Subaru is best for a dog?", "The Outback: a long, low floor and {Outback cargo} with the seats up. The Forester is close behind and taller."]
     ],
@@ -1052,7 +1261,9 @@
   "tesla": {
     "name": "Tesla",
     "lead": "The easiest electric car to live with, because the charging network and the route planner come with it. For most people the choice is between two: Model 3 and Model Y.",
-    "walk": ["Model Y"],
+    "walk": [
+      "Model Y"
+    ],
     "versus": ["Model Y", "ford/Mustang Mach-E"],
     "yes": [
       "You can charge at home, or a Supercharger is on your way.",
@@ -1061,7 +1272,7 @@
     ],
     "no": [
       "You want a rich, quiet cabin. Try a BMW i4 or an Audi.",
-      "There is no service centre near you. Ask what happens when something breaks.",
+      "There is no service center near you. Ask what happens when something breaks.",
       "You are paying extra for driver assistance. You still have to watch the road at all times."
     ],
     "know": [
@@ -1072,7 +1283,7 @@
     ],
     "faq": [
       ["Do I need a charger at home?", "It is what makes an electric car easy. You can live without one if you have a charger at work or a fast one on a route you drive every week."],
-      ["What should I check on a used Tesla?", "Range at full charge, the state of the tyres and what warranty is left on the battery. Ask which software features stay with the car after the sale."],
+      ["What should I check on a used Tesla?", "Range at full charge, the state of the tires and what warranty is left on the battery. Ask which software features stay with the car after the sale."],
       ["Can other electric cars use Superchargers?", "Many can now, with the right plug or an adapter. It is worth checking before you choose a Tesla only for its network."]
     ],
     "links": [
@@ -1085,7 +1296,9 @@
   "toyota": {
     "name": "Toyota",
     "lead": "The safe choice, and often the right one. The {Corolla low price} starts at {Corolla price}. The catch is that everybody knows it, so used ones are rarely cheap.",
-    "walk": ["Highlander"],
+    "walk": [
+      "Highlander"
+    ],
     "versus": ["Corolla", "honda/Civic"],
     "yes": [
       "You want a car you do not have to think about.",
@@ -1098,15 +1311,15 @@
       "The cabin matters. Sit in a Honda and a Mazda the same day."
     ],
     "know": [
-      ["Camry or RAV4", "Same engine, same {Camry hp}. The Camry averages {Camry mpg} and the RAV4 {RAV4 mpg}. The SUV costs {RAV4 vs Camry price} more and has more than twice the boot. That is the whole decision."],
-      ["Petrol or hybrid", "Our figures are for the petrol versions. Toyota has made the Camry hybrid only since 2025 and the RAV4 since 2026, so the petrol ones are now used cars or old stock. The hybrids use much less in town."],
+      ["Camry or RAV4", "Same engine, same {Camry hp}. The Camry averages {Camry mpg} and the RAV4 {RAV4 mpg}. The SUV costs {RAV4 vs Camry price} more and has more than twice the cargo space. That is the whole decision."],
+      ["Gas or hybrid", "Our figures are for the gas versions. Toyota has made the Camry hybrid only since 2025 and the RAV4 since 2026, so the gas ones are now used cars or old stock. The hybrids use much less in town."],
       ["Highlander and Tacoma", "The Highlander has three rows and leaves {Highlander cargo3} behind them. The Tacoma is a midsize pickup, {ford/F-150 vs Tacoma L} shorter than a Ford F-150 and easier to park."],
       ["A short history", "Kiichiro Toyoda founded the car company in 1937, out of his father's loom factory. The Corolla arrived in 1966 and is the best-selling car name in history. The Prius of 1997 was the first mass-produced hybrid."]
     ],
     "faq": [
       ["Is a Toyota always the best buy?", "No. A used one can cost as much as a newer Mazda or Hyundai. Compare age, mileage and price together, not the badge."],
       ["Do hybrid batteries wear out?", "Slowly. Many last as long as the car. On a used hybrid ask for a battery check, which a dealer can do in under an hour."],
-      ["Which Toyota is best for a family?", "The RAV4 for four people and a dog, with {RAV4 cargo} of boot. The Highlander if you need six or seven seats now and then."]
+      ["Which Toyota is best for a family?", "The RAV4 for four people and a dog, with {RAV4 cargo} of cargo space. The Highlander if you need six or seven seats now and then."]
     ],
     "links": [
       ["brands/honda", "The rival, model by model."],
@@ -1118,7 +1331,9 @@
   "volkswagen": {
     "name": "Volkswagen",
     "lead": "Solid cars that sit between the ordinary and the premium. The Golf is the famous one, and the Tiguan is the one most families end up buying.",
-    "walk": ["Tiguan"],
+    "walk": [
+      "Tiguan"
+    ],
     "versus": ["Tiguan", "mazda/CX-5"],
     "yes": [
       "You want a car that feels solid and do not need a premium badge.",
@@ -1128,19 +1343,19 @@
     "no": [
       "You want simple controls. Several recent models put the volume on a touch slider.",
       "You are counting on a long trip in the ID.4. Its range is {ID.4 range}.",
-      "The used one has a DSG gearbox and no proof of oil changes."
+      "The used one has a DSG transmission and no proof of oil changes."
     ],
     "know": [
-      ["Our Golf is the GTI", "It has {Golf hp} and a manual gearbox, and it reaches 60 mph in {Golf sec}. Ordinary Golfs are slower and cheaper. The manual GTI ended with the 2024 cars, so new ones are automatic."],
-      ["Tiguan or Atlas", "The Tiguan has a {Tiguan cargo} boot with the seats up. The Atlas holds {Atlas cargo} with its third row folded and {Atlas cargo3} with every seat up. Buy it for that third row, which fits adults."],
-      ["The Passat has two lives", "In the United States the last one was built in December 2021. In Europe it carries on, as an estate. Our figures are for the American sedan."],
+      ["Our Golf is the GTI", "It has {Golf hp} and a manual transmission, and it reaches 60 mph in {Golf sec}. Ordinary Golfs are slower and cheaper. The manual GTI ended with the 2024 cars, so new ones are automatic."],
+      ["Tiguan or Atlas", "The Tiguan has {Tiguan cargo} of cargo space with the seats up. The Atlas holds {Atlas cargo} with its third row folded and {Atlas cargo3} with every seat up. Buy it for that third row, which fits adults."],
+      ["The Passat has two lives", "In the United States the last one was built in December 2021. In Europe it carries on, as a wagon. Our figures are for the American sedan."],
       ["The electric one", "The ID.4 has {ID.4 hp} and costs {ID.4 price}. The Tesla Model Y goes further and costs {tesla/Model Y vs ID.4 price} more. The ID.4 is the softer, simpler car."],
       ["A short history", "Volkswagen means people's car. The company dates from 1937 and lived on the Beetle until the Golf replaced it in 1974. The group also owns Audi, Bentley, Porsche, SEAT and Škoda."]
     ],
     "faq": [
       ["Which Volkswagen suits a family?", "The Tiguan for four or five. The Atlas for six or seven, where it is sold."],
-      ["Is the Golf GTI a good daily car?", "Yes. It is quick when you want and quiet when you do not. It averages {Golf mpg} and has a {Golf cargo} boot."],
-      ["Is it worth paying more than for a Škoda?", "Often not. The engines and gearboxes are the same. Pay it if you prefer the cabin or the dealer is better."]
+      ["Is the Golf GTI a good daily car?", "Yes. It is quick when you want and quiet when you do not. It averages {Golf mpg} and has {Golf cargo} of cargo space."],
+      ["Is it worth paying more than for a Škoda?", "Often not. The engines and transmissions are the same. Pay it if you prefer the cabin or the dealer is better."]
     ],
     "links": [
       ["brands/skoda", "The same base with more space."],
@@ -1149,10 +1364,47 @@
       ["types/hatchback", "The Golf and its rivals."]
     ]
   },
+  "volvo": {
+    "name": "Volvo",
+    "lead": "Calm cars with excellent seats and a long record in safety. The {XC40 low price} opens the range at {XC40 price}. Nobody buys a Volvo to win at the lights, although the electric EX30 would.",
+    "walk": [
+      "XC60"
+    ],
+    "versus": ["XC60", "audi/Q5"],
+    "yes": [
+      "You drive long distances and your back complains.",
+      "Safety is near the top of your list.",
+      "You like a cabin with few buttons and light materials."
+    ],
+    "no": [
+      "You want steering that talks to you. Try a BMW.",
+      "You do not get on with touchscreens. In a Volvo nearly everything is in one.",
+      "You need a big third row. The one in the XC90 is for children."
+    ],
+    "know": [
+      ["XC40, XC60 or XC90", "Small, medium and large. The XC60 has {XC60 cargo} of cargo space against {XC40 cargo} in the XC40, for {XC60 vs XC40 price} more. The XC90 adds two seats and leaves {XC90 cargo3} behind them."],
+      ["The V60 Cross Country", "A wagon raised a little, with four-wheel drive. It is {XC60 vs V60 Cross Country H} lower than the XC60, drives better and is easier to load on the roof."],
+      ["The EX30", "The smallest one, electric, and the {EX30 high hp} of the group with {EX30 hp}. It goes {EX30 range} on the American test. The rear seat and the trunk are small."],
+      ["A short history", "The first Volvo left Gothenburg in 1927. In 1959 its engineer Nils Bohlin invented the three-point seat belt, and the company let every other maker use it. Geely, from China, has owned Volvo since 2010."]
+    ],
+    "faq": [
+      ["Are Volvos expensive to run?", "About the same as an Audi or a BMW. Service and parts are premium prices. Ask for the cost of the next two services before you buy."],
+      ["Which Volvo is best for a family?", "The XC60 for four people. The XC90 if you need seven seats now and then."],
+      ["Why do new Volvos stop at 112 mph?", "The company has limited its cars to that speed since 2020, to push drivers to slow down. In normal use you will never notice."]
+    ],
+    "links": [
+      ["brands/audi", "Quattro and a sharper image."],
+      ["brands/mercedes", "Softer, with a wider range."],
+      ["brands/lexus", "Just as calm, and simpler to own."],
+      ["types/crossover", "The XC60 among its rivals."]
+    ]
+  },
   "xpeng": {
     "name": "Xpeng",
     "lead": "Electric cars from China that put software first. They run from {P5 price} for a sedan to {X9 price} for a seven-seat minivan, something few electric brands offer.",
-    "walk": ["X9"],
+    "walk": [
+      "X9"
+    ],
     "versus": ["P7", "byd/Seal"],
     "yes": [
       "You like technology and will really use it.",
@@ -1168,17 +1420,17 @@
       ["P5 or P7", "The {P5 low price} is cheap and modest: {P5 hp} and {P5 sec} to 60 mph. The P7 costs {P7 vs P5 price} more, has {P7 hp} and goes further. If you can pay for it, the P7 is the better car."],
       ["G3 or G9", "They share a letter and little else. The G3 is a small SUV with {G3 hp} and the shortest range here. The G9 is large and fast, with {G9 range}, for {G9 vs G3 price} more."],
       ["The minivan", "It has sliding doors, seven seats and {X9 hp}. The {X9 high range} also goes furthest on a charge here, {X9 range}. Think about where you will park it: it is {X9 L} long."],
-      ["About those ranges", "All five come from the European test, which reads higher than the American one. Chinese adverts use another that reads higher still. Compare only cars measured the same way."],
+      ["About those ranges", "All five come from the European test, which reads higher than the American one. Chinese ads use another that reads higher still. Compare only cars measured the same way."],
       ["A short history", "Founded in Guangzhou in 2014 and led by He Xiaopeng, who came from the software business. Volkswagen bought a stake in 2023 to develop electric cars with it."]
     ],
     "faq": [
       ["Is Xpeng better than Tesla?", "It offers shapes Tesla does not, such as a minivan. Tesla has the stronger charging network and a longer record. Drive both on the same day."],
-      ["Which Xpeng is best for a family?", "The G9 for five and the X9 for seven. Take the children and the buggy to the test."],
+      ["Which Xpeng is best for a family?", "The G9 for five and the X9 for seven. Take the children and the stroller to the test."],
       ["Can I trust the quoted range?", "As a comparison between Xpeng models, yes. For planning a trip, look for the figure used in your country or a road test by local press."]
     ],
     "links": [
       ["brands/byd", "The largest Chinese rival."],
-      ["brands/nio", "Dearer, with battery swaps."],
+      ["brands/nio", "More expensive, with battery swaps."],
       ["types/minivan", "The X9 and its shape."],
       ["types/electric", "Every electric car, sorted by price."]
     ]

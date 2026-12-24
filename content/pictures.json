@@ -1,0 +1,68 @@
+{
+  "brake-disc": {
+    "alt": "A front brake with the wheel off: the rotor in the middle and the caliper that squeezes the pads against it",
+    "by": "Druschba 4",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Daihatsu_YRV_Bremse_VA_r_01.jpg"
+  },
+  "wheel": {
+    "alt": "A wheel with its tire, with the brake rotor and a red caliper behind the spokes",
+    "by": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Auto_Bertels,_Toyota_GR_Supra_--_2021_--_9560.jpg"
+  },
+  "steering-wheel": {
+    "alt": "The steering wheel, dials and center screen of an Audi Q5",
+    "by": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Audi_Q5_steering_wheel_closeup.jpg"
+  },
+  "hemi-v8": {
+    "alt": "The 5.7-liter V8 of a Dodge Challenger, seen from above with the hood open",
+    "by": "Ermell",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dodge_Challenger_(LC)_Hemi_V8_Leimershof_-20190907-RM-170308.jpg"
+  },
+  "oil-cap": {
+    "alt": "A hand on the oil filler cap of a Volkswagen engine",
+    "by": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Car_mechanic_checking_oil_levels.jpg"
+  },
+  "camshafts": {
+    "alt": "The open top of an engine, with the camshaft that a timing belt or a timing chain turns",
+    "by": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Close-up_view_of_engine_components_showcasing_detailed_mechanical_craftsmanship_in_an_automotive_workshop_setting.jpg"
+  },
+  "timing-belt": {
+    "alt": "The timing belt of a 2001 Honda Accord, with its rubber teeth",
+    "by": "Terabass",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2001_honda_accord_timing_belt-terabass.jpg"
+  },
+  "key-handover": {
+    "alt": "A person handing over the key of a car",
+    "by": "kaboompics",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Someone_handing_a_key_over.jpg"
+  },
+  "dipstick": {
+    "alt": "A person checking the oil of a car with the dipstick",
+    "by": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Checking_oil_level_in_a_car_engine_during_a_sunny_afternoon_with_a_child_observing_nearby.jpg"
+  },
+  "leaf-charging": {
+    "alt": "A Nissan Leaf plugged into a charger, with the cable in the port at its nose",
+    "by": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Leaf_Tekna_(Chraging)_(2).jpg"
+  },
+  "dash-keys": {
+    "alt": "A set of keys on the dashboard of a car",
+    "by": "Thayne Tuason",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Keys_on_the_dash.jpg"
+  }
+}

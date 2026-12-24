@@ -1,0 +1,111 @@
+{
+ "title": "What a Car Really Costs per Month | Engine Starters",
+ "description": "The loan is only part of it. What fuel, depreciation and insurance add to the monthly cost of a car, with examples and a calculator for each model.",
+ "h1": "What a Car Really Costs per Month",
+ "lead": "The payment is the number the dealer shows you. Fuel, insurance and the value the car loses are the ones you find out about later.",
+ "topic": "Buying",
+ "image": "dash-keys",
+ "updated": "2026-12-24",
+ "quick": {
+  "h": "How much should I expect to pay?",
+  "p": [
+   "For a new car in the United States, AAA puts the full cost at $12,863 a year in 2026, about $1,072 a month. That counts everything, over five years and 15,000 miles a year. The largest single part is not the loan or the gas: it is the value the car loses."
+  ],
+  "items": [
+   {
+    "label": "What you see",
+    "text": "The monthly payment and the gas or electricity. These are the ones our calculator works out."
+   },
+   {
+    "label": "What you forget",
+    "text": "Insurance, service, tires, registration and taxes."
+   },
+   {
+    "label": "What nobody mentions",
+    "text": "Depreciation: $4,422 a year on average, about a third of the total."
+   }
+  ]
+ },
+ "prose": "<h2>The loan</h2>\n<p>Three things decide the payment: the price after the down payment, the interest rate and the number of months. A longer loan makes the payment smaller and the car more expensive, because you pay interest for longer. It also leaves you owing more than the car is worth for more of the time.</p>\n<p>Ask for the total you will have paid at the end, not only for the monthly figure. It is the easiest way to compare two offers.</p>\n<h2>Gas or electricity</h2>\n<p>Here two similar cars can be far apart. This is what six popular models cost with an average American loan, average mileage and average energy prices.</p>\n{costs:toyota.camry,honda.crv,toyota.rav4,hyundai.ioniq5,tesla.model_y,ford.f150}\n<p>The electric cars cost about half as much to run as the gas ones, and more to buy. If you drive a lot, the first part wins. If you drive little, the second one does. Public fast chargers also cost much more than charging at home.</p>\n<h2>The value it loses</h2>\n<p>A car is worth less every year whether you drive it or not, and the first years are the worst. You do not pay for it each month, so it is easy to forget until you sell. AAA estimates it at $4,422 a year for a new car.</p>\n<ul>\n<li>A car that is two or three years old has already taken the steepest drop.</li>\n<li>Keeping a car longer spreads the loss over more years.</li>\n<li>Look up what the same model sells for used today. It is the best clue to what yours will be worth.</li>\n</ul>\n<h2>Insurance, service and taxes</h2>\n<p>These depend on you as much as on the car: your age, your address, your record and your state. That is why we do not put a number on them. Ask for an insurance quote with the exact version before you sign, because two trims of the same model can differ a lot.</p>\n<h2>Work out your own figure</h2>\n<p>The page of each car on this site has a calculator that starts from these averages. Change the down payment, the rate, the months, your miles and the price you pay for energy, and it keeps your numbers for the next car you open. If you would rather start from a budget, tell the <a href=\"../find-your-car.html\">car finder</a> what you can spend a month.</p>",
+ "rule": {
+  "h": "One rule to remember",
+  "p": [
+   "Never agree on a payment before you agree on a price. Settle the price of the car first, then the rate, then the months."
+  ]
+ },
+ "side": [
+  {
+   "h": "The averages we start from",
+   "items": [
+    {
+     "label": "6.4% a year",
+     "text": "rate of a new-car loan (Experian, third quarter of 2026)."
+    },
+    {
+     "label": "72 months",
+     "text": "with 10% down."
+    },
+    {
+     "label": "13,700 miles a year",
+     "text": "per driver (Federal Highway Administration)."
+    },
+    {
+     "label": "$3.39 a gallon and 18¢ a kWh",
+     "text": "for regular gas and electricity at home (EIA)."
+    }
+   ]
+  },
+  {
+   "h": "What to read next",
+   "items": [
+    {
+     "href": "epa-wltp-cltc-electric-range-explained.html",
+     "label": "",
+     "note": "How far an electric car really goes."
+    },
+    {
+     "href": "used-car-prepurchase-inspection-checklist.html",
+     "label": "",
+     "note": "Let someone else pay for the first years, and check what you are buying."
+    },
+    {
+     "href": "../car-comparison.html",
+     "label": "",
+     "note": "See two or three cars with their figures and their cost."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is an electric car cheaper to own?",
+   "a": "It is usually cheaper to run and more expensive to buy. The answer depends on your miles, on being able to charge at home and on the price you get."
+  },
+  {
+   "q": "Why is your monthly figure lower than AAA's?",
+   "a": "Ours only adds the loan and the energy. AAA also counts insurance, service, taxes and the value the car loses."
+  },
+  {
+   "q": "Are these figures a quote?",
+   "a": "No. They are estimates to compare cars on the same terms. Your lender and your insurer give the real ones."
+  }
+ ],
+ "sources": [
+  {
+   "label": "AAA: Your Driving Costs 2026",
+   "url": "https://mwg.aaa.com/news/press-release/september-15-2026"
+  },
+  {
+   "label": "Experian: car loan rates",
+   "url": "https://www.experian.com/blogs/ask-experian/average-car-loan-interest-rates-by-credit-score/"
+  },
+  {
+   "label": "Federal Highway Administration: miles per driver",
+   "url": "https://www.fhwa.dot.gov/policyinformation/pubs/our_nations_highways_2026/drivers.cfm"
+  },
+  {
+   "label": "EIA: gas and electricity prices",
+   "url": "https://www.eia.gov/outlooks/steo/"
+  }
+ ]
+}

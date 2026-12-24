@@ -1,0 +1,103 @@
+{
+ "title": "EPA vs WLTP vs CLTC: EV Range Explained | Engine Starters",
+ "description": "Why the same electric car shows three different ranges, how each test works, how far apart they are and how to turn a listed range into real miles.",
+ "h1": "EPA, WLTP and CLTC: What Electric Range Really Means",
+ "lead": "The same electric car can claim three different ranges. Each comes from a different test, and only one of them was written for American roads.",
+ "topic": "Electric cars",
+ "image": "leaf-charging",
+ "updated": "2026-12-24",
+ "quick": {
+  "h": "Which range should I trust?",
+  "p": [
+   "In the United States, use the EPA figure. It is the lowest of the three and the closest to mixed driving. Never compare an EPA range with a WLTP or CLTC one: the test alone can be worth more than 20% of the difference."
+  ],
+  "items": [
+   {
+    "label": "EPA, United States",
+    "text": "City and highway cycles, with the result cut to look like real driving. Usually the lowest number."
+   },
+   {
+    "label": "WLTP, Europe",
+    "text": "One longer cycle at moderate speeds. Roughly 22% higher than EPA for the same car."
+   },
+   {
+    "label": "CLTC, China",
+    "text": "Built from Chinese traffic, slow and with many stops. Roughly 35% higher than EPA."
+   }
+  ]
+ },
+ "prose": "<h2>How the EPA test works</h2>\n<p>The car runs on rollers in a laboratory, repeating a city cycle and a highway cycle until the battery is empty. There is also a shorter version that mixes several cycles. City driving counts for 55% of the result and highway driving for 45%.</p>\n<p>Then comes the part that matters most. The laboratory result is cut, usually to 70%, to allow for speed, weather, heating and air conditioning. A car that covers 200 miles on the rollers is listed with 140.</p>\n<p>Manufacturers run most of these tests themselves. The EPA repeats about 15% of them to check.</p>\n<h2>Why WLTP numbers look better</h2>\n<p>WLTP is the European test. Its speeds are gentler and its result is not cut in the same way, so the same car scores higher. A common rule of thumb puts the gap at about 22%, but it changes with the car and the maker. Use it to get an idea, never to rank two cars.</p>\n<p>It is still optimistic. When the British consumer group Which? drove electric cars on its own test, they covered 18% less than their official range on average.</p>\n<h2>Why CLTC numbers look best of all</h2>\n<p>CLTC is the Chinese test. It is built from driving data collected in China, with low speeds and long stops, which is where an electric car uses least. It suits a Chinese city well. On an American highway it is of little use, and it runs about 35% above the EPA figure.</p>\n<h2>The longest ranges on this site</h2>\n<p>We list each car with the test it was measured in, and we never rank one test against another.</p>\n{ranges}\n<h2>From a listed range to your own miles</h2>\n<ul>\n<li><strong>Highway trips.</strong> Air resistance grows quickly with speed. At a steady 75 mph many electric cars fall short of their listed range.</li>\n<li><strong>Winter.</strong> A cold battery and the cabin heater both use energy. Expect the biggest drop on short trips from cold.</li>\n<li><strong>Daily charging.</strong> Many makers advise charging to about 80% for normal use, so plan with that part of the range and keep some in reserve.</li>\n<li><strong>Age.</strong> Batteries lose a little capacity over the years. On a used car, ask what range it shows at 100%.</li>\n</ul>\n<p>A simple way to choose: take your longest regular trip, double it, and look for an EPA range above that number. You can filter by range in our <a href=\"../find-your-car.html\">car finder</a>, or put two electric cars side by side in the <a href=\"../car-comparison.html\">comparison tool</a>.</p>",
+ "rule": {
+  "h": "One rule to remember",
+  "p": [
+   "A range without the name of its test tells you nothing. If an ad does not say EPA, WLTP or CLTC, ask."
+  ]
+ },
+ "side": [
+  {
+   "h": "Good to know",
+   "items": [
+    {
+     "label": "MPGe",
+     "text": "compares electric cars by energy, as miles per gallon does for gas. It counts what you take from the plug, charging losses included."
+    },
+    {
+     "label": "kWh per 100 miles",
+     "text": "is what your bill depends on. Lower is better."
+    }
+   ]
+  },
+  {
+   "h": "What to read next",
+   "items": [
+    {
+     "href": "what-a-car-really-costs-per-month.html",
+     "label": "",
+     "note": "What charging adds to the loan, and what the loan leaves out."
+    },
+    {
+     "href": "../types/electric.html",
+     "label": "",
+     "note": "Every electric car we list, with its range and its test."
+    },
+    {
+     "href": "used-car-prepurchase-inspection-checklist.html",
+     "label": "",
+     "note": "What to look at before you pay for a used one."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I turn a WLTP range into an EPA one?",
+   "a": "As a rough guide, divide it by 1.22. A WLTP range of 300 miles would be about 245 EPA. The gap changes from car to car, so look for the real EPA figure before you decide."
+  },
+  {
+   "q": "Why is the EPA range sometimes easy to beat?",
+   "a": "The test is cut to allow for heating, air conditioning and faster driving. In town, in mild weather, many cars go further than their label."
+  },
+  {
+   "q": "Does the range on the dashboard use the same test?",
+   "a": "No. It is a guess based on how the car has been driven lately, so it moves with speed, temperature and hills."
+  }
+ ],
+ "sources": [
+  {
+   "label": "EPA: how fuel economy and range are tested",
+   "url": "https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing"
+  },
+  {
+   "label": "InsideEVs: converting between tests",
+   "url": "https://insideevs.com/features/343231/heres-how-to-calculate-conflicting-ev-range-test-cycles-epa-wltp-nedc/"
+  },
+  {
+   "label": "CarNewsChina: what the CLTC measures",
+   "url": "https://carnewschina.com/2023/05/20/the-main-misconception-about-the-cltc-range/"
+  },
+  {
+   "label": "Which?: real range against official range",
+   "url": "https://www.which.co.uk/news/article/revealed-the-truth-about-electric-car-range-aC1bt9t5jU50"
+  }
+ ]
+}

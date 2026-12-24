@@ -30,7 +30,7 @@
   "order": [
    {
     "label": "Before it starts",
-    "text": "Check the oil level and colour, look under the car for fresh drips, and put a hand near the engine to feel if it is really cold."
+    "text": "Check the oil level and color, look under the car for fresh drips, and put a hand near the engine to feel if it is really cold."
    },
    {
     "label": "As it starts",
@@ -43,9 +43,9 @@
   ],
   "rows": [
    {
-    "h": "Petrol, diesel, hybrid or electric",
+    "h": "Gas, diesel, hybrid or electric",
     "p": [
-     "Match the engine to the trips. Petrol suits short and mixed driving. Diesel suits long, regular motorway runs, because its particulate filter needs heat to clean itself. Hybrids save most in town. Electric works best if you can charge where you park."
+     "Match the engine to the trips. Gas suits short and mixed driving. Diesel suits long, regular highway runs, because its particulate filter needs heat to clean itself. Hybrids save most in town. Electric works best if you can charge where you park."
     ],
     "items": []
    },
@@ -81,7 +81,7 @@
   "faq": [
    {
     "q": "Is high mileage bad for an engine?",
-    "a": "Not on its own. An engine with many motorway miles and regular oil changes can be in better shape than a low-mileage one used only for short trips."
+    "a": "Not on its own. An engine with many highway miles and regular oil changes can be in better shape than a low-mileage one used only for short trips."
    },
    {
     "q": "Is a bigger engine more reliable?",
@@ -115,13 +115,13 @@
   "image": "../../images/components/exterior.png",
   "alt": "Exterior & Chassis Components illustration",
   "description": "Paint, panels, rust, suspension and brakes: how to read the outside of a used car and which signs point to an expensive repair.",
-  "lead": "The outside tells you how a car has lived. Paint, gaps, tyres and brakes show repairs and neglect that no advert mentions.",
+  "lead": "The outside tells you how a car has lived. Paint, gaps, tires and brakes show repairs and neglect that no ad mentions.",
   "ask": [
    {
     "text": "Has the car been in an accident, and is there an invoice for the repair?"
    },
    {
-    "text": "When were the brake discs, pads and tyres last changed?"
+    "text": "When were the brake rotors, pads and tires last changed?"
    },
    {
     "text": "Has it had rust treatment, and can I see underneath?"
@@ -144,8 +144,8 @@
     "text": "Rain hides scratches and paint differences. Look along each side from the corner, in daylight, before you open a door."
    },
    {
-    "label": "Read the tyres",
-    "text": "Wear on one edge suggests alignment or suspension trouble. Four different cheap tyres say something about the rest of the maintenance."
+    "label": "Read the tires",
+    "text": "Wear on one edge suggests alignment or suspension trouble. Four different cheap tires say something about the rest of the maintenance."
    },
    {
     "label": "Brake and listen",
@@ -156,14 +156,14 @@
    {
     "h": "Paint and panels",
     "p": [
-     "Factory gaps are even and panel colours match. Overspray on rubber seals or bolts with chipped paint show that a panel has been off. A repair is not a reason to refuse a car, but a hidden one is."
+     "Factory gaps are even and panel colors match. Overspray on rubber seals or bolts with chipped paint show that a panel has been off. A repair is not a reason to refuse a car, but a hidden one is."
     ],
     "items": []
    },
    {
     "h": "Rust",
     "p": [
-     "Surface rust on a brake disc or an exhaust is normal. Rust on the sills, the floor or where the suspension attaches is structural, and it is the most expensive kind to put right."
+     "Surface rust on a brake rotor or an exhaust is normal. Rust on the rocker panels, the floor or where the suspension attaches is structural, and it is the most expensive kind to put right."
     ],
     "items": []
    },
@@ -177,14 +177,14 @@
    {
     "h": "Brakes",
     "p": [
-     "A lip at the edge of the disc shows wear. Vibration through the pedal often means a warped or uneven disc. Pads are a routine cost; discs, pads and calipers together are not."
+     "A lip at the edge of the rotor shows wear. Vibration through the pedal often means a warped or uneven rotor. Pads are a routine cost; rotors, pads and calipers together are not."
     ],
     "items": []
    },
    {
-    "h": "Wheels and tyres",
+    "h": "Wheels and tires",
     "p": [
-     "Bigger wheels look good and ride worse, and their tyres cost more. Check the date code on the sidewall too, because tyres age even when the tread is deep."
+     "Bigger wheels look good and ride worse, and their tires cost more. Check the date code on the sidewall too, because tires age even when the tread is deep."
     ],
     "items": []
    }
@@ -196,11 +196,11 @@
    },
    {
     "q": "Is surface rust a problem?",
-    "a": "On discs, exhausts and bolts it is normal. On the body or the structure, have it inspected before you agree a price."
+    "a": "On rotors, exhausts and bolts it is normal. On the body or the structure, have it inspected before you agree a price."
    },
    {
     "q": "When do brakes need replacing?",
-    "a": "Pads wear fastest and depend on how you drive. Discs usually last through more than one set of pads. Noise, vibration or a longer pedal all mean it is time to look."
+    "a": "Pads wear fastest and depend on how you drive. Rotors usually last through more than one set of pads. Noise, vibration or a longer pedal all mean it is time to look."
    }
   ],
   "links": [
@@ -281,14 +281,14 @@
    {
     "h": "Damp and smells",
     "p": [
-     "Lift the mats and press the carpet, then look under the boot floor. Water can come from blocked drains, seals or the heater, and it damages electronics long after it dries."
+     "Lift the mats and press the carpet, then look under the trunk floor. Water can come from blocked drains, seals or the heater, and it damages electronics long after it dries."
     ],
     "items": []
    },
    {
     "h": "Materials",
     "p": [
-     "Leather needs care and gets hot or cold. Cloth is comfortable and hides wear. Light colours look clean in photos and show everything after a year."
+     "Leather needs care and gets hot or cold. Cloth is comfortable and hides wear. Light colors look clean in photos and show everything after a year."
     ],
     "items": []
    },

@@ -2,7 +2,7 @@
  "title": "How to Choose Brake Pads: Ceramic vs Semi-Metallic | Engine Starters",
  "description": "Compare ceramic and semi-metallic brake pads by dust, noise, heat tolerance, feel, cost, and the type of driving each one suits best.",
  "h1": "How to Choose Brake Pads: Ceramic vs Semi-Metallic",
- "lead": "Pad material affects noise, dust, heat tolerance, pedal feel, and how the car behaves in the kind of braking you actually do. The right answer depends more on duty cycle than on marketing language.",
+ "lead": "Pad material changes noise, dust, heat tolerance and pedal feel. The right one depends on how you brake, not on which sounds sportier.",
  "topic": "Brake system guide",
  "quick": {
   "h": "What suits most daily drivers?",
@@ -20,16 +20,18 @@
    },
    {
     "label": "Match pads to the whole brake system",
-    "text": "Rotor condition, vehicle weight, tyre grip, and manufacturer fitment still matter."
+    "text": "Rotor condition, vehicle weight, tire grip, and manufacturer fitment still matter."
    }
   ]
  },
  "rule": {
   "h": "Three questions to answer first",
-  "p": []
+  "p": [
+   "Does the car tow, carry heavy loads or come down long hills? If so, start with semi-metallic. Do dust on the wheels and a squeal at the lights bother you? Then start with ceramic.",
+   "Last, what did the manufacturer fit? The original specification is the safest place to start, and a good reason to ask before you change."
+  ]
  },
- "image": "brake-service.jpg",
- "alt": "A close view of a brake disc and wheel assembly in a clean workshop.",
+ "image": "brake-disc",
  "side": [
   {
    "h": "Best fit at a glance",
@@ -54,7 +56,7 @@
     {
      "href": "../components/exterior.html",
      "label": "Review chassis and brake context",
-     "note": "Useful if you want the bigger suspension, tyre, and braking picture."
+     "note": "Useful if you want the bigger suspension, tire, and braking picture."
     },
     {
      "href": "used-car-prepurchase-inspection-checklist.html",
@@ -64,11 +66,18 @@
     {
      "href": "../car-comparison.html",
      "label": "Compare whole-car trade-offs",
-     "note": "Use price, tyre cost, performance, and warranty data together."
+     "note": "Use price, tire cost, performance, and warranty data together."
     }
    ]
   }
  ],
  "faq": [],
- "prose": "<h2>What ceramic pads usually do well</h2>\n<p>Ceramic brake pads are often the easier daily-life choice. They tend to create less visible dust, make less noise in normal conditions, and deliver a calmer brake feel in everyday traffic. That makes them attractive for family cars, commuter cars, and drivers who care about refinement as much as stopping power.</p>\n<ul>\n<li>Good for city use, motorway commuting, and general road driving.</li>\n<li>Helpful when wheel cleanliness and reduced squeal matter to you.</li>\n<li>Often easier to live with when the car is not driven aggressively.</li>\n</ul>\n<h2>What semi-metallic pads usually do well</h2>\n<p>Semi-metallic pads usually tolerate heat better and can feel stronger when braking gets repeated and demanding. They are often a better fit for heavier vehicles, towing, spirited road driving, or any use where the brakes work hard often enough that fade resistance matters.</p>\n<ul>\n<li>Useful for heavier SUVs, pickups, towing, and enthusiastic driving.</li>\n<li>Often offer stronger bite once temperatures rise.</li>\n<li>Can be the safer choice when the vehicle regularly deals with steep descents or repeated hard stops.</li>\n</ul>\n<figure>\n<img alt=\"An exposed brake rotor and suspension assembly in a workshop.\" src=\"../../images/editorial/chassis-brakes.jpg\"/>\n<figcaption>Heavier braking use changes the answer quickly, because heat tolerance and repeated stopping force matter more than dust or quietness alone.</figcaption>\n</figure>\n<h2>Where buyers get the decision wrong</h2>\n<p>The common mistake is choosing the “sportier” pad when the car really spends its life commuting, or choosing the quietest pad when the vehicle is heavy and works hard. Brake feel that seems impressive in theory can become annoying, dusty, or underwhelming once the real use case shows up.</p>\n<ul>\n<li>Do not upgrade pad material just because it sounds more serious.</li>\n<li>Do not ignore rotor wear, fluid condition, or tyre quality and expect pads alone to transform the system.</li>\n<li>Do not mix pad choice with the wrong wheel-and-tyre expectations; grip and vehicle mass change the result.</li>\n</ul>\n<h2>How to make the final call</h2>\n<p>If the car is mostly a commuter, school-run, or everyday motorway car, ceramic is often the cleaner and easier answer. If the car tows, lives on steeper roads, carries more weight, or is driven harder, semi-metallic often earns its place despite the extra dust and noise.</p>\n<p>When in doubt, follow the vehicle maker's fitment logic first and then choose between ceramic and semi-metallic only within options that still suit the car's intended use.</p>\n<p>For broader brake and chassis context, go back to the <a href=\"../components/exterior.html\">exterior and chassis guide</a>. If you are deciding whether the whole car is worth buying or upgrading, use the <a href=\"../car-comparison.html\">comparison tool</a> to keep cost, performance, and ownership trade-offs in the same view.</p>"
+ "prose": "<h2>The two pads at a glance</h2>\n<div class=\"table-box\"><table class=\"table table--fit\"><thead><tr><th scope=\"col\">What changes</th><th scope=\"col\">Ceramic</th><th scope=\"col\">Semi-metallic</th></tr></thead><tbody>\n<tr><th scope=\"row\">Made of</th><td>Ceramic fibers and fine copper</td><td>30 to 70% metal, usually steel, copper and iron</td></tr>\n<tr><th scope=\"row\">Noise</th><td>Quiet</td><td>Louder</td></tr>\n<tr><th scope=\"row\">Dust</th><td>Little, light in color</td><td>More, and dark</td></tr>\n<tr><th scope=\"row\">Repeated hard stops</th><td>Weaker once very hot</td><td>Sheds heat better</td></tr>\n<tr><th scope=\"row\">Cold and wet</th><td>Less bite at first</td><td>Stronger</td></tr>\n<tr><th scope=\"row\">Rotor wear</th><td>Gentler</td><td>Faster</td></tr>\n<tr><th scope=\"row\">Price of the pads</th><td>Higher</td><td>Lower</td></tr>\n</tbody></table></div>\n<h2>What ceramic pads usually do well</h2>\n<p>Ceramic brake pads are often the easier daily-life choice. They tend to create less visible dust, make less noise in normal conditions, and deliver a calmer brake feel in everyday traffic. That makes them attractive for family cars, commuter cars, and drivers who care about refinement as much as stopping power.</p>\n<ul>\n<li>Good for city use, highway commuting, and general road driving.</li>\n<li>Helpful when wheel cleanliness and reduced squeal matter to you.</li>\n<li>Often easier to live with when the car is not driven aggressively.</li>\n</ul>\n<h2>What semi-metallic pads usually do well</h2>\n<p>Semi-metallic pads usually tolerate heat better and can feel stronger when braking gets repeated and demanding. They are often a better fit for heavier vehicles, towing, spirited road driving, or any use where the brakes work hard often enough that fade resistance matters.</p>\n<ul>\n<li>Useful for heavier SUVs, pickups, towing, and enthusiastic driving.</li>\n<li>Often offer stronger bite once temperatures rise.</li>\n<li>Can be the safer choice when the vehicle regularly deals with steep descents or repeated hard stops.</li>\n</ul>\n{photo:wheel}\n<h2>Where buyers get the decision wrong</h2>\n<p>The common mistake is choosing the “sportier” pad when the car really spends its life commuting, or choosing the quietest pad when the vehicle is heavy and works hard. Brake feel that seems impressive in theory can become annoying, dusty, or underwhelming once the real use case shows up.</p>\n<ul>\n<li>Do not upgrade pad material just because it sounds more serious.</li>\n<li>Do not ignore rotor wear, fluid condition, or tire quality and expect pads alone to transform the system.</li>\n<li>Do not mix pad choice with the wrong wheel-and-tire expectations; grip and vehicle mass change the result.</li>\n</ul>\n<h2>How to make the final call</h2>\n<p>If the car is mostly a commuter, school-run, or everyday highway car, ceramic is often the cleaner and easier answer. If the car tows, lives on steeper roads, carries more weight, or is driven harder, semi-metallic often earns its place despite the extra dust and noise.</p>\n<p>When in doubt, follow the vehicle maker's fitment logic first and then choose between ceramic and semi-metallic only within options that still suit the car's intended use.</p>\n<p>For broader brake and chassis context, go back to the <a href=\"../components/exterior.html\">exterior and chassis guide</a>. If you are deciding whether the whole car is worth buying or upgrading, use the <a href=\"../car-comparison.html\">comparison tool</a> to keep cost, performance, and ownership trade-offs in the same view.</p>",
+ "updated": "2026-12-24",
+ "sources": [
+  {
+   "label": "AAA: ceramic and semi-metallic brake pads",
+   "url": "https://www.aaa.com/autorepair/articles/ceramic-vs-semi-metallic-brake-pads-pros-and-cons"
+  }
+ ]
 }

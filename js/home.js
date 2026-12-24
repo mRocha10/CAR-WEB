@@ -1,7 +1,7 @@
 // Home page: the two cars you can change, and the chart of every model.
 import { $, $$, getCars, openSheet, compareUrl, readList, toggle } from "./site.js";
 import { createStage } from "./stage.js";
-import { card as photo } from "./photo.js";
+import { card as photo, carUrl } from "./photo.js";
 import { headline, show, economy, economyLabel, metric } from "./specs.js";
 import { icon } from "./icons.js";
 
@@ -104,7 +104,7 @@ function focus(id) {
     $("text", group).setAttribute("x", 10);
     $("text", group).setAttribute("y", 19);
     const added = readList().includes(id);
-    card.innerHTML = `<h3>${name}</h3><div class="map__car">${photo(car, { sizes: "340px" })}</div><dl>${[["Price", show("price", car)], ["Power", show("hp", car)], ["0-60 mph", show("sec", car)], [economyLabel(car), economy(car)], ["Cargo", show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}Remove from comparison` : `${icon.plus}Add to comparison`}</button>`;
+    card.innerHTML = `<h3><a href="${carUrl(car)}">${name}</a></h3><div class="map__car">${photo(car, { sizes: "340px" })}</div><dl>${[["Price", show("price", car)], ["Power", show("hp", car)], ["0-60 mph", show("sec", car)], [economyLabel(car), economy(car)], ["Cargo", show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}Remove from comparison` : `${icon.plus}Add to comparison`}</button>`;
 }
 
 const nearest = (event) => {

@@ -1,0 +1,20 @@
+// The cars someone would look at next: the same kind of body, a similar price and size, and preferably another badge.
+const BODY = ["compact", "hatchback", "sedan", "crossover", "suv", "pickup", "minivan", "sports", "muscle", "convertible"];
+const FAMILY = { crossover: "tall", suv: "tall", sports: "fast", muscle: "fast", convertible: "fast", compact: "low", hatchback: "low", sedan: "low", minivan: "van", pickup: "truck" };
+
+function distance(car, other) {
+    const bodies = (entry) => entry.styles.filter((style) => BODY.includes(style));
+    const same = bodies(car).some((style) => other.styles.includes(style));
+    const near = bodies(car).some((style) => bodies(other).some((entry) => FAMILY[entry] === FAMILY[style]));
+    let far = Math.abs(Math.log(other.price / car.price)) * 2;
+    if (car.L && other.L) far += Math.abs(car.L - other.L) / 30;
+    if (!same) far += near ? 0.7 : 2.5;
+    if (car.brand === other.brand) far += 0.8;
+    if (car.ev !== other.ev) far += 0.7;
+    if (car.abroad !== other.abroad) far += 0.4;
+    if ((car.cargo3 === null) !== (other.cargo3 === null)) far += 0.6;
+    return far;
+}
+const rivals = (car, cars, count = 3) => cars.filter((other) => other.id !== car.id && other.price && car.price).map((other) => [distance(car, other), other]).sort((a, b) => a[0] - b[0]).slice(0, count).map(([, other]) => other);
+
+export { rivals };

@@ -2,7 +2,7 @@
  "title": "Timing Belt vs Timing Chain Maintenance Guide | Engine Starters",
  "description": "Understand the maintenance and ownership differences between timing belts and timing chains, including replacement risk, warning signs, and what used-car buyers should ask.",
  "h1": "Timing Belt vs Timing Chain Maintenance Guide",
- "lead": "A timing belt usually comes with a scheduled replacement cost. A timing chain often sounds like a lifetime part, but it can still become a serious ownership problem if oil discipline, guides, or tensioners are neglected.",
+ "lead": "A timing belt comes with a replacement date. A timing chain is meant to last, but poor oil care can still make it an expensive problem.",
  "topic": "Maintenance guide",
  "quick": {
   "h": "Which is safer to own?",
@@ -20,18 +20,17 @@
    },
    {
     "label": "Used buyers",
-    "text": "Should care more about invoices, start-up behaviour, and engine reputation than the words belt or chain alone."
+    "text": "Should care more about invoices, start-up behavior, and engine reputation than the words belt or chain alone."
    }
   ]
  },
  "rule": {
   "h": "Service history beats assumptions",
   "p": [
-   "A chain is not magic, and a belt is not automatically a deal-breaker. The smarter question is whether maintenance records and start-up behaviour support the seller's story."
+   "A chain is not magic, and a belt is not automatically a deal-breaker. The smarter question is whether maintenance records and start-up behavior support the seller's story."
   ]
  },
- "image": "timing-service.jpg",
- "alt": "A technician inspecting exposed timing components in a workshop.",
+ "image": "camshafts",
  "side": [
   {
    "h": "Best buying rule",
@@ -72,5 +71,12 @@
   }
  ],
  "faq": [],
- "prose": "<h2>Why timing systems matter so much</h2>\n<p>The timing system keeps valves and pistons moving in the correct relationship. If it fails, the result can range from a breakdown to major engine damage. That is why buyers should treat timing-system evidence as one of the first serious ownership checks on a used car.</p>\n<h2>Timing belt ownership risk</h2>\n<p>A timing belt is a wear item. If the engine uses one, the main question is whether it has been replaced at the correct mileage or time interval. On interference engines, a failed belt can lead to expensive internal damage very quickly.</p>\n<ul>\n<li>Ask for invoice proof, not just verbal reassurance.</li>\n<li>Check whether related items such as water pump and tensioners were changed at the same time.</li>\n<li>If the interval is uncertain, price the job immediately into the purchase decision.</li>\n</ul>\n<h2>Timing chain ownership risk</h2>\n<p>Chains often last longer, but they are not maintenance-free. Stretched chains, weak tensioners, worn guides, and poor oil service can all create expensive problems. Some chain-driven engines become risky mainly because owners believe the system never needs attention.</p>\n<ul>\n<li>Cold-start rattle can be a major warning sign.</li>\n<li>Poor oil history matters more on many chain-driven engines than buyers expect.</li>\n<li>A supposedly lifetime chain still needs a healthy lubrication and tensioning environment to stay that way.</li>\n</ul>\n<figure>\n<img alt=\"Timing chain guides and tensioner detail in a clean engine workshop.\" src=\"../../images/editorial/timing-detail.jpg\"/>\n<figcaption>Chain-driven engines can still become expensive when oil neglect, worn guides, or weak tensioners are allowed to build quietly over time.</figcaption>\n</figure>\n<h2>What used-car buyers should ask immediately</h2>\n<ul>\n<li>Was the belt changed on time if the engine uses one?</li>\n<li>Are there invoices showing correct oil servicing if the engine uses a chain?</li>\n<li>Does the car make timing-related noise at cold start or idle?</li>\n<li>Is the engine family known for belt or chain trouble?</li>\n</ul>\n<h2>When to slow down or walk away</h2>\n<p>If the timing story is vague, the engine is noisy at cold start, the oil history is weak, and the seller wants you to ignore those details, treat the car as higher-risk. Timing work is the kind of issue that turns an attractive price into an expensive rescue mission.</p>\n<p>Use this guide with the <a href=\"used-car-prepurchase-inspection-checklist.html\">used-car inspection checklist</a> if you are evaluating a second-hand vehicle. If the engine design itself is still unclear, go back to the <a href=\"../components/engine.html\">engine components guide</a> before deciding how much timing-system risk you are willing to own.</p>"
+ "prose": "<h2>Why timing systems matter so much</h2>\n<p>The timing system keeps valves and pistons moving in the correct relationship. If it fails, the result can range from a breakdown to major engine damage. That is why buyers should treat timing-system evidence as one of the first serious ownership checks on a used car.</p>\n{photo:timing-belt}\n<h2>Timing belt ownership risk</h2>\n<p>A timing belt is a wear item. Most manufacturers ask for a new one somewhere between 60,000 and 100,000 miles, and the owner's manual gives the exact figure. If the engine uses one, the main question is whether it was replaced on time. If it breaks, the engine stops at once. In many engines the valves then hit the pistons, and the repair can cost more than an older car is worth.</p>\n<ul>\n<li>Ask for invoice proof, not just verbal reassurance.</li>\n<li>Check whether related items such as water pump and tensioners were changed at the same time.</li>\n<li>Listen for ticking, misfires or hard starting. They can be signs of a worn belt.</li>\n<li>If nobody can prove the date, add the price of the job to the price of the car.</li>\n</ul>\n<h2>Timing chain ownership risk</h2>\n<p>Chains often last longer, but they are not maintenance-free. Stretched chains, weak tensioners, worn guides, and poor oil service can all create expensive problems. Some chain-driven engines become risky mainly because owners believe the system never needs attention.</p>\n<ul>\n<li>Cold-start rattle can be a major warning sign.</li>\n<li>Poor oil history matters more on many chain-driven engines than buyers expect.</li>\n<li>A supposedly lifetime chain still needs a healthy lubrication and tensioning environment to stay that way.</li>\n</ul>\n<h2>What used-car buyers should ask immediately</h2>\n<ul>\n<li>Was the belt changed on time if the engine uses one?</li>\n<li>Are there invoices showing correct oil servicing if the engine uses a chain?</li>\n<li>Does the car make timing-related noise at cold start or idle?</li>\n<li>Is the engine family known for belt or chain trouble?</li>\n</ul>\n<h2>When to slow down or walk away</h2>\n<p>If the timing story is vague, the engine is noisy at cold start, the oil history is weak, and the seller wants you to ignore those details, treat the car as higher-risk. Timing work is the kind of issue that turns an attractive price into an expensive rescue mission.</p>\n<p>Use this guide with the <a href=\"used-car-prepurchase-inspection-checklist.html\">used-car inspection checklist</a> if you are evaluating a used vehicle. If the engine design itself is still unclear, go back to the <a href=\"../components/engine.html\">engine components guide</a> before deciding how much timing-system risk you are willing to own.</p>",
+ "updated": "2026-12-24",
+ "sources": [
+  {
+   "label": "AAA: when timing belts should be replaced",
+   "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/when-should-timing-belts-be-replaced"
+  }
+ ]
 }

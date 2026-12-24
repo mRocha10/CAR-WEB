@@ -1,0 +1,100 @@
+// Reads content/ and data/ and turns them into the cars and brands every page is built from.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { readSpecs, metric } from "../js/specs.js";
+import { SHAPE, FROM_IMAGE, styles } from "./shapes.mjs";
+import { photoOf, carUrl, esc } from "./parts.mjs";
+
+export { carUrl };
+
+export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+export const json = (file) => JSON.parse(read(file));
+export function write(file, text) {
+    const target = path.join(root, file);
+    // Files that would not change are left alone, and Windows sometimes holds one for a moment, so writing is tried again.
+    if (fs.existsSync(target) && fs.readFileSync(target, "utf8") === text) return;
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    for (let attempt = 0; ; attempt += 1) {
+        try { return fs.writeFileSync(target, text); } catch (error) { if (attempt === 20) throw error; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); }
+    }
+}
+export const slugify = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const raw = json("data/car-data.json");
+export const content = { brands: json("content/brands.json"), types: json("content/types.json"), components: json("content/components.json") };
+export const credits = json("content/photos.json");
+export const pictures = json("content/pictures.json");
+// Brands with no dealers in the United States. Their dollar prices are conversions.
+const ABROAD = new Set(["byd", "geely", "great-wall", "nio", "peugeot", "renault", "saic", "seat", "skoda", "xpeng"]);
+export const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slug.replace(/-/g, ""), name: text.name, text }));
+
+export const cars = brands.flatMap((brand) => {
+    const entry = raw[brand.key];
+    if (!entry) throw new Error(`No data for ${brand.slug}`);
+    return entry.models.map(({ id, name }) => {
+        const spec = entry.specs[id];
+        const { engine } = spec;
+        const ev = (/electric/i.test(engine) && !/hybrid|V6/i.test(engine)) || /range|mpge/i.test(spec.mpg);
+        const car = {
+            id: `${brand.key}.${id}`, b: brand.key, m: id, slug: brand.slug, page: `${brand.slug}-${slugify(name)}`, brand: brand.name, model: name, name: name.startsWith(brand.name) ? name : `${brand.name} ${name}`,
+            engine, gearbox: spec.transmission, assist: spec.driverAssist, warranty: spec.warranty, version: spec.version, tank: /([\d.]+) kWh/.test(spec.fuelTank) ? spec.fuelTank.replace(/.*?([\d.]+) kWh.*/, "$1 kWh battery") : /gal/i.test(spec.fuelTank) ? spec.fuelTank : null, economy: spec.mpg,
+            ev, fuel: ev ? "electric" : /(?<!mild-)hybrid|electric motor/i.test(engine) ? "hybrid" : /diesel/i.test(engine) ? "diesel" : "gas",
+            abroad: ABROAD.has(brand.slug), shape: SHAPE[id] || FROM_IMAGE[spec.image.split("/").pop()], ...readSpecs(spec)
+        };
+        if (car.range !== null && !car.test) throw new Error(`${car.id}: the range does not say its test (EPA, WLTP or CLTC)`);
+        car.styles = styles(car);
+        // Only the build needs these, so they stay out of data/cars.json.
+        Object.defineProperty(car, "notes", { value: { sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint } });
+        return car;
+    });
+});
+export const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
+if (new Set(cars.map((car) => car.page)).size !== cars.length) throw new Error("Two cars share a page address");
+export const car = (id) => { if (!byId[id]) throw new Error(`No car ${id}`); return byId[id]; };
+
+// Every car has a photo in four sizes and someone to credit for it. The build stops if either is missing.
+export const LICENCE = {
+    Unsplash: "https://unsplash.com/license", CC0: "https://creativecommons.org/publicdomain/zero/1.0/", "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
+};
+for (const entry of cars) {
+    const credit = credits[entry.id];
+    if (!credit?.by || !credit.page || !LICENCE[credit.licence]) throw new Error(`${entry.id}: photo without a complete credit in content/photos.json`);
+    ["wide", "tall", "card", "thumb"].forEach((size) => { if (!fs.existsSync(path.join(root, photoOf(entry, size)))) throw new Error(`${entry.id}: no ${photoOf(entry, size)}`); });
+}
+// The same rule for the photos of the guides and the components.
+for (const [name, { alt, by, licence, page: href }] of Object.entries(pictures)) {
+    if (!alt || !by || !href || !LICENCE[licence]) throw new Error(`${name}: photo without a complete credit in content/pictures.json`);
+    ["wide", "tall", "1216", "640"].forEach((size) => { if (!fs.existsSync(path.join(root, `images/photos/${name}-${size}.webp`))) throw new Error(`No images/photos/${name}-${size}.webp`); });
+}
+export const picture = (name) => { if (!pictures[name]) throw new Error(`No photo ${name} in content/pictures.json`); return pictures[name]; };
+// What the photo shows, for readers who cannot see it, and who took it.
+export const pictured = (entry) => esc(credits[entry.id].shows || entry.name);
+export const signed = ({ by, licence, page: href }) => `<a href="${esc(href)}">${esc(by)}</a> (<a href="${LICENCE[licence]}">${licence}</a>)`;
+export const source = (entry) => signed(credits[entry.id]);
+
+export const pick = (key, list) => {
+    const known = list.filter((entry) => entry[key] !== null);
+    if (known.length < 2) return null;
+    return known.reduce((best, entry) => ((metric(key).better === "low" ? entry[key] < best[key] : entry[key] > best[key]) ? entry : best));
+};
+
+// Pairs with a page of their own: the rival each brand page names, and the ones people ask about most.
+const named = (name, brand) => {
+    const [slug, model] = name.includes("/") ? name.split("/") : [brand.slug, name];
+    const found = cars.find((entry) => entry.slug === slug && entry.model === model);
+    if (!found) throw new Error(`${brand.slug}: no model called "${name}"`);
+    return found;
+};
+export const modelOf = named;
+export const samples = json("content/pairs.json").map((pair) => pair.map(car));
+const key = (list) => list.map((entry) => entry.id).sort().join("+");
+export const pairs = [...samples, ...brands.map((brand) => brand.text.versus.map((name) => named(name, brand)))].filter((pair, index, all) => all.findIndex((other) => key(other) === key(pair)) === index);
+const pairAddress = new Map(pairs.map((pair) => [key(pair), `/subPages/compare/${pair[0].page}-vs-${pair[1].page}.html`]));
+export const pairUrl = (pair) => pairAddress.get(key(pair));
+// A pair with its own page links there. Anything else opens the comparison tool.
+export const compareUrl = (list) => pairUrl(list) || `/subPages/car-comparison.html?${list.map((entry, i) => `c${i + 1}b=${entry.b}&amp;c${i + 1}m=${entry.m}`).join("&amp;")}`;
