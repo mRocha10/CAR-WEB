@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { readSpecs, metric } from "../js/specs.js";
 import { SHAPE, FROM_IMAGE, styles } from "./shapes.mjs";
 import { photoOf, carUrl, esc } from "./parts.mjs";
+import { es } from "../js/lang.js";
+import { inSpanish } from "./spec-es.mjs";
 
 export { carUrl };
 
@@ -23,9 +25,27 @@ export function write(file, text) {
 export const slugify = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const raw = json("data/car-data.json");
-export const content = { brands: json("content/brands.json"), types: json("content/types.json"), components: json("content/components.json") };
+// The Spanish texts live in content/es/ and only hold words. What is the same in both languages (which cars, which links) comes from the English file.
+export const spanish = (file) => (es ? json(`content/es/${file}`) : null);
+function brandTexts() {
+    const texts = json("content/brands.json");
+    if (!es) return texts;
+    const said = spanish("brands.json");
+    return Object.fromEntries(Object.entries(texts).map(([slug, text]) => {
+        const own = said[slug];
+        if (!own) throw new Error(`${slug}: no Spanish text`);
+        ["yes", "no", "know", "faq", "links"].forEach((part) => { if (own[part].length !== text[part].length) throw new Error(`${slug}: ${part} has ${own[part].length} entries in Spanish and ${text[part].length} in English`); });
+        return [slug, { ...text, ...own, links: text.links.map(([place], index) => [place, own.links[index]]) }];
+    }));
+}
+export const content = { brands: brandTexts(), types: spanish("types.json") || json("content/types.json"), components: spanish("components.json") || json("content/components.json") };
 export const credits = json("content/photos.json");
 export const pictures = json("content/pictures.json");
+if (es) {
+    const { shows, alt } = spanish("photos.json");
+    Object.entries(credits).filter(([, credit]) => credit.shows).forEach(([id, credit]) => { if (!shows[id]) throw new Error(`${id}: no Spanish note for its photo`); credit.shows = shows[id]; });
+    Object.entries(pictures).forEach(([name, credit]) => { if (!alt[name]) throw new Error(`${name}: no Spanish alt text`); credit.alt = alt[name]; });
+}
 // Brands with no dealers in the United States. Their dollar prices are conversions.
 const ABROAD = new Set(["byd", "geely", "great-wall", "nio", "peugeot", "renault", "saic", "seat", "skoda", "xpeng"]);
 export const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slug.replace(/-/g, ""), name: text.name, text }));
@@ -45,8 +65,9 @@ export const cars = brands.flatMap((brand) => {
         };
         if (car.range !== null && !car.test) throw new Error(`${car.id}: the range does not say its test (EPA, WLTP or CLTC)`);
         car.styles = styles(car);
+        if (es) inSpanish(car);
         // Only the build needs these, so they stay out of data/cars.json.
-        Object.defineProperty(car, "notes", { value: { sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint } });
+        Object.defineProperty(car, "notes", { value: { model: name, sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint } });
         return car;
     });
 });
@@ -86,15 +107,18 @@ export const pick = (key, list) => {
 // Pairs with a page of their own: the rival each brand page names, and the ones people ask about most.
 const named = (name, brand) => {
     const [slug, model] = name.includes("/") ? name.split("/") : [brand.slug, name];
-    const found = cars.find((entry) => entry.slug === slug && entry.model === model);
+    const found = cars.find((entry) => entry.slug === slug && entry.notes.model === model);
     if (!found) throw new Error(`${brand.slug}: no model called "${name}"`);
     return found;
 };
 export const modelOf = named;
-export const samples = json("content/pairs.json").map((pair) => pair.map(car));
+const samples = json("content/pairs.json").map((pair) => pair.map(car));
 const key = (list) => list.map((entry) => entry.id).sort().join("+");
 export const pairs = [...samples, ...brands.map((brand) => brand.text.versus.map((name) => named(name, brand)))].filter((pair, index, all) => all.findIndex((other) => key(other) === key(pair)) === index);
 const pairAddress = new Map(pairs.map((pair) => [key(pair), `/subPages/compare/${pair[0].page}-vs-${pair[1].page}.html`]));
 export const pairUrl = (pair) => pairAddress.get(key(pair));
+// The twelve the comparison page offers to start with. In Spanish, more of the cars sold in Spain and Latin America; every one has its own page.
+export const starters = es ? [["seat.leon", "skoda.octavia"], ["peugeot.208", "renault.clio"], ["renault.captur", "peugeot.2008"], ["volkswagen.golf", "mazda.mazda3"], ["toyota.rav4", "honda.crv"], ["hyundai.tucson", "kia.sportage"], ["tesla.model_3", "bmw.i4"], ["byd.seal", "tesla.model_3"], ["audi.a4", "mercedes.c_class"], ["bmw.x5", "mercedes.gle"], ["porsche.911", "chevrolet.corvette"], ["ford.mustang", "chevrolet.camaro"]].map((pair) => pair.map(car)) : samples.slice(0, 12);
+if (starters.some((pair) => !pairUrl(pair))) throw new Error("A starting comparison has no page of its own");
 // A pair with its own page links there. Anything else opens the comparison tool.
 export const compareUrl = (list) => pairUrl(list) || `/subPages/car-comparison.html?${list.map((entry, i) => `c${i + 1}b=${entry.b}&amp;c${i + 1}m=${entry.m}`).join("&amp;")}`;

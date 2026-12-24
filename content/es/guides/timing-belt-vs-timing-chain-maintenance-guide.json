@@ -1,0 +1,80 @@
+{
+ "title": "Correa o cadena de distribución | Engine Starters",
+ "description": "Qué diferencia hay entre una correa y una cadena de distribución, cuándo se cambian, cómo avisan y qué preguntar antes de comprar un coche usado.",
+ "h1": "Correa o cadena de distribución: qué cambia para ti",
+ "lead": "La correa de distribución tiene fecha de cambio. La cadena está pensada para durar, pero un aceite descuidado puede convertirla en un problema caro.",
+ "topic": "Mantenimiento",
+ "quick": {
+  "h": "¿Con cuál se vive más tranquilo?",
+  "p": [
+   "Con ninguna por sistema. Una correa es previsible si se cambia a su hora. Una cadena puede durar mucho, pero solo si el motor lleva el aceite correcto y sus revisiones. Lo que importa es la prueba de que se ha cuidado el coche que vas a comprar."
+  ],
+  "items": [
+   {
+    "label": "Correa",
+    "text": "Previsible, pero con fecha, y cara si se deja pasar."
+   },
+   {
+    "label": "Cadena",
+    "text": "Suele durar más, pero sufre con el aceite viejo, las guías gastadas y los arranques en frío."
+   },
+   {
+    "label": "Si compras usado",
+    "text": "Importan más las facturas, el ruido al arrancar y la fama del motor que las palabras correa o cadena."
+   }
+  ]
+ },
+ "rule": {
+  "h": "El historial gana a las suposiciones",
+  "p": [
+   "Una cadena no es mágica y una correa no es motivo para descartar un coche. La pregunta buena es si los papeles y el arranque en frío confirman lo que cuenta el vendedor."
+  ]
+ },
+ "side": [
+  {
+   "h": "Para comprar sin fallar",
+   "items": [
+    {
+     "label": "¿Correa pasada de fecha?",
+     "text": "Cuenta con cambiarla ya, hasta que te demuestren lo contrario."
+    },
+    {
+     "label": "¿Cadena ruidosa?",
+     "text": "No aceptes que un traqueteo en frío es normal sin una buena prueba."
+    },
+    {
+     "label": "¿Sin papeles?",
+     "text": "Trátalo como un asunto de precio y de riesgo, no como un detalle."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "used-car-prepurchase-inspection-checklist.html",
+     "label": "",
+     "note": "La distribución es solo una parte de la compra."
+    },
+    {
+     "href": "engine-oil-grades-explained-5w30-vs-0w20.html",
+     "label": "",
+     "note": "Un mal historial de aceite suele acabar en la cadena."
+    },
+    {
+     "href": "../components/engine.html",
+     "label": "",
+     "note": "Qué más revisar en el motor."
+    }
+   ]
+  }
+ ],
+ "faq": [],
+ "prose": "<h2>Por qué importa tanto la distribución</h2>\n<p>La distribución hace que las válvulas y los pistones se muevan a la vez y en orden. Si falla, el resultado puede ir desde una avería en la carretera hasta un motor roto. Por eso es una de las primeras cosas serias que hay que comprobar en un coche usado.</p>\n{photo:timing-belt}\n<h2>El riesgo de la correa</h2>\n<p>La correa es una pieza de desgaste. Casi todas las marcas piden una nueva entre los 100.000 y los 160.000 km, y el manual del coche da la cifra exacta. Si el motor la lleva, la pregunta es si se cambió a tiempo. Si se rompe, el motor se para al instante. En muchos motores las válvulas chocan entonces con los pistones, y la reparación puede costar más de lo que vale un coche con años.</p>\n<ul>\n<li>Pide la factura, no solo la palabra.</li>\n<li>Mira si a la vez se cambiaron la bomba de agua y los tensores.</li>\n<li>Escucha si hay tictac, fallos de encendido o si le cuesta arrancar. Pueden ser señales de una correa gastada.</li>\n<li>Si nadie puede demostrar la fecha, suma el precio del trabajo al del coche.</li>\n</ul>\n<h2>El riesgo de la cadena</h2>\n<p>Las cadenas suelen durar más, pero no están libres de mantenimiento. Una cadena estirada, un tensor flojo, unas guías gastadas o un aceite malo salen caros. Algunos motores de cadena se vuelven un riesgo sobre todo porque sus dueños creen que no hay que tocarlos nunca.</p>\n<ul>\n<li>Un traqueteo al arrancar en frío puede ser un aviso serio.</li>\n<li>En muchos motores de cadena el historial del aceite importa más de lo que se cree.</li>\n<li>Una cadena «para toda la vida» solo lo es con buen aceite y bien tensada.</li>\n</ul>\n<h2>Qué preguntar enseguida si compras usado</h2>\n<ul>\n<li>Si lleva correa, ¿se cambió a tiempo?</li>\n<li>Si lleva cadena, ¿hay facturas de los cambios de aceite?</li>\n<li>¿Hace ruido de distribución al arrancar en frío o al ralentí?</li>\n<li>¿Se conocen problemas de correa o de cadena en ese motor?</li>\n</ul>\n<h2>Cuándo frenar o marcharse</h2>\n<p>Si nadie sabe explicar la distribución, el motor suena al arrancar en frío, el historial de aceite es flojo y el vendedor quiere que pases por alto todo eso, trátalo como un coche de riesgo. Es el tipo de avería que convierte un buen precio en una operación de rescate.</p>\n<p>Usa esta guía junto con la <a href=\"used-car-prepurchase-inspection-checklist.html\">lista para revisar un coche usado</a>. Si aún no tienes claro qué motor lleva, vuelve a la <a href=\"../components/engine.html\">guía del motor</a> antes de decidir cuánto riesgo aceptas.</p>",
+ "sources": [
+  {
+   "label": "AAA: cuándo cambiar la correa de distribución (en inglés)",
+   "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/when-should-timing-belts-be-replaced"
+  }
+ ]
+}

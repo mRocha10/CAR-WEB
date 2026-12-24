@@ -1,7 +1,7 @@
 // The car finder page. The address holds the filters, so a search can be shared or found again with the back button.
 import { $, $$, getCars, readList } from "./site.js";
 import { finder, finderCard, BODIES, FUELS, WANTS, PRICES, MONTHS, START } from "./finder.js";
-import { list as sayList } from "./verdict.js";
+import { es, t, list as sayList } from "./lang.js";
 import { read, save, values, money, FIELDS } from "./cost.js";
 
 const form = $("[data-finder]");
@@ -20,7 +20,7 @@ function fromAddress() {
     const known = (key, list_) => (query.get(key) || "").split(",").filter((entry) => list_.includes(entry));
     const by = query.get("by") === "month" ? "month" : "price";
     const max = Number(query.get("max"));
-    return { by, max: (by === "month" ? MONTHS : PRICES).includes(max) ? max : null, body: known("body", BODIES.map(([key]) => key)), fuel: known("fuel", FUELS.map(([key]) => key)), rows: query.get("rows") === "3", want: known("want", Object.keys(WANTS)), us: query.get("all") !== "1" };
+    return { by, max: (by === "month" ? MONTHS : PRICES).includes(max) ? max : null, body: known("body", BODIES.map(([key]) => key)), fuel: known("fuel", FUELS.map(([key]) => key)), rows: query.get("rows") === "3", want: known("want", Object.keys(WANTS)), us: es ? query.get("us") === "1" : query.get("all") !== "1" };
 }
 let state = fromAddress();
 
@@ -38,14 +38,14 @@ function toAddress() {
     if (state.max !== null) query.push(...(state.by === "month" ? ["by=month"] : []), `max=${state.max}`);
     ["body", "fuel", "want"].forEach((key) => state[key].length && query.push(`${key}=${state[key].join(",")}`));
     if (state.rows) query.push("rows=3");
-    if (!state.us) query.push("all=1");
+    if (state.us !== START.us) query.push(es ? "us=1" : "all=1");
     const next = window.location.pathname + (query.length ? `?${query.join("&")}` : "");
     if (next !== window.location.pathname + window.location.search) window.history.replaceState(null, "", next);
 }
 
 function draw() {
     const { found, counts } = finder(cars, state, costs);
-    const cap = state.max === null ? "Any" : `Up to ${money(state.max)}${state.by === "month" ? " a month" : ""}`;
+    const cap = state.max === null ? t("Any", "Sin límite") : `${t("Up to", "Hasta")} ${money(state.max)}${state.by === "month" ? t(" a month", " al mes") : ""}`;
     $("[data-max]").textContent = cap;
     slider.setAttribute("aria-valuetext", cap);
     slider.style.setProperty("--v", slider.value / slider.max);
@@ -55,7 +55,7 @@ function draw() {
         box.disabled = !left && !box.checked;
     }));
     $("[data-rows-count]").textContent = counts.rows;
-    count.forEach((node) => { node.textContent = `${found.length} ${found.length === 1 ? "car" : "cars"}`; });
+    count.forEach((node) => { node.textContent = `${found.length} ${found.length === 1 ? t("car", "coche") : t("cars", "coches")}`; });
     const picked = readList();
     // Cards already on the page keep their photo; only their order and numbers change.
     const old = Object.fromEntries([...list.children].map((node) => [node.dataset.found, node]));
@@ -68,13 +68,13 @@ function draw() {
         const add = node.querySelector("[data-add]");
         const on = picked.includes(entry.car.id);
         add.setAttribute("aria-pressed", String(on));
-        if (on) add.textContent = "Added";
+        if (on) add.textContent = t("Added", "Añadido");
         return node;
     }));
     none.hidden = found.length > 0;
     moreButton.hidden = found.length <= shown;
-    moreButton.textContent = `Show ${Math.min(PAGE, found.length - shown)} more`;
-    $("[data-order]").textContent = state.want.length ? `Best first on ${sayList(state.want.map((key) => WANTS[key][1]))}.` : `Cheapest first${state.by === "month" ? ", counting the loan and the fuel" : ""}.`;
+    moreButton.textContent = t(`Show ${Math.min(PAGE, found.length - shown)} more`, `Ver ${Math.min(PAGE, found.length - shown)} más`);
+    $("[data-order]").textContent = state.want.length ? `${t("Best first on", "Primero los mejores en")} ${sayList(state.want.map((key) => WANTS[key][1]))}.` : `${t("Cheapest first", "Primero los más baratos")}${state.by === "month" ? t(", counting the loan and the fuel", ", contando el préstamo y el combustible") : ""}.`;
     $("[data-reset]").hidden = JSON.stringify(state) === JSON.stringify(START);
 }
 

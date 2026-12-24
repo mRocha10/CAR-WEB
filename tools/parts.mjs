@@ -1,90 +1,101 @@
 // Shared pieces of every page: head, header, footer, icons and small helpers.
 import { icon } from "../js/icons.js";
+import { es, t } from "../js/lang.js";
 
 export { icon };
 export { slot, inches } from "../js/slot.js";
 export { carUrl, photoOf, card, thumb } from "../js/photo.js";
 
 export const SITE = "https://enginestarters.org";
+// Where the pages of this language start.
+export const PLACE = es ? "/es" : "";
+export const HOME = SITE + PLACE;
 export const MAIL = "contact@enginestarters.org";
 export const esc = (text) => String(text).replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const mark = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#101416"/><circle cx="15" cy="15" r="11.4" fill="#ffcc00"/><path d="M15 7.6v6.2" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/><path d="M10.9 10.7a6 6 0 1 0 8.2 0" fill="none" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 
 const NAV = [
-    ["/subPages/find-your-car.html", "Find a car"],
-    ["/subPages/car-comparison.html", "Compare"],
-    ["/subPages/car-types.html", "Body styles"],
-    ["/subPages/brands.html", "Brands"],
-    ["/subPages/blog.html", "Guides"],
-    ["/subPages/components.html", "Components"]
+    ["/subPages/find-your-car.html", t("Find a car", "Busca tu coche")],
+    ["/subPages/car-comparison.html", t("Compare", "Comparar")],
+    ["/subPages/car-types.html", t("Body styles", "Carrocerías")],
+    ["/subPages/brands.html", t("Brands", "Marcas")],
+    ["/subPages/blog.html", t("Guides", "Guías")],
+    ["/subPages/components.html", t("Components", "Componentes")]
 ];
 
-const header = (path) => `<a class="skip" href="#main">Skip to main content</a>
+// The same page in the other language. page() fills in the address once the rest of the links are ready.
+const other = (path, style) => `<a class="${style}" href="@other" data-language lang="${t("es", "en")}" hreflang="${t("es", "en")}"${style.includes("tool") ? ` aria-label="${t("Español (ES)", "English (EN)")}"` : ""}>${style.includes("tool") ? t("ES", "EN") : t("Español", "English")}</a>`;
+
+const header = (path) => `<a class="skip" href="#main">${t("Skip to main content", "Ir al contenido")}</a>
 <header class="head"><div class="wrap head__in">
 <a class="brand" href="/">${mark}Engine Starters</a>
-<nav class="nav" id="nav" aria-label="Main">${NAV.map(([href, label]) => {
+<nav class="nav" id="nav" aria-label="${t("Main", "Principal")}">${NAV.map(([href, label]) => {
         const section = href.replace(".html", "").replace("car-types", "types");
         const here = path === href || path.startsWith(`${section}/`);
         return `<a href="${href}"${here ? ` aria-current="${path === href ? "page" : "true"}"` : ""}>${label}</a>`;
     }).join("")}</nav>
-<div class="head__tools"><button class="tool" type="button" data-search>${icon.search}<span class="tool__label">Search</span></button><a class="btn btn--ink" href="/subPages/car-comparison.html">Compare cars</a><button class="tool menu-btn" type="button" data-menu aria-expanded="false" aria-controls="nav">${icon.menu}<span class="tool__label">Menu</span></button></div>
+<div class="head__tools"><button class="tool" type="button" data-search>${icon.search}<span class="tool__label">${t("Search", "Buscar")}</span></button>${other(path, "tool tool--lang")}<a class="btn btn--ink" href="/subPages/car-comparison.html">${t("Compare cars", "Comparar coches")}</a><button class="tool menu-btn" type="button" data-menu aria-expanded="false" aria-controls="nav">${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span></button></div>
 </div></header>`;
 
-const footer = `<footer class="foot dark"><div class="wrap">
+const footer = (path) => `<footer class="foot dark"><div class="wrap">
 <div class="foot__grid">
-<div><a class="brand" href="/">${mark}Engine Starters</a><p>A buyer's guide to cars: side-by-side comparisons, real photos and plain ownership advice.</p></div>
-<div><h2>Find a car</h2><ul><li><a href="/subPages/find-your-car.html">Find your car</a></li><li><a href="/subPages/car-comparison.html">Compare cars</a></li><li><a href="/subPages/car-types.html">Body styles</a></li><li><a href="/subPages/brands.html">Brands</a></li></ul></div>
-<div><h2>Learn</h2><ul><li><a href="/subPages/blog.html">Guides</a></li><li><a href="/subPages/components.html">Components</a></li><li><a href="/subPages/about.html">About</a></li></ul></div>
-<div><h2>Trust</h2><ul><li><a href="/subPages/editorial-policy.html">Editorial policy</a></li><li><a href="/subPages/photo-credits.html">Photo credits</a></li><li><a href="/subPages/privacy-policy.html">Privacy</a></li><li><a href="/subPages/terms-and-conditions.html">Terms</a></li><li><a href="/subPages/contact.html">Contact</a></li></ul></div>
+<div><a class="brand" href="/">${mark}Engine Starters</a><p>${t("A buyer's guide to cars: side-by-side comparisons, real photos and plain ownership advice.", "Una guía para elegir coche: comparaciones cara a cara, fotos reales y consejos claros.")}</p></div>
+<div><h2>${t("Find a car", "Elige coche")}</h2><ul><li><a href="/subPages/find-your-car.html">${t("Find your car", "Busca tu coche")}</a></li><li><a href="/subPages/car-comparison.html">${t("Compare cars", "Comparar coches")}</a></li><li><a href="/subPages/car-types.html">${t("Body styles", "Carrocerías")}</a></li><li><a href="/subPages/brands.html">${t("Brands", "Marcas")}</a></li></ul></div>
+<div><h2>${t("Learn", "Aprende")}</h2><ul><li><a href="/subPages/blog.html">${t("Guides", "Guías")}</a></li><li><a href="/subPages/components.html">${t("Components", "Componentes")}</a></li><li><a href="/subPages/about.html">${t("About", "Quiénes somos")}</a></li><li>${other(path, "foot__lang")}</li></ul></div>
+<div><h2>${t("Trust", "Confianza")}</h2><ul><li><a href="/subPages/editorial-policy.html">${t("Editorial policy", "Política editorial")}</a></li><li><a href="/subPages/photo-credits.html">${t("Photo credits", "Autores de las fotos")}</a></li><li><a href="/subPages/privacy-policy.html">${t("Privacy", "Privacidad")}</a></li><li><a href="/subPages/terms-and-conditions.html">${t("Terms", "Condiciones")}</a></li><li><a href="/subPages/contact.html">${t("Contact", "Contacto")}</a></li></ul></div>
 </div>
-<div class="foot__base"><p>&copy; <span data-year>2026</span> Engine Starters</p><p>Prices and figures are a guide. Confirm them with the manufacturer before you buy.</p></div>
+<div class="foot__base"><p>&copy; <span data-year>2026</span> Engine Starters</p><p>${t("Prices and figures are a guide. Confirm them with the manufacturer before you buy.", "Precios y cifras orientativos. Confírmalos con la marca antes de comprar.")}</p></div>
 </div></footer>`;
 
 export function crumbs(trail) {
-    return `<nav class="wrap" aria-label="Breadcrumb"><ol class="crumbs">${trail.map(([label, href]) => `<li>${href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`}</li>`).join("")}</ol></nav>`;
+    return `<nav class="wrap" aria-label="${t("Breadcrumb", "Ruta")}"><ol class="crumbs">${trail.map(([label, href]) => `<li>${href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`}</li>`).join("")}</ol></nav>`;
 }
 
 const crumbData = (trail, path) => ({
     "@type": "BreadcrumbList",
-    itemListElement: trail.map(([name, href], index) => ({ "@type": "ListItem", position: index + 1, name, item: SITE + (href || path) }))
+    itemListElement: trail.map(([name, href], index) => ({ "@type": "ListItem", position: index + 1, name, item: HOME + (href || path) }))
 });
 export const faqData = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map((entry) => ({ "@type": "Question", name: entry.q, acceptedAnswer: { "@type": "Answer", text: entry.a } })) });
 
-export function page({ path, title, description, main, trail, data = [], image = "/images/share.jpg", ads = false, scripts = [], noindex = false, dark = false, cls = "" }) {
+export function page({ path, title, description, main, trail, data = [], image = t("/images/share.jpg", "/images/share-es.jpg"), ads = false, scripts = [], noindex = false, dark = false, cls = "", head = "" }) {
     const graph = [...(trail ? [crumbData(trail, path)] : []), ...data];
-    const url = SITE + (path === "/index.html" ? "/" : path);
-    return `<!DOCTYPE html>
-<html lang="en">
+    const address = path === "/index.html" ? "/" : path;
+    const url = HOME + address;
+    const html = `<!DOCTYPE html>
+<html lang="${t("en", "es")}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? "noindex" : "index, follow, max-image-preview:large"}">
-${noindex ? "" : `<link rel="canonical" href="${url}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#eef0f1"}">
+${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hreflang="en" href="${SITE}${address}">\n<link rel="alternate" hreflang="es" href="${SITE}/es${address}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${address}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#eef0f1"}">
 <link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/logo/touch.png">
 <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <meta property="og:site_name" content="Engine Starters">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="${t("en_US", "es_ES")}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 ${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="module" src="/js/site.js"></script>
-${scripts.map((src) => `<script type="module" src="${src}"></script>\n`).join("")}${ads ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="/js/ads.js"></script>\n' : ""}</head>
+${head}${scripts.map((src) => `<script type="module" src="${src}"></script>\n`).join("")}${ads ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="/js/ads.js"></script>\n' : ""}</head>
 <body${dark || cls ? ` class="${[dark && "on-dark", cls].filter(Boolean).join(" ")}"` : ""}>
 ${header(path)}
 <main id="main">
 ${main}
 </main>
-${footer}
+${footer(path)}
 </body>
 </html>
 `;
+    // Every address in the templates is the English one. The Spanish pages live under /es/.
+    return (es ? html.replace(/ href="\/(?=subPages\/|[#"])/g, ' href="/es/') : html).replaceAll('href="@other"', `href="${es ? "" : "/es"}${address}"`);
 }
 
 // A page that opens in the showroom: one photo from edge to edge, the name over it and a few words at its foot.
@@ -96,7 +107,7 @@ export const scene = ({ trail = "", kicker = "", name, photo, alt = "", foot = "
 
 export const more = (href, label) => `<a class="more" href="${href}">${label}${icon.arrow}</a>`;
 export const button = (href, label, style = "") => `<a class="btn${style}" href="${href}">${label}${icon.arrow}</a>`;
-export const ad = (key) => `<aside class="ad" data-ad-slot-key="${key}" aria-label="Advertisement"><p class="ad__label">Advertisement</p><div data-ad-frame></div></aside>`;
+export const ad = (key) => `<aside class="ad" data-ad-slot-key="${key}" aria-label="${t("Advertisement", "Publicidad")}"><p class="ad__label">${t("Advertisement", "Publicidad")}</p><div data-ad-frame></div></aside>`;
 
 export function photo(name, alt, { eager = false, sizes = "(max-width: 760px) 92vw, 600px" } = {}) {
     return `<div class="photo"><img src="/images/photos/${name}-1216.webp" srcset="/images/photos/${name}-640.webp 640w, /images/photos/${name}-1216.webp 1216w" sizes="${sizes}" width="1216" height="857" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>`;

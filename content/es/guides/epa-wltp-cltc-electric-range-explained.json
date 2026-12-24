@@ -1,0 +1,101 @@
+{
+ "title": "Autonomía eléctrica: EPA, WLTP y CLTC | Engine Starters",
+ "description": "Por qué el mismo eléctrico anuncia tres autonomías, cómo funciona cada prueba, cuánto se llevan y cómo pasar la cifra a kilómetros reales.",
+ "h1": "EPA, WLTP y CLTC: qué significa la autonomía de un eléctrico",
+ "lead": "El mismo coche eléctrico puede anunciar tres autonomías distintas. Cada una sale de una prueba diferente, y ninguna es la tuya.",
+ "topic": "Coches eléctricos",
+ "quick": {
+  "h": "¿De qué autonomía me fío?",
+  "p": [
+   "La americana, la EPA, es la más baja de las tres y la que más se acerca a una conducción variada. En España y en el resto de Europa verás la WLTP: réstale casi una quinta parte para hacerte una idea. Y nunca compares una con otra, porque solo el cambio de prueba puede suponer más de un 20 %."
+  ],
+  "items": [
+   {
+    "label": "EPA, Estados Unidos",
+    "text": "Ciclos de ciudad y autopista, con el resultado recortado para parecerse a la vida real. Suele ser la cifra más baja."
+   },
+   {
+    "label": "WLTP, Europa",
+    "text": "Un solo ciclo más largo a velocidades moderadas. Da alrededor de un 22 % más que la EPA en el mismo coche."
+   },
+   {
+    "label": "CLTC, China",
+    "text": "Hecha a partir del tráfico chino, lento y con muchas paradas. Da alrededor de un 35 % más que la EPA."
+   }
+  ]
+ },
+ "rule": {
+  "h": "Una regla para recordar",
+  "p": [
+   "Una autonomía sin el nombre de su prueba no dice nada. Si un anuncio no pone EPA, WLTP o CLTC, pregunta."
+  ]
+ },
+ "side": [
+  {
+   "h": "Conviene saber",
+   "items": [
+    {
+     "label": "kWh cada 100 km",
+     "text": "es de lo que depende tu factura. Cuanto menos, mejor."
+    },
+    {
+     "label": "MPGe",
+     "text": "es la medida americana que compara los eléctricos por energía. Cuenta lo que sale del enchufe, con las pérdidas al cargar incluidas."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "what-a-car-really-costs-per-month.html",
+     "label": "",
+     "note": "Lo que suma cargar al préstamo, y lo que el préstamo no cuenta."
+    },
+    {
+     "href": "../types/electric.html",
+     "label": "",
+     "note": "Todos los eléctricos de la web, con su autonomía y su prueba."
+    },
+    {
+     "href": "used-car-prepurchase-inspection-checklist.html",
+     "label": "",
+     "note": "Qué mirar antes de pagar uno usado."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo paso una autonomía WLTP a EPA?",
+   "a": "Como guía rápida, divídela entre 1,22. Una autonomía WLTP de 500 km serían unos 410 EPA. La diferencia cambia de un coche a otro, así que busca la cifra EPA real antes de decidir."
+  },
+  {
+   "q": "¿Por qué a veces es fácil superar la autonomía EPA?",
+   "a": "Porque está recortada para tener en cuenta la calefacción, el aire acondicionado y la velocidad. En ciudad y con buen tiempo, muchos coches hacen más de lo que pone su etiqueta."
+  },
+  {
+   "q": "¿La autonomía del cuadro usa la misma prueba?",
+   "a": "No. Es un cálculo a partir de cómo se ha conducido últimamente, así que sube y baja con la velocidad, la temperatura y las cuestas."
+  }
+ ],
+ "prose": "<h2>Cómo funciona la prueba EPA</h2>\n<p>El coche rueda sobre unos rodillos en un laboratorio y repite un ciclo de ciudad y otro de autopista hasta vaciar la batería. También hay una versión más corta que mezcla varios ciclos. La ciudad cuenta un 55 % del resultado y la autopista, un 45 %.</p>\n<p>Después llega lo que más importa. El resultado del laboratorio se recorta, normalmente al 70 %, para tener en cuenta la velocidad, el tiempo, la calefacción y el aire acondicionado. Un coche que recorre 320 km en los rodillos figura con 224.</p>\n<p>Casi todas estas pruebas las hacen las propias marcas. La EPA repite alrededor de un 15 % para comprobarlas.</p>\n<h2>Por qué la WLTP da cifras más bonitas</h2>\n<p>La WLTP es la prueba europea. Sus velocidades son más suaves y su resultado no se recorta de la misma forma, así que el mismo coche saca más nota. La regla más repetida habla de un 22 % de diferencia, pero cambia según el coche y la marca. Úsala para hacerte una idea, nunca para ordenar dos coches.</p>\n<p>Aun así es optimista. Cuando Which?, la asociación de consumidores británica, condujo eléctricos en su propia prueba, recorrieron de media un 18 % menos que su autonomía oficial.</p>\n<h2>Por qué la CLTC da las más altas</h2>\n<p>La CLTC es la prueba china. Está hecha con datos de tráfico recogidos en China, con velocidades bajas y paradas largas, que es donde menos gasta un eléctrico. Para una ciudad china va bien. Para una autopista sirve de poco, y da alrededor de un 35 % más que la EPA.</p>\n<h2>Las autonomías más largas de esta web</h2>\n<p>Ponemos cada coche con la prueba en la que se midió, y nunca comparamos una prueba con otra.</p>\n{ranges}\n<h2>De la cifra oficial a tus kilómetros</h2>\n<ul>\n<li><strong>Autopista.</strong> La resistencia del aire crece deprisa con la velocidad. A 120 km/h constantes, muchos eléctricos no llegan a su autonomía oficial.</li>\n<li><strong>Invierno.</strong> Una batería fría y la calefacción gastan energía. La mayor caída llega en trayectos cortos y en frío.</li>\n<li><strong>La carga diaria.</strong> Muchas marcas aconsejan cargar hasta alrededor del 80 % en el uso normal, así que haz cuentas con esa parte y deja algo de reserva.</li>\n<li><strong>La edad.</strong> Las baterías pierden algo de capacidad con los años. En uno usado, pregunta qué autonomía marca al 100 %.</li>\n</ul>\n<p>Una forma sencilla de elegir: toma tu trayecto habitual más largo, multiplícalo por dos y busca una autonomía EPA por encima de ese número. Puedes filtrar por autonomía en <a href=\"../find-your-car.html\">Busca tu coche</a> o poner dos eléctricos cara a cara en el <a href=\"../car-comparison.html\">comparador</a>.</p>",
+ "sources": [
+  {
+   "label": "EPA: cómo se miden el consumo y la autonomía (en inglés)",
+   "url": "https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing"
+  },
+  {
+   "label": "InsideEVs: cómo pasar de una prueba a otra (en inglés)",
+   "url": "https://insideevs.com/features/343231/heres-how-to-calculate-conflicting-ev-range-test-cycles-epa-wltp-nedc/"
+  },
+  {
+   "label": "CarNewsChina: qué mide la CLTC (en inglés)",
+   "url": "https://carnewschina.com/2023/05/20/the-main-misconception-about-the-cltc-range/"
+  },
+  {
+   "label": "Which?: autonomía real y autonomía oficial (en inglés)",
+   "url": "https://www.which.co.uk/news/article/revealed-the-truth-about-electric-car-range-aC1bt9t5jU50"
+  }
+ ]
+}

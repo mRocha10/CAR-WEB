@@ -1,4 +1,6 @@
 // The cars someone would look at next: the same kind of body, a similar price and size, and preferably another badge.
+import { es } from "./lang.js";
+
 const BODY = ["compact", "hatchback", "sedan", "crossover", "suv", "pickup", "minivan", "sports", "muscle", "convertible"];
 const FAMILY = { crossover: "tall", suv: "tall", sports: "fast", muscle: "fast", convertible: "fast", compact: "low", hatchback: "low", sedan: "low", minivan: "van", pickup: "truck" };
 
@@ -11,7 +13,8 @@ function distance(car, other) {
     if (!same) far += near ? 0.7 : 2.5;
     if (car.brand === other.brand) far += 0.8;
     if (car.ev !== other.ev) far += 0.7;
-    if (car.abroad !== other.abroad) far += 0.4;
+    // A car that is not sold in the United States is a poor rival there, but not for readers in Spanish.
+    if (!es && car.abroad !== other.abroad) far += 0.4;
     if ((car.cargo3 === null) !== (other.cargo3 === null)) far += 0.6;
     return far;
 }

@@ -1,0 +1,28 @@
+{
+ "shows": {
+  "byd.yuanplus": "BYD Atto 3, el nombre del Yuan Plus fuera de China",
+  "byd.songplus": "BYD Seal U, el nombre del Song Plus fuera de China",
+  "geely.tugella": "Geely Xingyue, el nombre chino del Tugella",
+  "geely.okavango": "Geely Haoyue, el nombre chino del Okavango",
+  "geely.monjaro": "Volga K50, el Geely Monjaro que se vende con otro emblema",
+  "greatwall.poer": "Great Wall Pao, el nombre chino de la Poer",
+  "greatwall.oraGoodCat": "GWM Ora 03, el nombre europeo del Ora Good Cat",
+  "jaguar.ftype": "Jaguar F-Type descapotable",
+  "skoda.octavia": "Skoda Octavia familiar",
+  "subaru.crosstrek": "Subaru XV, el nombre del Crosstrek fuera de Norteamérica",
+  "xpeng.g3": "XPeng G3i"
+ },
+ "alt": {
+  "brake-disc": "Un freno delantero sin la rueda: el disco en el centro y la pinza que aprieta las pastillas contra él",
+  "wheel": "Una rueda con su neumático, con el disco de freno y una pinza roja detrás de los radios",
+  "steering-wheel": "El volante, los relojes y la pantalla central de un Audi Q5",
+  "hemi-v8": "El V8 de 5,7 litros de un Dodge Challenger, visto desde arriba con el capó abierto",
+  "oil-cap": "Una mano sobre el tapón del aceite de un motor Volkswagen",
+  "camshafts": "La parte de arriba de un motor abierto, con el árbol de levas que mueve la correa o la cadena de distribución",
+  "timing-belt": "La correa de distribución de un Honda Accord de 2001, con sus dientes de goma",
+  "key-handover": "Una persona entrega la llave de un coche",
+  "dipstick": "Una persona comprueba el aceite de un coche con la varilla",
+  "leaf-charging": "Un Nissan Leaf enchufado a un cargador, con el cable en la toma del morro",
+  "dash-keys": "Un juego de llaves sobre el salpicadero de un coche"
+ }
+}

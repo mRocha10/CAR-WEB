@@ -1,36 +1,40 @@
 // Builds every page of the site from content/ and data/. Run: node tools/build.mjs
+// It runs twice, once for each language: first in English and, at the end, itself again with SITE_LANG=es.
 import fs from "node:fs";
 import path from "node:path";
-import { metric, show, economy, economyLabel, headline } from "../js/specs.js";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { metric, show, economy, economyLabel, headline, SPRINT } from "../js/specs.js";
 import { results } from "../js/verdict.js";
 import { rivals } from "../js/rivals.js";
 import { DEFAULTS, fields, monthly, money } from "../js/cost.js";
+import { es, t, number, dollars, and, or, metric as units } from "../js/lang.js";
 import { finder, finderCard, BODIES, FUELS, WANTS, PRICES, START } from "../js/finder.js";
-import { page, crumbs, faqData, faq, more, button, ad, photo, photoOf, card, thumb, slot, icon, esc, scene, SITE, MAIL } from "./parts.mjs";
-import { root, read, json, write, slugify, content, credits, picture, pictures, signed, brands, cars, byId, car, LICENCE, pictured, source, pick, modelOf, samples, pairs, pairUrl, compareUrl, carUrl } from "./data.mjs";
+import { page, crumbs, faqData, faq, more, button, ad, photo, photoOf, card, thumb, slot, icon, esc, scene, SITE, HOME, PLACE, MAIL } from "./parts.mjs";
+import { root, read, json, write, slugify, content, credits, picture, pictures, signed, brands, cars, byId, car, LICENCE, pictured, source, pick, modelOf, starters, pairs, pairUrl, compareUrl, carUrl, spanish } from "./data.mjs";
 import { fill } from "./fill.mjs";
 import { carPage } from "./car-page.mjs";
 
 const written = [];
 function publish(options) {
-    write(options.path.slice(1), page(options));
+    write(`${PLACE}${options.path}`.slice(1), page(options));
     if (!options.noindex) written.push(options.path);
 }
 
-write("data/cars.json", JSON.stringify(cars));
+write(t("data/cars.json", "data/cars-es.json"), JSON.stringify(cars));
 
 /* ---------- Pieces that need the data ---------- */
 
 function modelTable(list, { withBrand = false, sortable = false } = {}) {
-    const columns = [["price", "Price"], ["hp", "Power"], ["sec", "0-60 mph"], ["economy", "Economy"], ["cargo", "Cargo"]];
+    const columns = [["price", t("Price", "Precio")], ["hp", t("Power", "Potencia")], ["sec", SPRINT], ["economy", list.every((car) => car.range !== null) ? t("Range", "Autonomía") : t("Economy", "Consumo")], ["cargo", t("Cargo", "Maletero")]];
     const head = columns.map(([key, label]) => `<th scope="col"${sortable && key === "price" ? ' aria-sort="ascending"' : ""}>${sortable && key !== "economy" ? `<button type="button" data-sort="${key}">${label}</button>` : label}</th>`).join("");
     const long = sortable && list.length > 15;
-    return `<div class="table-box${long ? " is-short" : ""}"><table class="table models"${sortable ? " data-sortable" : ""}><thead><tr><th scope="col">Model</th>${head}<th scope="col"><span class="sr">Shortlist</span></th></tr></thead><tbody>${list.map((car) => {
+    return `<div class="table-box${long ? " is-short" : ""}"><table class="table models"${sortable ? " data-sortable" : ""}><thead><tr><th scope="col">${t("Model", "Modelo")}</th>${head}<th scope="col"><span class="sr">${t("Shortlist", "Lista corta")}</span></th></tr></thead><tbody>${list.map((car) => {
         const name = withBrand ? car.name : car.model;
-        return `<tr><th scope="row"><div class="cell-car"><div class="cell-car__photo">${thumb(car)}</div><div><a href="${carUrl(car)}">${esc(name)}</a><small>${esc(car.engine)}</small></div></div></th>${columns.map(([key, label]) => `<td data-label="${key === "economy" ? economyLabel(car) : label}"${key !== "economy" ? ` data-value="${car[key] ?? ""}"` : ""}>${key === "economy" ? economy(car) : show(key, car)}</td>`).join("")}<td><button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="Add ${esc(car.name)} to comparison">Compare</button></td></tr>`;
-    }).join("")}</tbody></table></div>${long ? `<button class="btn btn--ink all" type="button" data-all>Show all ${list.length} models</button>` : ""}`;
+        return `<tr><th scope="row"><div class="cell-car"><div class="cell-car__photo">${thumb(car)}</div><div><a href="${carUrl(car)}">${esc(name)}</a><small>${esc(car.engine)}</small></div></div></th>${columns.map(([key, label]) => `<td data-label="${key === "economy" ? economyLabel(car) : label}"${key !== "economy" ? ` data-value="${car[key] ?? ""}"` : ""}>${key === "economy" ? economy(car) : show(key, car)}</td>`).join("")}<td><button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${esc(car.name)} to comparison`, `Añadir ${esc(car.name)} a la comparación`)}">${t("Compare", "Comparar")}</button></td></tr>`;
+    }).join("")}</tbody></table></div>${long ? `<button class="btn btn--ink all" type="button" data-all>${t(`Show all ${list.length} models`, `Ver los ${list.length} modelos`)}</button>` : ""}`;
 }
-const GUIDE_NOTE = `<p class="note" style="margin-top:1.25rem">Figures are a guide and include past models. They change with year, market and trim, so confirm them with the manufacturer. Cargo is with the rear seats up and any third row folded. Electric ranges name their test. The year or trim in a photo may differ from the one measured.</p>`;
+const GUIDE_NOTE = `<p class="note" style="margin-top:1.25rem">${t("Figures are a guide and include past models. They change with year, market and trim, so confirm them with the manufacturer. Cargo is with the rear seats up and any third row folded. Electric ranges name their test. The year or trim in a photo may differ from the one measured.", "Las cifras son orientativas e incluyen modelos de otros años. Cambian con el año, el país y el acabado: confírmalas con la marca. Los precios son de lista, en dólares. El maletero se mide con los asientos traseros puestos y la tercera fila plegada. Cada autonomía dice con qué prueba se midió. El año o el acabado de la foto puede no ser el de las cifras.")}</p>`;
 
 const resolve = (href, from) => {
     if (/^(https?:|mailto:|#)/.test(href)) return href;
@@ -46,11 +50,11 @@ function related(list, from) {
     const named = list.map((item) => {
         const href = resolve(item.href, from).split("?")[0];
         const slug = href.split("/").pop().replace(".html", "");
-        const label = href.includes("/brands/") ? `${brands.find((brand) => brand.slug === slug).name} models`
+        const label = href.includes("/brands/") ? t(`${brands.find((brand) => brand.slug === slug).name} models`, `Modelos de ${brands.find((brand) => brand.slug === slug).name}`)
             : href.includes("/types/") ? TYPES.find((type) => type.slug === slug).name
             : href.includes("/blog/") ? GUIDE_NAME[slug]
-            : href.includes("/components/") ? `${PARTS.find((part) => part[0] === slug)[1]}: what to check`
-            : href.endsWith("/car-comparison.html") ? "Compare cars side by side" : item.label;
+            : href.includes("/components/") ? `${PARTS.find((part) => part[0] === slug)[1]}: ${t("what to check", "qué mirar")}`
+            : href.endsWith("/car-comparison.html") ? t("Compare cars side by side", "Compara coches cara a cara") : item.label;
         return { ...item, href, label };
     });
     return named.filter((item, index) => item.href !== from && named.findIndex((other) => other.href === item.href) === index).slice(0, 6);
@@ -59,8 +63,8 @@ const linkCards = (list, from) => `<div class="links">${list.map((item) => `<a h
 const verdicts = (yes, yesTitle, no, noTitle) => `<div class="verdicts"><div class="verdict"><h3>${esc(yesTitle)}</h3><ul class="ticks">${yes.map((item) => `<li>${icon.yes}<span>${esc(item.text)}</span></li>`).join("")}</ul></div><div class="verdict verdict--no"><h3>${esc(noTitle)}</h3><ul class="ticks">${no.map((item) => `<li>${icon.no}<span>${esc(item.text)}</span></li>`).join("")}</ul></div></div>`;
 const find = (text, pattern) => text.blocks.find((block) => pattern.test(block.h));
 const section = (title, body, { cls = "", lead = "", id = "" } = {}) => `<section class="section ${cls}"${id ? ` id="${id}"` : ""}><div class="wrap">${title ? `<div class="section__head${lead ? " section__head--split" : ""}"><h2>${title}</h2>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}</div>` : ""}${body}</div></section>`;
-const questions = (entries, title = "Common questions", cls = "") => section("", `<div class="split"><h2>${title}</h2>${faq(entries)}</div>`, { cls });
-const CLOSE = `<section class="close"><div class="wrap close__in"><h2>Two cars in mind? Put them side by side.</h2>${button("/subPages/car-comparison.html", "Compare cars", " btn--ink")}</div></section>`;
+const questions = (entries, title = t("Common questions", "Preguntas frecuentes"), cls = "") => section("", `<div class="split"><h2>${title}</h2>${faq(entries)}</div>`, { cls });
+const CLOSE = `<section class="close"><div class="wrap close__in"><h2>${t("Two cars in mind? Put them side by side.", "¿Dudas entre dos coches? Ponlos cara a cara.")}</h2>${button("/subPages/car-comparison.html", t("Compare cars", "Comparar coches"), " btn--ink")}</div></section>`;
 const title = (...options) => options.find((text) => text.length <= 62) || options[options.length - 1];
 const trimmed = (text, limit = 158) => (text.length <= limit ? text : `${text.slice(0, limit).replace(/[\s,.;:]+\S*$/, "")}.`);
 
@@ -69,9 +73,9 @@ const sceneOf = (entry) => ({ wide: photoOf(entry, "wide"), tall: photoOf(entry,
 /* ---------- Home ---------- */
 
 const TYPES = [
-    ["compact", "Compact cars", "mini.cooper"], ["hatchback", "Hatchbacks", "volkswagen.golf"], ["sedan", "Sedans", "alfaromeo.giulia"], ["crossover", "Crossovers", "mazda.cx5"],
-    ["suv", "SUVs", "landrover.defender"], ["pickup", "Pickups", "ford.f150"], ["minivan", "Minivans", "xpeng.x9"], ["luxury", "Luxury cars", "rollsroyce.phantom"],
-    ["sports", "Sports cars", "audi.r8"], ["muscle", "Muscle cars", "dodge.challenger"], ["convertible", "Convertibles", "mazda.mx5"], ["electric", "Electric cars", "jaguar.ipace"]
+    ["compact", t("Compact cars", "Coches pequeños"), "mini.cooper"], ["hatchback", "Hatchbacks", "volkswagen.golf"], ["sedan", t("Sedans", "Sedanes"), "alfaromeo.giulia"], ["crossover", "Crossovers", "mazda.cx5"],
+    ["suv", t("SUVs", "SUV"), "landrover.defender"], ["pickup", "Pickups", "ford.f150"], ["minivan", t("Minivans", "Monovolúmenes"), "xpeng.x9"], ["luxury", t("Luxury cars", "Coches de lujo"), "rollsroyce.phantom"],
+    ["sports", t("Sports cars", "Deportivos"), "audi.r8"], ["muscle", "Muscle cars", "dodge.challenger"], ["convertible", t("Convertibles", "Descapotables"), "mazda.mx5"], ["electric", t("Electric cars", "Coches eléctricos"), "jaguar.ipace"]
 ].map(([slug, name, face]) => {
     const list = cars.filter((car) => car.styles.includes(slug));
     if (!list.some((car) => car.id === face)) throw new Error(`${slug}: ${face} is not one of its models`);
@@ -79,8 +83,8 @@ const TYPES = [
 });
 
 // The body styles the finder can filter by.
-const finderLink = (type) => (["compact", "luxury", "electric"].includes(type.slug) ? (type.slug === "electric" ? `<p class="to-finder">${more("/subPages/find-your-car.html?fuel=electric", "Filter these by budget and what matters to you")}</p>` : "") : `<p class="to-finder">${more(`/subPages/find-your-car.html?body=${type.slug}`, "Filter these by budget and what matters to you")}</p>`);
-const styleGrid = `<div class="styles">${TYPES.map((type) => `<a class="style" href="/subPages/types/${type.slug}.html"><div class="photo">${card(type.face, { alt: pictured(type.face), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${type.name}</b><span>${type.list.length} ${type.list.length === 1 ? "model" : "models"} to compare</span></a>`).join("")}</div>`;
+const finderLink = (type) => (["compact", "luxury", "electric"].includes(type.slug) ? (type.slug === "electric" ? `<p class="to-finder">${more("/subPages/find-your-car.html?fuel=electric", t("Filter these by budget and what matters to you", "Fíltralos por presupuesto y por lo que te importa"))}</p>` : "") : `<p class="to-finder">${more(`/subPages/find-your-car.html?body=${type.slug}`, t("Filter these by budget and what matters to you", "Fíltralos por presupuesto y por lo que te importa"))}</p>`);
+const styleGrid = `<div class="styles">${TYPES.map((type) => `<a class="style" href="/subPages/types/${type.slug}.html"><div class="photo">${card(type.face, { alt: pictured(type.face), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${type.name}</b><span>${type.list.length} ${type.list.length === 1 ? t("model", "modelo") : t("models", "modelos")} ${t("to compare", "para comparar")}</span></a>`).join("")}</div>`;
 const logoGrid = `<div class="logos">${brands.map((brand) => `<a class="logo" href="/subPages/brands/${brand.slug}.html"><img src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><span>${esc(brand.name)}</span></a>`).join("")}</div>`;
 // The brand's cars in the order you walk past them: the ones named in "walk" first, then the rest.
 const walkOrder = (brand) => {
@@ -90,28 +94,28 @@ const walkOrder = (brand) => {
 };
 const makerGrid = () => `<div class="makers" data-logos>${brands.map((brand) => {
     const list = walkOrder(brand);
-    return `<a class="maker" href="/subPages/brands/${brand.slug}.html" data-name="${esc(brand.name.toLowerCase())}"><div class="photo">${card(list[0], { alt: pictured(list[0]), sizes: "(max-width: 760px) 92vw, 410px" })}</div><img class="maker__logo" src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><b>${esc(brand.name)}</b><span>From ${show("price", pick("price", list))}</span></a>`;
+    return `<a class="maker" href="/subPages/brands/${brand.slug}.html" data-name="${esc(brand.name.toLowerCase())}"><div class="photo">${card(list[0], { alt: pictured(list[0]), sizes: "(max-width: 760px) 92vw, 410px" })}</div><img class="maker__logo" src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><b>${esc(brand.name)}</b><span>${t("From", "Desde")} ${show("price", pick("price", list))}</span></a>`;
 }).join("")}</div>`;
 
-const guides = fs.readdirSync(path.join(root, "content/guides")).filter((file) => file.endsWith(".json")).map((file) => ({ slug: file.replace(".json", ""), ...json(`content/guides/${file}`) }));
+const guides = fs.readdirSync(path.join(root, "content/guides")).filter((file) => file.endsWith(".json")).map((file) => ({ slug: file.replace(".json", ""), ...json(`content/guides/${file}`), ...spanish(`guides/${file}`) }));
 const inOrder = () => { const order = Object.keys(GUIDE_NAME); guides.forEach(({ slug }) => { if (!GUIDE_NAME[slug] || !GUIDE_LINE[slug]) throw new Error(`${slug}: no name or line for this guide`); }); guides.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)); };
-const PARTS = [["engine", "Engine", "hemi-v8", "How it feels, what it burns and which failures cost the most."], ["exterior", "Exterior and chassis", "wheel", "Body, suspension and brakes: what wears, what rusts and what a repair hides."], ["interior", "Interior", "steering-wheel", "Seats, controls and materials: the parts you use on every trip."]];
+const PARTS = [["engine", t("Engine", "Motor"), "hemi-v8", t("How it feels, what it burns and which failures cost the most.", "Cómo se siente, cuánto gasta y qué averías cuestan más.")], ["exterior", t("Exterior and chassis", "Exterior y chasis"), "wheel", t("Body, suspension and brakes: what wears, what rusts and what a repair hides.", "Carrocería, suspensión y frenos: qué se gasta, qué se oxida y qué esconde un arreglo.")], ["interior", "Interior", "steering-wheel", t("Seats, controls and materials: the parts you use on every trip.", "Asientos, mandos y materiales: lo que usas en cada viaje.")]];
 // The order here is the order on the site.
 const GUIDE_NAME = {
-    "used-car-prepurchase-inspection-checklist": "Used-car inspection checklist",
-    "what-a-car-really-costs-per-month": "What a car really costs per month",
-    "epa-wltp-cltc-electric-range-explained": "What electric range really means",
-    "timing-belt-vs-timing-chain-maintenance-guide": "Timing belt or timing chain",
-    "brake-pads-ceramic-vs-semi-metallic": "Brake pads compared",
-    "engine-oil-grades-explained-5w30-vs-0w20": "Engine oil grades"
+    "used-car-prepurchase-inspection-checklist": t("Used-car inspection checklist", "Revisar un coche usado"),
+    "what-a-car-really-costs-per-month": t("What a car really costs per month", "Cuánto cuesta un coche al mes"),
+    "epa-wltp-cltc-electric-range-explained": t("What electric range really means", "Qué significa la autonomía"),
+    "timing-belt-vs-timing-chain-maintenance-guide": t("Timing belt or timing chain", "Correa o cadena de distribución"),
+    "brake-pads-ceramic-vs-semi-metallic": t("Brake pads compared", "Pastillas de freno"),
+    "engine-oil-grades-explained-5w30-vs-0w20": t("Engine oil grades", "Grados del aceite de motor")
 };
 const GUIDE_LINE = {
-    "brake-pads-ceramic-vs-semi-metallic": "Noise, dust, lifespan and the way you drive decide which pad makes sense.",
-    "engine-oil-grades-explained-5w30-vs-0w20": "What the numbers mean, and why the manufacturer's approval comes first.",
-    "timing-belt-vs-timing-chain-maintenance-guide": "One has a schedule, the other has a history. Both can end an engine.",
-    "used-car-prepurchase-inspection-checklist": "Ten minutes of checks in the right order before you pay for a used car.",
-    "epa-wltp-cltc-electric-range-explained": "One car, three ranges. Which test to trust and how to turn it into real miles.",
-    "what-a-car-really-costs-per-month": "The loan, the gas and the costs the dealer does not mention, with real examples."
+    "brake-pads-ceramic-vs-semi-metallic": t("Noise, dust, lifespan and the way you drive decide which pad makes sense.", "El ruido, el polvo, lo que duran y tu forma de conducir deciden cuál te conviene."),
+    "engine-oil-grades-explained-5w30-vs-0w20": t("What the numbers mean, and why the manufacturer's approval comes first.", "Qué significan los números y por qué manda la homologación de la marca."),
+    "timing-belt-vs-timing-chain-maintenance-guide": t("One has a schedule, the other has a history. Both can end an engine.", "Una tiene fecha de cambio y la otra tiene historial. Las dos pueden acabar con un motor."),
+    "used-car-prepurchase-inspection-checklist": t("Ten minutes of checks in the right order before you pay for a used car.", "Diez minutos de comprobaciones, en orden, antes de pagar un coche usado."),
+    "epa-wltp-cltc-electric-range-explained": t("One car, three ranges. Which test to trust and how to turn it into real miles.", "Un coche, tres autonomías. En qué prueba fiarte y cómo pasarla a kilómetros reales."),
+    "what-a-car-really-costs-per-month": t("The loan, the gas and the costs the dealer does not mention, with real examples.", "El préstamo, la gasolina y lo que el vendedor no te cuenta, con ejemplos reales.")
 };
 inOrder();
 const keep = (text) => esc(text).replace(/\d+W-\d+|Pre-Purchase/g, '<span class="keep">$&</span>');
@@ -122,8 +126,8 @@ const guideCard = (guide, tag = "h3") => `<a class="guide" href="/subPages/blog/
 const heroCars = [byId["ford.mustang"], byId["chevrolet.camaro"]];
 const hero = headline(heroCars);
 const heroSlots = heroCars.map((car, index) => slot(car, Math.max(...heroCars.map((c) => c.L)), hero.facts[index], { sizes: "(max-width: 760px) 92vw, 46vw" }));
-const COUNT = ["none", "one", "two", "three", "four"];
-const heroSays = hero.index === null ? "These two come out level." : `The ${heroCars[hero.index].name} leads on ${hero.wins[hero.index] === hero.total ? `all ${COUNT[hero.total]}` : `${COUNT[hero.wins[hero.index]]} of the ${COUNT[hero.total]}`}.`;
+const COUNT = t(["none", "one", "two", "three", "four"], ["ninguna", "una", "dos", "tres", "cuatro"]);
+const heroSays = es ? (hero.index === null ? "Estos dos quedan empatados." : `El ${heroCars[hero.index].name} gana en ${hero.wins[hero.index] === hero.total ? "las" : `${COUNT[hero.wins[hero.index]]} de las`} ${COUNT[hero.total]}.`) : hero.index === null ? "These two come out level." : `The ${heroCars[hero.index].name} leads on ${hero.wins[hero.index] === hero.total ? `all ${COUNT[hero.total]}` : `${COUNT[hero.wins[hero.index]]} of the ${COUNT[hero.total]}`}.`;
 // Three searches of the car finder, with the car that comes first in each.
 const ask = (label, state) => {
     const { found } = finder(cars, { ...START, ...state });
@@ -131,46 +135,46 @@ const ask = (label, state) => {
     return [label, `/subPages/find-your-car.html?${query}`, found];
 };
 const asks = [
-    ask("A roomy SUV or crossover for $600 a month", { by: "month", max: 600, body: ["crossover", "suv"], want: ["space", "run"] }),
-    ask("Something quick for under $40,000", { max: 40000, want: ["pace"] }),
-    ask("An electric car for under $50,000", { max: 50000, fuel: ["electric"], want: ["run", "price"] })
+    ask(t("A roomy SUV or crossover for $600 a month", "Un SUV o crossover que gaste poco por 500 $ al mes"), { by: "month", max: t(600, 500), body: ["crossover", "suv"], want: t(["space", "run"], ["run"]) }),
+    ask(t("Something quick for under $40,000", "Algo rápido por menos de 40.000 $"), { max: 40000, want: ["pace"] }),
+    ask(t("An electric car for under $50,000", "Un eléctrico con maletero por menos de 40.000 $"), { max: t(50000, 40000), fuel: ["electric"], want: t(["run", "price"], ["space"]) })
 ];
 const homeFaq = [
-    { q: "Should I start with a body style or a brand?", a: "Start with body style if your needs are practical: seats, luggage, parking, towing. Start with a brand if you already know the size and shape you want." },
-    { q: "Which figure matters most when comparing cars?", a: "No single figure wins on its own. Price, fuel economy, cargo space and warranty usually tell you the most, because they combine what a car costs with how easy it is to live with." },
-    { q: "Where do the figures come from?", a: "Each car has its own page, with links to the sources behind its figures and the version they belong to when the source names it. Prices are a guide and change with year, trim and market." },
-    { q: "Does this work for used cars?", a: "Yes. Use the body style and brand pages to narrow the field, then the component pages and the used-car checklist to judge wear, service history and likely costs." }
+    { q: t("Should I start with a body style or a brand?", "¿Empiezo por la carrocería o por la marca?"), a: t("Start with body style if your needs are practical: seats, luggage, parking, towing. Start with a brand if you already know the size and shape you want.", "Por la carrocería si lo que buscas es práctico: plazas, maletero, aparcar o remolcar. Por la marca si ya sabes qué tamaño y qué forma quieres.") },
+    { q: t("Which figure matters most when comparing cars?", "¿Qué cifra importa más al comparar coches?"), a: t("No single figure wins on its own. Price, fuel economy, cargo space and warranty usually tell you the most, because they combine what a car costs with how easy it is to live with.", "Ninguna decide por sí sola. El precio, el consumo, el maletero y la garantía suelen ser las que más dicen, porque juntan lo que cuesta el coche con lo cómodo que es en el día a día.") },
+    { q: t("Where do the figures come from?", "¿De dónde salen las cifras?"), a: t("Each car has its own page, with links to the sources behind its figures and the version they belong to when the source names it. Prices are a guide and change with year, trim and market.", "Cada coche tiene su página, con enlaces a las fuentes de sus cifras y la versión a la que corresponden cuando la fuente la nombra. Los precios son de lista, en dólares: sirven de guía y cambian con el año, el acabado y el país.") },
+    { q: t("Does this work for used cars?", "¿Sirve para coches usados?"), a: t("Yes. Use the body style and brand pages to narrow the field, then the component pages and the used-car checklist to judge wear, service history and likely costs.", "Sí. Usa las páginas de carrocerías y de marcas para acotar, y luego las de componentes y la guía de coches usados para valorar el desgaste, el historial y los gastos que pueden venir.") }
 ];
 
 publish({
     path: "/index.html", ads: true, dark: true, scripts: ["/js/home.js"],
-    title: "Compare Cars Side by Side Before You Buy | Engine Starters",
-    description: `Compare ${cars.length} car models from ${brands.length} brands side by side on price, power, economy and size, with real photos. Free, with no sign-up.`,
-    data: [{ "@type": "WebSite", name: "Engine Starters", url: `${SITE}/` }, { "@type": "Organization", name: "Engine Starters", url: `${SITE}/`, logo: `${SITE}/images/logo/touch.png`, email: MAIL }, faqData(homeFaq)],
+    title: t("Compare Cars Side by Side Before You Buy | Engine Starters", "Compara coches antes de comprar | Engine Starters"),
+    description: t(`Compare ${cars.length} car models from ${brands.length} brands side by side on price, power, economy and size, with real photos. Free, with no sign-up.`, `Compara ${cars.length} coches de ${brands.length} marcas cara a cara: precio, potencia, consumo y tamaño, con fotos reales. Gratis y sin registrarte.`),
+    data: [{ "@type": "WebSite", name: "Engine Starters", url: `${HOME}/` }, { "@type": "Organization", name: "Engine Starters", url: `${HOME}/`, logo: `${SITE}/images/logo/touch.png`, email: MAIL }, faqData(homeFaq)],
     main: `<section class="garage"><div class="wrap hero">
-<div class="hero__top"><h1>Compare cars before you buy one.</h1><div class="hero__side"><p class="lead">${cars.length} models from ${brands.length} brands, side by side on price, pace, economy and space. Change either car below.</p><div class="tries"><button class="chip" type="button" data-try="ford.f150,chevrolet.silverado">F-150 or Silverado</button><button class="chip" type="button" data-try="toyota.rav4,honda.crv">RAV4 or CR-V</button><button class="chip" type="button" data-try="tesla.model_3,bmw.i4">Model 3 or i4</button></div></div></div>
+<div class="hero__top"><h1>${t("Compare cars before you buy one.", "Compara coches antes de comprar.")}</h1><div class="hero__side"><p class="lead">${t(`${cars.length} models from ${brands.length} brands, side by side on price, pace, economy and space. Change either car below.`, `${cars.length} modelos de ${brands.length} marcas, cara a cara en precio, aceleración, consumo y espacio. Cambia cualquiera de los dos.`)}</p><div class="tries"><button class="chip" type="button" data-try="${t("ford.f150,chevrolet.silverado", "peugeot.208,renault.clio")}">${t("F-150 or Silverado", "208 o Clio")}</button><button class="chip" type="button" data-try="toyota.rav4,honda.crv">${t("RAV4 or CR-V", "RAV4 o CR-V")}</button><button class="chip" type="button" data-try="tesla.model_3,bmw.i4">${t("Model 3 or i4", "Model 3 o i4")}</button></div></div></div>
 <div class="stage" data-stage="home">${heroSlots.join("\n")}</div>
-<div class="hero__foot"><a class="btn" data-stage-link href="${compareUrl(heroCars)}">See the full comparison${icon.arrow}</a><p class="note" data-stage-note>Yellow marks the better figure. ${heroSays}</p></div>
+<div class="hero__foot"><a class="btn" data-stage-link href="${compareUrl(heroCars)}">${t("See the full comparison", "Ver la comparación completa")}${icon.arrow}</a><p class="note" data-stage-note>${t("Yellow marks the better figure.", "El amarillo marca la mejor cifra.")} ${heroSays}</p></div>
 </div></section>
 
-${section("Start with the shape.", styleGrid, { lead: "Twelve body styles, each with the models that fit it. The shape decides more than the badge." })}
+${section(t("Start with the shape.", "Empieza por la forma."), styleGrid, { lead: t("Twelve body styles, each with the models that fit it. The shape decides more than the badge.", "Doce carrocerías, cada una con sus modelos. La forma decide más que la marca.") })}
 
-${section("Or start with what you can spend.", `<div class="duels">${asks.map(([label, href, found]) => `<a class="duel" href="${href}"><div class="photo photo--one">${card(found[0].car, { alt: pictured(found[0].car), sizes: "(max-width: 760px) 92vw, 410px" })}</div><b>${label}</b><span>${found.length} cars, starting with the ${esc(found[0].car.name)}</span></a>`).join("")}</div><p style="margin-top:2rem">${button("/subPages/find-your-car.html", "Set your own budget", " btn--ink")}</p>`, { cls: "surface", lead: "Give a price or a sum a month, say what matters, and the list puts itself in order." })}
+${section(t("Or start with what you can spend.", "O empieza por lo que puedes gastar."), `<div class="duels">${asks.map(([label, href, found]) => `<a class="duel" href="${href}"><div class="photo photo--one">${card(found[0].car, { alt: pictured(found[0].car), sizes: "(max-width: 760px) 92vw, 410px" })}</div><b>${label}</b><span>${t(`${found.length} cars, starting with the ${esc(found[0].car.name)}`, `${found.length} coches, empezando por el ${esc(found[0].car.name)}`)}</span></a>`).join("")}</div><p style="margin-top:2rem">${button("/subPages/find-your-car.html", t("Set your own budget", "Pon tu presupuesto"), " btn--ink")}</p>`, { cls: "surface", lead: t("Give a price or a sum a month, say what matters, and the list puts itself in order.", "Da un precio o una cantidad al mes, di qué te importa y la lista se ordena sola.") })}
 
 <section class="section dark" id="market"><div class="wrap">
-<div class="section__head section__head--split"><h2>All ${cars.length} models on one chart.</h2><p class="lead">Each dot is a car. Choose what to measure, tap a dot, and see what your money gets you nearby.</p></div>
+<div class="section__head section__head--split"><h2>${t(`All ${cars.length} models on one chart.`, `Los ${cars.length} modelos en un gráfico.`)}</h2><p class="lead">${t("Each dot is a car. Choose what to measure, tap a dot, and see what your money gets you nearby.", "Cada punto es un coche. Elige qué medir, toca un punto y mira qué más te llevas por un precio parecido.")}</p></div>
 <div data-map>
-<div class="map__controls"><div class="chips" role="group" aria-label="Measure"><button class="chip" type="button" data-view="hp" aria-pressed="true">Power for the price</button><button class="chip" type="button" data-view="sec" aria-pressed="false">Pace for the price</button><button class="chip" type="button" data-view="cargo" aria-pressed="false">Space for the price</button><button class="chip" type="button" data-view="mpg" aria-pressed="false">Economy for the price</button></div>
-<div class="chips" role="group" aria-label="Show"><button class="chip" type="button" data-style="" aria-pressed="true">All cars</button>${["hatchback", "sedan", "crossover", "suv", "pickup", "sports", "electric"].map((slug) => `<button class="chip" type="button" data-style="${slug}" aria-pressed="false">${TYPES.find((type) => type.slug === slug).name}</button>`).join("")}</div></div>
-<div class="map"><div class="map__plot" data-plot tabindex="0" role="application" aria-label="Chart of every model. Use the left and right arrow keys to move between cars."></div><div class="map__card" data-card aria-live="polite"></div></div>
+<div class="map__controls"><div class="chips" role="group" aria-label="${t("Measure", "Medir")}"><button class="chip" type="button" data-view="hp" aria-pressed="true">${t("Power for the price", "Potencia por precio")}</button><button class="chip" type="button" data-view="sec" aria-pressed="false">${t("Pace for the price", "Aceleración por precio")}</button><button class="chip" type="button" data-view="cargo" aria-pressed="false">${t("Space for the price", "Espacio por precio")}</button><button class="chip" type="button" data-view="mpg" aria-pressed="false">${t("Economy for the price", "Consumo por precio")}</button></div>
+<div class="chips" role="group" aria-label="${t("Show", "Mostrar")}"><button class="chip" type="button" data-style="" aria-pressed="true">${t("All cars", "Todos")}</button>${["hatchback", "sedan", "crossover", "suv", "pickup", "sports", "electric"].map((slug) => `<button class="chip" type="button" data-style="${slug}" aria-pressed="false">${TYPES.find((type) => type.slug === slug).name}</button>`).join("")}</div></div>
+<div class="map"><div class="map__plot" data-plot tabindex="0" role="application" aria-label="${t("Chart of every model. Use the left and right arrow keys to move between cars.", "Gráfico con todos los modelos. Usa las flechas izquierda y derecha para pasar de un coche a otro.")}"></div><div class="map__card" data-card aria-live="polite"></div></div>
 <p class="map__note" data-map-note></p>
 </div></div></section>
 
-${section(`${brands.length} brands, five models each.`, logoGrid, { lead: "Walk past the five cars of each brand, then see what the badge does well and where to be careful." })}
+${section(t(`${brands.length} brands, five models each.`, `${brands.length} marcas, cinco modelos de cada una.`), logoGrid, { lead: t("Walk past the five cars of each brand, then see what the badge does well and where to be careful.", "Pasea por los cinco coches de cada marca y mira qué hace bien y dónde conviene ir con cuidado.") })}
 
 ${ad("home_primary")}
 
-<section class="section surface"><div class="wrap"><div class="section__head section__head--split"><h2>Know what you are looking at.</h2><p class="lead">Short guides for the checks that save the most money.</p></div><div class="guides guides--lead">${guideCard(guides[0])}<div class="guides__list">${guides.slice(1, 5).map((guide) => guideCard(guide)).join("")}</div></div><p class="mores">${more("/subPages/blog.html", `All ${guides.length} guides`)}${more("/subPages/components.html", "Engine, exterior and interior explained")}</p></div></section>
+<section class="section surface"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Know what you are looking at.", "Aprende a mirar un coche.")}</h2><p class="lead">${t("Short guides for the checks that save the most money.", "Guías cortas con las comprobaciones que más dinero ahorran.")}</p></div><div class="guides guides--lead">${guideCard(guides[0])}<div class="guides__list">${guides.slice(1, 5).map((guide) => guideCard(guide)).join("")}</div></div><p class="mores">${more("/subPages/blog.html", t(`All ${guides.length} guides`, `Las ${guides.length} guías`))}${more("/subPages/components.html", t("Engine, exterior and interior explained", "Motor, exterior e interior, explicados"))}</p></div></section>
 
 ${questions(homeFaq)}
 ${CLOSE}`
@@ -179,33 +183,33 @@ ${CLOSE}`
 /* ---------- Listings ---------- */
 
 publish({
-    path: "/subPages/brands.html", ads: true, title: `${brands.length} Car Brands Compared, Model by Model | Engine Starters`,
-    description: `Browse ${brands.length} car brands. See photos, prices, power and economy of every model, plus who the brand suits and what to check first.`,
-    trail: [["Home", "/"], ["Brands", ""]], dark: true,
-    main: `<div class="hall">${crumbs([["Home", "/"], ["Brands"]])}
-<section class="wrap open"><div class="open__in"><h1>Car brands</h1><p class="lead">Pick a brand to walk past its cars, see what they cost, and find which rivals to check before you decide.</p></div></section>
-<section class="section section--flush"><div class="wrap"><div class="finder"><div class="field"><label for="brand-filter">Filter by name</label><input id="brand-filter" type="search" autocomplete="off" data-filter></div></div>${makerGrid()}<p class="note" data-none hidden style="margin-top:1.25rem">No brand matches that name.</p></div></section></div>
+    path: "/subPages/brands.html", ads: true, title: t(`${brands.length} Car Brands Compared, Model by Model | Engine Starters`, `${brands.length} marcas de coches, modelo a modelo | Engine Starters`),
+    description: t(`Browse ${brands.length} car brands. See photos, prices, power and economy of every model, plus who the brand suits and what to check first.`, `Recorre ${brands.length} marcas de coches: fotos, precio, potencia y consumo de cada modelo, a quién le va cada marca y qué mirar primero.`),
+    trail: [[t("Home", "Inicio"), "/"], [t("Brands", "Marcas"), ""]], dark: true,
+    main: `<div class="hall">${crumbs([[t("Home", "Inicio"), "/"], [t("Brands", "Marcas")]])}
+<section class="wrap open"><div class="open__in"><h1>${t("Car brands", "Marcas de coches")}</h1><p class="lead">${t("Pick a brand to walk past its cars, see what they cost, and find which rivals to check before you decide.", "Elige una marca para pasear por sus coches, ver lo que cuestan y saber qué rivales mirar antes de decidir.")}</p></div></section>
+<section class="section section--flush"><div class="wrap"><div class="finder"><div class="field"><label for="brand-filter">${t("Filter by name", "Filtrar por nombre")}</label><input id="brand-filter" type="search" autocomplete="off" data-filter></div></div>${makerGrid()}<p class="note" data-none hidden style="margin-top:1.25rem">${t("No brand matches that name.", "No hay ninguna marca con ese nombre.")}</p></div></section></div>
 ${ad("brands_directory")}
-${section("The badge is a starting point.", steps([
-        { label: "Choose the shape first", text: "A brand can be excellent at SUVs and ordinary at sedans. Settle the body style before the badge." },
-        { label: "Look at one model, not the logo", text: "Quality, space and running costs vary more inside a brand than between two good brands." },
-        { label: "Check a rival you had not considered", text: "Every brand page links the closest alternatives, so the choice is tested before you visit a dealer." }
+${section(t("The badge is a starting point.", "La marca es solo el principio."), steps([
+        { label: t("Choose the shape first", "Elige antes la forma"), text: t("A brand can be excellent at SUVs and ordinary at sedans. Settle the body style before the badge.", "Una marca puede ser excelente en SUV y del montón en sedanes. Decide la carrocería antes que la marca.") },
+        { label: t("Look at one model, not the logo", "Mira el modelo, no el logo"), text: t("Quality, space and running costs vary more inside a brand than between two good brands.", "La calidad, el espacio y los gastos cambian más dentro de una marca que entre dos marcas buenas.") },
+        { label: t("Check a rival you had not considered", "Prueba un rival que no tenías en mente"), text: t("Every brand page links the closest alternatives, so the choice is tested before you visit a dealer.", "Cada página de marca enlaza las alternativas más cercanas, para que pongas a prueba tu idea antes de ir al concesionario.") }
     ]), { cls: "surface" })}
 ${CLOSE}`
 });
 
 publish({
-    path: "/subPages/car-types.html", ads: true, title: "12 Car Body Styles Compared | Engine Starters",
-    description: "Hatchback, sedan, crossover, SUV or pickup? See 12 body styles, what each one is good at, what it gives up and the models to compare.",
-    trail: [["Home", "/"], ["Body styles", ""]], dark: true,
-    main: `<div class="hall">${crumbs([["Home", "/"], ["Body styles"]])}
-<section class="wrap open"><div class="open__in"><h1>Body styles</h1><p class="lead">The shape decides seats, luggage, parking and fuel more than the badge does. Pick one to see its models.</p></div></section>
+    path: "/subPages/car-types.html", ads: true, title: t("12 Car Body Styles Compared | Engine Starters", "12 tipos de carrocería, comparados | Engine Starters"),
+    description: t("Hatchback, sedan, crossover, SUV or pickup? See 12 body styles, what each one is good at, what it gives up and the models to compare.", "¿Hatchback, sedán, crossover, SUV o pickup? Mira 12 carrocerías, qué hace bien cada una, a qué renuncia y qué modelos comparar."),
+    trail: [[t("Home", "Inicio"), "/"], [t("Body styles", "Carrocerías"), ""]], dark: true,
+    main: `<div class="hall">${crumbs([[t("Home", "Inicio"), "/"], [t("Body styles", "Carrocerías")]])}
+<section class="wrap open"><div class="open__in"><h1>${t("Body styles", "Carrocerías")}</h1><p class="lead">${t("The shape decides seats, luggage, parking and fuel more than the badge does. Pick one to see its models.", "La forma decide las plazas, el maletero, el aparcamiento y el consumo más que la marca. Elige una para ver sus modelos.")}</p></div></section>
 <section class="section section--flush"><div class="wrap">${styleGrid}</div></section></div>
 ${ad("car_types_directory")}
-${section("Three questions that settle it.", steps([
-        { label: "Who sits in the back?", text: "Two child seats, three teenagers or an empty bench lead to different cars. Try the rear seats before the driving seat." },
-        { label: "What goes in the back?", text: "Shape matters as much as volume. A square opening swallows a stroller that a longer trunk refuses." },
-        { label: "Where does it park?", text: "Measure the garage and the street. Length and turning circle are felt every day; top speed is not." }
+${section(t("Three questions that settle it.", "Tres preguntas que lo aclaran."), steps([
+        { label: t("Who sits in the back?", "¿Quién se sienta detrás?"), text: t("Two child seats, three teenagers or an empty bench lead to different cars. Try the rear seats before the driving seat.", "Dos sillas de niño, tres adolescentes o un asiento vacío llevan a coches distintos. Prueba las plazas de atrás antes que la del conductor.") },
+        { label: t("What goes in the back?", "¿Qué va en el maletero?"), text: t("Shape matters as much as volume. A square opening swallows a stroller that a longer trunk refuses.", "La forma importa tanto como los litros. Una boca cuadrada se traga un carrito que no entra en un maletero más largo.") },
+        { label: t("Where does it park?", "¿Dónde aparca?"), text: t("Measure the garage and the street. Length and turning circle are felt every day; top speed is not.", "Mide el garaje y la calle. El largo y el radio de giro se notan cada día; la velocidad máxima, no.") }
     ]), { cls: "surface" })}
 ${CLOSE}`
 });
@@ -215,14 +219,14 @@ ${CLOSE}`
 // The page opens with a walk past the brand's cars: one photo per car, side by side, and an index at the foot.
 function walk(brand, list, trail) {
     const bay = (car, index) => {
-        const facts = [["Price", show("price", car)], [economyLabel(car), economy(car).replace(/ \((\w+)\)$/, " <small>$1</small>")], ["0-60 mph", show("sec", car)], ["Power", show("hp", car)]];
+        const facts = [[t("Price", "Precio"), show("price", car)], [economyLabel(car), economy(car).replace(/ \((\w+)\)$/, " <small>$1</small>")], [SPRINT, show("sec", car)], [t("Power", "Potencia"), show("hp", car)]];
         return `<li class="bay" id="${car.m}"><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photoOf(car, "tall")}" width="900" height="1080"><img src="${photoOf(car, "wide")}" width="1920" height="1104" alt="${pictured(car)}"${index ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>
-<div class="wrap bay__in"><h2 style="--n:${car.model.length}">${esc(car.model)}</h2><div class="bay__foot"><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>${button(carUrl(car), car.model.length > 10 ? `See this car<span class="sr">: ${esc(car.model)}</span>` : `See the ${esc(car.model)}`)}</div></div></li>`;
+<div class="wrap bay__in"><h2 style="--n:${car.model.length}">${esc(car.model)}</h2><div class="bay__foot"><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>${button(carUrl(car), car.model.length > 10 ? `${t("See this car", "Ver este coche")}<span class="sr">: ${esc(car.model)}</span>` : `${t("See the", "Ver el")} ${esc(car.model)}`)}</div></div></li>`;
     };
-    return `<section class="walk" aria-label="${esc(brand.name)} showroom">
+    return `<section class="walk" aria-label="${t(`${esc(brand.name)} showroom`, `Salón de ${esc(brand.name)}`)}">
 <div class="walk__top">${trail}<div class="wrap"><h1>${esc(brand.name)}</h1></div></div>
-<ul class="walk__track" data-walk tabindex="0" aria-label="${esc(brand.name)} models. Use the left and right arrow keys to move between cars.">${list.map(bay).join("\n")}</ul>
-<nav class="walk__index" data-walk-index aria-label="${esc(brand.name)} models"><div class="wrap">${list.map((car, index) => `<a href="#${car.m}"${index ? "" : ' aria-current="true"'}><b>${esc(car.model)}</b><span>${show("price", car)}</span></a>`).join("")}</div></nav>
+<ul class="walk__track" data-walk tabindex="0" aria-label="${t(`${esc(brand.name)} models. Use the left and right arrow keys to move between cars.`, `Modelos de ${esc(brand.name)}. Usa las flechas izquierda y derecha para pasar de un coche a otro.`)}">${list.map(bay).join("\n")}</ul>
+<nav class="walk__index" data-walk-index aria-label="${t(`${esc(brand.name)} models`, `Modelos de ${esc(brand.name)}`)}"><div class="wrap">${list.map((car, index) => `<a href="#${car.m}"${index ? "" : ' aria-current="true"'}><b>${esc(car.model)}</b><span>${show("price", car)}</span></a>`).join("")}</div></nav>
 </section>`;
 }
 
@@ -231,7 +235,7 @@ for (const brand of brands) {
     const from = `/subPages/brands/${brand.slug}.html`;
     const list = cars.filter((car) => car.b === brand.key);
     // Models whose figures were announced and never sold stay out of the headline figures.
-    const sold = list.filter((car) => !text.aside?.includes(car.model));
+    const sold = list.filter((car) => !text.aside?.includes(car.notes.model));
     const say = (value) => fill(value, brand, sold);
     const priced = [...list].sort((a, b) => a.price - b.price);
     const cheapest = pick("price", sold);
@@ -242,66 +246,71 @@ for (const brand of brands) {
     const tested = Object.values(Object.groupBy(sold.filter((car) => car.range !== null), (car) => car.test)).sort((a, b) => b.length - a.length)[0];
     const far = pick("range", tested || []);
     const glance = [
-        ["Lowest starting price", `${cheapest.model}, ${show("price", cheapest)}`],
-        ["Quickest to 60 mph", `${quick.model}, ${show("sec", quick)}`],
-        far ? [`Longest electric range (${far.test})`, `${far.model}, ${show("range", far)}`] : frugal ? ["Best fuel economy", `${frugal.model}, ${show("mpg", frugal)}`] : ["Most powerful", `${pick("hp", sold).model}, ${show("hp", pick("hp", sold))}`],
-        ["Most cargo space", `${room.model}, ${show("cargo", room)}`]
+        [t("Lowest starting price", "El más barato"), `${cheapest.model}, ${show("price", cheapest)}`],
+        [t("Quickest to 60 mph", "El más rápido hasta 96 km/h"), `${quick.model}, ${show("sec", quick)}`],
+        far ? [`${t("Longest electric range", "Más autonomía eléctrica")} (${far.test})`, `${far.model}, ${show("range", far)}`] : frugal ? [t("Best fuel economy", "El que menos gasta"), `${frugal.model}, ${show("mpg", frugal)}`] : [t("Most powerful", "El más potente"), `${pick("hp", sold).model}, ${show("hp", pick("hp", sold))}`],
+        [t("Most cargo space", "El de más maletero"), `${room.model}, ${show("cargo", room)}`]
     ];
     const bullets = (lines) => lines.map((line) => ({ text: say(line) }));
     const know = text.know.map(([heading, body]) => ({ h: say(heading), p: [say(body)], items: [] }));
     const asked = text.faq.map(([q, a]) => ({ q: say(q), a: say(a) }));
     const links = related(text.links.map(([place, note]) => ({ href: `/subPages/${place}.html`, note: say(note) })), from);
     const [own, rival] = text.versus.map((name) => modelOf(name, brand));
-    const trail = [["Home", "/"], ["Brands", "/subPages/brands.html"], [brand.name, ""]];
+    const trail = [[t("Home", "Inicio"), "/"], [t("Brands", "Marcas"), "/subPages/brands.html"], [brand.name, ""]];
     const crumbTrail = crumbs([trail[0], trail[1], [brand.name]]);
     const lead = esc(say(text.lead)).replace(/\b(Model|Series|Class) (?=[A-Z0-9]\b)/g, "$1&nbsp;");
-    const action = button(compareUrl([own, rival]), `Compare ${esc(own.model)} and ${esc(rival.name)}`);
+    const action = button(compareUrl([own, rival]), t(`Compare ${esc(own.model)} and ${esc(rival.name)}`, `Comparar ${and(esc(own.model), esc(rival.name))}`));
     const parade = walkOrder(brand);
-    const other = list.filter((car) => credits[car.id].shows).map((car) => `The ${esc(car.model)} photo shows the ${esc(credits[car.id].shows)}.`).join(" ");
+    const other = list.filter((car) => credits[car.id].shows).map((car) => t(`The ${esc(car.model)} photo shows the ${esc(credits[car.id].shows)}.`, `La foto del ${esc(car.model)} muestra el ${esc(credits[car.id].shows)}.`)).join(" ");
 
     publish({
         path: from, ads: true, trail, dark: true, data: [faqData(asked)], scripts: ["/js/showroom.js"], image: photoOf(parade[0], "wide"),
-        title: title(`${brand.name} Models Compared: Price, Power, MPG | Engine Starters`, `${brand.name} Models Compared | Engine Starters`),
-        description: trimmed(`${brand.name} models side by side: ${list.map((car) => car.model).join(", ")}. Prices from ${show("price", cheapest)}, power, economy and size, plus who should buy one.`),
+        title: es ? title(`Coches ${brand.name}: precio, potencia y consumo | Engine Starters`, `Coches ${brand.name}: precio, potencia y consumo`, `Coches ${brand.name} | Engine Starters`) : title(`${brand.name} Models Compared: Price, Power, MPG | Engine Starters`, `${brand.name} Models Compared | Engine Starters`),
+        description: trimmed(t(`${brand.name} models side by side: ${list.map((car) => car.model).join(", ")}. Prices from ${show("price", cheapest)}, power, economy and size, plus who should buy one.`, `Modelos de ${brand.name} cara a cara: ${list.map((car) => car.model).join(", ")}. Precios desde ${show("price", cheapest)}, potencia, consumo, tamaño y a quién le van.`)),
         main: `${walk(brand, parade, crumbTrail)}
 <section class="section walk__say"><div class="wrap"><p class="say">${lead}</p>${action}</div></section>
-<section class="section"><div class="wrap"><div class="section__head"><h2>The ${esc(brand.name)} models we compare</h2></div>
+<section class="section"><div class="wrap"><div class="section__head"><h2>${t(`The ${esc(brand.name)} models we compare`, `Los ${esc(brand.name)} que comparamos`)}</h2></div>
 <dl class="glance">${glance.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
 ${modelTable(priced)}${GUIDE_NOTE}
-<p class="note walk__credit">Photos: ${parade.map((car) => `${esc(car.model)} by ${source(car)}`).join(", ")}. Cropped and relit, with plates hidden. ${other} <a href="/subPages/photo-credits.html#${brand.slug}">All photo credits</a></p></div></section>
-${section(`Is ${/^[AEIOU]/.test(brand.name) && !/^(SEAT)/.test(brand.name) ? "an" : "a"} ${esc(brand.name)} right for you?`, verdicts(bullets(text.yes), "Yes, if", bullets(text.no), "Look again, if"), { cls: "surface" })}
-${section(`What to know about ${esc(brand.name)}`, rows(know, from))}
-${questions(asked, `Questions about ${esc(brand.name)}`, "surface")}
-${section("What to check next", linkCards(links, from))}
+<p class="note walk__credit">${t("Photos", "Fotos")}: ${parade.map((car) => `${esc(car.model)} ${t("by", "de")} ${source(car)}`).join(", ")}. ${t("Cropped and relit, with plates hidden.", "Recortadas, con la luz ajustada y la matrícula tapada.")} ${other} <a href="/subPages/photo-credits.html#${brand.slug}">${t("All photo credits", "Todos los autores")}</a></p></div></section>
+${section(es ? `¿Te va un ${esc(brand.name)}?` : `Is ${/^[AEIOU]/.test(brand.name) && !/^(SEAT)/.test(brand.name) ? "an" : "a"} ${esc(brand.name)} right for you?`, verdicts(bullets(text.yes), t("Yes, if", "Sí, si…"), bullets(text.no), t("Look again, if", "Piénsalo, si…")), { cls: "surface" })}
+${section(t(`What to know about ${esc(brand.name)}`, `Lo que hay que saber de ${esc(brand.name)}`), rows(know, from))}
+${questions(asked, t(`Questions about ${esc(brand.name)}`, `Preguntas sobre ${esc(brand.name)}`), "surface")}
+${section(t("What to check next", "Qué mirar ahora"), linkCards(links, from))}
 ${CLOSE}`
     });
 }
 
 /* ---------- Body style pages ---------- */
 
-for (const type of TYPES) {
-    const text = content.types[type.slug];
-    const from = `/subPages/types/${type.slug}.html`;
-    const trail = [["Home", "/"], ["Body styles", "/subPages/car-types.html"], [type.name, ""]];
-    const priced = [...type.list].sort((a, b) => a.price - b.price);
-    const suits = find(text, /^Who this body style suits/);
-    const limits = find(text, /^Common trade-offs/);
+// The parts of a body style page. The Spanish file already comes in this form.
+function typeText(slug) {
+    const text = content.types[slug];
+    if (es) return text;
     const last = text.blocks.findIndex((block) => /^Where this category wins/.test(block.h));
-    const deeper = text.blocks.slice(last + 1).filter((block) => !/^(Overview|Lifestyle Integration|Where to compare next)$/.test(block.h))
-        .map((block) => ({ ...block, h: block.h.replace("Distinctive Features", "How they are built").replace("Pickup Categories", "Sizes") }));
-    const near = [...(find(text, /^Closest alternatives/)?.items || []), ...(find(text, /^Where to narrow/)?.items || [])].filter((item) => item.href);
-    const lead = text.lead;
+    return {
+        lead: text.lead, live: text.live, faq: text.faq, suits: find(text, /^Who this body style suits/).items, limits: find(text, /^Common trade-offs/).items,
+        deeper: text.blocks.slice(last + 1).filter((block) => !/^(Overview|Lifestyle Integration|Where to compare next)$/.test(block.h)).map((block) => ({ ...block, h: block.h.replace("Distinctive Features", "How they are built").replace("Pickup Categories", "Sizes") })),
+        near: [...(find(text, /^Closest alternatives/)?.items || []), ...(find(text, /^Where to narrow/)?.items || [])].filter((item) => item.href)
+    };
+}
+for (const type of TYPES) {
+    const text = typeText(type.slug);
+    const from = `/subPages/types/${type.slug}.html`;
+    const trail = [[t("Home", "Inicio"), "/"], [t("Body styles", "Carrocerías"), "/subPages/car-types.html"], [type.name, ""]];
+    const priced = [...type.list].sort((a, b) => a.price - b.price);
+    const { lead, suits, limits, deeper, near } = text;
 
     publish({
         path: from, ads: true, trail, dark: true, image: photoOf(type.face, "wide"), data: [faqData(text.faq)],
-        title: title(`${type.name}: ${type.list.length} Models Compared | Engine Starters`, `${type.name} Compared | Engine Starters`),
-        description: trimmed(`${type.name} compared on price, power, economy and size. Who they suit, what they cost to live with, and ${type.list.length > 1 ? `${type.list.length} models` : "the models"} to check side by side.`),
-        main: `${scene({ trail: crumbs([trail[0], trail[1], [type.name]]), name: type.name, photo: sceneOf(type.face), alt: pictured(type.face), foot: `<p class="bay__lead">${esc(lead)}</p>${priced.length > 1 ? button("#models", `See ${priced.length} models`) : button("/subPages/car-comparison.html", "Compare cars")}` })}
-${section("Who they suit", verdicts(suits.items, "A good fit for", limits.items, "Watch out for"), { cls: "surface" })}
-${section(`${type.name} to compare`, `${finderLink(type)}${modelTable(priced, { withBrand: true, sortable: priced.length > 4 })}${GUIDE_NOTE}`, { id: "models", lead: priced.length > 4 ? "Sort by the figure that matters to you, then add up to three cars to compare." : "" })}
-${section("Living with one", rows(text.live, from), { cls: "surface" })}
-${section("", `<div class="split"><h2>Common questions</h2><div>${faq(text.faq)}${deeper.length ? folds(deeper, from) : ""}</div></div>`)}
-${section("Nearby alternatives", linkCards(related(near, from), from), { cls: "surface" })}
+        title: es ? title(`${type.name}: ${type.list.length} modelos comparados | Engine Starters`, `${type.name} comparados | Engine Starters`) : title(`${type.name}: ${type.list.length} Models Compared | Engine Starters`, `${type.name} Compared | Engine Starters`),
+        description: trimmed(es ? `${type.name}: precio, potencia, consumo y tamaño, a quién le van, qué cuesta vivir con uno y ${type.list.length > 1 ? `${type.list.length} modelos` : "los modelos"} para comparar cara a cara.` : `${type.name} compared on price, power, economy and size. Who they suit, what they cost to live with, and ${type.list.length > 1 ? `${type.list.length} models` : "the models"} to check side by side.`),
+        main: `${scene({ trail: crumbs([trail[0], trail[1], [type.name]]), name: type.name, photo: sceneOf(type.face), alt: pictured(type.face), foot: `<p class="bay__lead">${esc(lead)}</p>${priced.length > 1 ? button("#models", t(`See ${priced.length} models`, `Ver ${priced.length} modelos`)) : button("/subPages/car-comparison.html", t("Compare cars", "Comparar coches"))}` })}
+${section(t("Who they suit", "A quién le van"), verdicts(suits, t("A good fit for", "Van bien para"), limits, t("Watch out for", "Ten en cuenta")), { cls: "surface" })}
+${section(t(`${type.name} to compare`, `${type.name} para comparar`), `${finderLink(type)}${modelTable(priced, { withBrand: true, sortable: priced.length > 4 })}${GUIDE_NOTE}`, { id: "models", lead: priced.length > 4 ? t("Sort by the figure that matters to you, then add up to three cars to compare.", "Ordena por la cifra que te importe y añade hasta tres coches para comparar.") : "" })}
+${section(t("Living with one", "El día a día con uno"), rows(text.live, from), { cls: "surface" })}
+${section("", `<div class="split"><h2>${t("Common questions", "Preguntas frecuentes")}</h2><div>${faq(text.faq)}${deeper.length ? folds(deeper, from) : ""}</div></div>`)}
+${section(t("Nearby alternatives", "Alternativas cercanas"), linkCards(related(near, from), from), { cls: "surface" })}
 ${CLOSE}`
     });
 }
@@ -309,29 +318,29 @@ ${CLOSE}`
 /* ---------- Components ---------- */
 
 publish({
-    path: "/subPages/components.html", ads: true, title: "Car Components Explained for Buyers | Engine Starters",
-    description: "Engine, exterior and interior explained for people buying a car: what each system changes, what to inspect and which problems cost the most.",
-    trail: [["Home", "/"], ["Components", ""]],
-    dark: true, main: `<div class="hall">${crumbs([["Home", "/"], ["Components"]])}
-<section class="wrap open"><div class="open__in"><h1>Car components</h1><p class="lead">You do not need to be a mechanic. You need to know what to look at, what to ask and when to walk away.</p></div></section>
+    path: "/subPages/components.html", ads: true, title: t("Car Components Explained for Buyers | Engine Starters", "Las partes del coche, explicadas | Engine Starters"),
+    description: t("Engine, exterior and interior explained for people buying a car: what each system changes, what to inspect and which problems cost the most.", "Motor, exterior e interior para quien va a comprar coche: qué cambia cada parte, qué revisar y qué problemas salen más caros."),
+    trail: [[t("Home", "Inicio"), "/"], [t("Components", "Componentes"), ""]],
+    dark: true, main: `<div class="hall">${crumbs([[t("Home", "Inicio"), "/"], [t("Components", "Componentes")]])}
+<section class="wrap open"><div class="open__in"><h1>${t("Car components", "Las partes del coche")}</h1><p class="lead">${t("You do not need to be a mechanic. You need to know what to look at, what to ask and when to walk away.", "No hace falta ser mecánico. Hace falta saber dónde mirar, qué preguntar y cuándo marcharse.")}</p></div></section>
 <section class="section section--flush"><div class="wrap"><div class="guides guides--three">${PARTS.map(([slug, name, image, line]) => `<a class="guide" href="/subPages/components/${slug}.html">${still(image)}<div><h2>${name}</h2><p>${line}</p></div></a>`).join("")}</div></div></section></div>
 ${ad("components_directory")}
-<section class="section surface"><div class="wrap"><div class="section__head"><h2>Guides that go further</h2></div><div class="guides">${guides.map((guide) => guideCard(guide)).join("")}</div></div></section>
+<section class="section surface"><div class="wrap"><div class="section__head"><h2>${t("Guides that go further", "Guías para saber más")}</h2></div><div class="guides">${guides.map((guide) => guideCard(guide)).join("")}</div></div></section>
 ${CLOSE}`
 });
 for (const [slug, name, image] of PARTS) {
     const text = content.components[slug];
     const from = `/subPages/components/${slug}.html`;
-    const trail = [["Home", "/"], ["Components", "/subPages/components.html"], [name, ""]];
+    const trail = [[t("Home", "Inicio"), "/"], [t("Components", "Componentes"), "/subPages/components.html"], [name, ""]];
     publish({
-        path: from, ads: true, trail, dark: true, data: [faqData(text.faq)], title: `${name.replace(" and chassis", "")}: What to Check Before You Buy | Engine Starters`,
+        path: from, ads: true, trail, dark: true, data: [faqData(text.faq)], title: t(`${name.replace(" and chassis", "")}: What to Check Before You Buy | Engine Starters`, `${name.replace(" y chasis", "")}: qué revisar antes de comprar | Engine Starters`),
         description: text.description,
         main: `${scene({ trail: crumbs([trail[0], trail[1], [name]]), name, wrap: name.length > 14, shade: true, photo: sceneIn(image), alt: esc(picture(image).alt), foot: `<p class="bay__lead">${esc(text.lead)}</p>` })}
-${section("Before you buy", verdicts(text.ask, "Ask the seller", text.warn, "Stop if you see"), { cls: "surface" })}
-${section("Check it in this order", steps(text.order))}
-${section("What to know", rows(text.rows, from), { cls: "surface" })}
+${section(t("Before you buy", "Antes de comprar"), verdicts(text.ask, t("Ask the seller", "Pregunta al vendedor"), text.warn, t("Stop if you see", "Para si ves esto")), { cls: "surface" })}
+${section(t("Check it in this order", "Revísalo en este orden"), steps(text.order))}
+${section(t("What to know", "Lo que hay que saber"), rows(text.rows, from), { cls: "surface" })}
 ${questions(text.faq)}
-${section("What to check next", linkCards(text.links, from), { cls: "surface" })}
+${section(t("What to check next", "Qué mirar ahora"), linkCards(text.links, from), { cls: "surface" })}
 ${CLOSE}`
     });
 }
@@ -339,11 +348,11 @@ ${CLOSE}`
 /* ---------- Guides ---------- */
 
 publish({
-    path: "/subPages/blog.html", ads: true, title: "Car Maintenance and Buying Guides | Engine Starters",
-    description: "Practical car guides: used-car checks, monthly cost, electric range, brake pads, engine oil and timing belts, each with a short answer first.",
-    trail: [["Home", "/"], ["Guides", ""]],
-    dark: true, main: `<div class="hall">${crumbs([["Home", "/"], ["Guides"]])}
-<section class="wrap open"><div class="open__in"><h1>Car guides</h1><p class="lead">Each one opens with the short answer. Read on only if you need the reasons.</p></div></section>
+    path: "/subPages/blog.html", ads: true, title: t("Car Maintenance and Buying Guides | Engine Starters", "Guías para comprar y cuidar tu coche | Engine Starters"),
+    description: t("Practical car guides: used-car checks, monthly cost, electric range, brake pads, engine oil and timing belts, each with a short answer first.", "Guías prácticas: revisar un usado, coste al mes, autonomía eléctrica, pastillas de freno, aceite y distribución, con la respuesta corta primero."),
+    trail: [[t("Home", "Inicio"), "/"], [t("Guides", "Guías"), ""]],
+    dark: true, main: `<div class="hall">${crumbs([[t("Home", "Inicio"), "/"], [t("Guides", "Guías")]])}
+<section class="wrap open"><div class="open__in"><h1>${t("Car guides", "Guías")}</h1><p class="lead">${t("Each one opens with the short answer. Read on only if you need the reasons.", "Todas empiezan por la respuesta corta. Sigue leyendo solo si quieres los motivos.")}</p></div></section>
 <section class="section section--flush"><div class="wrap"><div class="guides">${guides.map((guide) => guideCard(guide, "h2")).join("")}</div></div></section></div>
 ${ad("blog_directory")}
 ${CLOSE}`
@@ -351,19 +360,19 @@ ${CLOSE}`
 // Who took the photos of a guide.
 const photosIn = (guide) => {
     const names = [guide.image, ...[...guide.prose.matchAll(/\{photo:([\w-]+)\}/g)].map((match) => match[1])];
-    return `${names.length > 1 ? "Photos" : "Photo"} by ${names.map((name) => signed(picture(name))).join(" and ")}, cropped and relit.`;
+    return `${names.length > 1 ? t("Photos by", "Fotos de") : t("Photo by", "Foto de")} ${names.map((name) => signed(picture(name))).join(t(" and ", " y "))}, ${names.length > 1 ? t("cropped and relit", "recortadas y con la luz ajustada") : t("cropped and relit", "recortada y con la luz ajustada")}.`;
 };
 // What some cars cost a month, with the same sums as the calculator on their pages.
-const costTable = (list) => `<div class="table-box"><table class="table table--fit"><thead><tr><th scope="col">Car</th><th scope="col">Price</th><th scope="col">Loan</th><th scope="col">Energy</th><th scope="col">A month</th></tr></thead><tbody>${list.map((entry) => {
+const costTable = (list) => `<div class="table-box"><table class="table table--fit"><thead><tr><th scope="col">${t("Car", "Coche")}</th><th scope="col">${t("Price", "Precio")}</th><th scope="col">${t("Loan", "Préstamo")}</th><th scope="col">${t("Energy", "Energía")}</th><th scope="col">${t("A month", "Al mes")}</th></tr></thead><tbody>${list.map((entry) => {
     const { loan, energy, total } = monthly(entry);
     return `<tr><th scope="row"><a href="${carUrl(entry)}">${esc(entry.name)}</a></th><td>${show("price", entry)}</td><td>${money(loan)}</td><td>${money(energy)}</td><td><b>${money(total)}</b></td></tr>`;
 }).join("")}</tbody></table></div>
-<p class="note">Loan and energy only. ${DEFAULTS.down}% down, ${DEFAULTS.apr}% a year for ${DEFAULTS.term} months, ${DEFAULTS.miles.toLocaleString("en-US")} miles a year, $${DEFAULTS.gas} a gallon and ${Math.round(DEFAULTS.power * 100)}¢ a kWh.</p>`;
+<p class="note">${es ? `Solo préstamo y energía. Entrada del ${DEFAULTS.down} %, ${number(DEFAULTS.apr)} % al año durante ${DEFAULTS.term} meses, ${number(DEFAULTS.miles)} km al año, gasolina a ${number(DEFAULTS.gas, 2)} $ el litro y luz a ${number(DEFAULTS.power, 2)} $ el kWh.` : `Loan and energy only. ${DEFAULTS.down}% down, ${DEFAULTS.apr}% a year for ${DEFAULTS.term} months, ${DEFAULTS.miles.toLocaleString("en-US")} miles a year, $${DEFAULTS.gas} a gallon and ${Math.round(DEFAULTS.power * 100)}¢ a kWh.`}</p>`;
 // The longest range of each test, never mixed in one list.
-const rangeTable = () => `<div class="table-box"><table class="table table--fit"><thead><tr><th scope="col">Car</th><th scope="col">Range</th><th scope="col">Test</th></tr></thead><tbody>${["EPA", "WLTP", "CLTC"].flatMap((test) => cars.filter((entry) => entry.range && entry.test === test).sort((a, b) => b.range - a.range).slice(0, 5)).map((entry) => `<tr><th scope="row"><a href="${carUrl(entry)}">${esc(entry.name)}</a></th><td>${entry.range} miles</td><td>${entry.test}</td></tr>`).join("")}</tbody></table></div>`;
+const rangeTable = () => `<div class="table-box"><table class="table table--fit"><thead><tr><th scope="col">${t("Car", "Coche")}</th><th scope="col">${t("Range", "Autonomía")}</th><th scope="col">${t("Test", "Prueba")}</th></tr></thead><tbody>${["EPA", "WLTP", "CLTC"].flatMap((test) => cars.filter((entry) => entry.range && entry.test === test).sort((a, b) => b.range - a.range).slice(0, 5)).map((entry) => `<tr><th scope="row"><a href="${carUrl(entry)}">${esc(entry.name)}</a></th><td>${es ? show("range", entry) : `${entry.range} miles`}</td><td>${entry.test}</td></tr>`).join("")}</tbody></table></div>`;
 for (const guide of guides) {
     const from = `/subPages/blog/${guide.slug}.html`;
-    const trail = [["Home", "/"], ["Guides", "/subPages/blog.html"], [guide.h1, ""]];
+    const trail = [[t("Home", "Inicio"), "/"], [t("Guides", "Guías"), "/subPages/blog.html"], [guide.h1, ""]];
     const contents = [];
     const prose = guide.prose
         .replace(/<h2>(.*?)<\/h2>/g, (_, text) => { const id = slugify(text); contents.push([id, text]); return `<h2 id="${id}">${text}</h2>`; })
@@ -375,16 +384,16 @@ for (const guide of guides) {
     publish({
         path: from, trail, image: `/images/photos/${guide.image}-1216.webp`, dark: true, cls: "guide-page",
         title: guide.title.length <= 62 ? guide.title : title(`${guide.h1} | Engine Starters`, guide.h1), description: trimmed(guide.description),
-        data: [{ "@type": "Article", headline: guide.h1, description: guide.description, image: `${SITE}/images/photos/${guide.image}-1216.webp`, dateModified: guide.updated, mainEntityOfPage: SITE + from, author: { "@type": "Organization", name: "Engine Starters", url: `${SITE}/subPages/about.html` }, publisher: { "@type": "Organization", name: "Engine Starters", logo: { "@type": "ImageObject", url: `${SITE}/images/logo/touch.png` } } }, ...(guide.faq.length ? [faqData(guide.faq)] : [])],
+        data: [{ "@type": "Article", headline: guide.h1, description: guide.description, image: `${SITE}/images/photos/${guide.image}-1216.webp`, dateModified: guide.updated, mainEntityOfPage: HOME + from, author: { "@type": "Organization", name: "Engine Starters", url: `${HOME}/subPages/about.html` }, publisher: { "@type": "Organization", name: "Engine Starters", logo: { "@type": "ImageObject", url: `${SITE}/images/logo/touch.png` } } }, ...(guide.faq.length ? [faqData(guide.faq)] : [])],
         main: `${scene({ trail: crumbs([trail[0], trail[1], [GUIDE_NAME[guide.slug]]]), name: guide.h1, wrap: true, shade: true, photo: sceneIn(guide.image), alt: esc(picture(guide.image).alt), foot: `<p class="bay__lead">${esc(guide.lead)}</p>` })}
 <section class="section"><div class="wrap read"><article class="prose">
 <div class="answer"><h2>${esc(guide.quick.h)}</h2>${guide.quick.p.map((text) => `<p>${esc(text)}</p>`).join("")}<dl>${guide.quick.items.map((item) => `<div><dt>${esc(item.label)}</dt><dd>${esc(item.text)}</dd></div>`).join("")}</dl></div>
 ${prose}
 <h2>${esc(guide.rule.h)}</h2>${guide.rule.p.map((text) => `<p>${esc(text)}</p>`).join("")}
-<div class="sources"><h2>Sources</h2><ul class="sources__links">${guide.sources.map((item) => `<li><a href="${esc(item.url)}">${esc(item.label)}</a></li>`).join("")}</ul><p>Updated ${new Date(`${guide.updated}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}. ${photosIn(guide)}</p></div>
-</article><aside class="aside"><nav class="toc" aria-label="In this guide" data-toc><h2>In this guide</h2>${contents.map(([id, text]) => `<a href="#${id}">${text}</a>`).join("")}</nav>${box ? `<div><h2>${esc(box.h)}</h2>${box.items.map((item) => `<p style="margin-bottom:.75rem"><strong>${esc(item.label)}</strong> <span class="muted">${esc(item.text || "")}</span></p>`).join("")}</div>` : ""}</aside></div></section>
-${guide.faq.length ? questions(guide.faq, "Common questions", "surface") : ""}
-${read_ ? section("What to read next", linkCards(related(read_.items, from), from), { cls: guide.faq.length ? "" : "surface" }) : ""}
+<div class="sources"><h2>${t("Sources", "Fuentes")}</h2><ul class="sources__links">${guide.sources.map((item) => `<li><a href="${esc(item.url)}">${esc(item.label)}</a></li>`).join("")}</ul><p>${t("Updated", "Actualizado el")} ${new Date(`${guide.updated}T12:00:00Z`).toLocaleDateString(t("en-US", "es-ES"), { month: "long", day: "numeric", year: "numeric" })}. ${photosIn(guide)}</p></div>
+</article><aside class="aside"><nav class="toc" aria-label="${t("In this guide", "En esta guía")}" data-toc><h2>${t("In this guide", "En esta guía")}</h2>${contents.map(([id, text]) => `<a href="#${id}">${text}</a>`).join("")}</nav>${box ? `<div><h2>${esc(box.h)}</h2>${box.items.map((item) => `<p style="margin-bottom:.75rem"><strong>${esc(item.label)}</strong> <span class="muted">${esc(item.text || "")}</span></p>`).join("")}</div>` : ""}</aside></div></section>
+${guide.faq.length ? questions(guide.faq, t("Common questions", "Preguntas frecuentes"), "surface") : ""}
+${read_ ? section(t("What to read next", "Qué leer ahora"), linkCards(related(read_.items, from), from), { cls: guide.faq.length ? "" : "surface" }) : ""}
 ${CLOSE}`
     });
 }
@@ -392,32 +401,32 @@ ${CLOSE}`
 /* ---------- Comparison ---------- */
 
 const compareFaq = [
-    { q: "Can I share a comparison?", a: "Yes. The page address changes with the cars you choose, so you can bookmark it or send it to someone." },
-    { q: "Why is fuel economy sometimes not ranked?", a: "Miles per gallon, MPG-equivalent and electric range measure different things. A gas car and an electric car are shown on their own scales instead of being forced into one winner. Electric ranges are ranked only when they come from the same test, because the European one (WLTP) reads higher than the American one (EPA)." },
-    { q: "Are these photos of the real cars?", a: "Yes. They are real photos by photographers who share their work under free licenses, and each one is credited. We cropped them, darkened the background and hid the license plates. The year or trim in a photo may differ from the one whose figures we list." },
-    { q: "Are these prices current?", a: "Treat them as a guide. Prices and equipment change with year, market and trim, and the list includes some past models. Confirm with the manufacturer or dealer before you decide." }
+    { q: t("Can I share a comparison?", "¿Puedo compartir una comparación?"), a: t("Yes. The page address changes with the cars you choose, so you can bookmark it or send it to someone.", "Sí. La dirección de la página cambia con los coches que eliges, así que puedes guardarla o mandársela a alguien.") },
+    { q: t("Why is fuel economy sometimes not ranked?", "¿Por qué a veces el consumo no tiene ganador?"), a: t("Miles per gallon, MPG-equivalent and electric range measure different things. A gas car and an electric car are shown on their own scales instead of being forced into one winner. Electric ranges are ranked only when they come from the same test, because the European one (WLTP) reads higher than the American one (EPA).", "Los litros cada 100 km y la autonomía eléctrica miden cosas distintas. Un coche de gasolina y uno eléctrico salen cada uno en su escala, sin forzar un ganador. Las autonomías solo se comparan cuando vienen de la misma prueba, porque la europea (WLTP) da cifras más altas que la americana (EPA).") },
+    { q: t("Are these photos of the real cars?", "¿Las fotos son de los coches de verdad?"), a: t("Yes. They are real photos by photographers who share their work under free licenses, and each one is credited. We cropped them, darkened the background and hid the license plates. The year or trim in a photo may differ from the one whose figures we list.", "Sí. Son fotos reales de fotógrafos que comparten su trabajo con licencias libres, y cada una lleva su autor. Las recortamos, oscurecimos el fondo y tapamos las matrículas. El año o el acabado de la foto puede no ser el de las cifras.") },
+    { q: t("Are these prices current?", "¿Los precios están al día?"), a: t("Treat them as a guide. Prices and equipment change with year, market and trim, and the list includes some past models. Confirm with the manufacturer or dealer before you decide.", "Tómalos como guía. Son precios de lista en dólares, casi todos de Estados Unidos, y cambian con el año, el país y el acabado. La lista incluye algún modelo de otros años. Confírmalos con la marca o el concesionario antes de decidir.") }
 ];
-const duel = (pair) => `<a class="duel" href="${compareUrl(pair)}"><div class="photo">${pair.map(thumb).join("")}</div><b>${esc(pair[0].name)} or ${esc(pair[1].name)}</b><span>${show("price", pair[0])} against ${show("price", pair[1])}</span></a>`;
+const duel = (pair) => `<a class="duel" href="${compareUrl(pair)}"><div class="photo">${pair.map(thumb).join("")}</div><b>${or(esc(pair[0].name), esc(pair[1].name))}</b><span>${show("price", pair[0])} ${t("against", "frente a")} ${show("price", pair[1])}</span></a>`;
 // The page arrives with its two cars already compared, so nothing moves when the script starts and it can be read without it.
 function compareStage(pair) {
     const result = headline(pair);
     const longest = Math.max(...pair.map((entry) => entry.L || 0), 1);
-    return `<div class="stage" data-stage="compare" data-cars="${pair.map((entry) => entry.id)}" style="--cars:2">${pair.map((entry, index) => slot(entry, longest, result.facts[index], { removable: true, sizes: "(max-width: 760px) 92vw, 46vw" })).join("")}</div><div class="compare-tools" data-tools><button class="btn btn--line" type="button" data-new>${icon.plus}Add a third car</button><button class="btn btn--line" type="button" data-copy>${icon.link}<span>Copy link</span></button></div><noscript><p class="note">Changing the cars needs JavaScript. Every model also has its own page: see the <a href="/subPages/brands.html">brands</a>.</p></noscript>`;
+    return `<div class="stage" data-stage="compare" data-cars="${pair.map((entry) => entry.id)}" style="--cars:2">${pair.map((entry, index) => slot(entry, longest, result.facts[index], { removable: true, sizes: "(max-width: 760px) 92vw, 46vw" })).join("")}</div><div class="compare-tools" data-tools><button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third car", "Añadir un tercer coche")}</button><button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button></div><noscript><p class="note">${t("Changing the cars needs JavaScript. Every model also has its own page: see the", "Para cambiar los coches hace falta JavaScript. Cada modelo tiene además su página: mira las")} <a href="/subPages/brands.html">${t("brands", "marcas")}</a>.</p></noscript>`;
 }
 // Runs before anything is drawn: when the address or the shortlist asks for other cars, the finished pair stays hidden until they are ready.
 const HOLD = (always) => `<script>(function(){var s=false;try{s=(sessionStorage.getItem("shortlist")||"[]").length>4}catch(e){}if(/[?&]c1b=/.test(location.search)${always ? "" : "||s"})document.documentElement.classList.add("is-swapping");setTimeout(function(){document.documentElement.classList.remove("is-swapping")},4000)})()</script>`;
 const usual = [car("toyota.rav4"), car("honda.crv")];
 publish({
-    path: "/subPages/car-comparison.html", ads: true, dark: true, scripts: ["/js/compare.js"], title: "Compare Cars Side by Side | Engine Starters",
-    description: `Compare up to three cars on price, power, 0-60, economy, cargo and size, with real photos. ${cars.length} models, free, with a link you can share.`,
-    trail: [["Home", "/"], ["Compare", ""]], data: [faqData(compareFaq)],
-    main: `${HOLD(false)}<section class="garage">${crumbs([["Home", "/"], ["Compare"]])}
-<div class="wrap open"><div class="open__in"><h1>Compare cars</h1><p class="lead">Choose two or three. The better figure is marked in yellow, and only when the two can be ranked.</p></div></div>
+    path: "/subPages/car-comparison.html", ads: true, dark: true, scripts: ["/js/compare.js"], title: t("Compare Cars Side by Side | Engine Starters", "Comparador de coches | Engine Starters"),
+    description: t(`Compare up to three cars on price, power, 0-60, economy, cargo and size, with real photos. ${cars.length} models, free, with a link you can share.`, `Compara hasta tres coches: precio, potencia, aceleración, consumo, maletero y tamaño, con fotos reales. ${cars.length} modelos, gratis y con enlace para compartir.`),
+    trail: [[t("Home", "Inicio"), "/"], [t("Compare", "Comparar"), ""]], data: [faqData(compareFaq)],
+    main: `${HOLD(false)}<section class="garage">${crumbs([[t("Home", "Inicio"), "/"], [t("Compare", "Comparar")]])}
+<div class="wrap open"><div class="open__in"><h1>${t("Compare cars", "Comparar coches")}</h1><p class="lead">${t("Choose two or three. The better figure is marked in yellow, and only when the two can be ranked.", "Elige dos o tres. La mejor cifra va en amarillo, y solo cuando se pueden comparar.")}</p></div></div>
 <div class="wrap">${compareStage(usual)}</div></section>
 <div data-results>${results(usual)}</div>
 ${ad("compare_results")}
-${section("Comparisons to start from", `<div class="duels">${samples.slice(0, 12).map(duel).join("")}</div>`, { cls: "surface" })}
-${questions(compareFaq, "How this works")}`
+${section(t("Comparisons to start from", "Comparaciones para empezar"), `<div class="duels">${starters.map(duel).join("")}</div>`, { cls: "surface" })}
+${questions(compareFaq, t("How this works", "Cómo funciona"))}`
 });
 
 // Pairs with a page of their own.
@@ -425,19 +434,19 @@ for (const pair of pairs) {
     const [one, two] = pair;
     const from = pairUrl(pair);
     const label = `${one.name} vs ${two.name}`;
-    const trail = [["Home", "/"], ["Compare", "/subPages/car-comparison.html"], [label, ""]];
+    const trail = [[t("Home", "Inicio"), "/"], [t("Compare", "Comparar"), "/subPages/car-comparison.html"], [label, ""]];
     const near = [...pairs.filter((other) => other !== pair && other.some((entry) => pair.includes(entry))), ...pair.flatMap((entry) => rivals(entry, cars, 4).filter((other) => !pair.includes(other)).map((other) => [entry, other]))];
     const others = near.filter((entry, index) => near.findIndex((other) => compareUrl(other) === compareUrl(entry)) === index).slice(0, 3);
     publish({
         path: from, trail, dark: true, scripts: ["/js/compare.js"], image: photoOf(one, "wide"),
-        title: title(`${label}: Price, Size and Economy`, `${label} | Engine Starters`, label),
-        description: trimmed(`${label}: ${show("price", one)} against ${show("price", two)}, ${show("hp", one)} against ${show("hp", two)}. Which to choose, figure by figure, and whether each fits your garage.`),
+        title: title(t(`${label}: Price, Size and Economy`, `${label}: precio, tamaño y consumo`), `${label} | Engine Starters`, es ? `${label}: comparativa` : label, label),
+        description: trimmed(t(`${label}: ${show("price", one)} against ${show("price", two)}, ${show("hp", one)} against ${show("hp", two)}. Which to choose, figure by figure, and whether each fits your garage.`, `${label}: ${show("price", one)} frente a ${show("price", two)}, ${show("hp", one)} frente a ${show("hp", two)}. Cuál elegir, cifra a cifra, y si cabe en tu garaje.`)),
         main: `${HOLD(true)}<section class="garage">${crumbs([trail[0], trail[1], [label]])}
-<div class="wrap open"><div class="open__in"><h1 data-pair-title>${esc(one.model)} or ${esc(two.model)}</h1><p class="lead">${esc(one.brand === two.brand ? `Two from ${one.brand}` : `${one.brand} against ${two.brand}`)}. The better figure is in yellow. Change either car, or add a third.</p></div></div>
+<div class="wrap open"><div class="open__in"><h1 data-pair-title>${or(esc(one.model), esc(two.model))}</h1><p class="lead">${esc(one.brand === two.brand ? t(`Two from ${one.brand}`, `Dos ${one.brand}`) : `${one.brand} ${t("against", "contra")} ${two.brand}`)}. ${t("The better figure is in yellow. Change either car, or add a third.", "La mejor cifra va en amarillo. Cambia cualquiera de los dos o añade un tercero.")}</p></div></div>
 <div class="wrap">${compareStage(pair)}</div></section>
 <div data-results>${results(pair)}</div>
-${section("Read more about each", `<div class="duels duels--two">${pair.map((entry) => `<a class="duel" href="${carUrl(entry)}"><div class="photo photo--one">${card(entry, { alt: pictured(entry), sizes: "(max-width: 760px) 92vw, 620px" })}</div><b>${esc(entry.name)}</b><span>Ranking, monthly cost, all figures and sources</span></a>`).join("")}</div>`, { cls: "surface" })}
-${section("Other comparisons", `<div class="duels">${others.map(duel).join("")}</div>`)}`
+${section(t("Read more about each", "Más sobre cada uno"), `<div class="duels duels--two">${pair.map((entry) => `<a class="duel" href="${carUrl(entry)}"><div class="photo photo--one">${card(entry, { alt: pictured(entry), sizes: "(max-width: 760px) 92vw, 620px" })}</div><b>${esc(entry.name)}</b><span>${t("Ranking, monthly cost, all figures and sources", "Posición, coste al mes, todas las cifras y fuentes")}</span></a>`).join("")}</div>`, { cls: "surface" })}
+${section(t("Other comparisons", "Otras comparaciones"), `<div class="duels">${others.map(duel).join("")}</div>`)}`
     });
 }
 
@@ -450,69 +459,71 @@ for (const entry of cars) publish({ ...carPage(entry), ads: false });
 const first = finder(cars);
 const check = (name, key, label, count) => `<label class="tick"><input type="checkbox" name="${name}" value="${key}"><span>${label}${count === undefined ? "" : ` <small>${count}</small>`}</span></label>`;
 publish({
-    path: "/subPages/find-your-car.html", ads: false, scripts: ["/js/find.js"], title: "Find Your Car by Budget and Needs | Engine Starters",
-    description: `Tell us what you can spend, a price or a sum a month, what you carry and what matters most. ${cars.length} cars, ranked for you with real figures.`,
-    trail: [["Home", "/"], ["Find your car", ""]],
-    main: `${crumbs([["Home", "/"], ["Find your car"]])}
-<section class="wrap open"><div class="open__in"><h1>Find your car</h1><p class="lead">Say what you can spend and what matters to you. The list reorders as you choose, and tells you why each car is there.</p></div></section>
+    path: "/subPages/find-your-car.html", ads: false, scripts: ["/js/find.js"], title: t("Find Your Car by Budget and Needs | Engine Starters", "Busca tu coche por presupuesto y uso | Engine Starters"),
+    description: t(`Tell us what you can spend, a price or a sum a month, what you carry and what matters most. ${cars.length} cars, ranked for you with real figures.`, `Di cuánto puedes gastar, en total o al mes, qué llevas y qué te importa más. ${cars.length} coches ordenados para ti con cifras reales.`),
+    trail: [[t("Home", "Inicio"), "/"], [t("Find your car", "Busca tu coche"), ""]],
+    main: `${crumbs([[t("Home", "Inicio"), "/"], [t("Find your car", "Busca tu coche")]])}
+<section class="wrap open"><div class="open__in"><h1>${t("Find your car", "Busca tu coche")}</h1><p class="lead">${t("Say what you can spend and what matters to you. The list reorders as you choose, and tells you why each car is there.", "Di cuánto puedes gastar y qué te importa. La lista se reordena mientras eliges y te dice por qué está cada coche.")}</p></div></section>
 <section class="section section--flush"><div class="wrap finder-page"><form class="filters" data-finder>
-<fieldset><legend>What can you spend?</legend><div class="either"><label><input type="radio" name="by" value="price" checked><span>In total</span></label><label><input type="radio" name="by" value="month"><span>A month</span></label></div><output class="filters__max" data-max>Any</output><input class="slider" type="range" name="max" min="0" max="${PRICES.length - 1}" step="1" value="${PRICES.length - 1}" style="--v:1" aria-label="Most you can spend" aria-valuetext="Any">
-<details class="filters__loan"><summary>Loan and fuel numbers${icon.plus}</summary><div class="filters__fields">${fields(DEFAULTS)}</div><p class="note">Monthly sums count the loan and the gas or electricity. They leave out insurance, service and taxes. The starting numbers are averages for the United States in December 2026.</p></details></fieldset>
-<fieldset><legend>What matters most?</legend><div class="ticks-row">${Object.entries(WANTS).map(([key, [label]]) => check("want", key, label)).join("")}</div></fieldset>
-<fieldset><legend>What shape?</legend><div class="ticks-row">${BODIES.map(([key, label]) => check("body", key, label, first.counts.body[key])).join("")}</div></fieldset>
-<fieldset><legend>What should it run on?</legend><div class="ticks-row">${FUELS.map(([key, label]) => check("fuel", key, label, first.counts.fuel[key])).join("")}</div></fieldset>
-<fieldset><legend>Anything else?</legend><div class="ticks-row"><label class="tick"><input type="checkbox" name="rows" value="3"><span>Three rows of seats <small data-rows-count>${first.counts.rows}</small></span></label><label class="tick"><input type="checkbox" name="us" value="1" checked><span>Only brands sold in the United States</span></label></div></fieldset>
+<fieldset><legend>${t("What can you spend?", "¿Cuánto puedes gastar?")}</legend><div class="either"><label><input type="radio" name="by" value="price" checked><span>${t("In total", "En total")}</span></label><label><input type="radio" name="by" value="month"><span>${t("A month", "Al mes")}</span></label></div><output class="filters__max" data-max>${t("Any", "Sin límite")}</output><input class="slider" type="range" name="max" min="0" max="${PRICES.length - 1}" step="1" value="${PRICES.length - 1}" style="--v:1" aria-label="${t("Most you can spend", "Lo máximo que puedes gastar")}" aria-valuetext="${t("Any", "Sin límite")}">
+<details class="filters__loan"><summary>${t("Loan and fuel numbers", "Datos del préstamo y del combustible")}${icon.plus}</summary><div class="filters__fields">${fields(DEFAULTS)}</div><p class="note">${t("Monthly sums count the loan and the gas or electricity. They leave out insurance, service and taxes. The starting numbers are averages for the United States in December 2026.", "El coste al mes cuenta el préstamo y la gasolina o la luz. Deja fuera el seguro, las revisiones y los impuestos. Los números de partida son medias de Estados Unidos en diciembre de 2026: pon los tuyos.")}</p></details></fieldset>
+<fieldset><legend>${t("What matters most?", "¿Qué te importa más?")}</legend><div class="ticks-row">${Object.entries(WANTS).map(([key, [label]]) => check("want", key, label)).join("")}</div></fieldset>
+<fieldset><legend>${t("What shape?", "¿Qué forma?")}</legend><div class="ticks-row">${BODIES.map(([key, label]) => check("body", key, label, first.counts.body[key])).join("")}</div></fieldset>
+<fieldset><legend>${t("What should it run on?", "¿Con qué se mueve?")}</legend><div class="ticks-row">${FUELS.map(([key, label]) => check("fuel", key, label, first.counts.fuel[key])).join("")}</div></fieldset>
+<fieldset><legend>${t("Anything else?", "¿Algo más?")}</legend><div class="ticks-row"><label class="tick"><input type="checkbox" name="rows" value="3"><span>${t("Three rows of seats", "Tres filas de asientos")} <small data-rows-count>${first.counts.rows}</small></span></label><label class="tick"><input type="checkbox" name="us" value="1"${START.us ? " checked" : ""}><span>${t("Only brands sold in the United States", "Solo marcas que se venden en Estados Unidos")}</span></label></div></fieldset>
 </form>
-<div class="founds" id="results"><div class="founds__head" data-found-top><p role="status"><b data-found-count>${first.found.length} cars</b> <span data-order>Cheapest first.</span></p><button class="more" type="button" data-reset hidden>Clear filters</button></div>
+<div class="founds" id="results"><div class="founds__head" data-found-top><p role="status"><b data-found-count>${first.found.length} ${t("cars", "coches")}</b> <span data-order>${t("Cheapest first.", "Primero los más baratos.")}</span></p><button class="more" type="button" data-reset hidden>${t("Clear filters", "Quitar filtros")}</button></div>
 <ul data-found-list>${first.found.slice(0, 12).map((entry, index) => finderCard(entry, index)).join("\n")}</ul>
-<p class="note" data-found-none hidden>No car passes all of that. Raise the budget or drop one of the filters.</p>
-<button class="btn btn--ink" type="button" data-found-more>Show 12 more</button>
-<noscript><p class="note">The filters need JavaScript. You can also browse by <a href="/subPages/car-types.html">body style</a> or <a href="/subPages/brands.html">brand</a>.</p></noscript>
-<p class="note founds__note">Prices are the list prices of the version each page names, some of them for past models. For each thing you mark as important, a car scores by how many of the others it beats.</p></div></div>
-<a class="btn found-bar" href="#results" data-found-bar>See <span data-found-count>${first.found.length} cars</span></a></section>
+<p class="note" data-found-none hidden>${t("No car passes all of that. Raise the budget or drop one of the filters.", "Ningún coche cumple todo eso. Sube el presupuesto o quita algún filtro.")}</p>
+<button class="btn btn--ink" type="button" data-found-more>${t("Show 12 more", "Ver 12 más")}</button>
+<noscript><p class="note">${t("The filters need JavaScript. You can also browse by", "Los filtros necesitan JavaScript. También puedes mirar por")} <a href="/subPages/car-types.html">${t("body style", "carrocería")}</a> ${t("or", "o")} <a href="/subPages/brands.html">${t("brand", "marca")}</a>.</p></noscript>
+<p class="note founds__note">${t("Prices are the list prices of the version each page names, some of them for past models. For each thing you mark as important, a car scores by how many of the others it beats.", "Los precios son de lista, en dólares, de la versión que nombra cada página, y algunos son de modelos de otros años. Por cada cosa que marcas como importante, un coche puntúa según a cuántos de los demás gana.")}</p></div></div>
+<a class="btn found-bar" href="#results" data-found-bar>${t("See", "Ver")} <span data-found-count>${first.found.length} ${t("cars", "coches")}</span></a></section>
 ${CLOSE}`
 });
 
 /* ---------- About, contact, legal, 404 ---------- */
 
 publish({
-    path: "/subPages/about.html", ads: true, title: "About Engine Starters: Clear Car Comparisons",
-    description: "Engine Starters helps people choose a car with side-by-side comparisons, real photos, brand and body style pages, and plain ownership guides.",
-    trail: [["Home", "/"], ["About", ""]], dark: true, image: photoOf(byId["lotus.emira"], "wide"),
-    main: `${scene({ trail: crumbs([["Home", "/"], ["About"]]), name: "We make car choices easier to see.", wrap: true, photo: sceneOf(byId["lotus.emira"]), alt: pictured(byId["lotus.emira"]), foot: `<p class="bay__lead">Engine Starters is for buyers who want the useful differences between two cars without opening ten tabs.</p>${button("/subPages/car-comparison.html", "Compare cars")}` })}
-${section("How we work", steps([
-        { label: "Explain before advising", text: "You should know what a body style, a brand's strength or a mechanical system really means before you spend money on it." },
-        { label: "Show the trade-off", text: "Every car gives something up. We put price, economy, space and pace next to each other so the cost of each choice is visible." },
-        { label: "Say what we do not know", text: "Figures change with year, market and trim. We tell you when to check with the manufacturer instead of guessing." }
+    path: "/subPages/about.html", ads: true, title: t("About Engine Starters: Clear Car Comparisons", "Quiénes somos: comparar coches sin líos | Engine Starters"),
+    description: t("Engine Starters helps people choose a car with side-by-side comparisons, real photos, brand and body style pages, and plain ownership guides.", "Engine Starters ayuda a elegir coche con comparaciones cara a cara, fotos reales, páginas de marcas y carrocerías y guías claras."),
+    trail: [[t("Home", "Inicio"), "/"], [t("About", "Quiénes somos"), ""]], dark: true, image: photoOf(byId["lotus.emira"], "wide"),
+    main: `${scene({ trail: crumbs([[t("Home", "Inicio"), "/"], [t("About", "Quiénes somos")]]), name: t("We make car choices easier to see.", "Hacemos más fácil elegir coche."), wrap: true, photo: sceneOf(byId["lotus.emira"]), alt: pictured(byId["lotus.emira"]), foot: `<p class="bay__lead">${t("Engine Starters is for buyers who want the useful differences between two cars without opening ten tabs.", "Engine Starters es para quien quiere ver las diferencias que importan entre dos coches sin abrir diez pestañas.")}</p>${button("/subPages/car-comparison.html", t("Compare cars", "Comparar coches"))}` })}
+${section(t("How we work", "Cómo trabajamos"), steps([
+        { label: t("Explain before advising", "Explicar antes de aconsejar"), text: t("You should know what a body style, a brand's strength or a mechanical system really means before you spend money on it.", "Antes de gastar dinero conviene saber qué significan de verdad una carrocería, el punto fuerte de una marca o una pieza mecánica.") },
+        { label: t("Show the trade-off", "Enseñar a qué se renuncia"), text: t("Every car gives something up. We put price, economy, space and pace next to each other so the cost of each choice is visible.", "Todos los coches renuncian a algo. Ponemos precio, consumo, espacio y aceleración uno al lado del otro para que se vea qué cuesta cada elección.") },
+        { label: t("Say what we do not know", "Decir lo que no sabemos"), text: t("Figures change with year, market and trim. We tell you when to check with the manufacturer instead of guessing.", "Las cifras cambian con el año, el país y el acabado. Te decimos cuándo preguntar a la marca en lugar de adivinar.") }
     ]), { cls: "surface" })}
-${section("What is here", linkCards([
-        { href: "car-types.html", label: "Body styles", note: "Twelve shapes, with what each one is good at and what it gives up." }, { href: "brands.html", label: "Brands", note: `${brands.length} brands with their models, strengths and usual weak points.` }, { href: "car-comparison.html", label: "Comparison tool", note: `${cars.length} models on price, power, economy, cargo and size.` },
-        { href: "blog.html", label: "Guides", note: "Used-car checks, brakes, oil and timing systems." }, { href: "components.html", label: "Components", note: "Engine, exterior and interior, explained for buyers." }, { href: "editorial-policy.html", label: "Editorial policy", note: "How we handle accuracy, photos, corrections and advertising." }
+${section(t("What is here", "Qué hay aquí"), linkCards([
+        { href: "car-types.html", label: t("Body styles", "Carrocerías"), note: t("Twelve shapes, with what each one is good at and what it gives up.", "Doce formas, con lo que hace bien cada una y a qué renuncia.") }, { href: "brands.html", label: t("Brands", "Marcas"), note: t(`${brands.length} brands with their models, strengths and usual weak points.`, `${brands.length} marcas con sus modelos, sus puntos fuertes y sus fallos habituales.`) }, { href: "car-comparison.html", label: t("Comparison tool", "Comparador"), note: t(`${cars.length} models on price, power, economy, cargo and size.`, `${cars.length} modelos en precio, potencia, consumo, maletero y tamaño.`) },
+        { href: "blog.html", label: t("Guides", "Guías"), note: t("Used-car checks, brakes, oil and timing systems.", "Revisar un usado, frenos, aceite y distribución.") }, { href: "components.html", label: t("Components", "Componentes"), note: t("Engine, exterior and interior, explained for buyers.", "Motor, exterior e interior, explicados para quien compra.") }, { href: "editorial-policy.html", label: t("Editorial policy", "Política editorial"), note: t("How we handle accuracy, photos, corrections and advertising.", "Cómo tratamos los datos, las fotos, las correcciones y la publicidad.") }
     ], "/subPages/about.html"))}
 ${CLOSE}`
 });
 publish({
-    path: "/subPages/contact.html", title: "Contact Engine Starters", description: "Send Engine Starters a correction, a question or a partnership inquiry by email.",
-    trail: [["Home", "/"], ["Contact", ""]],
-    main: `${crumbs([["Home", "/"], ["Contact"]])}
-<section class="wrap open"><div class="open__in"><h1>Contact</h1><p class="lead">Found a wrong figure, missing a car or want to work with us? Write to <a href="mailto:${MAIL}">${MAIL}</a> or use the form.</p></div></section>
-<section class="section section--flush"><div class="wrap read"><form class="form" data-contact><div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" required autocomplete="name"></div><div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div><div class="field field--wide"><label for="c-subject">Subject</label><input id="c-subject" name="subject" type="text" required></div><div class="field field--wide"><label for="c-message">Message</label><textarea id="c-message" name="message" required></textarea></div><div class="field--wide"><button class="btn" type="submit">Open email draft${icon.arrow}</button><p class="note" style="margin-top:1rem" data-contact-status role="status">This opens a draft in your own email app. Nothing is sent until you send it there.</p></div></form>
-<aside class="aside"><div><h2>Reporting a mistake?</h2><p class="muted">Include the page address, what is wrong and, if you have one, a source for the right figure.</p></div></aside></div></section>`
+    path: "/subPages/contact.html", title: t("Contact Engine Starters", "Contacto | Engine Starters"), description: t("Send Engine Starters a correction, a question or a partnership inquiry by email.", "Escribe a Engine Starters para corregir un dato, preguntar algo o proponer una colaboración."),
+    trail: [[t("Home", "Inicio"), "/"], [t("Contact", "Contacto"), ""]],
+    main: `${crumbs([[t("Home", "Inicio"), "/"], [t("Contact", "Contacto")]])}
+<section class="wrap open"><div class="open__in"><h1>${t("Contact", "Contacto")}</h1><p class="lead">${t("Found a wrong figure, missing a car or want to work with us? Write to", "¿Has visto una cifra mal, falta un coche o quieres colaborar? Escribe a")} <a href="mailto:${MAIL}">${MAIL}</a> ${t("or use the form.", "o usa el formulario.")}</p></div></section>
+<section class="section section--flush"><div class="wrap read"><form class="form" data-contact><div class="field"><label for="c-name">${t("Name", "Nombre")}</label><input id="c-name" name="name" type="text" required autocomplete="name"></div><div class="field"><label for="c-email">${t("Email", "Correo")}</label><input id="c-email" name="email" type="email" required autocomplete="email"></div><div class="field field--wide"><label for="c-subject">${t("Subject", "Asunto")}</label><input id="c-subject" name="subject" type="text" required></div><div class="field field--wide"><label for="c-message">${t("Message", "Mensaje")}</label><textarea id="c-message" name="message" required></textarea></div><div class="field--wide"><button class="btn" type="submit">${t("Open email draft", "Abrir el borrador")}${icon.arrow}</button><p class="note" style="margin-top:1rem" data-contact-status role="status">${t("This opens a draft in your own email app. Nothing is sent until you send it there.", "Se abre un borrador en tu programa de correo. No se envía nada hasta que lo mandes desde ahí.")}</p></div></form>
+<aside class="aside"><div><h2>${t("Reporting a mistake?", "¿Has visto un error?")}</h2><p class="muted">${t("Include the page address, what is wrong and, if you have one, a source for the right figure.", "Pon la dirección de la página, qué está mal y, si la tienes, una fuente con la cifra correcta.")}</p></div></aside></div></section>`
 });
-const LEGAL = [["editorial-policy", "Editorial policy", "How Engine Starters handles accuracy, corrections, photos and advertising independence."], ["privacy-policy", "Privacy policy", "What Engine Starters loads, what advertising providers may collect, and how the contact form and comparison links work."], ["terms-and-conditions", "Terms and conditions", "The terms for using Engine Starters: general information, not professional advice, and figures that need confirming."]];
+const LEGAL = [["editorial-policy", t("Editorial policy", "Política editorial"), t("How Engine Starters handles accuracy, corrections, photos and advertising independence.", "Cómo trata Engine Starters los datos, las correcciones, las fotos y la publicidad.")], ["privacy-policy", t("Privacy policy", "Política de privacidad"), t("What Engine Starters loads, what advertising providers may collect, and how the contact form and comparison links work.", "Qué carga Engine Starters, qué pueden recoger los proveedores de publicidad y cómo funcionan el formulario y los enlaces.")], ["terms-and-conditions", t("Terms and conditions", "Condiciones de uso"), t("The terms for using Engine Starters: general information, not professional advice, and figures that need confirming.", "Las condiciones para usar Engine Starters: información general, no consejo profesional, y cifras que hay que confirmar.")]];
 for (const [slug, name, description] of LEGAL) {
     publish({
-        path: `/subPages/${slug}.html`, title: `${name} | Engine Starters`, description, trail: [["Home", "/"], [name, ""]],
-        main: `${crumbs([["Home", "/"], [name]])}
+        path: `/subPages/${slug}.html`, title: `${name} | Engine Starters`, description, trail: [[t("Home", "Inicio"), "/"], [name, ""]],
+        main: `${crumbs([[t("Home", "Inicio"), "/"], [name]])}
 <section class="wrap open"><div class="open__in"><h1 style="font-size:clamp(2.1rem,4.4vw,3.9rem)">${name}</h1></div></section>
-<section class="section section--flush"><div class="wrap"><div class="prose" style="max-width:43rem">${read(`content/legal/${slug}.html`).replace(/<h1>.*?<\/h1>\s*/, "").replace(/href="([a-z-]+\.html)"/g, 'href="/subPages/$1"')}</div></div></section>`
+<section class="section section--flush"><div class="wrap"><div class="prose" style="max-width:43rem">${read(`content/${t("", "es/")}legal/${slug}.html`).replace(/<h1>.*?<\/h1>\s*/, "").replace(/href="([a-z-]+\.html)"/g, 'href="/subPages/$1"')}</div></div></section>`
     });
 }
 publish({
-    path: "/404.html", noindex: true, title: "Page not found | Engine Starters", description: "This page does not exist. Search for a car, brand or guide, or start a comparison.",
+    path: "/404.html", noindex: true, title: t("Page not found | Engine Starters", "Página no encontrada | Engine Starters"), description: t("This page does not exist. Search for a car, brand or guide, or start a comparison.", "Esta página no existe. Busca un coche, una marca o una guía, o empieza una comparación."),
+    // GitHub Pages only has one page for wrong addresses, so the English one hands over to the Spanish one.
+    head: es ? "" : '<script>if(location.pathname.startsWith("/es/"))location.replace("/es/404.html")</script>\n',
     dark: true,
-    main: `${scene({ name: "This road ends here.", wrap: true, photo: sceneOf(byId["mazda.mx5"]), alt: pictured(byId["mazda.mx5"]), foot: `<p class="bay__lead">The page has moved or never existed. Search for a car or pick a route below.</p><button class="btn" type="button" data-search>${icon.search}Search the site</button>` })}
-<section class="section"><div class="wrap">${linkCards([{ href: "/subPages/car-comparison.html", label: "Compare cars", note: "Two or three models side by side." }, { href: "/subPages/brands.html", label: "Brands", note: `${brands.length} brands and their models.` }, { href: "/subPages/car-types.html", label: "Body styles", note: "Twelve shapes and the models that fit them." }], "/404.html")}</div></section>`
+    main: `${scene({ name: t("This road ends here.", "Este camino acaba aquí."), wrap: true, photo: sceneOf(byId["mazda.mx5"]), alt: pictured(byId["mazda.mx5"]), foot: `<p class="bay__lead">${t("The page has moved or never existed. Search for a car or pick a route below.", "La página se ha movido o nunca existió. Busca un coche o elige un camino de los de abajo.")}</p><button class="btn" type="button" data-search>${icon.search}${t("Search the site", "Buscar en la web")}</button>` })}
+<section class="section"><div class="wrap">${linkCards([{ href: "/subPages/car-comparison.html", label: t("Compare cars", "Comparar coches"), note: t("Two or three models side by side.", "Dos o tres modelos, cara a cara.") }, { href: "/subPages/brands.html", label: t("Brands", "Marcas"), note: t(`${brands.length} brands and their models.`, `${brands.length} marcas y sus modelos.`) }, { href: "/subPages/car-types.html", label: t("Body styles", "Carrocerías"), note: t("Twelve shapes and the models that fit them.", "Doce formas y sus modelos.") }], "/404.html")}</div></section>`
 });
 
 /* ---------- Photo credits ---------- */
@@ -520,21 +531,22 @@ publish({
 const authors = new Set([...Object.values(credits), ...Object.values(pictures)].map((credit) => credit.by)).size;
 const photoCount = cars.length + Object.keys(pictures).length;
 publish({
-    path: "/subPages/photo-credits.html", title: "Photo Credits: Who Took Each Car Photo | Engine Starters",
-    description: `The ${photoCount} photos on Engine Starters, with the photographer, the license and the original of each one.`,
-    trail: [["Home", "/"], ["Photo credits", ""]],
-    main: `${crumbs([["Home", "/"], ["Photo credits"]])}
-<section class="wrap open"><div class="open__in"><h1>Photo credits</h1><p class="lead">The cars on this site are real. ${authors} photographers took these ${photoCount} photos and share them for free. Thank you to all of them.</p></div></section>
+    path: "/subPages/photo-credits.html", title: t("Photo Credits: Who Took Each Car Photo | Engine Starters", "Autores de las fotos | Engine Starters"),
+    description: t(`The ${photoCount} photos on Engine Starters, with the photographer, the license and the original of each one.`, `Las ${photoCount} fotos de Engine Starters, con el autor, la licencia y el original de cada una.`),
+    trail: [[t("Home", "Inicio"), "/"], [t("Photo credits", "Autores de las fotos"), ""]],
+    main: `${crumbs([[t("Home", "Inicio"), "/"], [t("Photo credits", "Autores de las fotos")]])}
+<section class="wrap open"><div class="open__in"><h1>${t("Photo credits", "Autores de las fotos")}</h1><p class="lead">${t(`The cars on this site are real. ${authors} photographers took these ${photoCount} photos and share them for free. Thank you to all of them.`, `Los coches de esta web son reales. ${authors} fotógrafos hicieron estas ${photoCount} fotos y las comparten gratis. Gracias a todos.`)}</p></div></section>
 <section class="section section--flush"><div class="wrap">
-<div class="prose" style="max-width:46rem"><h2>What we changed</h2><p>We cropped every photo, darkened and blurred what is behind the car, adjusted the light and hid license plates. In a few we also removed a sign or a passer-by behind the car. The cars themselves are as they were photographed.</p><p>Photos under a CC BY-SA license keep it: you can reuse our version on the same terms, with credit to the photographer. The photographers have no part in this site and do not endorse what it says.</p></div>
-${brands.map((brand) => `<section class="credits" id="${brand.slug}"><h2>${esc(brand.name)}</h2><ul>${cars.filter((car) => car.b === brand.key).map((car) => `<li>${thumb(car)}<div><b>${esc(car.model)}</b>${credits[car.id].shows ? `<span>Shows the ${esc(credits[car.id].shows)}</span>` : ""}<span>Photo by ${esc(credits[car.id].by)}</span><span><a href="${esc(credits[car.id].page)}">Original${credits[car.id].licence === "Unsplash" ? " on Unsplash" : " on Wikimedia Commons"}</a>, <a href="${LICENCE[credits[car.id].licence]}">${credits[car.id].licence === "Unsplash" ? "Unsplash License" : credits[car.id].licence}</a></span></div></li>`).join("")}</ul></section>`).join("\n")}
-<section class="credits" id="guides"><h2>Guides and components</h2><ul>${Object.entries(pictures).map(([name, credit]) => `<li><img src="/images/photos/${name}-640.webp" width="640" height="451" alt="" loading="lazy" decoding="async"><div><b>${esc(credit.alt)}</b><span>Photo by ${esc(credit.by)}</span><span><a href="${esc(credit.page)}">Original on Wikimedia Commons</a>, <a href="${LICENCE[credit.licence]}">${credit.licence}</a></span></div></li>`).join("")}</ul></section>
+<div class="prose" style="max-width:46rem"><h2>${t("What we changed", "Qué hemos cambiado")}</h2><p>${t("We cropped every photo, darkened and blurred what is behind the car, adjusted the light and hid license plates. In a few we also removed a sign or a passer-by behind the car. The cars themselves are as they were photographed.", "Recortamos todas las fotos, oscurecimos y desenfocamos lo que hay detrás del coche, ajustamos la luz y tapamos las matrículas. En algunas quitamos también un cartel o una persona que pasaba por detrás. Los coches están tal como se fotografiaron.")}</p><p>${t("Photos under a CC BY-SA license keep it: you can reuse our version on the same terms, with credit to the photographer. The photographers have no part in this site and do not endorse what it says.", "Las fotos con licencia CC BY-SA la conservan: puedes reutilizar nuestra versión con las mismas condiciones y citando al autor. Los fotógrafos no tienen relación con esta web ni avalan lo que dice.")}</p></div>
+${brands.map((brand) => `<section class="credits" id="${brand.slug}"><h2>${esc(brand.name)}</h2><ul>${cars.filter((car) => car.b === brand.key).map((car) => `<li>${thumb(car)}<div><b>${esc(car.model)}</b>${credits[car.id].shows ? `<span>${t("Shows the", "Muestra el")} ${esc(credits[car.id].shows)}</span>` : ""}<span>${t("Photo by", "Foto de")} ${esc(credits[car.id].by)}</span><span><a href="${esc(credits[car.id].page)}">Original ${t("on", "en")} ${credits[car.id].licence === "Unsplash" ? "Unsplash" : "Wikimedia Commons"}</a>, <a href="${LICENCE[credits[car.id].licence]}">${credits[car.id].licence === "Unsplash" ? t("Unsplash License", "Licencia de Unsplash") : credits[car.id].licence}</a></span></div></li>`).join("")}</ul></section>`).join("\n")}
+<section class="credits" id="guides"><h2>${t("Guides and components", "Guías y componentes")}</h2><ul>${Object.entries(pictures).map(([name, credit]) => `<li><img src="/images/photos/${name}-640.webp" width="640" height="451" alt="" loading="lazy" decoding="async"><div><b>${esc(credit.alt)}</b><span>${t("Photo by", "Foto de")} ${esc(credit.by)}</span><span><a href="${esc(credit.page)}">${t("Original on Wikimedia Commons", "Original en Wikimedia Commons")}</a>, <a href="${LICENCE[credit.licence]}">${credit.licence}</a></span></div></li>`).join("")}</ul></section>
 </div></section>`
 });
 
 /* ---------- Moved pages, search index, sitemap ---------- */
 
-for (const [from, to, label] of json("content/redirects.json")) {
+// The old addresses only ever existed in English.
+if (!es) for (const [from, to, label] of json("content/redirects.json")) {
     write(from, `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -551,16 +563,17 @@ for (const [from, to, label] of json("content/redirects.json")) {
 </html>
 `);
 }
-write("data/pages.json", JSON.stringify([
-    ["Page", "Find your car", "/subPages/find-your-car.html", "cheap budget price monthly payment loan finder help choose family"], ["Page", "Compare cars", "/subPages/car-comparison.html", "comparison versus vs tool"],
-    ...brands.map((brand) => ["Brand", brand.name, `/subPages/brands/${brand.slug}.html`]), ...TYPES.map((type) => ["Body style", type.name, `/subPages/types/${type.slug}.html`]),
-    ...guides.map((guide) => ["Guide", guide.h1, `/subPages/blog/${guide.slug}.html`]), ...PARTS.map(([slug, name]) => ["Component", name, `/subPages/components/${slug}.html`]),
-    ["Page", "About", "/subPages/about.html"], ["Page", "Contact", "/subPages/contact.html"], ["Page", "Editorial policy", "/subPages/editorial-policy.html"], ["Page", "Photo credits", "/subPages/photo-credits.html"]
+write(t("data/pages.json", "data/pages-es.json"), JSON.stringify([
+    ["Page", t("Find your car", "Busca tu coche"), `${PLACE}/subPages/find-your-car.html`, t("cheap budget price monthly payment loan finder help choose family", "barato presupuesto precio cuota mensual prestamo financiar buscador ayuda elegir familia")], ["Page", t("Compare cars", "Comparar coches"), `${PLACE}/subPages/car-comparison.html`, t("comparison versus vs tool", "comparador comparacion comparativa versus vs")],
+    ...brands.map((brand) => ["Brand", brand.name, `${PLACE}/subPages/brands/${brand.slug}.html`]), ...TYPES.map((type) => ["Body style", type.name, `${PLACE}/subPages/types/${type.slug}.html`]),
+    ...guides.map((guide) => ["Guide", guide.h1, `${PLACE}/subPages/blog/${guide.slug}.html`]), ...PARTS.map(([slug, name]) => ["Component", name, `${PLACE}/subPages/components/${slug}.html`]),
+    ["Page", t("About", "Quiénes somos"), `${PLACE}/subPages/about.html`], ["Page", t("Contact", "Contacto"), `${PLACE}/subPages/contact.html`], ["Page", t("Editorial policy", "Política editorial"), `${PLACE}/subPages/editorial-policy.html`], ["Page", t("Photo credits", "Autores de las fotos"), `${PLACE}/subPages/photo-credits.html`]
 ]));
 const today = new Date().toISOString().slice(0, 10);
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+if (!es) write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${written.map((file) => `  <url><loc>${SITE}${file === "/index.html" ? "/" : file}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${["", "/es"].flatMap((place) => written.map((file) => `${place}${file === "/index.html" ? "/" : file}`)).map((address) => `  <url><loc>${SITE}${address}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-console.log(`${written.length} pages, ${cars.length} cars, ${brands.length} brands`);
+console.log(`${t("English", "Spanish")}: ${written.length} pages, ${cars.length} cars, ${brands.length} brands`);
+if (!es && process.env.SITE_LANG !== "en") process.exitCode = spawnSync(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, SITE_LANG: "es" }, stdio: "inherit" }).status;

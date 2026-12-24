@@ -2,8 +2,9 @@
 import { $, $$, getCars, openSheet, compareUrl, readList, toggle } from "./site.js";
 import { createStage } from "./stage.js";
 import { card as photo, carUrl } from "./photo.js";
-import { headline, show, economy, economyLabel, metric } from "./specs.js";
+import { headline, show, economy, economyLabel, metric, SPRINT } from "./specs.js";
 import { icon } from "./icons.js";
+import { es, t, number, metric as units } from "./lang.js";
 
 const cars = await getCars();
 const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
@@ -13,9 +14,10 @@ const root = $('[data-stage="home"]');
 const stage = createStage(root, { sizes: "(max-width: 760px) 92vw, 46vw" });
 stage.adopt($$(".slot", root).map((node) => byId[node.dataset.slot]));
 
-const COUNT = ["none", "one", "two", "three", "four"];
+const COUNT = t(["none", "one", "two", "three", "four"], ["ninguna", "una", "dos", "tres", "cuatro"]);
 function verdict(pair) {
     const { index, wins, total } = headline(pair);
+    if (es) return `El amarillo marca la mejor cifra. ${index === null ? "Estos dos quedan empatados" : `El ${pair[index].name} gana en ${wins[index] === total ? "las" : `${COUNT[wins[index]]} de las`} ${COUNT[total]}`}.`;
     return index === null ? "Yellow marks the better figure. These two come out level." : `Yellow marks the better figure. The ${pair[index].name} leads on ${wins[index] === total ? `all ${COUNT[total]}` : `${COUNT[wins[index]]} of the ${COUNT[total]}`}.`;
 }
 function swap(next) {
@@ -36,10 +38,10 @@ $$("[data-try]").forEach((chip) => {
 
 /* The chart */
 const VIEWS = {
-    hp: { ticks: [200, 400, 600, 800, 1000, 1500, 2000], log: true, unit: "hp", best: "more power" },
-    sec: { ticks: [2, 4, 6, 8, 10, 12], unit: "s to 60 mph", best: "a quicker 0-60" },
-    cargo: { ticks: [0, 20, 40, 60, 80, 100, 120, 140], unit: "cu ft of cargo", best: "more space" },
-    mpg: { ticks: [10, 20, 30, 40, 50, 60], unit: "mpg", best: "better economy" }
+    hp: { ticks: [200, 400, 600, 800, 1000, 1500, 2000], raw: (cv) => cv / 1.01387, log: true, unit: t("hp", "CV"), best: t("more power", "más potencia") },
+    sec: { ticks: [2, 4, 6, 8, 10, 12], unit: t("s to 60 mph", "s hasta 96 km/h"), best: t("a quicker 0-60", "más aceleración") },
+    cargo: { ticks: es ? [0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000] : [0, 20, 40, 60, 80, 100, 120, 140], raw: (liters) => liters / 28.3168, unit: t("cu ft of cargo", "litros de maletero"), best: t("more space", "más espacio") },
+    mpg: { ticks: es ? [24, 12, 8, 6, 5, 4] : [10, 20, 30, 40, 50, 60], raw: (l100) => 235.2146 / l100, unit: t("mpg", "l/100 km"), best: t("better economy", "menos consumo") }
 };
 const PRICES = [20000, 50000, 100000, 200000, 500000, 1000000, 2000000];
 const plot = $("[data-plot]");
@@ -79,12 +81,14 @@ function drawPlot() {
     const shown = points.filter((point) => point.on);
     const line = frontier(shown, low);
     const path = line.map((point, index) => (index ? `H${point.x.toFixed(1)}V${point.y.toFixed(1)}` : `M${point.x.toFixed(1)} ${point.y.toFixed(1)}`)).join("");
-    const money = (price) => (price >= 1e6 ? `$${price / 1e6}M` : `$${price / 1000}k`);
+    const money = (price) => (es ? (price >= 1e6 ? `${price / 1e6} M$` : `${number(price)} $`) : price >= 1e6 ? `$${price / 1e6}M` : `$${price / 1000}k`);
+    // The marks of the scale in Spanish are metric, and the chart is drawn with the American figures.
+    const ticks = view.ticks.map((tick) => [tick, es && view.raw ? view.raw(tick) : tick]);
     const narrow = width < 520;
 
-    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${view.ticks.filter((tick) => tick >= min && tick <= max).map((tick) => `<line x1="${pad.left}" x2="${width - pad.right + 8}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${width - pad.right + 14}" y="${y(tick) + 4}">${tick.toLocaleString("en-US")}</text>`).join("")}${PRICES.filter((price) => price >= cheap && price <= dear && !(narrow && [50000, 200000, 1000000].includes(price))).map((price) => `<text x="${x(price)}" y="${height - 14}" text-anchor="middle">${money(price)}</text>`).join("")}<text x="${pad.left}" y="24">${view.unit}, better at the top</text><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>${points.map((point) => `<circle class="dot${point.on ? "" : " is-off"}${line.includes(point) ? " is-front" : ""}" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${narrow ? 4.5 : 5.5}"/>`).join("")}<g data-focus></g></svg>`;
+    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${ticks.filter(([, tick]) => tick >= min && tick <= max).map(([label, tick]) => `<line x1="${pad.left}" x2="${width - pad.right + 8}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${width - pad.right + 14}" y="${y(tick) + 4}">${number(label)}</text>`).join("")}${PRICES.filter((price) => price >= cheap && price <= dear && !(narrow && [50000, 200000, 1000000].includes(price))).map((price) => `<text x="${x(price)}" y="${height - 14}" text-anchor="middle">${money(price)}</text>`).join("")}<text x="${pad.left}" y="24">${view.unit}, ${t("better at the top", "lo mejor arriba")}</text><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>${points.map((point) => `<circle class="dot${point.on ? "" : " is-off"}${line.includes(point) ? " is-front" : ""}" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${narrow ? 4.5 : 5.5}"/>`).join("")}<g data-focus></g></svg>`;
     if (!shown.some((point) => point.car.id === state.id)) state.id = (line[Math.floor(line.length / 2)] || points[0]).car.id;
-    note.textContent = `The line joins the cars that no cheaper model beats: for ${view.best}, you have to pay more.${state.view === "mpg" ? " Electric cars are left out because they do not use fuel." : ""}`;
+    note.textContent = t(`The line joins the cars that no cheaper model beats: for ${view.best}, you have to pay more.`, `La línea une los coches a los que ninguno más barato supera: si quieres ${view.best}, toca pagar más.`) + (state.view === "mpg" ? t(" Electric cars are left out because they do not use fuel.", " Los eléctricos no salen porque no gastan gasolina.") : "");
     focus(state.id);
 }
 
@@ -104,7 +108,7 @@ function focus(id) {
     $("text", group).setAttribute("x", 10);
     $("text", group).setAttribute("y", 19);
     const added = readList().includes(id);
-    card.innerHTML = `<h3><a href="${carUrl(car)}">${name}</a></h3><div class="map__car">${photo(car, { sizes: "340px" })}</div><dl>${[["Price", show("price", car)], ["Power", show("hp", car)], ["0-60 mph", show("sec", car)], [economyLabel(car), economy(car)], ["Cargo", show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}Remove from comparison` : `${icon.plus}Add to comparison`}</button>`;
+    card.innerHTML = `<h3><a href="${carUrl(car)}">${name}</a></h3><div class="map__car">${photo(car, { sizes: "340px" })}</div><dl>${[[t("Price", "Precio"), show("price", car)], [t("Power", "Potencia"), show("hp", car)], [SPRINT, show("sec", car)], [economyLabel(car), economy(car)], [t("Cargo", "Maletero"), show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}${t("Remove from comparison", "Quitar de la comparación")}` : `${icon.plus}${t("Add to comparison", "Añadir a la comparación")}`}</button>`;
 }
 
 const nearest = (event) => {

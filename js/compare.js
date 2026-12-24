@@ -3,9 +3,10 @@
 import { $, getCars, openSheet, compareUrl, readList } from "./site.js";
 import { createStage } from "./stage.js";
 import { rivals } from "./rivals.js";
-import { results, sizes, GARAGE, dollars } from "./verdict.js";
+import { results, sizes, GARAGE, LIMITS, dollars } from "./verdict.js";
 import { card } from "./photo.js";
 import { icon } from "./icons.js";
+import { t, or } from "./lang.js";
 
 const root = $('[data-stage="compare"]');
 const tools = $("[data-tools]");
@@ -22,15 +23,16 @@ try {
     cars = await getCars();
 } catch {
     document.documentElement.classList.remove("is-swapping");
-    tools.insertAdjacentHTML("beforeend", '<p class="note">The car list did not load, so these two cannot be changed. Check your connection and reload the page.</p>');
+    tools.insertAdjacentHTML("beforeend", `<p class="note">${t("The car list did not load, so these two cannot be changed. Check your connection and reload the page.", "La lista de coches no se ha cargado, así que no puedes cambiar estos dos. Comprueba la conexión y recarga la página.")}</p>`);
     throw new Error("cars.json did not load");
 }
 const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
 
+const GARAGE_KEY = t("garage", "garage-m");
 const garage = { ...GARAGE };
 try {
-    const saved = JSON.parse(localStorage.getItem("garage")) || {};
-    Object.keys(GARAGE).forEach((key) => { if (saved[key] >= 5 && saved[key] <= 60) garage[key] = saved[key]; });
+    const saved = JSON.parse(localStorage.getItem(GARAGE_KEY)) || {};
+    Object.keys(GARAGE).forEach((key) => { if (saved[key] >= LIMITS[0] && saved[key] <= LIMITS[1]) garage[key] = saved[key]; });
 } catch { /* Private mode: the garage starts with the example sizes. */ }
 
 function fromAddress() {
@@ -43,19 +45,19 @@ function fromAddress() {
 }
 const isOwn = (list) => list.map((car) => car.id).join() === own.join();
 
-const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>Compare it with</h2><p class="lead">The closest to the ${car.name} in body, price and size. Or choose any other car above.</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo photo--one">${card(other, { sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${Math.abs(other.price - car.price) < 100 ? "About the same price" : `${dollars(Math.abs(other.price - car.price))} ${other.price > car.price ? "more" : "less"}`}</span></button>`).join("")}</div></div></section>`;
+const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Compare it with", "Compáralo con")}</h2><p class="lead">${t(`The closest to the ${car.name} in body, price and size. Or choose any other car above.`, `Los más parecidos al ${car.name} en forma, precio y tamaño. O elige cualquier otro arriba.`)}</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo photo--one">${card(other, { sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${Math.abs(other.price - car.price) < 100 ? t("About the same price", "Casi el mismo precio") : `${dollars(Math.abs(other.price - car.price))} ${other.price > car.price ? t("more", "más") : t("less", "menos")}`}</span></button>`).join("")}</div></div></section>`;
 
-const toolbar = (count) => `${count === 2 ? `<button class="btn btn--line" type="button" data-new>${icon.plus}Add a third car</button>` : ""}${count > 1 ? `<button class="btn btn--line" type="button" data-copy>${icon.link}<span>Copy link</span></button>` : ""}`;
+const toolbar = (count) => `${count === 2 ? `<button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third car", "Añadir un tercer coche")}</button>` : ""}${count > 1 ? `<button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button>` : ""}`;
 
 function update(next, { replace = false } = {}) {
     if (next.length > 1 && next.length === stage.cars.length) stage.change(next);
     else stage.render(next);
-    if (next.length < 2) root.insertAdjacentHTML("beforeend", `<div class="slot"><button class="slot__empty" type="button" data-new>${icon.plus}Choose a car to compare</button></div>`);
+    if (next.length < 2) root.insertAdjacentHTML("beforeend", `<div class="slot"><button class="slot__empty" type="button" data-new>${icon.plus}${t("Choose a car to compare", "Elige un coche para comparar")}</button></div>`);
     tools.innerHTML = toolbar(next.length);
     box.innerHTML = next.length > 1 ? results(next, garage) : next.length ? suggest(next[0]) : "";
     const pair = next.map((car) => car.name).join(" vs ");
-    if (heading) heading.textContent = isOwn(next) ? firstHeading : next.length > 1 ? next.map((car) => car.model).join(" or ") : "Compare cars";
-    document.title = isOwn(next) ? firstTitle : next.length > 1 ? `${pair} | Engine Starters` : "Compare Cars Side by Side | Engine Starters";
+    if (heading) heading.textContent = isOwn(next) ? firstHeading : next.length > 1 ? (next.length === 2 ? or(next[0].model, next[1].model) : next.map((car) => car.model).join(t(" or ", ", "))) : t("Compare cars", "Comparar coches");
+    document.title = isOwn(next) ? firstTitle : next.length > 1 ? `${pair} | Engine Starters` : t("Compare Cars Side by Side | Engine Starters", "Comparador de coches | Engine Starters");
     const url = isOwn(next) && heading ? home : compareUrl(next);
     if (window.location.pathname + window.location.search !== url) window.history[replace ? "replaceState" : "pushState"](null, "", url);
     document.documentElement.classList.remove("is-swapping");
@@ -84,11 +86,11 @@ tools.addEventListener("click", async (event) => {
         const label = $("span", copy);
         try {
             await navigator.clipboard.writeText(isOwn(stage.cars) && heading ? window.location.origin + home : window.location.origin + compareUrl(stage.cars));
-            label.textContent = "Link copied";
+            label.textContent = t("Link copied", "Enlace copiado");
         } catch {
-            label.textContent = "Copy it from the address bar";
+            label.textContent = t("Copy it from the address bar", "Cópialo de la barra de direcciones");
         }
-        setTimeout(() => { label.textContent = "Copy link"; }, 2400);
+        setTimeout(() => { label.textContent = t("Copy link", "Copiar enlace"); }, 2400);
     }
 });
 box.addEventListener("click", (event) => {
@@ -102,9 +104,9 @@ const drawSizes = () => { $("[data-sizes]", box).innerHTML = sizes(stage.cars, g
 box.addEventListener("input", (event) => {
     if (!event.target.closest("[data-garage]")) return;
     const value = Number(event.target.value);
-    if (!(value >= 5 && value <= 60)) return;
+    if (!(value >= LIMITS[0] && value <= LIMITS[1])) return;
     garage[event.target.name] = value;
-    try { localStorage.setItem("garage", JSON.stringify(garage)); } catch { /* Private mode: the size lasts until the page closes. */ }
+    try { localStorage.setItem(GARAGE_KEY, JSON.stringify(garage)); } catch { /* Private mode: the size lasts until the page closes. */ }
     drawSizes();
 });
 box.addEventListener("submit", (event) => event.preventDefault());

@@ -1,0 +1,84 @@
+{
+ "title": "Aceite de motor: 5W-30 o 0W-20 | Engine Starters",
+ "description": "En qué se diferencian el 5W-30 y el 0W-20, por qué manda la homologación de la marca y cuánto deben pesar el clima, el motor y las revisiones.",
+ "h1": "Grados del aceite de motor: 5W-30 o 0W-20",
+ "lead": "El grado del aceite influye en el arranque en frío, la protección en caliente, el consumo y el desgaste. La respuesta segura casi siempre es la del manual del coche, no la que suena más resistente.",
+ "topic": "Líquidos y mantenimiento",
+ "quick": {
+  "h": "¿Qué debería hacer casi todo el mundo?",
+  "p": [
+   "Usar la viscosidad y la homologación exactas que pide la marca, salvo que un especialista de confianza tenga un buen motivo para cambiarlas. Casi todos los errores vienen de elegir de oídas, mirar solo el clima o creer que más espeso siempre es más seguro."
+  ],
+  "items": [
+   {
+    "label": "0W-20",
+    "text": "Lo usan muchos motores nuevos pensados para rozar poco y arrancar bien en frío."
+   },
+   {
+    "label": "5W-30",
+    "text": "Lo usan motores que piden un aceite algo más espeso en caliente o condiciones de uso más variadas."
+   },
+   {
+    "label": "La homologación también cuenta",
+    "text": "La viscosidad correcta con una norma equivocada sigue siendo el aceite equivocado."
+   }
+  ]
+ },
+ "rule": {
+  "h": "El clima, en segundo lugar",
+  "p": [
+   "El clima importa, pero solo sirve para afinar cuando ya sabes qué viscosidades admite la marca. Donde hace mucho frío un 0W puede ser más atractivo, pero no si el motor no está pensado para él."
+  ]
+ },
+ "side": [
+  {
+   "h": "Para comprar sin fallar",
+   "items": [
+    {
+     "label": "La especificación, no el mito",
+     "text": "La homologación y el intervalo correctos importan más que lo que se cuenta por ahí."
+    },
+    {
+     "label": "El arranque en frío habla",
+     "text": "Un aceite equivocado o un mal mantenimiento se notan primero con el motor frío."
+    },
+    {
+     "label": "Gana el historial",
+     "text": "Valen más unos cambios constantes con el aceite correcto que un aceite caro al final de la vida del coche."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "../components/engine.html",
+     "label": "",
+     "note": "Qué revisar en el motor antes de comprar."
+    },
+    {
+     "href": "timing-belt-vs-timing-chain-maintenance-guide.html",
+     "label": "",
+     "note": "Un aceite descuidado puede gastar la cadena antes de tiempo."
+    },
+    {
+     "href": "used-car-prepurchase-inspection-checklist.html",
+     "label": "",
+     "note": "Si no está claro qué aceite ha llevado el coche que vas a comprar."
+    }
+   ]
+  }
+ ],
+ "faq": [],
+ "prose": "<h2>Qué significan los números</h2>\n<p>El número de antes de la W habla del frío: de lo fácil que le resulta al motor girar, arrancar y mover el aceite. Cuanto más bajo, más frío puede hacer y seguir fluyendo. El de después dice lo espeso que es el aceite con el motor caliente, medido a 100 °C. Cuanto más alto, más espeso.</p>\n<p>Así que un 0W-20 fluye mejor que un 5W-30 en una mañana helada y es más fino cuando el motor está caliente. Ninguno es mejor por sí solo. Cada motor está diseñado para uno de ellos.</p>\n<h2>Cuándo suele tocar 0W-20</h2>\n<p>Suelen pedirlo los motores diseñados para gastar poco, mover el aceite deprisa al arrancar en frío y trabajar con holguras más pequeñas. Es habitual en motores nuevos de gasolina e híbridos en los que la marca busca poco rozamiento.</p>\n<ul>\n<li>Va bien para arrancar en frío y para trayectos cortos si el motor está pensado para él.</li>\n<li>Puede ayudar a gastar menos.</li>\n<li>No es intercambiable sin más con un grado más espeso.</li>\n</ul>\n{photo:dipstick}\n<h2>Cuándo suele tocar 5W-30</h2>\n<p>Suelen pedirlo motores que necesitan un aceite algo más espeso en caliente, que trabajan con más cambios de temperatura o que tienen un diseño anterior. Sigue siendo muy común en gasolina y en diésel, y es la respuesta correcta para muchos coches.</p>\n<ul>\n<li>Va bien donde lo piden el diseño del motor o la lista de homologaciones.</li>\n<li>Puede parecer la opción segura de siempre, pero solo lo es si está aprobado.</li>\n<li>No debe sustituir a uno más fino solo porque parezca más fuerte sobre el papel.</li>\n</ul>\n<h2>Dónde empiezan los problemas</h2>\n<p>El error más común es cambiar de viscosidad porque lo ha dicho un amigo, un foro o un taller. Los motores modernos, con distribución variable, tensores de cadena, turbo y objetivos de consumo, suelen estar diseñados alrededor de un aceite concreto.</p>\n<ul>\n<li>No cambies de grado solo porque el motor tenga kilómetros, salvo que un especialista haya encontrado un motivo.</li>\n<li>No mires solo la viscosidad y olvides la homologación.</li>\n<li>No esperes que un aceite más espeso arregle unos cambios hechos tarde.</li>\n</ul>\n<h2>Cómo acertar</h2>\n<p>Mira primero el manual, el tapón del aceite y la información de la marca. Después comprueba que el aceite cumple la norma que piden y no solo la viscosidad. Si tu clima es extremo, usas el coche de forma poco habitual o el motor tiene fallos conocidos, habla con un especialista en ese motor en lugar de adivinar.</p>\n<p>Para saber más del motor, pasa por la <a href=\"../components/engine.html\">guía del motor</a>. Si la duda del aceite es parte de una compra de segunda mano, léela junto con la <a href=\"used-car-prepurchase-inspection-checklist.html\">lista para revisar un coche usado</a> y la <a href=\"timing-belt-vs-timing-chain-maintenance-guide.html\">guía de la distribución</a>.</p>",
+ "sources": [
+  {
+   "label": "Mobil: qué significan los números de la viscosidad (en inglés)",
+   "url": "https://www.mobil.com/en/sap/personal-vehicles/car/vehicle-maintenance/everything-you-need-to-know-about-viscosity"
+  },
+  {
+   "label": "SAE J300, la norma que define los grados (en inglés)",
+   "url": "https://en.wikipedia.org/wiki/SAE_J300"
+  }
+ ]
+}

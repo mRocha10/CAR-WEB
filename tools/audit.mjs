@@ -1,4 +1,4 @@
-// Checks every built page: links, anchors, images, headings, metadata and structured data. Run: node tools/audit.mjs
+// Checks every built page: links, anchors, images, headings, metadata, structured data and the pairs of languages. Run: node tools/audit.mjs
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +16,10 @@ const pages = [];
 })(root);
 
 const html = Object.fromEntries(pages.map((file) => [file, fs.readFileSync(file, "utf8")]));
-const seen = { title: {}, description: {} };
+const seen = { en: { title: {}, description: {} }, es: { title: {}, description: {} } };
+// Words that only appear in Spanish pages when something was left in English. Names of cars, sources and licences do not count.
+const ENGLISH = /\b(the|and|with|from|which|your|you|than|cheaper|miles|feet|gallon|horsepower|warranty|compare|see all|speed automatic)\b/i;
+const NAMES = /The Drive|Which\?|Buyers Guide|Your Driving Costs|Land Rover|Photo(?:graph)?s? by|https?:\S+/g;
 const linked = new Set();
 let redirects = 0;
 
@@ -24,6 +27,7 @@ for (const file of pages) {
     const name = path.relative(root, file).replace(/\\/g, "/");
     const text = html[file];
     const say = (message) => issues.push(`${name}: ${message}`);
+    const lang = name.startsWith("es/") ? "es" : "en";
     const moved = text.includes('http-equiv="refresh"');
     redirects += moved;
 
@@ -45,20 +49,38 @@ for (const file of pages) {
     const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
     if (new Set(ids).size !== ids.length) say("repeated id");
     if (/undefined|NaN|\[object/.test(text.replace(/<script[\s\S]*?<\/script>/g, ""))) say("contains undefined or NaN");
-    if (moved || name === "404.html") continue;
+    if (!moved && !text.includes(`<html lang="${lang}"`)) say(`the page does not say it is in ${lang}`);
+    if (!moved) {
+        // Only the two language links may cross to the other language.
+        const crossing = [...text.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>/g)].filter(([tag, url]) => !tag.includes("data-language") && !/\.(css|js|webp|svg|jpg|png|ico|json)/.test(url) && url.startsWith("/es/") !== (lang === "es"));
+        if (crossing.length) say(`${crossing.length} links go to the other language, first ${crossing[0][1]}`);
+    }
+    if (lang === "es" && name !== "es/subPages/photo-credits.html") {
+        const words = text.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]*?(?:alt|aria-label|placeholder)="([^"]*)"[^>]*>/g, " $1 | ").replace(/<[^>]+>/g, " | ").replace(NAMES, "");
+        const left = words.split("|").find((part) => ENGLISH.test(part));
+        if (left) say(`English left: ${left.trim().slice(0, 90)}`);
+    }
+    if (moved || /(^|\/)404\.html$/.test(name)) continue;
 
     if (!text.includes('rel="canonical"')) say("no canonical");
     for (const [key, pattern, limit] of [["title", /<title>(.*?)<\/title>/, 65], ["description", /name="description" content="(.*?)"/, 165]]) {
         const value = text.match(pattern)?.[1] || "";
         if (!value) say(`no ${key}`);
         if (value.length > limit) say(`${key} has ${value.length} characters`);
-        if (seen[key][value]) say(`same ${key} as ${seen[key][value]}`);
-        seen[key][value] = name;
+        if (seen[lang][key][value]) say(`same ${key} as ${seen[lang][key][value]}`);
+        seen[lang][key][value] = name;
     }
     for (const [, data] of text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
         try { JSON.parse(data); } catch { say("invalid structured data"); }
     }
     const canonical = text.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    const versions = Object.fromEntries([...text.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(([, code, url]) => [code, url]));
+    if (versions[lang] !== canonical) say("its own language link is not its address");
+    if (versions["x-default"] !== versions.en) say("the default version is not the English one");
+    const other = versions[lang === "es" ? "en" : "es"];
+    const twin = other && path.join(root, new URL(other).pathname.replace(/\/$/, "/index.html"));
+    if (!twin || !html[twin]) say("no page in the other language");
+    else if (!html[twin].includes(`hreflang="${lang}" href="${canonical}"`)) say("the page in the other language does not link back");
     if (canonical && !fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes(`<loc>${canonical}</loc>`)) say("not in the sitemap");
 }
 pages.filter((file) => !linked.has(file) && !html[file].includes('http-equiv="refresh"') && path.basename(file) !== "404.html").forEach((file) => issues.push(`${path.relative(root, file)}: nothing links here`));

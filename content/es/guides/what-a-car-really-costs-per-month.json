@@ -1,0 +1,109 @@
+{
+ "title": "Cuánto cuesta un coche al mes | Engine Starters",
+ "description": "El préstamo es solo una parte. Lo que suman el combustible, la depreciación y el seguro al coste mensual de un coche, con ejemplos y una calculadora.",
+ "h1": "Cuánto cuesta de verdad un coche al mes",
+ "lead": "La cuota es el número que te enseña el vendedor. El combustible, el seguro y el valor que pierde el coche son los que descubres después.",
+ "topic": "Comprar",
+ "quick": {
+  "h": "¿Cuánto debo esperar pagar?",
+  "p": [
+   "En Estados Unidos, AAA calcula que un coche nuevo cuesta en total 12.863 $ al año en 2026, unos 1.072 $ al mes. Lo cuenta todo, durante cinco años y con unos 24.000 km al año. En otros países cambian las cifras, pero no la idea: lo que más pesa no es el préstamo ni la gasolina, sino el valor que pierde el coche."
+  ],
+  "items": [
+   {
+    "label": "Lo que ves",
+    "text": "La cuota y la gasolina o la luz. Es lo que calcula nuestra calculadora."
+   },
+   {
+    "label": "Lo que se olvida",
+    "text": "El seguro, las revisiones, los neumáticos y los impuestos."
+   },
+   {
+    "label": "Lo que nadie cuenta",
+    "text": "La depreciación: 4.422 $ al año de media en Estados Unidos, alrededor de un tercio del total."
+   }
+  ]
+ },
+ "rule": {
+  "h": "Una regla para recordar",
+  "p": [
+   "Nunca acuerdes una cuota antes que un precio. Primero cierra el precio del coche, después el interés y al final los meses."
+  ]
+ },
+ "side": [
+  {
+   "h": "De qué medias partimos",
+   "items": [
+    {
+     "label": "6,4 % al año",
+     "text": "de interés para un coche nuevo en Estados Unidos (Experian, tercer trimestre de 2026)."
+    },
+    {
+     "label": "72 meses",
+     "text": "con un 10 % de entrada."
+    },
+    {
+     "label": "22.000 km al año",
+     "text": "por conductor en Estados Unidos (Federal Highway Administration)."
+    },
+    {
+     "label": "0,90 $ el litro y 0,18 $ el kWh",
+     "text": "de gasolina normal y de luz en casa, también en Estados Unidos (EIA)."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "epa-wltp-cltc-electric-range-explained.html",
+     "label": "",
+     "note": "Hasta dónde llega de verdad un eléctrico."
+    },
+    {
+     "href": "used-car-prepurchase-inspection-checklist.html",
+     "label": "",
+     "note": "Que otro pague los primeros años, y comprueba lo que compras."
+    },
+    {
+     "href": "../car-comparison.html",
+     "label": "",
+     "note": "Dos o tres coches con sus cifras, cara a cara."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Sale más barato un eléctrico?",
+   "a": "Suele ser más barato de usar y más caro de comprar. Depende de tus kilómetros, de si puedes cargar en casa y del precio que consigas."
+  },
+  {
+   "q": "¿Por qué vuestra cifra mensual es menor que la de AAA?",
+   "a": "La nuestra solo suma el préstamo y la energía. AAA cuenta también el seguro, las revisiones, los impuestos y el valor que pierde el coche."
+  },
+  {
+   "q": "¿Estas cifras son una oferta?",
+   "a": "No. Son estimaciones para comparar coches en las mismas condiciones. Las de verdad te las dan tu banco y tu aseguradora."
+  }
+ ],
+ "prose": "<h2>El préstamo</h2>\n<p>Tres cosas deciden la cuota: el precio después de la entrada, el interés y el número de meses. Un préstamo más largo baja la cuota y encarece el coche, porque pagas intereses más tiempo. También hace que durante más tiempo debas más de lo que el coche vale.</p>\n<p>Pide el total que habrás pagado al final, no solo la cifra mensual. Es la forma más fácil de comparar dos ofertas.</p>\n<h2>Gasolina o luz</h2>\n<p>Aquí dos coches parecidos pueden estar muy lejos. Esto cuestan seis modelos populares con el préstamo, los kilómetros y la energía medios de Estados Unidos.</p>\n{costs:toyota.corolla,mazda.cx5,toyota.rav4,hyundai.tucson,hyundai.ioniq5,tesla.model_y}\n<p>Los eléctricos cuestan alrededor de la mitad de usar que los de gasolina, y más de comprar. Si conduces mucho, gana lo primero. Si conduces poco, lo segundo. Los cargadores rápidos públicos cuestan además bastante más que cargar en casa. En Europa la gasolina y la luz tienen otros precios, así que cambia los números por los tuyos.</p>\n<h2>El valor que pierde</h2>\n<p>Un coche vale menos cada año, lo uses o no, y los primeros años son los peores. No lo pagas cada mes, así que es fácil olvidarlo hasta que lo vendes. AAA lo calcula en 4.422 $ al año para un coche nuevo en Estados Unidos.</p>\n<ul>\n<li>Un coche de dos o tres años ya ha pasado la caída más fuerte.</li>\n<li>Quedártelo más tiempo reparte la pérdida entre más años.</li>\n<li>Mira por cuánto se vende hoy usado ese mismo modelo. Es la mejor pista de lo que valdrá el tuyo.</li>\n</ul>\n<h2>Seguro, revisiones e impuestos</h2>\n<p>Dependen de ti tanto como del coche: tu edad, dónde vives, tu historial y tu país. Por eso no les ponemos cifra. Pide el precio del seguro con la versión exacta antes de firmar, porque dos acabados del mismo modelo pueden cambiar mucho.</p>\n<h2>Calcula tu propia cifra</h2>\n<p>La página de cada coche tiene una calculadora que parte de estas medias. Cambia la entrada, el interés, los meses, tus kilómetros y lo que pagas por la energía, y guardará tus números para el siguiente coche que abras. Si prefieres empezar por el presupuesto, di en <a href=\"../find-your-car.html\">Busca tu coche</a> cuánto puedes gastar al mes.</p>",
+ "sources": [
+  {
+   "label": "AAA: Your Driving Costs 2026 (en inglés)",
+   "url": "https://mwg.aaa.com/news/press-release/september-15-2026"
+  },
+  {
+   "label": "Experian: intereses de los préstamos para coches (en inglés)",
+   "url": "https://www.experian.com/blogs/ask-experian/average-car-loan-interest-rates-by-credit-score/"
+  },
+  {
+   "label": "Federal Highway Administration: distancia por conductor (en inglés)",
+   "url": "https://www.fhwa.dot.gov/policyinformation/pubs/our_nations_highways_2026/drivers.cfm"
+  },
+  {
+   "label": "EIA: precios de la gasolina y de la luz (en inglés)",
+   "url": "https://www.eia.gov/outlooks/steo/"
+  }
+ ]
+}

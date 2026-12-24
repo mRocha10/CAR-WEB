@@ -1,0 +1,1267 @@
+{
+ "compact": {
+  "lead": "Fáciles de aparcar, baratos de usar y de poco gasto. A cambio hay menos sitio: el asiento de atrás y el maletero se llenan enseguida.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Un coche corto cambia la ciudad más que cualquier pantalla. Los huecos que antes dejabas pasar se vuelven plazas de aparcamiento y las calles estrechas dejan de ser un problema."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Antes de mirar solo el precio, compara el seguro, la medida de los neumáticos y el consumo en autopista. Un motor pequeño que trabaja mucho en un trayecto largo puede gastar más de lo que esperas."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Llévalo a la vía más rápida que uses de normal. Escucha el viento y el motor a velocidad constante y después siéntate detrás de tu propio asiento."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Ciudad y trayectos cortos o medios."
+   },
+   {
+    "text": "Personas solas, parejas u hogares pequeños que miran el precio."
+   },
+   {
+    "text": "Quien necesita aparcar fácil y gastar poco en el coche."
+   }
+  ],
+  "limits": [
+   {
+    "text": "El asiento de atrás y el maletero se quedan cortos pronto."
+   },
+   {
+    "text": "La comodidad y el ruido en autopista cambian mucho de un modelo a otro."
+   },
+   {
+    "text": "No todos los pequeños se sienten baratos: compara bien los acabados."
+   }
+  ],
+  "deeper": [],
+  "near": [
+   {
+    "href": "hatchback.html",
+    "label": "Mira también los hatchbacks",
+    "note": "Si quieres un tamaño parecido con un maletero más versátil."
+   },
+   {
+    "href": "crossover.html",
+    "label": "Compara pequeño y crossover",
+    "note": "Si te tienta ir sentado más alto pero te sigue importando el consumo."
+   },
+   {
+    "href": "../brands/mini.html",
+    "label": "Los pequeños de MINI",
+    "note": "Si quieres más personalidad en poco espacio."
+   },
+   {
+    "href": "../brands/honda.html",
+    "label": "Los pequeños de Honda",
+    "note": "Para una lista sensata de coches que gastan poco."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara coches pequeños",
+    "note": "Usa el comparador cuando tengas dos o tres candidatos."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿En qué se diferencian un coche pequeño y un hatchback?",
+    "a": "Pequeño habla del tamaño; hatchback, del portón trasero. Muchos coches son las dos cosas, y por eso varios modelos salen en nuestras dos páginas."
+   },
+   {
+    "q": "¿Basta un coche pequeño para una familia?",
+    "a": "Puede bastar con uno o dos niños pequeños. Pruébalo con tu propia silla, porque es en las plazas traseras donde más se diferencian."
+   },
+   {
+    "q": "¿Son cómodos en autopista?",
+    "a": "Unos sí y otros cansan. Importan más el asiento, el ruido y los desarrollos del cambio que el tamaño, así que júzgalo a velocidad de autopista y no dando la vuelta a la manzana."
+   }
+  ]
+ },
+ "convertible": {
+  "lead": "Un descapotable se compra por los días con el techo abierto. La pregunta es qué te pide todos los demás.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Cuenta con un maletero más pequeño, unas plazas traseras justas o ninguna, y más ruido con el techo puesto. Si es tu único coche, eso es lo que vas a notar."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Suma el cuidado del techo a la lista de siempre. Las gomas, la lona y los motores envejecen, y arreglar un techo complicado puede salir caro en un coche con años."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Abre y cierra el techo tú mismo, dos veces. Carga el maletero con el techo plegado y después conduce por autopista con él cerrado."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien vive en un clima que deja abrir el techo a menudo."
+   },
+   {
+    "text": "Quien valora el estilo y los planes de fin de semana."
+   },
+   {
+    "text": "Quien duda entre un cupé de lujo y un roadster."
+   }
+  ],
+  "limits": [
+   {
+    "text": "Suele perder maletero, plazas traseras y uso en invierno."
+   },
+   {
+    "text": "El seguro sube y la carrocería es menos rígida."
+   },
+   {
+    "text": "El ruido y la visibilidad pueden cambiar tu opinión del coche."
+   }
+  ],
+  "deeper": [],
+  "near": [
+   {
+    "href": "sports.html",
+    "label": "Mira también los deportivos",
+    "note": "Si te importa más cómo se conduce que ir a cielo abierto."
+   },
+   {
+    "href": "luxury.html",
+    "label": "Compara con los coches de lujo",
+    "note": "Si te importan más la comodidad y los materiales que abrir el techo."
+   },
+   {
+    "href": "../brands/bmw.html",
+    "label": "Los BMW",
+    "note": "Descapotables de lujo dentro de una gama amplia."
+   },
+   {
+    "href": "../brands/aston-martin.html",
+    "label": "Los Aston Martin",
+    "note": "Si buscas el lujo de un gran turismo."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara descapotables",
+    "note": "Comprueba lo práctico que es antes de comprar con el corazón."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Techo de lona o techo duro?",
+    "a": "La lona pesa menos y suele dejar más maletero. Un techo metálico plegable es más silencioso y parece más un cupé, pero pesa más y es más complejo."
+   },
+   {
+    "q": "¿Se puede usar un descapotable todo el año?",
+    "a": "Sí. Los techos modernos cierran bien, pero en uno usado busca moquetas húmedas, gomas rígidas y marcas de agua."
+   },
+   {
+    "q": "¿Qué reviso en un descapotable usado?",
+    "a": "Haz un ciclo completo del techo, busca rotos o lunas traseras opacas y toca si hay humedad bajo las alfombrillas y en el maletero."
+   }
+  ]
+ },
+ "crossover": {
+  "lead": "Un crossover es más un hatchback alto que un todoterreno pequeño. Vale lo que cuesta cuando esa altura te hace el día más fácil.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Lo que ganas es la altura del asiento: es más fácil entrar, abrochar a un niño y ver hacia fuera. El maletero suele parecerse al del hatchback del que sale."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Los crossovers suelen costar más que el hatchback equivalente y llevan ruedas más grandes. Pregunta qué compras con ese dinero además de altura."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Entra y sal varias veces, carga algo voluminoso y aparca marcha atrás en un sitio estrecho. Esos tres momentos lo deciden."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Familias que quieren entrar fácil y tener espacio sin el tamaño de un SUV."
+   },
+   {
+    "text": "Quien se mueve por ciudad y sale los fines de semana."
+   },
+   {
+    "text": "Quien no necesita de verdad un todoterreno."
+   }
+  ],
+  "limits": [
+   {
+    "text": "Algunos dan imagen de SUV sin apenas más espacio."
+   },
+   {
+    "text": "Las ruedas grandes y la altura pueden subir el consumo."
+   },
+   {
+    "text": "Que sea cómodo no significa que sirva para remolcar o para caminos malos."
+   }
+  ],
+  "deeper": [
+   {
+    "h": "Por qué se ha vuelto la respuesta por defecto",
+    "p": [
+     "Los crossovers han triunfado porque se entra bien, se cargan con facilidad y se va sentado a una altura cómoda sin llegar al tamaño de un SUV. Esa utilidad es real, pero también hace fácil comprar más coche del que necesitas."
+    ],
+    "items": []
+   },
+   {
+    "h": "Dónde se gana el sitio de verdad",
+    "p": [
+     "Funciona mejor cuando buscas un punto medio y no una declaración."
+    ],
+    "items": [
+     {
+      "text": "Llevar niños al colegio, aparcar en ciudad y hacer recados, donde importa entrar y salir bien."
+     },
+     {
+      "text": "Quien quiere ir más alto que en un hatchback sin el peso, el precio ni el tamaño de un SUV."
+     },
+     {
+      "text": "Hogares que valoran un maletero versátil más que remolcar o ir por malos caminos."
+     }
+    ]
+   },
+   {
+    "h": "Dónde decepciona",
+    "p": [
+     "Suele decepcionar a quien espera a la vez el aplomo de un SUV y el consumo de un hatchback."
+    ],
+    "items": [
+     {
+      "text": "Algunos son apenas más útiles que el hatchback al que sustituyen."
+     },
+     {
+      "text": "Las ruedas grandes y el aspecto elevado pueden subir el precio más que la utilidad."
+     },
+     {
+      "text": "Si mides con sinceridad lo que hace tu familia, puede encajar mejor un hatchback o un SUV mayor."
+     }
+    ]
+   }
+  ],
+  "near": [
+   {
+    "href": "hatchback.html",
+    "label": "Mira también los hatchbacks",
+    "note": "Si quieres aparcar mejor y gastar menos."
+   },
+   {
+    "href": "suv.html",
+    "label": "Compara crossover y SUV",
+    "note": "Si no sabes si necesitas el tamaño extra."
+   },
+   {
+    "href": "../brands/subaru.html",
+    "label": "Los crossovers de Subaru",
+    "note": "Si te importan el mal tiempo y el aire libre."
+   },
+   {
+    "href": "../brands/toyota.html",
+    "label": "Los crossovers de Toyota",
+    "note": "Para crossovers normales con versiones híbridas."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara crossovers",
+    "note": "Mira maletero, consumo y tamaño antes de elegir marca."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Es mejor un crossover que un hatchback?",
+    "a": "Solo si vas a aprovechar la altura. Un hatchback igual de largo suele ser más barato, más ligero y de menor consumo, con un maletero parecido."
+   },
+   {
+    "q": "¿Un crossover es lo mismo que un SUV?",
+    "a": "Un crossover se construye como un coche, con la carrocería de una pieza. Los SUV más grandes pueden llevar un chasis de camión o una mecánica más dura, que va mejor para remolcar y para terreno malo."
+   },
+   {
+    "q": "¿Necesito tracción total?",
+    "a": "En carreteras normales, casi nunca. Si ves nieve, barro o pistas empinadas a menudo, ayuda, pero unos buenos neumáticos suelen notarse más."
+   }
+  ]
+ },
+ "electric": {
+  "lead": "Un eléctrico encaja con una rutina más que con una personalidad. Si puedes cargar en casa o en el trabajo, casi todo lo difícil desaparece.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Cargar por la noche sustituye a la gasolinera. Si no tienes un sitio fijo para cargar, piensa dónde y cuándo antes de elegir modelo."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Mira el precio de la luz donde vayas a cargar y después el seguro, los neumáticos y la reventa. El ahorro en combustible no te dice el total."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Pruébalo a velocidad de autopista y vigila la autonomía que calcula. Después usa la pantalla para lo de cada día, como la calefacción y el navegador."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien puede cargar fácil en casa o en el trabajo."
+   },
+   {
+    "text": "Quien hace cada día más o menos los mismos kilómetros."
+   },
+   {
+    "text": "Quien valora gastar poco, el software y una aceleración suave."
+   }
+  ],
+  "limits": [
+   {
+    "text": "Tener dónde cargar importa más que la autonomía del folleto."
+   },
+   {
+    "text": "El frío, la autopista y los neumáticos cambian mucho la autonomía real."
+   },
+   {
+    "text": "El seguro, los neumáticos y la depreciación hay que compararlos igual."
+   }
+  ],
+  "deeper": [
+   {
+    "h": "Qué cambia de verdad al tener uno",
+    "p": [
+     "Un eléctrico no solo cambia el combustible. Cambia cómo piensas en el tiempo de carga, las rutas, el invierno, la instalación de casa y el software. Por eso a una familia le va de maravilla y a otra se le hace incómodo."
+    ],
+    "items": []
+   },
+   {
+    "h": "Dónde son mejores",
+    "p": [
+     "Dan lo mejor cuando tu día a día ya va a su favor."
+    ],
+    "items": [
+     {
+      "text": "Cargar en casa o en el trabajo quita casi todas las molestias."
+     },
+     {
+      "text": "Si sabes cuántos kilómetros haces al día, la autonomía real deja de preocupar."
+     },
+     {
+      "text": "Quien valora la suavidad, el silencio y el software lo nota desde el primer día."
+     }
+    ]
+   },
+   {
+    "h": "Dónde conviene ir despacio",
+    "p": [
+     "Todo se complica cuando la duda de dónde cargar se resuelve después de elegir el coche, y no antes."
+    ],
+    "items": [
+     {
+      "text": "Comprueba la autonomía en invierno y en autopista con tu ruta real, no con una discusión de internet."
+     },
+     {
+      "text": "Compara la velocidad de carga, la garantía, los neumáticos y el seguro como parte del mismo gasto."
+     },
+     {
+      "text": "Ponte a comparar modelos solo cuando la idea de tener un eléctrico ya te cuadre."
+     }
+    ]
+   }
+  ],
+  "near": [
+   {
+    "href": "sedan.html",
+    "label": "Los sedanes eléctricos",
+    "note": "Si te importan más el consumo y la autopista que la altura."
+   },
+   {
+    "href": "crossover.html",
+    "label": "Los crossovers eléctricos",
+    "note": "Si importan lo mismo la familia y la carga."
+   },
+   {
+    "href": "../brands/tesla.html",
+    "label": "Los eléctricos de Tesla",
+    "note": "Si lo primero es la red de carga."
+   },
+   {
+    "href": "../brands/byd.html",
+    "label": "Los eléctricos de BYD",
+    "note": "Si lo primero es el precio."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara eléctricos",
+    "note": "Precio, maletero y garantía. Confirma la autonomía con la marca."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Cuánta autonomía necesito?",
+    "a": "Toma tu día normal más largo y añade un buen margen, porque el frío y la autopista la bajan. Una batería grande que nunca usas es dinero y peso."
+   },
+   {
+    "q": "¿Qué importa más, la autonomía o la velocidad de carga?",
+    "a": "Para el día a día cargando en casa, la autonomía. Para viajes largos frecuentes, la velocidad de carga, porque decide cuánto dura cada parada."
+   },
+   {
+    "q": "¿Qué reviso en un eléctrico usado?",
+    "a": "Pide un informe del estado de la batería, mira la garantía que le queda y confirma que el cable y el conector sirven para donde vas a cargar."
+   }
+  ]
+ },
+ "hatchback": {
+  "lead": "Pequeño por fuera, útil por dentro. Un hatchback carga más de lo que parece porque se abre toda la parte de atrás.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Pliega los asientos traseros y un coche corto se traga una bicicleta o un armario. Esa boca alta es el motivo para elegirlo antes que un sedán."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "El precio, los neumáticos y el consumo suelen ser menores que en un crossover igual de largo. La excepción son los deportivos con ruedas grandes."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Mira la altura del borde de carga y la forma de la boca. Después comprueba lo que ves por encima del hombro, que el diseño estropea a menudo."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien se mueve cada día por la ciudad y sus alrededores."
+   },
+   {
+    "text": "Familias pequeñas que necesitan un maletero versátil."
+   },
+   {
+    "text": "Quien quiere un precio justo, poco consumo y un tamaño manejable."
+   }
+  ],
+  "limits": [
+   {
+    "text": "El sitio de las plazas traseras cambia mucho entre modelos."
+   },
+   {
+    "text": "Algunos sacrifican visibilidad o forma del maletero por el diseño."
+   },
+   {
+    "text": "Un crossover solo compensa el dinero extra si necesitas la altura."
+   }
+  ],
+  "deeper": [],
+  "near": [
+   {
+    "href": "compact.html",
+    "label": "Compara con los coches pequeños",
+    "note": "Si lo primero es el precio y ocupar poco."
+   },
+   {
+    "href": "crossover.html",
+    "label": "Mira los crossovers",
+    "note": "Si quieres entrar mejor o ir sentado más alto."
+   },
+   {
+    "href": "../brands/mazda.html",
+    "label": "Los hatchbacks de Mazda",
+    "note": "Si quieres un coche normal con tacto de marca de lujo."
+   },
+   {
+    "href": "../brands/volkswagen.html",
+    "label": "Los hatchbacks de Volkswagen",
+    "note": "Para un compacto familiar europeo y equilibrado."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara hatchbacks",
+    "note": "Mira las diferencias de precio, consumo y maletero."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Hatchback o crossover?",
+    "a": "Empieza por el hatchback. Sube solo si necesitas ir más alto, porque el espacio suele ser parecido y el precio no."
+   },
+   {
+    "q": "¿Hatchback o sedán?",
+    "a": "En un hatchback entran mejor las cosas voluminosas. Un sedán deja el equipaje fuera de la vista y suele ser algo más silencioso a velocidad."
+   },
+   {
+    "q": "¿Puede ser un hatchback el coche de la familia?",
+    "a": "Sí, para muchas familias. Lleva las sillas y el carrito a la prueba, porque el espacio de atrás cambia mucho entre modelos."
+   }
+  ]
+ },
+ "luxury": {
+  "lead": "Pagas por silencio, comodidad y materiales. Lo valen si pasas horas en el coche, y es fácil pagarlos de más si no.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Los asientos, el aislamiento y la suspensión importan más que el número de pantallas. Unas ruedas grandes pueden estropear la comodidad por la que has pagado."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "El mayor gasto suele ser la depreciación. Los neumáticos, el seguro y las reparaciones sin garantía siguen el precio original del coche, no lo que pagaste por él usado."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Conduce por la peor carretera que uses. Después siéntate detrás diez minutos, porque muchos coches de lujo se eligen por ese asiento."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien pasa muchas horas en el coche y valora el refinamiento."
+   },
+   {
+    "text": "Quien busca buenos interiores, silencio y una marca reconocida."
+   },
+   {
+    "text": "Quien duda entre BMW, Mercedes-Benz, Audi y Lexus."
+   }
+  ],
+  "limits": [
+   {
+    "text": "Las opciones y el acabado cambian más el coche que el emblema."
+   },
+   {
+    "text": "El lujo no garantiza fiabilidad ni más utilidad a diario."
+   },
+   {
+    "text": "El seguro, los neumáticos y las revisiones van en la primera comparación, no en la última."
+   }
+  ],
+  "deeper": [],
+  "near": [
+   {
+    "href": "sedan.html",
+    "label": "Mira los sedanes de lujo",
+    "note": "Si te importa más el refinamiento que la imagen de un SUV."
+   },
+   {
+    "href": "suv.html",
+    "label": "Mira los SUV de lujo",
+    "note": "Si hace falta altura y sitio para la familia."
+   },
+   {
+    "href": "../brands/mercedes.html",
+    "label": "El lujo de Mercedes-Benz",
+    "note": "Si mandan la comodidad y la imagen."
+   },
+   {
+    "href": "../brands/lexus.html",
+    "label": "El lujo de Lexus",
+    "note": "Si la fiabilidad importa tanto como la comodidad."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara coches de lujo",
+    "note": "Mira tamaño, equipamiento y garantía antes de decidir."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Es buena idea un coche de lujo usado?",
+    "a": "Puede serlo, si reservas para las reparaciones lo que costarían en uno nuevo. Busca el historial completo y haz que lo revisen antes de pagar."
+   },
+   {
+    "q": "¿Qué opciones merecen la pena?",
+    "a": "Las que notas en cada viaje: mejores asientos, buenas luces y aislamiento. Muchas otras suben el precio y no la reventa."
+   },
+   {
+    "q": "¿Es mejor un SUV de lujo que un sedán?",
+    "a": "En el SUV se entra mejor y cabe más. El sedán suele ser más silencioso y más cómodo, y gasta menos."
+   }
+  ]
+ },
+ "minivan": {
+  "lead": "Nada mueve a seis o siete personas con su equipaje con tanta facilidad. La imagen es el único motivo por el que casi todos lo descartan.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Las puertas correderas se abren en plazas estrechas, y un piso plano y bajo ayuda a subir a los niños y a los mayores."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Compáralo con un SUV que tenga las mismas plazas útiles para adultos. El monovolumen suele dar más sitio por un dinero parecido."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Sienta adultos en la tercera fila y deja a la vez el equipaje detrás. Muchos coches de siete plazas suspenden esa prueba."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Familias grandes y quien suele ir con el coche lleno."
+   },
+   {
+    "text": "Quien necesita puertas correderas y colocar sillas de niño sin pelear."
+   },
+   {
+    "text": "Quien prefiere un interior versátil al diseño."
+   }
+  ],
+  "limits": [
+   {
+    "text": "Mucha gente lo descarta por imagen, no por motivos prácticos."
+   },
+   {
+    "text": "Un SUV grande puede tener peor acceso y un maletero menos versátil."
+   },
+   {
+    "text": "Prueba la tercera fila: no todo coche grande es familiar."
+   }
+  ],
+  "deeper": [],
+  "near": [
+   {
+    "href": "suv.html",
+    "label": "Compara con los SUV",
+    "note": "Si la imagen te está alejando de lo más práctico."
+   },
+   {
+    "href": "crossover.html",
+    "label": "Mira los crossovers grandes",
+    "note": "Si quieres uso familiar en menos espacio."
+   },
+   {
+    "href": "../brands/honda.html",
+    "label": "Los familiares de Honda",
+    "note": "Si lo que más importa es lo práctico y lo fiable."
+   },
+   {
+    "href": "../brands/toyota.html",
+    "label": "Los familiares de Toyota",
+    "note": "Para coches de familia que gastan poco."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara coches familiares",
+    "note": "Mira qué ganas y qué pierdes en plazas y maletero."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Monovolumen o SUV de siete plazas?",
+    "a": "Para llevar personas y equipaje a la vez, el monovolumen. Elige el SUV si remolcas mucho peso o vas por terreno malo."
+   },
+   {
+    "q": "¿Por qué hay tan pocos monovolúmenes?",
+    "a": "Nuestros datos cubren cinco modelos por marca y casi ninguna de esas marcas vende ya uno. Iremos añadiendo más."
+   },
+   {
+    "q": "¿Qué reviso en un monovolumen usado?",
+    "a": "Prueba varias veces cada puerta corredera, todos los mecanismos de los asientos y el aire acondicionado de atrás. El uso familiar gasta antes esas piezas."
+   }
+  ]
+ },
+ "muscle": {
+  "lead": "Un motor grande, un capó largo y tracción trasera. Compras el sonido y el empujón, y aceptas lo que cuesta alimentarlos.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Van a gusto por carretera y es fácil cogerles cariño. En ciudad notarás los pilares gruesos, las puertas largas y el asiento trasero pequeño."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "El combustible, los neumáticos traseros y el seguro son los gastos que hay que prever. Pide el precio del seguro antes de enamorarte de un color."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Conduce despacio primero. Mira la visibilidad, la comodidad y cómo se porta con tráfico, porque es casi todo lo que vas a hacer con él."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien valora el sonido, el espectáculo y la imagen."
+   },
+   {
+    "text": "Quien acepta gastar más a cambio de carácter."
+   },
+   {
+    "text": "Quien duda entre las marcas americanas de altas prestaciones."
+   }
+  ],
+  "limits": [
+   {
+    "text": "El combustible, los neumáticos y el seguro pueden cambiar la decisión."
+   },
+   {
+    "text": "Las plazas traseras y el maletero no siempre dan lo que promete el diseño."
+   },
+   {
+    "text": "Prueba con sinceridad cómo va a diario y en invierno."
+   }
+  ],
+  "deeper": [],
+  "near": [
+   {
+    "href": "sports.html",
+    "label": "Compara con los deportivos",
+    "note": "Si las curvas te importan tanto como el motor."
+   },
+   {
+    "href": "sedan.html",
+    "label": "Mira los sedanes deportivos",
+    "note": "Si sigues necesitando cuatro puertas."
+   },
+   {
+    "href": "../brands/dodge.html",
+    "label": "Los muscle cars de Dodge",
+    "note": "Si lo que buscas es drama y acelerar en recta."
+   },
+   {
+    "href": "../brands/ford.html",
+    "label": "Los Ford más rápidos",
+    "note": "Si comparas una marca amplia con el encanto de un muscle car."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara muscle cars",
+    "note": "Usa cifras y gastos reales, no solo la imagen."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Muscle car o deportivo?",
+    "a": "Un muscle car va de potencia en línea recta y de presencia. Un deportivo pesa menos y está pensado para las curvas."
+   },
+   {
+    "q": "¿Sirve un muscle car para cada día?",
+    "a": "Sí, si aceptas el consumo y casi nunca llevas adultos detrás. Donde llueve o nieva, reserva dinero para unos buenos neumáticos de invierno."
+   },
+   {
+    "q": "¿Necesito el V8?",
+    "a": "Solo para correr, no: con motores más pequeños esos mismos coches ya son rápidos. El V8 va de sonido y carácter, y cuesta más de mantener."
+   }
+  ]
+ },
+ "pickup": {
+  "lead": "Una pickup es una herramienta. Si remolcas, cargas o trabajas al aire libre, amortiza su tamaño cada semana; si no, pagas ese tamaño cada día.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Lo primero que se nota es el largo: aparcar, girar y entrar en un garaje cuesta más. Mide tu plaza antes de ir al concesionario."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "El combustible, los neumáticos y el seguro son más caros que en casi cualquier coche. Si es para trabajar, puede hacer falta otro tipo de seguro."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Condúcela vacía, porque así irá casi siempre. Después mira el asiento trasero si va a ser también el coche de la familia."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien de verdad necesita remolcar, llevar peso o una caja abierta."
+   },
+   {
+    "text": "Quien la usa para trabajar, o para el trabajo y la familia."
+   },
+   {
+    "text": "Quien va por malos caminos o hace vida al aire libre."
+   }
+  ],
+  "limits": [
+   {
+    "text": "Muchos particulares compran más pickup de la que aprovechan."
+   },
+   {
+    "text": "El consumo, el aparcamiento y el asiento de atrás pueden cansar a diario."
+   },
+   {
+    "text": "El interior y la comodidad cambian mucho entre una de trabajo y una de ocio."
+   }
+  ],
+  "deeper": [
+   {
+    "h": "Cómo están hechas",
+    "p": [
+     "Casi todas llevan un chasis de largueros: la carrocería va montada sobre un bastidor de acero aparte, que aguanta más peso y más trato duro. Una pickup ligera suele cargar entre 700 y 1.600 kg, y una pesada pasa de 3.400 kg. En remolque se va de unos 2.300 kg a más de 16.800 kg en las pesadas con enganche en la caja. Delante suele haber suspensión independiente y detrás un eje rígido con ballestas, o con muelles en algunas ligeras modernas. Es habitual la tracción a las cuatro ruedas con marchas cortas, muy útil fuera del asfalto y con mal tiempo.",
+     "La caja mide normalmente entre 1,7 y 2,4 metros y puede llevar protector, puntos de anclaje, luces y enchufes, como el sistema Pro Power Onboard de Ford. Algunas marcas añaden portones que se abren de varias formas, como el MultiPro de GMC o el Multifunction de Ram. La cabina puede ser sencilla, con dos puertas y una fila; ampliada, con puertas traseras pequeñas, o doble, con cuatro puertas y plazas traseras como las de un SUV. Las modernas ayudan con el remolque: controlan sus frenos y su balanceo, vigilan el ángulo muerto a lo largo de él y enseñan varias cámaras para engancharlo."
+    ],
+    "items": []
+   },
+   {
+    "h": "Tamaños",
+    "p": [
+     "Las medianas, como la Ford Ranger o la Toyota Tacoma, equilibran utilidad y manejo. Llevan entre 450 y 725 kg y remolcan hasta unos 3.400 kg. Las grandes ligeras, como la Ford F-150, la Ram 1500 y la Chevrolet Silverado 1500, son las más vendidas en Estados Unidos: hay motores V6, V8, diésel e híbridos, cargan entre 800 y 1.500 kg y remolcan hasta unos 6.350 kg.",
+     "Las pesadas, como las Ford F-250 y F-350, las Ram 2500 y 3500 o las Chevrolet Silverado 2500HD y 3500HD, son para trabajar en serio. Llevan bastidor, suspensión y ejes reforzados y diésel que a menudo pasan de 1.350 Nm, y así cargan hasta unos 3.500 kg y remolcan más de 16.800 kg con enganche en la caja. Las eléctricas, como la Ford F-150 Lightning o la Rivian R1T, dan toda la fuerza al instante y sirven de enchufe para herramientas, pero remolcar les quita mucha autonomía."
+    ],
+    "items": []
+   }
+  ],
+  "near": [
+   {
+    "href": "suv.html",
+    "label": "Mira también los SUV",
+    "note": "Si quieres utilidad pero quizá no una caja abierta."
+   },
+   {
+    "href": "crossover.html",
+    "label": "Compara con los crossovers",
+    "note": "Si la comodidad diaria importa más que la capacidad de carga."
+   },
+   {
+    "href": "../brands/ford.html",
+    "label": "Las pickups de Ford",
+    "note": "La referencia entre las más vendidas."
+   },
+   {
+    "href": "../brands/great-wall.html",
+    "label": "Las pickups de Great Wall",
+    "note": "Si lo primero es el precio."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara pickups",
+    "note": "Pon cara a cara la caja, el consumo y las medidas."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Cuánta capacidad de remolque necesito?",
+    "a": "Pesa lo que remolcas de verdad, cargado, y deja margen. El límite depende del motor, del eje y del equipamiento, así que mira la cifra de la pickup exacta."
+   },
+   {
+    "q": "¿Qué es la carga útil?",
+    "a": "El peso de las personas, la carga y la parte del remolque que apoya en la pickup. Muchas veces se agota antes que la capacidad de remolque."
+   },
+   {
+    "q": "¿Pickup o SUV con remolque?",
+    "a": "Si llevas a menudo cosas sucias o voluminosas, gana la caja abierta. Si es unas pocas veces al año, sale más barato vivir con un SUV y un remolque."
+   }
+  ]
+ },
+ "sedan": {
+  "lead": "Bajo, silencioso y de poco consumo. Si pasas el tiempo en la carretera y no cargando muebles, un sedán sigue siendo lo más sensato.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Un coche más bajo se inclina menos y corta mejor el aire, así que los viajes largos son más tranquilos y gastan menos que en un SUV parecido."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Los sedanes suelen costar menos que el crossover que tienen al lado en el concesionario, con ruedas más pequeñas y menos consumo."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Mira la altura de las plazas traseras y el tamaño de la boca del maletero, no solo los litros. Después condúcelo a velocidad de autopista."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien va y vuelve del trabajo y familias que no necesitan la altura de un SUV."
+   },
+   {
+    "text": "Quien quiere gastar poco y que el coche vaya fino en carretera."
+   },
+   {
+    "text": "Quien prefiere un coche clásico, con el equipaje separado."
+   }
+  ],
+  "limits": [
+   {
+    "text": "La altura detrás y la boca del maletero suelen ser peores que en un hatchback o un crossover."
+   },
+   {
+    "text": "Con la moda de los SUV hay menos sedanes donde elegir que antes."
+   },
+   {
+    "text": "No pagues precio de SUV si lo que necesitas es un sedán."
+   }
+  ],
+  "deeper": [
+   {
+    "h": "Por qué merecen una mirada",
+    "p": [
+     "Siguen teniendo sentido porque cortan mejor el aire, van más asentados y gastan menos en autopista que los coches altos que hacen el mismo trabajo."
+    ],
+    "items": []
+   },
+   {
+    "h": "Dónde sigue brillando",
+    "p": [
+     "Encaja mejor cuando te importa más la carretera que parecer versátil."
+    ],
+    "items": [
+     {
+      "text": "Trayectos largos y viajes por autopista, donde cuentan el silencio y el consumo."
+     },
+     {
+      "text": "Quien quiere un coche con el peso más bajo y que se mueva menos en las curvas."
+     },
+     {
+      "text": "Hogares que casi nunca necesitan la boca alta de un crossover o un SUV."
+     }
+    ]
+   },
+   {
+    "h": "Dónde se nota lo que pierdes",
+    "p": [
+     "Deja de ser buena idea cuando no se mira la forma del maletero y la vida en familia pide cargar cosas grandes."
+    ],
+    "items": [
+     {
+      "text": "Los bultos, los perros o mover sillas de niño a menudo van mejor en un hatchback o un crossover."
+     },
+     {
+      "text": "La altura detrás y la apertura de las puertas cambian más de lo que parece entre modelos."
+     },
+     {
+      "text": "El sedán tiene que ganar con claridad al crossover rival para compensar que es menos versátil."
+     }
+    ]
+   }
+  ],
+  "near": [
+   {
+    "href": "hatchback.html",
+    "label": "Mira también los hatchbacks",
+    "note": "Si te importa más la boca del maletero que separar el equipaje."
+   },
+   {
+    "href": "suv.html",
+    "label": "Compara con los SUV",
+    "note": "Si la duda es la familia y entrar y salir mejor."
+   },
+   {
+    "href": "../brands/bmw.html",
+    "label": "Los sedanes de BMW",
+    "note": "Para sedanes de lujo que se disfrutan conduciendo."
+   },
+   {
+    "href": "../brands/toyota.html",
+    "label": "Los sedanes de Toyota",
+    "note": "Si buscas un coche práctico para cada día."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara sedanes",
+    "note": "Mira las diferencias de precio, consumo y garantía."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Sedán o crossover?",
+    "a": "Elige el sedán por comodidad, consumo y aplomo. Elige el crossover si cada día te importa entrar y salir bien o cargar cosas altas."
+   },
+   {
+    "q": "¿Es bastante grande el maletero de un sedán?",
+    "a": "Muchas veces es grande, pero con la boca estrecha. Lleva lo más voluminoso que cargues de normal, como un carrito o una bolsa de golf."
+   },
+   {
+    "q": "¿Van a desaparecer los sedanes?",
+    "a": "Algunas marcas los han dejado por los SUV, así que hay menos donde elegir. Eso también puede dar buenos precios en los usados."
+   }
+  ]
+ },
+ "sports": {
+  "lead": "Aquí todo está al servicio de conducir. La comodidad, el equipaje y los pasajeros van después, así que asegúrate de que es el trato que quieres.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Los asientos bajos, los muelles duros y los maleteros pequeños son parte del diseño. Los badenes, las rampas y los garajes te dirán si puedes convivir con él."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Los neumáticos especiales, los frenos, las revisiones y el seguro suman deprisa. Mira un año entero, no la cuota del mes."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Usa una carretera que conozcas bien. La buena dirección y los buenos frenos se notan a velocidad normal: no hace falta correr para sentirlos."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Quien compra sobre todo por cómo se conduce."
+   },
+   {
+    "text": "Quien ya tiene otro coche o casi nunca lleva pasajeros."
+   },
+   {
+    "text": "Quien prefiere la emoción a la versatilidad."
+   }
+  ],
+  "limits": [
+   {
+    "text": "Suelen salir perdiendo la comodidad, el maletero y el uso diario."
+   },
+   {
+    "text": "El seguro y los neumáticos pueden costar mucho más que en un cupé normal."
+   },
+   {
+    "text": "Hay quien en realidad busca un gran turismo o un compacto deportivo."
+   }
+  ],
+  "deeper": [],
+  "near": [
+   {
+    "href": "convertible.html",
+    "label": "Mira también los descapotables",
+    "note": "Si disfrutar del momento importa tanto como las curvas."
+   },
+   {
+    "href": "muscle.html",
+    "label": "Compara con los muscle cars",
+    "note": "Si dudas entre el drama en recta y la ligereza."
+   },
+   {
+    "href": "../brands/lotus.html",
+    "label": "Los deportivos de Lotus",
+    "note": "La idea más pura de un deportivo ligero."
+   },
+   {
+    "href": "../brands/bmw.html",
+    "label": "Los BMW más deportivos",
+    "note": "Si dudas entre un deportivo puro y uno rápido más utilizable."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara deportivos",
+    "note": "Mira peso, precio y uso diario cara a cara."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Más potencia es mejor deportivo?",
+    "a": "Por sí sola, no. El poco peso, la dirección y el equilibrio deciden cómo se siente un coche en una carretera normal, y se disfrutan a velocidad legal."
+   },
+   {
+    "q": "¿Deportivo o gran turismo?",
+    "a": "Un deportivo pone por delante conducir. Un gran turismo es un cupé rápido que además cruza países con comodidad y más equipaje."
+   },
+   {
+    "q": "¿Qué reviso en un deportivo usado?",
+    "a": "El historial, el desgaste de neumáticos y frenos, y señales de circuito o de un golpe reparado. Pagar la revisión de un especialista es dinero bien gastado."
+   }
+  ]
+ },
+ "suv": {
+  "lead": "Altura, espacio y confianza en carreteras malas. Asegúrate de necesitar al menos dos de las tres, porque pagas por todas.",
+  "live": [
+   {
+    "h": "El día a día",
+    "p": [
+     "Subir niños y equipaje es más fácil a esta altura. Aparcar, girar y entrar en un garaje, no."
+    ],
+    "items": []
+   },
+   {
+    "h": "Lo que cuesta",
+    "p": [
+     "Ruedas más grandes, más peso y más consumo acompañan al coche toda la vida. Un crossover o un monovolumen pueden hacer lo mismo por menos."
+    ],
+    "items": []
+   },
+   {
+    "h": "En la prueba",
+    "p": [
+     "Siéntate en todas las filas y mira el suelo del maletero con todas las plazas en uso. Una carrocería alta no siempre significa espacio útil."
+    ],
+    "items": []
+   }
+  ],
+  "suits": [
+   {
+    "text": "Familias que quieren sitio, entrar bien y un maletero versátil."
+   },
+   {
+    "text": "Quien necesita ir sentado más alto."
+   },
+   {
+    "text": "Quien encuentra mal tiempo o malos caminos, o remolca de vez en cuando."
+   }
+  ],
+  "limits": [
+   {
+    "text": "No todos los SUV dan más espacio o mejor precio que un crossover o un monovolumen."
+   },
+   {
+    "text": "En los grandes suben deprisa el consumo, los neumáticos y el tamaño."
+   },
+   {
+    "text": "Mucha gente elige un SUV por imagen cuando le iría mejor un hatchback o un sedán."
+   }
+  ],
+  "deeper": [
+   {
+    "h": "Por qué se han vuelto el coche de familia",
+    "p": [
+     "Convencieron porque se entra mejor, se va más alto y el interior se adapta a la familia, con más confianza en todo tipo de carreteras. Todo eso es real, pero se paga en tamaño, consumo y neumáticos."
+    ],
+    "items": []
+   },
+   {
+    "h": "Dónde se ganan lo que ocupan",
+    "p": [
+     "Encajan cuando la altura y el espacio resuelven un problema de cada día y no una idea vaga."
+    ],
+    "items": [
+     {
+      "text": "Familias que suben a menudo niños, bultos o personas mayores."
+     },
+     {
+      "text": "Quien valora entrar bien, ver desde arriba e ir seguro por malas carreteras."
+     },
+     {
+      "text": "Quien remolca, necesita un maletero alto o pisa tierra con frecuencia suficiente para justificar el tamaño."
+     }
+    ]
+   },
+   {
+    "h": "Dónde sobran",
+    "p": [
+     "Se convierten en un trasto caro cuando se paga por la altura, el peso y las ruedas sin usar el espacio ni la capacidad."
+    ],
+    "items": [
+     {
+      "text": "Un crossover o un monovolumen suelen resolver la misma vida familiar gastando menos."
+     },
+     {
+      "text": "Aparcar mal y cambiar neumáticos te pueden recordar cada poco que compraste de más."
+     },
+     {
+      "text": "Un buen SUV se justifica por el acceso, las plazas, el maletero o el terreno, no solo por la pinta."
+     }
+    ]
+   }
+  ],
+  "near": [
+   {
+    "href": "crossover.html",
+    "label": "Mira también los crossovers",
+    "note": "Si quieres sentir un SUV sin todo su tamaño."
+   },
+   {
+    "href": "minivan.html",
+    "label": "Compara con los monovolúmenes",
+    "note": "Si la familia importa más que la imagen."
+   },
+   {
+    "href": "../brands/toyota.html",
+    "label": "Los SUV de Toyota",
+    "note": "Para SUV familiares que gastan poco."
+   },
+   {
+    "href": "../brands/land-rover.html",
+    "label": "Los SUV de Land Rover",
+    "note": "Si buscas lujo y capacidad en el campo."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compara SUV",
+    "note": "Usa el comparador cuando tengas dos o tres candidatos."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿SUV o crossover?",
+    "a": "Si no sales de carreteras normales ni remolcas, suele bastar un crossover. Elige el SUV grande para remolcar, para pistas malas o para una tercera fila."
+   },
+   {
+    "q": "¿Es más seguro un SUV?",
+    "a": "El peso y la altura ayudan en unos accidentes y perjudican en otros, como los vuelcos. Compara las pruebas de choque del modelo exacto y no la carrocería."
+   },
+   {
+    "q": "¿Un SUV siempre tiene más espacio?",
+    "a": "No. Algunos pierden sitio por el diseño o por la mecánica que llevan bajo el piso. Compara los litros y después cárgalo tú."
+   }
+  ]
+ }
+}

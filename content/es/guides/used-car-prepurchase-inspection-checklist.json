@@ -1,0 +1,96 @@
+{
+ "title": "Cómo revisar un coche usado antes de comprarlo | Engine Starters",
+ "description": "Lista para revisar un coche de segunda mano: papeles, arranque en frío, neumáticos, líquidos, prueba en carretera y las señales que deben parar la compra.",
+ "h1": "Cómo revisar un coche usado antes de comprarlo",
+ "lead": "Un coche usado puede verse limpio y esconder problemas caros. Esta lista te ayuda a pasar de las promesas del vendedor a las pruebas antes de soltar el dinero.",
+ "topic": "Lista para comprar",
+ "quick": {
+  "h": "Para qué sirve esta lista",
+  "p": [
+   "No sustituye a la revisión de un profesional si el coche es caro o te da dudas. Es la primera vuelta: te ayuda a decidir si merece más tiempo, un lector de averías y un mecánico independiente."
+  ],
+  "items": [
+   {
+    "label": "Busca pronto lo que lo descarta",
+    "text": "Los neumáticos, el historial, el arranque en frío y las señales de un golpe pueden descartar un coche antes de la prueba larga."
+   },
+   {
+    "label": "Sigue un orden",
+    "text": "Papeles, exterior, interior, motor, arranque en frío y carretera. Así no te saltas nada importante."
+   },
+   {
+    "label": "Ten claro cuándo irte",
+    "text": "Si se juntan varias señales medianas, lo más barato suele ser marcharse y mirar el siguiente."
+   }
+  ]
+ },
+ "rule": {
+  "h": "La regla que más ahorra",
+  "p": [
+   "Si el vendedor no puede enseñar un historial creíble, un arranque en frío tranquilo, un desgaste parejo de los neumáticos y un coche que va recto, trátalo como un riesgo aunque el precio sea bueno."
+  ]
+ },
+ "side": [
+  {
+   "h": "Llévate esto",
+   "items": [
+    {
+     "label": "Linterna y medidor de dibujo",
+     "text": "Para los pasos de rueda, los neumáticos y los rincones oscuros del motor."
+    },
+    {
+     "label": "El móvil para tomar notas",
+     "text": "Apunta los fallos mientras lo ves y negociarás con datos."
+    },
+    {
+     "label": "Lector de averías OBD",
+     "text": "Útil en coches modernos si el vendedor te deja leer los códigos."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "timing-belt-vs-timing-chain-maintenance-guide.html",
+     "label": "",
+     "note": "Si no está claro qué se ha hecho con la correa o la cadena."
+    },
+    {
+     "href": "engine-oil-grades-explained-5w30-vs-0w20.html",
+     "label": "",
+     "note": "Si dudas de la calidad del mantenimiento."
+    },
+    {
+     "href": "../car-comparison.html",
+     "label": "",
+     "note": "Mira precio, consumo y garantía antes de pagar la primera opción decente."
+    }
+   ]
+  }
+ ],
+ "faq": [],
+ "prose": "<h2>1. Antes de ir a ver el coche</h2>\n<p>Pide el permiso de circulación, el número de bastidor, los kilómetros, las últimas revisiones y el motivo de la venta antes de desplazarte. Si el vendedor se vuelve impreciso con los papeles, la correa de distribución, los testigos o los dueños anteriores, te está ahorrando el viaje.</p>\n<ul>\n<li>Confirma que el acabado, el motor y el cambio son los que buscas.</li>\n<li>Pregunta si lleva correa o cadena de distribución y cuándo se tocó por última vez.</li>\n<li>Comprueba que están las dos llaves, los manuales, la llave antirrobo de las ruedas y las facturas.</li>\n</ul>\n<h3>Mira el historial antes de viajar</h3>\n<ul>\n<li><strong>En España</strong>, pide el informe del vehículo en la <a href=\"https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/informe-de-un-vehiculo/\">web de la DGT</a>. El reducido es gratuito y dice si algo impide la venta. El completo lleva una tasa e incluye el historial de ITV, los kilómetros, cuántos dueños ha tenido y si hay embargos u otras cargas.</li>\n<li><strong>En Estados Unidos</strong>, busca si tiene llamadas a revisión pendientes en <a href=\"https://www.nhtsa.gov/recalls\">nhtsa.gov/recalls</a> y pide un informe a un proveedor aprobado por <a href=\"https://vehiclehistory.bja.ojp.gov/\">NMVTIS</a>, el registro federal.</li>\n<li>Un informe limpio no es una revisión. Casi nunca dice nada del motor ni del cambio.</li>\n</ul>\n<h2>2. Dale una vuelta antes de que hable el vendedor</h2>\n<p>Haz la primera vuelta por fuera en silencio y sin prisa. Unas juntas desiguales, pintura en las molduras, tonos distintos, faros opacos o neumáticos gastados por un lado cuentan una historia más cierta que el anuncio.</p>\n<ul>\n<li>Mira la marca, el dibujo y el desgaste de cada neumático. Cuatro baratos y distintos suelen anunciar descuidos en otras partes.</li>\n<li>Busca en los cantos de las puertas, los pasos de rueda, los bajos de los paragolpes y el techo arreglos mal hechos o principios de óxido.</li>\n<li>Revisa el parabrisas y los faros: son gastos fáciles de olvidar al negociar.</li>\n</ul>\n<h2>3. Mira el interior como si fueras a vivir en él</h2>\n<p>El interior dice con cuánta sinceridad se ha usado el coche. El desgaste del asiento, el volante, los pedales, los botones y la pantalla delata los kilómetros y el cuidado antes de que un salpicadero brillante pueda taparlo.</p>\n<ul>\n<li>Prueba cada ventanilla, cierre, espejo, mando del clima, ajuste del asiento y función de la pantalla.</li>\n<li>Huele si hay humedad, refrigerante o combustible, sobre todo en el maletero y a los pies.</li>\n<li>Comprueba que los testigos se encienden con el contacto y se apagan al arrancar.</li>\n</ul>\n{photo:steering-wheel}\n<h2>4. Abre el capó antes de que se caliente</h2>\n<p>Un motor limpio no es siempre un motor sano. Hay una limpieza que tapa fugas y otra que viene de cuidarlo. Buscas pruebas de mantenimiento, no de un lavado de última hora.</p>\n<ul>\n<li>Busca fugas de aceite, manchas de refrigerante, manguitos agrietados, grapas rotas y arreglos eléctricos caseros.</li>\n<li>Mira si hay pasta o suciedad en el tapón del aceite y en el vaso del refrigerante, o presión que no cuadra con un motor frío.</li>\n<li>Compara las pegatinas y las fechas de las facturas con lo que cuenta el vendedor.</li>\n</ul>\n<h2>5. Insiste en verlo arrancar en frío</h2>\n<p>Muchos problemas caros del motor y de la distribución no se oyen con el coche ya caliente. Un arranque en frío enseña el ralentí, el humo, el ruido de la cadena, el estado de la batería y si el vendedor intenta tapar algo.</p>\n<ul>\n<li>Escucha si hay traqueteos, ruido de cadena, inyectores muy ruidosos o un ralentí inestable.</li>\n<li>Mira si sale humo que se queda en lugar de irse enseguida.</li>\n<li>Fíjate en si el motor se estabiliza solo o hay que acelerar para que no se cale.</li>\n</ul>\n<h2>6. Haz una prueba que enseñe algo</h2>\n<p>Una buena prueba incluye giros lentos y cerrados, una calle con baches, un tramo a velocidad constante, una aceleración fuerte y una frenada de verdad. Todavía no se trata de disfrutar del coche. Se trata de forzar justo lo que después da disgustos.</p>\n<ul>\n<li>Nota dónde agarra el embrague, si el automático duda, si hay tirones, si la dirección se va y si el freno vibra.</li>\n<li>Escucha golpes de suspensión, rodamientos y un ruido de viento que delate un arreglo de carrocería.</li>\n<li>Comprueba que la temperatura se queda quieta y que el coche sigue recto cuando aflojas las manos.</li>\n</ul>\n<h2>7. Señales para frenar o parar la compra</h2>\n<p>Un solo fallo no siempre la estropea. Un montón de fallos sin explicación, casi siempre sí.</p>\n<ul>\n<li>Un historial pobre o que falta, junto con ruidos, testigos o humo.</li>\n<li>Un desgaste desigual de los neumáticos, con dirección que se va o frenada imprecisa.</li>\n<li>Señales de un golpe con prisas, respuestas vagas o kilómetros que no cuadran.</li>\n<li>Un motor ya caliente cuando llegas, sin una buena razón.</li>\n</ul>\n<h2>8. Conoce tu garantía antes de firmar</h2>\n<p><strong>En España</strong>, si vende un profesional, la garantía legal es de tres años. Podéis pactar menos, y casi todos los contratos ponen uno, pero nunca por debajo de ese año. Si vende un particular no hay esa garantía: puedes reclamar por defectos que no se veían durante los seis meses siguientes a la entrega. Pide que lo prometido quede por escrito en el contrato.</p>\n<p><strong>En Estados Unidos</strong>, los concesionarios tienen que poner en cada coche usado un impreso llamado Buyers Guide. Dice si lleva garantía o se vende tal cual, y qué parte de una reparación pagarían. Vale más que el contrato, así que haz que apunten ahí cada promesa.</p>\n<h2>9. Cuándo pagar una revisión independiente</h2>\n<p>Paga a un mecánico independiente cuando el coche sea caro, deportivo o raro, o cuando te convenza pero algo no te cuadre. Pide un informe por escrito con lo que costarían los arreglos. Un vendedor que no deja revisarlo ya te ha contestado.</p>\n<p>Cuando un coche pase tu primera revisión, compara alternativas en el <a href=\"../car-comparison.html\">comparador</a> para no pagar de más por el primero que vale. Si el motor sigue sin estar claro, repasa la <a href=\"../components/engine.html\">guía del motor</a> y la de la <a href=\"timing-belt-vs-timing-chain-maintenance-guide.html\">correa o cadena de distribución</a> antes de comprometerte.</p>",
+ "sources": [
+  {
+   "label": "DGT: informe de un vehículo",
+   "url": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/informe-de-un-vehiculo/"
+  },
+  {
+   "label": "Comunidad de Madrid: coches de segunda mano, compras con garantía",
+   "url": "https://www.comunidad.madrid/servicios/consumo/coches-segunda-mano-compras-garantia"
+  },
+  {
+   "label": "Federal Trade Commission: comprar un usado en un concesionario (en inglés)",
+   "url": "https://consumer.ftc.gov/articles/buying-used-car-dealer"
+  },
+  {
+   "label": "NMVTIS: consejos para comprar un usado (en inglés)",
+   "url": "https://vehiclehistory.bja.ojp.gov/nmvtis_buyingtips"
+  },
+  {
+   "label": "NHTSA: llamadas a revisión por número de bastidor (en inglés)",
+   "url": "https://www.nhtsa.gov/recalls"
+  }
+ ]
+}

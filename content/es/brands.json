@@ -1,0 +1,2188 @@
+{
+ "alfa-romeo": {
+  "lead": "Una gama corta para quien elige el coche por cómo gira. El Giulia y el Stelvio llevan el mismo motor de {Giulia hp}, así que lo que eliges de verdad es la carrocería: sedán o SUV.",
+  "yes": [
+   "Quieres un sedán o un SUV deportivo y prefieres no comprar el alemán de siempre.",
+   "Conduces por gusto y te apañas con un maletero pequeño: el del Giulia tiene {Giulia cargo}.",
+   "Tienes cerca un concesionario o un taller especializado en Alfa."
+  ],
+  "no": [
+   "Lo primero es el espacio. El {Tonale high cargo} es el más amplio de la marca, con {Tonale cargo}, y un Honda CR-V llega a {honda/CR-V cargo}.",
+   "Cambias de coche cada dos o tres años. Mira por cuánto se venden los usados antes de pagar uno nuevo.",
+   "El taller más cercano que conoce la marca está lejos."
+  ],
+  "know": [
+   [
+    "Giulia o Stelvio",
+    "El mismo motor 2.0 turbo y el mismo cambio automático de 8 velocidades. El Stelvio pesa {Stelvio vs Giulia lbs} más, así que el Giulia acelera antes hasta 96 km/h ({Giulia sec} frente a {Stelvio sec}) y gasta menos. Paga los {Stelvio vs Giulia price} de diferencia solo si necesitas ir sentado más alto o un maletero mayor."
+   ],
+   [
+    "El Tonale se enchufa",
+    "Junta un motor de gasolina y uno eléctrico para dar {Tonale hp}. Cargado recorre unos 53 km en eléctrico, y con la batería vacía gasta {Tonale mpg} de media. Compensa si puedes cargar en casa y casi todos tus viajes son cortos. Sin enchufe, cargas con el peso de una batería a cambio de poco."
+   ],
+   [
+    "Dos que ya solo se compran usados",
+    "El 4C se dejó de fabricar en 2019 y el Giulietta a finales de 2020. El 4C es un biplaza de {4C lbs} con {4C cargo} de maletero: un coche de fin de semana. El Giulietta es el compacto normal de la familia."
+   ],
+   [
+    "Un poco de historia",
+    "Nació en Milán en 1910. Los dos primeros títulos de pilotos de Fórmula 1, los de 1950 y 1951, se ganaron con coches Alfa Romeo. Hoy es de Stellantis, el grupo que también tiene Fiat, Jeep y Peugeot."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Alfa Romeo miro primero?",
+    "El Giulia, salvo que necesites un SUV. Lleva el mismo motor que el Stelvio, cuesta menos y corre más."
+   ],
+   [
+    "¿El Tonale es eléctrico?",
+    "No. Es un híbrido enchufable: hace los trayectos cortos con electricidad si lo mantienes cargado y usa gasolina para el resto."
+   ],
+   [
+    "¿Qué reviso en un Alfa Romeo usado?",
+    "Primero el historial de revisiones y después todas las pantallas, sensores y ventanillas. Pide que lo mire alguien que trabaje con la marca cada semana, y si el vendedor se niega, márchate."
+   ]
+  ],
+  "links": [
+   "El rival de siempre del Giulia, con más motores para elegir.",
+   "La otra marca de lujo que se compra con el corazón.",
+   "Todos los sedanes que comparamos, ordenados por precio.",
+   "Para un 4C o un Giulietta de segunda mano."
+  ]
+ },
+ "aston-martin": {
+  "lead": "Todos los Aston Martin de aquí son rápidos y de dos puertas. El {Vantage low price} abre la gama por {Vantage price}. Si pagas más, lo que cambia es el motor y los pocos que se hicieron.",
+  "yes": [
+   "Buscas un gran turismo: motor delante, un interior de verdad y viajes largos en mente.",
+   "Lo vas a conducir a menudo. A estos coches les sienta mal estar parados.",
+   "Un especialista ha revisado el coche, o lo hará antes de que pagues."
+  ],
+  "no": [
+   "El presupuesto se acaba en la compra. El seguro, los neumáticos y las revisiones van a juego con lo que vale el coche.",
+   "Van a viajar adultos detrás. El Vantage no tiene plazas traseras y las del DB11 y el DBS son diminutas.",
+   "Tiene que llevar a los niños al colegio y aparcar en el centro todos los días."
+  ],
+  "know": [
+   [
+    "Vantage o DB11",
+    "Los dos llevan un V8 4.0 biturbo de {Vantage hp}. El Vantage pesa {DB11 vs Vantage lbs} menos, acelera más y cuesta {DB11 vs Vantage price} menos. El DB11 es más largo y tranquilo, y tiene dos asientos pequeños detrás."
+   ],
+   [
+    "Lo que cuesta el V12",
+    "El DBS cambia el V8 por un V12 5.2 de {DBS hp}. Hasta 96 km/h le saca {DBS vs DB11 sec} al DB11 y gasta {DBS mpg} de media. Cuesta {DBS price}, y casi toda la diferencia se va en el motor."
+   ],
+   [
+    "Los dos que apenas verás",
+    "Solo se fabricaron 24 Vulcan, y son únicamente para circuito. El Valhalla es un híbrido de motor central con {Valhalla hp}, limitado a 999 unidades, y los primeros se entregaron a finales de 2025. No ponemos el maletero de ninguno porque no tenemos un dato fiable."
+   ],
+   [
+    "Un poco de historia",
+    "Lionel Martin y Robert Bamford fundaron la empresa en Londres en 1913. Las letras DB vienen de David Brown, que la compró en 1947. Un Aston Martin DBR1 ganó Le Mans en 1959."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Cuál es el Aston Martin más barato de aquí?",
+    "El {Vantage low price}, desde {Vantage price}. Además es más ligero y más rápido que el DB11, que cuesta bastante más."
+   ],
+   [
+    "¿Todavía se puede comprar un DB11 nuevo?",
+    "No. El DB12 lo sustituyó en 2023. El DB11 ya es un coche usado, así que importan más el año, los kilómetros y las revisiones que lo que costó en su día."
+   ],
+   [
+    "¿Se puede usar a diario?",
+    "El cambio es automático y un Vantage gasta unos {Vantage mpg}, así que nada te lo impide. Los límites son los {Vantage cargo} de maletero, los aparcamientos estrechos y el precio de un arañazo."
+   ]
+  ],
+  "links": [
+   "Más pesados y silenciosos, con cuatro asientos de verdad.",
+   "Motor a la espalda y más rápidos por un dinero parecido.",
+   "Todos los deportivos, uno al lado del otro.",
+   "Si te importa más el confort que correr."
+  ]
+ },
+ "audi": {
+  "lead": "Audi da lo mejor en el centro de su gama: sedanes y SUV silenciosos y bien acabados. El A4 y el Q5 llevan el mismo motor de {A4 hp}, así que empieza por elegir la forma.",
+  "yes": [
+   "Prefieres un interior tranquilo y buenos materiales a una dirección muy viva.",
+   "Conduces con lluvia o nieve y quieres la tracción total quattro.",
+   "Has calculado el precio con las opciones que quieres, no el de la versión básica."
+  ],
+  "no": [
+   "Das por hecho que la marca incluye el equipamiento. Compara línea por línea lo que trae cada acabado.",
+   "Los coches te duran diez años y quieres los arreglos más baratos. Pide presupuesto también en Lexus.",
+   "Buscas sentir la carretera en el volante. Prueba un BMW el mismo día."
+  ],
+  "know": [
+   [
+    "A4 o Q5",
+    "El Q5 cuesta {Q5 vs A4 price} más y dobla el maletero: de {A4 cargo} a {Q5 cargo}. A cambio tarda {Q5 vs A4 sec} más en llegar a 96 km/h y gasta algo más. Para una pareja, el A4 basta. Para una familia con carrito, no."
+   ],
+   [
+    "Qué añade el A6",
+    "Un V6 de {A6 hp} y una carrocería más larga. El maletero apenas crece, hasta {A6 cargo}. Pagas por el asiento de atrás y por el silencio en autopista, así que prueba los dos antes de firmar el grande."
+   ],
+   [
+    "El primer Audi eléctrico",
+    "El e-tron de nuestra tabla es de los primeros: {e-Tron range} de autonomía y {e-Tron lbs}. Después Audi lo rebautizó como Q8 e-tron. Si miras uno usado, pide un informe del estado de la batería y haz con él el viaje más largo que sueles hacer."
+   ],
+   [
+    "Nombres que han cambiado",
+    "El A5 ocupó el sitio del A4 en 2025, así que un A4 es ya un coche usado o de stock. El R8 se despidió en marzo de 2024 con su V10 de {R8 hp}, y nada lo ha sustituido."
+   ],
+   [
+    "Un poco de historia",
+    "August Horch fundó Audi en 1909. Los cuatro aros son Audi, DKW, Horch y Wanderer, que se unieron en 1932. El cupé quattro hizo famosa la tracción total en 1980. Audi es del Grupo Volkswagen."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Audi le va a una familia pequeña?",
+    "El Q5. Tiene el motor del A4 y el doble de maletero. Si casi nunca llenas el coche, el A4 hace lo mismo por menos dinero."
+   ],
+   [
+    "¿Todos los Audi son de tracción total?",
+    "No. El sistema quattro viene de serie en algunas versiones y es opcional o no existe en otras, y cambia según el país. Compruébalo en el coche concreto."
+   ],
+   [
+    "¿Es buena compra un e-tron usado?",
+    "Puede serlo, si {e-Tron range} te cubren la semana con margen. Esa cifra se midió con el coche nuevo, así que pregunta cuánto recorre hoy."
+   ]
+  ],
+  "links": [
+   "Más suaves en carretera, a precios parecidos.",
+   "Más divertidos de conducir, sedán contra sedán.",
+   "El A4 y el A6 frente a los demás sedanes.",
+   "Qué significan hoy {e-Tron range} de autonomía."
+  ]
+ },
+ "bentley": {
+  "lead": "Grandes, pesados y muy rápidos. El Bentley más ligero de aquí pesa {Continental GT lbs} y aun así llega a 96 km/h en {Continental GT sec}. Elige según quién vaya sentado detrás.",
+  "yes": [
+   "Quieres un coche para cruzar un país, rápido y en silencio.",
+   "Te gusta conducir a ti. Un Rolls-Royce está más pensado para el pasajero.",
+   "Tienes por escrito lo que cuestan el seguro y las revisiones."
+  ],
+  "no": [
+   "Te preocupa el combustible. El que menos gasta de aquí consume {Bentayga mpg} de media.",
+   "Tu garaje es corto. El Flying Spur mide {Flying Spur L}.",
+   "El coche es viejo, barato para ser un Bentley y no trae el historial completo."
+  ],
+  "know": [
+   [
+    "Elige antes el asiento",
+    "El Continental GT es un cupé para dos con plazas pequeñas detrás. El Flying Spur es la misma idea con cuatro puertas. El {Bentayga low price} es el SUV y la forma más barata de entrar, por {Bentayga price}."
+   ],
+   [
+    "El W12 se acabó",
+    "Bentley fabricó su último W12 en julio de 2024. El motor de {Continental GT hp} de nuestro Continental GT y el de nuestro Flying Spur ya son motores de segunda mano. Los nuevos llevan un V8, casi siempre con ayuda híbrida."
+   ],
+   [
+    "Más viejos de lo que parecen",
+    "El Mulsanne se dejó de fabricar en junio de 2020 y el descapotable Azure en 2009. El Mulsanne tiene {Mulsanne torque} de par, el que más de la gama, y gasta {Mulsanne mpg} de media. El valor de los dos depende de su estado y su historial."
+   ],
+   [
+    "Un poco de historia",
+    "W. O. Bentley fundó la empresa en 1919 y sus coches ganaron Le Mans cinco veces entre 1924 y 1930. Compartió dueño con Rolls-Royce durante casi todo el siglo pasado. Desde 1998 es de Volkswagen."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Con qué Bentley es más fácil convivir?",
+    "Con el Bentayga: el asiento más alto, el maletero más grande, de {Bentayga cargo}, y el precio más bajo de los cinco."
+   ],
+   [
+    "¿Un Bentley corre más que un Rolls-Royce?",
+    "Según nuestras cifras, sí. El Continental GT llega a 96 km/h en {Continental GT sec}. Ningún Rolls-Royce de la lista baja de cuatro."
+   ],
+   [
+    "¿Por qué sale caro un Bentley viejo?",
+    "Por la suspensión neumática, los frenos, la electrónica y las horas que hacen falta para llegar a ellos. Paga a un especialista para que lo revise antes de acordar el precio."
+   ]
+  ],
+  "links": [
+   "Más lentos, más silenciosos y hechos para ir detrás.",
+   "Más ligeros y deportivos, con menos sitio.",
+   "Todos los coches de lujo que comparamos.",
+   "Antes de mirar un Mulsanne o un Azure usado."
+  ]
+ },
+ "bmw": {
+  "lead": "La marca que hay que probar primero si te gusta conducir y necesitas un coche normal. Los cinco van desde un descapotable de dos plazas hasta el largo Serie 7, así que la marca por sí sola dice poco.",
+  "yes": [
+   "Te importan más la dirección y el equilibrio que ir entre algodones.",
+   "Vas a comparar versiones con calma. Importa más el motor adecuado que el más grande.",
+   "Has mirado lo que cuestan los neumáticos en la medida que lleva el coche."
+  ],
+  "no": [
+   "Lo que más buscas es silencio. Prueba un Lexus o un Mercedes-Benz antes de decidir.",
+   "Estás eligiendo la M y no el coche. Un Serie 3 normal es más tranquilo y mucho más barato de mantener que un M3.",
+   "Una lista larga de opciones te sacaría de presupuesto."
+  ],
+  "know": [
+   [
+    "El familiar",
+    "El X5 tiene el maletero más grande de la marca, {X5 cargo}, y un seis cilindros de {X5 hp}. Cuesta {7 Series vs X5 price} menos que un Serie 7 con la misma potencia."
+   ],
+   [
+    "Qué i4 es el nuestro",
+    "El de acceso, el eDrive40, con un motor, {i4 hp} y {i4 range} en la prueba americana. El i4 M50 tiene dos motores, mucha más potencia y un precio mayor. Comprueba de cuál de los dos te están hablando."
+   ],
+   [
+    "Rápido, más rápido, último",
+    "El {M3 low sec} es el que más corre, con {M3 sec} hasta 96 km/h, y el que más gasta, {M3 mpg}. El roadster Z4 dejó de fabricarse en 2026, así que búscalo usado o en stock."
+   ],
+   [
+    "Un poco de historia",
+    "BMW empezó en 1916 con motores de avión. Llegaron las motos en 1923 y los coches en 1928. También es dueña de MINI y de Rolls-Royce."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué BMW es mejor para cada día?",
+    "Para una familia, el X5. Si puedes cargar en casa, el i4: no gasta gasolina y tiene portón, aunque con los asientos puestos solo caben {i4 cargo}. El M3 es un deportivo con cuatro puertas."
+   ],
+   [
+    "¿Es difícil convivir con el M3?",
+    "Lleva a cuatro y tiene {M3 cargo} de maletero. A cambio hay suspensión dura, neumáticos caros y unos {M3 mpg} de consumo."
+   ],
+   [
+    "¿Por qué dos BMW del mismo modelo cuestan tan distinto?",
+    "Por el motor, el acabado y las opciones. Pide la lista de equipamiento por el número de bastidor y compara eso, no el emblema del maletero."
+   ]
+  ],
+  "links": [
+   "Más suaves y con una gama igual de amplia.",
+   "Un diseño más discreto y la tracción quattro.",
+   "Menos emoción y un interior más tranquilo.",
+   "El M3, el i4 y el Serie 7 frente a los demás."
+  ]
+ },
+ "byd": {
+  "lead": "Un fabricante de baterías que aprendió a hacer coches. Los cinco de aquí son eléctricos, cuestan entre {Yuan Plus price} y {Tang price} y recorren de {Tang range} a {Han range} en la prueba europea.",
+  "yes": [
+   "Puedes cargar en casa o en el trabajo y quieres mucho coche eléctrico por tu dinero.",
+   "BYD tiene concesionario y almacén de recambios en tu país, no solo un importador.",
+   "Te has sentado dentro y has usado la pantalla diez minutos."
+  ],
+  "no": [
+   "Vives en Estados Unidos. BYD no vende turismos allí, y nuestros precios en dólares solo sirven para comparar.",
+   "Comparas autonomías de pruebas distintas como si fueran iguales.",
+   "Te importa el valor de reventa. La marca es nueva en muchos países y hay poco historial del que fiarse."
+  ],
+  "know": [
+   [
+    "Mira con qué prueba se midió",
+    "El {Han high range} va primero con {Han range}, casi empatado con el Seal. Nuestras cifras son de la prueba europea, que da más que la americana de un Tesla. Los anuncios chinos usan una tercera que da todavía más, así que pregunta de cuál te hablan."
+   ],
+   [
+    "El mismo coche con otro nombre",
+    "El Yuan Plus se vende como Atto 3 en muchos países, y el Song Plus como Seal U en Europa. Busca los dos nombres cuando leas pruebas o mires uno usado."
+   ],
+   [
+    "Por dónde empezar",
+    "Para una familia con presupuesto justo, el {Yuan Plus low price}: el precio más bajo y {Yuan Plus cargo} de maletero. Para viajes largos, el Han. El Tang es el SUV grande de tres filas, con {Tang cargo} si pliegas la última."
+   ],
+   [
+    "Un poco de historia",
+    "Se fundó en 1995 para hacer baterías recargables. Compró un fabricante de coches en 2003 y en 2022 dejó de hacer coches solo de gasolina. Sigue fabricando sus propias celdas."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Puedo comprar un BYD en Estados Unidos?",
+    "Un turismo, no. Los aranceles y las normas sobre software chino en coches conectados dejan fuera a la marca. En España y en gran parte de Latinoamérica sí se vende."
+   ],
+   [
+    "¿BYD solo hace eléctricos?",
+    "También vende híbridos enchufables, que queman gasolina cuando se acaba la batería. Los cinco modelos que comparamos son los eléctricos."
+   ],
+   [
+    "¿El Seal es rival del Tesla Model 3?",
+    "Es el más parecido de aquí: un sedán de tamaño similar con {Seal hp}. Compara la autonomía con la misma prueba y mira qué cargadores hay en tus rutas."
+   ]
+  ],
+  "links": [
+   "La referencia en carga y en software.",
+   "Otra marca china, que además tiene un monovolumen.",
+   "Todos los eléctricos, ordenados por precio.",
+   "Si te importa más la forma que el enchufe."
+  ]
+ },
+ "cadillac": {
+  "lead": "Lujo americano en dos extremos: el enorme Escalade y un sedán de {CT5-V hp}. Entre medias hay un sedán pequeño, un SUV pequeño y un eléctrico.",
+  "yes": [
+   "Necesitas tres filas, un V8 y un interior que se sienta especial.",
+   "Quieres un sedán muy rápido, de tracción trasera y sin emblema alemán.",
+   "Tienes un concesionario cerca. Fuera de Norteamérica hay muy pocos."
+  ],
+  "no": [
+   "Vas a pagar por la marca sin haber probado el Chevrolet que lleva debajo.",
+   "Aparcas en un casco antiguo. El Escalade mide {Escalade vs CT4 L} más que el CT4.",
+   "Quieres mucho donde elegir en usados y recambios fuera de Estados Unidos."
+  ],
+  "know": [
+   [
+    "Escalade o Tahoe",
+    "Comparten esqueleto. El Escalade añade un V8 mayor, {Escalade hp} frente a {chevrolet/Tahoe hp}, y un interior mucho mejor por {Escalade vs chevrolet/Tahoe price} más. El hueco detrás de la tercera fila es el mismo: {Escalade cargo3}."
+   ],
+   [
+    "El CT5-V de nuestra tabla",
+    "Con {CT5-V hp}, es el Blackwing, la versión del V8 con compresor. Hay un CT5-V más suave que cuesta mucho menos, así que lee el emblema antes de comparar precios."
+   ],
+   [
+    "El eléctrico",
+    "El Lyriq ofrece {Lyriq range} de autonomía y {Lyriq cargo} de maletero. El nuestro es el de un motor y tracción trasera. Compáralo con el Tesla Model Y antes de decidir."
+   ],
+   [
+    "Uno que ya no está",
+    "El XT4 dejó de fabricarse en enero de 2025. Si quieres uno, será de stock o usado, y eso es un motivo para regatear."
+   ],
+   [
+    "Un poco de historia",
+    "Nació en Detroit en 1902 y es de General Motors desde 1909. En 1912 fue la primera en montar de serie el arranque eléctrico, que jubiló a la manivela."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Cuál es el Cadillac más barato de aquí?",
+    "El {CT4 low price}, un sedán pequeño desde {CT4 price}."
+   ],
+   [
+    "¿Compensa el Escalade frente a un Tahoe?",
+    "Te llevas un motor más fuerte y un interior mucho más agradable. No te llevas más maletero ni un coche de otro tamaño. Prueba los dos el mismo día."
+   ],
+   [
+    "¿Sirve un CT5-V para viajar en familia?",
+    "Sí, con cuatro adultos y {CT5-V cargo} de maletero. Cuenta con unos {CT5-V mpg}, y más si lo disfrutas."
+   ]
+  ],
+  "links": [
+   "El mismo grupo y el mismo SUV grande, por menos dinero.",
+   "Lujo tranquilo, del SUV pequeño al gran LX.",
+   "El Escalade entre sus rivales.",
+   "El Lyriq frente a los demás eléctricos."
+  ]
+ },
+ "chevrolet": {
+  "lead": "Pickups para trabajar, uno de los mejores deportivos por su precio y poca cosa entre medias. El Corvette llega a 96 km/h en {Corvette sec} y cuesta {Corvette price}.",
+  "yes": [
+   "Necesitas una pickup o un SUV grande y un concesionario en cada ciudad.",
+   "Quieres correr como un superdeportivo por lo que cuesta un buen sedán.",
+   "Sabes el peso que vas a remolcar y lo que mide tu garaje."
+  ],
+  "no": [
+   "Quieres un interior fino al precio base. Prueba el acabado que comprarías de verdad.",
+   "Te preocupa el combustible. El Silverado y el Tahoe pasan de 11,7 l/100 km de media.",
+   "Solo llevas personas. Un crossover hace eso con menos coche."
+  ],
+  "know": [
+   [
+    "Silverado o Tahoe",
+    "El mismo V8 5.3 de {Silverado hp}. Uno te da una caja de carga; el otro, una tercera fila y un techo. El Tahoe cuesta {Tahoe vs Silverado price} más y mide {Silverado vs Tahoe L} menos."
+   ],
+   [
+    "El chollo es el Corvette",
+    "Acelera más que el Camaro de {Camaro hp} de nuestra tabla y cuesta {Camaro vs Corvette price} menos. El motor va a tu espalda y solo hay dos asientos."
+   ],
+   [
+    "¿Qué Camaro?",
+    "El nuestro es el ZL1, el del compresor. Los Camaro normales tenían mucha menos potencia y costaban mucho menos. El último se fabricó en diciembre de 2023, así que hoy todos son usados."
+   ],
+   [
+    "Dos Bolt distintos",
+    "Nuestras cifras, {Bolt EV range} y {Bolt EV price}, son del primer Bolt, que se vendió hasta 2023. Para 2027 ha vuelto uno nuevo desde 28.995 $. Comprueba a cuál se refiere un anuncio."
+   ],
+   [
+    "Un poco de historia",
+    "La fundaron el piloto Louis Chevrolet y William Durant en 1911. Entró en General Motors en 1918. El Corvette llegó en 1953 y para 2020 pasó el motor detrás del conductor."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Es práctico el Corvette?",
+    "Más que casi cualquier coche así de rápido. Tiene {Corvette cargo} repartidos en dos maleteros, cambio automático y un consumo de unos {Corvette mpg}."
+   ],
+   [
+    "¿Qué Chevrolet mira una familia grande?",
+    "El Tahoe, si necesita tres filas y remolcar. Con todas las plazas en uso deja {Tahoe cargo3} para equipaje, y {Tahoe cargo} con la última fila plegada, así que cuenta las maletas."
+   ],
+   [
+    "¿Qué reviso en un Bolt usado?",
+    "Si se le hizo la llamada a revisión de la batería. Los primeros se revisaron por riesgo de incendio y muchos estrenaron batería. El concesionario te lo confirma con el número de bastidor."
+   ]
+  ],
+  "links": [
+   "La otra gran pickup, y el Mustang.",
+   "El Tahoe con mejor traje.",
+   "Todas las pickups, una al lado de otra.",
+   "Camaro, Challenger y Mustang."
+  ]
+ },
+ "dodge": {
+  "lead": "Motores grandes a precios que otras marcas no igualan: los {Challenger hp} del Challenger costaban {Challenger price}. Los V8 se han acabado, así que casi toda esta página va de comprar usado.",
+  "yes": [
+   "Quieres un V8 y sabes que los buenos ya son de segunda mano.",
+   "Necesitas un muscle car de cuatro puertas: el Charger tiene {Charger cargo} de maletero.",
+   "Ya tienes en la mano el precio del seguro. Con estos coches puede decidir la compra."
+  ],
+  "no": [
+   "El coche está modificado o huele a circuito, y el precio no lo refleja.",
+   "Haces muchos kilómetros. El Challenger gasta {Challenger mpg} de media.",
+   "Te importan más los acabados y el silencio que el motor."
+  ],
+  "know": [
+   [
+    "¿Qué Challenger?",
+    "Con {Challenger hp}, el nuestro está casi en lo alto de una lista larga. La mayoría llevan un V6 o un V8 más pequeño. Comprueba el código del motor, porque los emblemas se compran en cualquier sitio."
+   ],
+   [
+    "Qué se acabó y cuándo",
+    "Los últimos Challenger y Charger con V8 salieron de fábrica el 22 de diciembre de 2023. El nombre Charger sigue en un coche nuevo, eléctrico o de seis cilindros. El Hornet también ha desaparecido."
+   ],
+   [
+    "Los prácticos",
+    "El Durango lleva a siete y tiene un V8 de {Durango hp}. El Hornet es el pequeño y el que menos gasta: {Hornet mpg}."
+   ],
+   [
+    "La pickup lleva otro emblema",
+    "Ram pasó a ser una marca aparte hacia 2010, así que una Ram 1500 reciente ya no es un Dodge en los papeles. La dejamos aquí porque mucha gente la sigue buscando con este nombre."
+   ],
+   [
+    "Un poco de historia",
+    "Los hermanos Dodge abrieron su taller en 1900, hicieron piezas para Ford y fabricaron su primer coche en 1914. El Charger llegó en 1966 y el Challenger en 1970. Dodge es de Stellantis."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Aún puedo comprar un Dodge V8 nuevo?",
+    "Un Challenger o un Charger, no: dejaron de fabricarse con V8 en diciembre de 2023. El Durango ha conservado el V8 más tiempo, así que pregunta en un concesionario por el actual."
+   ],
+   [
+    "¿Charger o Challenger?",
+    "El Charger si alguien va a viajar detrás: cuatro puertas y casi el mismo maletero. El Challenger si quieres el cupé."
+   ],
+   [
+    "¿En qué me fijo en uno usado?",
+    "En los neumáticos, los frenos, el embrague o el cambio y la pintura bajo el paragolpes delantero. Ahí se ve cómo lo han conducido. Después comprueba que el motor corresponde al número de bastidor."
+   ]
+  ],
+  "links": [
+   "Todos los muscle cars, ordenados por precio.",
+   "El Mustang se sigue vendiendo con V8.",
+   "El Camaro se acabó el mismo mes.",
+   "No compres un V8 usado sin ella."
+  ]
+ },
+ "ferrari": {
+  "lead": "Todos los Ferrari corren, así que la velocidad no va a elegir por ti. Lo harán los asientos, el motor y el uso que le des. El {Roma low price} abre la gama por {Roma price}.",
+  "yes": [
+   "Has conducido uno por una carretera como la tuya, no solo te has sentado dentro.",
+   "Tienes cerca un especialista y una cifra anual de revisiones, neumáticos y seguro.",
+   "Lo vas a usar. Pasar meses parados no les hace ningún bien."
+  ],
+  "no": [
+   "Necesitas cuatro asientos de verdad y no has mirado el Purosangue.",
+   "Quieres uno nuevo pronto. Los pedidos pueden tardar mucho y son los concesionarios quienes deciden a quién le toca uno especial.",
+   "Lo compras para ganar dinero. Unos pocos suben de precio; la mayoría, no."
+  ],
+  "know": [
+   [
+    "Roma o 296 GTB",
+    "El Roma tiene el motor delante, plazas pequeñas detrás y {Roma cargo} de maletero. El 296 GTB tiene dos asientos, el motor a tu espalda y {296 GTB hp}. Cuesta {296 GTB vs Roma price} más. Para viajar, el Roma. Para disfrutar conduciendo, el 296."
+   ],
+   [
+    "Los híbridos",
+    "El 296 GTB y el SF90 Stradale se enchufan y pueden hacer unos pocos kilómetros sin motor de gasolina. El {SF90 Stradale high hp} es el más potente del grupo, con {SF90 Stradale hp} y tracción a las cuatro ruedas, y casi no tiene sitio para el equipaje."
+   ],
+   [
+    "Los que ya tienen sustituto",
+    "El 812 Superfast dio paso al 12Cilindri; el Roma, al Amalfi, y el SF90, al 849 Testarossa. Los nuestros son los anteriores, así que los encontrarás usados."
+   ],
+   [
+    "Un poco de historia",
+    "Enzo Ferrari dirigía un equipo de carreras desde 1929 y construyó en Maranello, en 1947, el primer coche con su apellido, el 125 S. Vendía coches de calle para pagar las carreras."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Ferrari lleva a cuatro personas?",
+    "El Purosangue. Tiene cuatro puertas, cuatro asientos y {Purosangue cargo} de maletero. Las plazas traseras del Roma son para niños pequeños o para una chaqueta."
+   ],
+   [
+    "¿Qué reviso en un Ferrari usado?",
+    "El libro de revisiones con fechas y no solo kilómetros, el estado de los frenos cerámicos y la edad de los neumáticos. Paga a un especialista independiente para que lo mire antes de pagar al vendedor."
+   ],
+   [
+    "¿Dan más trabajo los híbridos?",
+    "Añaden una batería y motores eléctricos a la lista de cosas que revisar. Pide por escrito qué cubre la garantía de la batería y hasta cuándo."
+   ]
+  ],
+  "links": [
+   "El rival, más escandaloso en todos los sentidos.",
+   "Dos asientos y fibra de carbono.",
+   "El 911: más lento sobre el papel, más fácil cada día.",
+   "Todos los deportivos, uno al lado del otro."
+  ]
+ },
+ "ford": {
+  "lead": "Una pickup, un SUV familiar y un todoterreno, los tres entre {Explorer price} y {F-150 price}. Decide primero para qué lo quieres y el modelo se elige solo.",
+  "yes": [
+   "Remolcas, llevas herramientas o necesitas una caja de carga. La F-150 es lo que mejor hace Ford.",
+   "Quieres un coche con carácter que se pague con un sueldo normal, como el Mustang.",
+   "Valoras tener un concesionario en casi cualquier ciudad."
+  ],
+  "no": [
+   "Compras el nombre. Que la F-150 sea buena no dice nada de la calidad de otro modelo.",
+   "Quieres el interior más silencioso de su clase. Prueba también un Honda o un Mazda.",
+   "El precio que has visto es del motor básico y tú necesitas el fuerte."
+  ],
+  "know": [
+   [
+    "Lo que compras con ese dinero",
+    "La F-150 tiene una caja de {F-150 cargo}, y el Explorer, tres filas con {Explorer cargo3} detrás. El Bronco, con una carrocería hecha para el barro, cuesta {F-150 vs Bronco price} menos que la pickup, con el V6 y el cambio automático incluidos. La F-150 de nuestra tabla lleva el V6 3.5, que se paga aparte. Pregunta qué motor incluye el precio anunciado."
+   ],
+   [
+    "El Bronco no es un SUV familiar",
+    "Gasta {Bronco mpg} de media, frente a {Explorer mpg} del Explorer, y hace más ruido en autopista. Cómpralo si vas a salirte de la carretera. Si no, el Explorer da más."
+   ],
+   [
+    "Dos coches llamados Mustang",
+    "El Mustang es un cupé con un V8 de {Mustang hp}. El Mustang Mach-E es un SUV eléctrico, y el nuestro es la versión de acceso, con {Mustang Mach-E range} de autonomía. Comparten el nombre y el emblema, y nada por debajo."
+   ],
+   [
+    "Un poco de historia",
+    "Henry Ford fundó la empresa en 1903. El Modelo T llegó en 1908 y la cadena de montaje en 1913, que abarató los coches hasta que pudieron comprarlos quienes los fabricaban. El primer Mustang salió a la venta en 1964."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Ford le va a una familia de cinco o más?",
+    "El Explorer. Tiene tres filas, así que mide los {Explorer cargo3} que quedan detrás de la última antes de un viaje largo."
+   ],
+   [
+    "¿La F-150 es demasiado grande para el día a día?",
+    "Mide antes tu plaza de garaje: la de nuestra tabla tiene {F-150 L} de largo. Si es demasiado, mira una pickup mediana como la Toyota Tacoma."
+   ],
+   [
+    "¿Mustang manual o automático?",
+    "Nuestras cifras son del manual de seis velocidades: {Mustang sec} hasta 96 km/h. El automático es más cómodo con tráfico. Prueba los dos, porque este coche se compra por lo que transmite."
+   ]
+  ],
+  "links": [
+   "F-150, Ram, Silverado y las demás.",
+   "El rival en pickups y en cupés V8.",
+   "Para una pickup más pequeña o un SUV más tranquilo.",
+   "El Mustang y sus rivales de siempre."
+  ]
+ },
+ "geely": {
+  "lead": "SUV pequeños y modernos por lo que cuesta un compacto básico. El sedán {Emgrand low price} empieza en {Emgrand price} y nada de aquí pasa de {Monjaro price}.",
+  "yes": [
+   "Quieres un coche nuevo y con garantía por el precio de uno usado.",
+   "Geely vende y repara coches en tu país, y has visto el taller.",
+   "Has mirado la nota de seguridad del modelo y el año exactos."
+  ],
+  "no": [
+   "Vives en Estados Unidos o en un país donde Geely solo vende sus otras marcas.",
+   "Lo vas a vender pronto. Pregunta cuánto vale uno de tres años donde vives.",
+   "Lo eliges por las muchas pantallas. Comprueba que todo funciona en tu idioma."
+  ],
+  "know": [
+   [
+    "Por dónde empezar",
+    "Por el Coolray. Es el que menos gasta, {Coolray mpg}, tiene {Coolray hp} y cuesta {Coolray price}. El maletero es pequeño, {Coolray cargo}, así que pruébalo con tu equipaje."
+   ],
+   [
+    "Si necesitas siete plazas",
+    "El Okavango es el de tres filas. Lleva un motor de tres cilindros y {Okavango hp}, así que pruébalo con la familia dentro y, si puedes, cuesta arriba. Con todos los asientos puestos, el maletero se queda en {Okavango cargo3}."
+   ],
+   [
+    "Si quieres más coche",
+    "El {Tugella low sec} es el que más corre, con un techo en caída que quita altura detrás. El Monjaro es más amplio, con {Monjaro cargo} de maletero, por {Monjaro vs Tugella price} más."
+   ],
+   [
+    "Un poco de historia",
+    "Li Shufu fundó Geely en 1986 para hacer piezas de nevera. Los coches llegaron a finales de los noventa. El grupo compró Volvo Cars en 2010 y tomó el control de Lotus en 2017."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Geely es la misma empresa que Volvo?",
+    "El grupo es dueño de Volvo Cars y comparten parte de la tecnología. Aun así, un Geely es un coche aparte, con sus concesionarios, su garantía y sus precios."
+   ],
+   [
+    "¿Qué Geely gasta menos?",
+    "El {Coolray high mpg}, con unos {Coolray mpg}. Le sigue el sedán Emgrand, con {Emgrand mpg}."
+   ],
+   [
+    "¿Puedo comprar uno en Estados Unidos?",
+    "No. El grupo vende allí sus Volvo, pero ninguno con el emblema de Geely. Ponemos el precio en dólares solo para que puedas comparar."
+   ]
+  ],
+  "links": [
+   "El Haval H6 cuesta un poco más que un Coolray.",
+   "MG juega en la misma franja de precio.",
+   "Todos los crossovers, ordenados por precio.",
+   "Coches pequeños por el mismo dinero."
+  ]
+ },
+ "great-wall": {
+  "lead": "Una empresa china de pickups y SUV que vende cada tipo de coche con un nombre propio: Haval, Tank, WEY, ORA y Poer. Busca esos emblemas, no el de Great Wall.",
+  "yes": [
+   "Quieres un SUV familiar o una pickup y el precio es la primera condición.",
+   "Quieres un todoterreno cuadrado y serio que no sea un Jeep. Ese es el Tank 300.",
+   "Hay cerca de ti un concesionario con recambios en el almacén."
+  ],
+  "no": [
+   "Vives en Estados Unidos, donde el grupo no vende coches.",
+   "Remolcas mucho peso. Mira el límite de la versión exacta, no el folleto.",
+   "Quieres que acelere con ganas. El más rápido de aquí, el {ORA Good Cat low sec}, tarda {ORA Good Cat sec} en llegar a 96 km/h."
+  ],
+  "know": [
+   [
+    "Por dónde empezar",
+    "Por el {Haval H6 low price}, desde {Haval H6 price}. Es un SUV familiar normal, con {Haval H6 cargo} de maletero y el mejor consumo de los de gasolina de aquí, {Haval H6 mpg}."
+   ],
+   [
+    "El que tiene carácter",
+    "El Tank 300 es cuadrado, alto y hecho para salirse de la carretera, con {Tank 300 hp}. Gasta {Tank 300 mpg} de media. Un Jeep Wrangler tiene más potencia y más historial, a un precio parecido: {jeep/Wrangler price}."
+   ],
+   [
+    "El eléctrico",
+    "El ORA Good Cat es un compacto de {ORA Good Cat hp}. Con la batería grande recorre {ORA Good Cat range} en la prueba europea. En algunos países se vende como ORA 03."
+   ],
+   [
+    "Un poco de historia",
+    "Se fundó en Baoding en 1984. Creció con las pickups en los noventa y en 2013 convirtió Haval en marca de SUV. WEY, ORA y Tank llegaron después."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Haval y Great Wall son lo mismo?",
+    "Haval es la marca de SUV de Great Wall Motor. El concesionario, la garantía y los recambios pueden cambiar según el país, así que pregunta quién responde por el coche."
+   ],
+   [
+    "¿Sirve la Poer para trabajar?",
+    "Tiene {Poer hp}, {Poer torque} de par y un cambio automático de ocho velocidades. Compara la carga y el remolque sobre el papel con una Toyota Hilux o una Ford Ranger de tu zona."
+   ],
+   [
+    "¿Basta el ORA para el día a día?",
+    "Para la ciudad, sí: mide {ORA Good Cat L} y se aparca bien. El maletero es de solo {ORA Good Cat cargo}, menos que el de un coche más pequeño como el Renault Clio."
+   ]
+  ],
+  "links": [
+   "Un dinero parecido, con SUV más pequeños.",
+   "El MG HS es el rival más directo del H6.",
+   "Pickups de todos los tamaños.",
+   "El Tank 300 entre los grandes todoterrenos."
+  ]
+ },
+ "honda": {
+  "lead": "Coches sensatos que aun así se conducen con gusto. Los dos sedanes gastan {Civic mpg} de media, y el CR-V tiene el maletero que necesitan casi todas las familias.",
+  "yes": [
+   "Quieres un solo coche para todo y piensas tenerlo muchos años.",
+   "Te importan más el consumo y el maletero que la potencia.",
+   "Vas a pagar lo justo por uno usado, porque los demás también lo quieren."
+  ],
+  "no": [
+   "Quieres un híbrido. Honda los vende, pero las cifras de aquí son de los de gasolina.",
+   "Te cansa el ruido de la rodadura. Haz la prueba en autopista.",
+   "Das por hecho que es la mejor compra porque es un Honda. Pide precio también de un Mazda."
+  ],
+  "know": [
+   [
+    "Civic o Accord",
+    "El Accord cuesta {Accord vs Civic price} más, añade {Accord vs Civic hp} y tiene un asiento trasero más amplio. Los dos gastan {Accord mpg} de media. Si llevas adultos detrás, es dinero bien gastado."
+   ],
+   [
+    "CR-V o HR-V",
+    "El HR-V cuesta {CR-V vs HR-V price} menos y es lento: {HR-V sec} hasta 96 km/h. El CR-V corre más, es más grande y es mejor coche de familia."
+   ],
+   [
+    "Lo que cabe detrás",
+    "En el HR-V caben {HR-V cargo} y en el CR-V, {CR-V cargo}. El Pilot llega a {Pilot cargo} con la tercera fila plegada, pero con todos los asientos puestos se queda en {Pilot cargo3}, menos de la mitad que un CR-V."
+   ],
+   [
+    "Un poco de historia",
+    "Soichiro Honda fundó la empresa en 1948 para hacer motos. Los primeros coches llegaron en 1963 y el Civic en 1972. Honda fabrica más motores que ninguna otra empresa, desde cortacéspedes hasta aviones."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Honda es mejor como primer coche?",
+    "El Civic. Empieza en {Civic price}, gasta {Civic mpg} de media y sus piezas se encuentran fácil. Uno usado con todas las revisiones apuntadas es una elección segura."
+   ],
+   [
+    "¿Necesito el Pilot?",
+    "Solo si usas las tres filas. Cuesta {Pilot vs CR-V price} más que un CR-V y gasta {Pilot mpg} de media."
+   ],
+   [
+    "¿Es mejor el CR-V que el RAV4?",
+    "Sobre el papel están igualados: {CR-V price} y {CR-V mpg} frente a {toyota/RAV4 price} y {toyota/RAV4 mpg}. Siéntate en los dos. Lo decidirán los asientos y el ruido."
+   ]
+  ],
+  "links": [
+   "El rival natural, modelo a modelo.",
+   "Un interior más agradable por un dinero parecido.",
+   "El CR-V y el HR-V frente a los demás.",
+   "Un buen nombre no sustituye a una revisión."
+  ]
+ },
+ "hyundai": {
+  "lead": "Más equipamiento y más garantía que casi todos los rivales al mismo precio. El {Elantra low price} empieza en {Elantra price}, y el Ioniq 5 es uno de los mejores eléctricos familiares de aquí.",
+  "yes": [
+   "Quieres mucho equipamiento sin pagar el acabado más caro.",
+   "Eres el primer dueño, así que los diez años de garantía de motor y cambio son tuyos.",
+   "Necesitas tres filas y no quieres un monovolumen."
+  ],
+  "no": [
+   "Compras usado y cuentas con los diez años. El segundo dueño tiene menos.",
+   "Lo que decide es el valor de reventa. Mira Toyota y Honda.",
+   "Quieres que sea divertido de conducir. Un Mazda te gustará más."
+  ],
+  "know": [
+   [
+    "Tucson o Santa Fe",
+    "El Tucson tiene dos filas y {Tucson cargo} de maletero. El Santa Fe cuesta {Santa Fe vs Tucson price} más, añade una tercera fila pequeña y tiene {Santa Fe hp}. Si casi nunca vais más de cuatro, con el Tucson basta."
+   ],
+   [
+    "Santa Fe o Palisade",
+    "El Palisade mide {Palisade vs Santa Fe L} más y deja {Palisade cargo3} detrás de la tercera fila, frente a {Santa Fe cargo3} del Santa Fe. El precio es parecido. Los adultos de la última fila te agradecerán el Palisade."
+   ],
+   [
+    "El Ioniq 5",
+    "Recorre {Ioniq 5 range} en la prueba americana en la versión de nuestra lista. Hyundai habla de 18 minutos para pasar del 10 al 80 por ciento, pero solo en los cargadores más rápidos. El precio ha bajado desde entonces, así que pregunta el actual."
+   ],
+   [
+    "Un poco de historia",
+    "Chung Ju-yung fundó Hyundai Motor en 1967. El Pony de 1975 fue el primer coche desarrollado en Corea del Sur, y el Excel llevó la marca a Estados Unidos en 1986."
+   ]
+  ],
+  "faq": [
+   [
+    "¿De verdad la garantía de Hyundai es de diez años?",
+    "En Estados Unidos, la del motor y el cambio sí, hasta 100.000 millas (unos 160.000 km) y para el primer dueño. El resto del coche tiene cinco años o 60.000 millas (unos 97.000 km). En otros países las condiciones cambian: lee las del tuyo."
+   ],
+   [
+    "¿Qué reviso en un Hyundai usado?",
+    "El historial de revisiones, las llamadas a revisión por el número de bastidor y, si es un coche americano que arranca con llave metálica, si le han puesto el programa antirrobo gratuito."
+   ],
+   [
+    "¿Hyundai o Kia?",
+    "Son del mismo grupo y comparten motores y plataformas. El Tucson y el Sportage tienen los mismos {Tucson hp}. Compara el interior, el concesionario y la oferta del día."
+   ]
+  ],
+  "links": [
+   "La misma ingeniería con otra ropa.",
+   "Mejor reventa e híbridos sencillos.",
+   "Menos equipamiento y mejor conducción.",
+   "El Ioniq 5 frente a los demás eléctricos."
+  ]
+ },
+ "jaguar": {
+  "lead": "Todos los Jaguar de esta página son coches usados, o lo serán pronto. La marca ha terminado toda su gama para empezar de cero con eléctricos. Por eso lo interesante es el precio.",
+  "yes": [
+   "Te gusta su diseño y aceptas que es el final de una etapa.",
+   "El precio ya cuenta con que no van a llegar más.",
+   "Tienes un especialista independiente, no solo un concesionario que puede cerrar."
+  ],
+  "no": [
+   "Necesitas que el coche mantenga su valor.",
+   "El historial tiene huecos. En un coche de lujo usado, ahí se esconden las facturas grandes.",
+   "Quieres las pantallas y las ayudas a la conducción más nuevas."
+  ],
+  "know": [
+   [
+    "Qué se acabó y cuándo",
+    "El XF y el F-Type terminaron en 2024 y el I-PACE detrás. El F-PACE fue el último en quedar. Los recambios y las revisiones siguen, pero pregunta a tu concesionario qué planes tiene."
+   ],
+   [
+    "El F-PACE tiene un gemelo",
+    "Comparte la base y el motor de {F-PACE hp} con el Range Rover Velar, que cuesta {F-PACE vs land-rover/Range Rover Velar price} más. El Jaguar da más por su precio. El Velar tiene el interior más bonito."
+   ],
+   [
+    "El eléctrico",
+    "El I-PACE llega a 96 km/h en {I-PACE sec} y tiene {I-PACE range} de autonomía. Pregunta si se le han hecho todas las llamadas a revisión de la batería y cuánto recorre hoy."
+   ],
+   [
+    "El clásico",
+    "El E-Type se fabricó desde 1961 hasta mediados de los setenta. Está en nuestra tabla por gusto: {E-Type hp}, cuatro marchas y {E-Type lbs}. Cómpralo con un experto, nunca por fotos."
+   ],
+   [
+    "Un poco de historia",
+    "Empezó en 1922 haciendo sidecares para motos. El nombre Jaguar apareció en un coche en 1935. Tata Motors es dueña de Jaguar y de Land Rover desde 2008."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Es arriesgado comprar un Jaguar ahora?",
+    "El mayor riesgo es la reventa. La empresa sigue en marcha y comparte muchas piezas con Land Rover. Paga precio de coche usado y quédatelo años."
+   ],
+   [
+    "¿Qué Jaguar es el mejor para una familia?",
+    "El F-PACE. Tiene el maletero más grande, {F-PACE cargo}, y la forma más fácil de cargar."
+   ],
+   [
+    "¿Se puede usar un F-Type a diario?",
+    "Es un biplaza con {F-Type cargo} de maletero y un consumo de unos {F-Type mpg}. Como segundo coche es una gozada. Como único coche, prueba antes a vivir con ese maletero."
+   ]
+  ],
+  "links": [
+   "La misma empresa, y el gemelo del F-PACE.",
+   "Si quieres una gama que sigue adelante.",
+   "Más coches de lujo para comparar.",
+   "La página que hay que leer antes de cualquier Jaguar usado."
+  ]
+ },
+ "jeep": {
+  "lead": "Dos Jeep están hechos para el campo y tres para llevar a los niños al colegio. El Wrangler y el Gladiator son de los primeros. El Compass, el Cherokee y el Grand Cherokee, de los segundos.",
+  "yes": [
+   "Te vas a salir de la carretera, aunque sea de vez en cuando.",
+   "Quieres un coche con techo y puertas que se quitan, y aceptas el ruido.",
+   "Necesitas un SUV familiar con algo de altura al suelo y el Grand Cherokee entra en tu presupuesto."
+  ],
+  "no": [
+   "Solo conduces por asfalto. Ahí un Wrangler es ruidoso y gasta mucho.",
+   "Te importa el consumo. La mejor cifra de aquí es {Compass mpg}.",
+   "Quieres un SUV pequeño y barato. Un Mazda CX-5 cuesta {mazda/CX-5 vs Compass price} más que un Compass y se conduce mejor."
+  ],
+  "know": [
+   [
+    "Wrangler o Grand Cherokee",
+    "Se llevan {Grand Cherokee vs Wrangler price} y hacen trabajos opuestos. El Wrangler trepa por las rocas. El Grand Cherokee corre más, hace menos ruido y tiene {Grand Cherokee cargo} de maletero. Casi todo el mundo necesita el segundo."
+   ],
+   [
+    "Gladiator: un Wrangler con caja",
+    "El mismo V6 de {Gladiator hp}, pero con {Gladiator L} de largo. Es el único Jeep que lleva una moto. Mide tu plaza de garaje antes de enamorarte."
+   ],
+   [
+    "Dos generaciones de Cherokee",
+    "Nuestras cifras son del anterior, con el V6. Después de un parón, en 2026 llegó un Cherokee nuevo que solo es híbrido, así que no mezcles los números de los dos."
+   ],
+   [
+    "Un poco de historia",
+    "Willys-Overland construyó los primeros Jeep para el ejército de Estados Unidos en 1941 y vendió uno civil desde 1945. El Cherokee de 1984 marcó el camino del SUV moderno. Jeep es de Stellantis."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Sirve un Wrangler como único coche?",
+    "Puede servir, si te encanta. Cuenta con ruido de viento, suspensión dura y unos {Wrangler mpg}. Alquila uno un fin de semana antes de decidir."
+   ],
+   [
+    "¿Cuál es el Jeep más barato?",
+    "El {Compass low price}, desde {Compass price}. También es el más lento de aquí, con {Compass sec} hasta 96 km/h."
+   ],
+   [
+    "¿Qué reviso en un Wrangler usado?",
+    "Míralo por debajo: los golpes, el óxido y la pintura reciente cuentan su vida en el campo. Después prueba la tracción a las cuatro ruedas en todas sus posiciones."
+   ]
+  ],
+  "links": [
+   "Los SUV grandes y los todoterrenos, juntos.",
+   "Capacidad en el campo con un interior más fino.",
+   "El Bronco es el rival directo.",
+   "Para cualquier Jeep que haya pisado barro."
+  ]
+ },
+ "kia": {
+  "lead": "Diseño atrevido, garantía larga y uno de los pocos monovolúmenes que quedan. El Telluride es por el que todos preguntan, y el {K5 low price} y el Sportage empiezan los dos en torno a {K5 price}.",
+  "yes": [
+   "Necesitas tres filas. El Telluride y el Carnival son buenos los dos.",
+   "Eres el primer dueño y te vas a quedar el coche años.",
+   "Te gusta un diseño que no se esconde."
+  ],
+  "no": [
+   "El concesionario pide un sobreprecio. Un Kia de moda mal pagado deja de ser buena compra.",
+   "Quieres la mejor reventa de la categoría. Mira Toyota o Honda.",
+   "Compras usado y esperas los diez años de garantía. Con el segundo dueño se acortan."
+  ],
+  "know": [
+   [
+    "Telluride o Carnival",
+    "El Telluride luce más en la puerta de casa. El Carnival tiene {Carnival cargo3} detrás de la tercera fila, frente a {Telluride cargo3}, puertas correderas y el piso más bajo. Para una familia grande lo sensato es el monovolumen, y cuesta {Telluride vs Carnival price} menos."
+   ],
+   [
+    "Sportage o K5",
+    "Cuestan casi lo mismo. El K5 se conduce mejor y gasta menos, {K5 mpg} frente a {Sportage mpg}. El Sportage tiene mucho más sitio para el equipaje."
+   ],
+   [
+    "El EV6",
+    "Recorre {EV6 range} en la prueba americana y comparte base con el Hyundai Ioniq 5. El EV6 es más bajo y deportivo, y tiene menos sitio detrás."
+   ],
+   [
+    "Un poco de historia",
+    "Kia empezó en 1944 haciendo tubos de acero y piezas de bicicleta. Es del grupo Hyundai desde 1998 y cambió el logo en 2021, ese que mucha gente lee como KN."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Kia es mejor para una familia?",
+    "El Carnival si decide el espacio, y el Telluride si quieres un SUV de tres filas. Para cuatro personas basta el Sportage, con {Sportage cargo} de maletero."
+   ],
+   [
+    "¿El Telluride es lo mismo que el Hyundai Palisade?",
+    "Por debajo, casi. Los dos llevan un V6 de {Telluride hp}. Cambian el interior, el diseño y los acabados, así que siéntate en los dos."
+   ],
+   [
+    "¿Qué reviso en un Kia usado?",
+    "Los cambios de aceite con factura, las llamadas a revisión por el número de bastidor y, si es un coche americano con llave metálica, si le han puesto el programa antirrobo gratuito."
+   ]
+  ],
+  "links": [
+   "La marca hermana, casi siempre algo más tranquila.",
+   "El Pilot y el CR-V, con mejor reventa.",
+   "El Carnival y el otro monovolumen.",
+   "El Telluride entre sus rivales."
+  ]
+ },
+ "lamborghini": {
+  "lead": "Primero el espectáculo, y la velocidad a la altura. Cuatro de los cinco tienen dos asientos y el motor detrás. El {Urus low price}, un SUV de {Urus price}, es el que la gente usa a diario.",
+  "yes": [
+   "Te gusta que te miren. Va a pasar en cada semáforo.",
+   "Quieres un V10 o un V12 sin turbo mientras existan.",
+   "Tienes un especialista cerca y dinero reservado para neumáticos y frenos."
+  ],
+  "no": [
+   "Quieres pasar desapercibido.",
+   "Tu calle tiene badenes y no has pedido el elevador delantero.",
+   "Necesitas maletero y no has mirado el Urus."
+  ],
+  "know": [
+   [
+    "Huracán o Temerario",
+    "El Huracán lleva un V10 sin turbo de {Huracán EVO hp}. Su sucesor, el Temerario, es un híbrido enchufable con un V8 y {Temerario hp}. El nuevo corre más. Muchos compradores quieren el viejo por el sonido."
+   ],
+   [
+    "Aventador o Revuelto",
+    "Los dos llevan un V12. El Revuelto le suma tres motores eléctricos y llega a {Revuelto hp}, frente a los {Aventador S hp} del Aventador S. El Aventador ya no se fabrica, así que se compra usado."
+   ],
+   [
+    "El Urus",
+    "Cinco plazas, {Urus cargo} de maletero y 96 km/h en {Urus sec}. También pesa {Urus vs Huracán EVO lbs} más que el Huracán. Los nuevos ya son híbridos enchufables, y el nuestro es el anterior, de gasolina."
+   ],
+   [
+    "Un poco de historia",
+    "Ferruccio Lamborghini hacía tractores antes de fundar la marca de coches en 1963, cerca de Bolonia. El Miura de 1966 puso el motor detrás de los asientos y marcó el camino. Audi es la dueña desde 1998."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Con qué Lamborghini es más fácil convivir?",
+    "Con el Urus, y con mucha diferencia. Tiene cinco plazas, cuatro puertas y una postura de conducción normal."
+   ],
+   [
+    "¿Qué reviso en un Lamborghini usado?",
+    "El historial completo, el desgaste del embrague en los más viejos, los roces en los bajos y la edad de los neumáticos. Que un especialista lo suba al elevador."
+   ],
+   [
+    "¿Los nuevos son todos híbridos?",
+    "Sí. El Revuelto, el Temerario y el Urus actual se enchufan. Si quieres uno sin batería, búscalo usado."
+   ]
+  ],
+  "links": [
+   "El rival, a menos de una hora de distancia.",
+   "Más ligeros y menos escandalosos.",
+   "El Cayenne y el 911, por menos dinero.",
+   "Todos los deportivos, uno al lado del otro."
+  ]
+ },
+ "land-rover": {
+  "lead": "Coches que llegan a cualquier sitio con un interior fino, desde {Range Rover Evoque price} hasta {Range Rover price}. Tres se llaman Range Rover, y solo uno de ellos es el grande.",
+  "yes": [
+   "Necesitas capacidad de verdad en el campo y comodidad en la carretera.",
+   "Remolcas un barco o un caballo y quieres llegar descansado.",
+   "Puedes pagar una buena garantía y la vas a usar."
+  ],
+  "no": [
+   "Necesitas un coche que nunca pise el taller. Lee lo que cuentan los dueños del año exacto.",
+   "Donde vives hay problemas con los robos y el seguro. Pide antes el precio del seguro.",
+   "No vas a salir del asfalto. Pagarías por una mecánica que no usas."
+  ],
+  "know": [
+   [
+    "Defender o Discovery",
+    "El Defender de nuestra tabla es el más duro y el que más corre, con {Defender hp}, y cuesta {Defender vs Discovery price} más. El Discovery carga más, {Discovery cargo} con la tercera fila plegada, y es mejor para viajar en familia."
+   ],
+   [
+    "Tres Range Rover",
+    "El Evoque es un SUV compacto con {Range Rover Evoque cargo} de maletero. El Velar es una talla más y tiene muy buena planta. El Range Rover a secas lleva aquí un V8 de {Range Rover hp} y cuesta más del doble que un Evoque."
+   ],
+   [
+    "¿Merece la pena el Velar?",
+    "Comparte base y motor con el Jaguar F-PACE, que cuesta {jaguar/F-PACE vs Range Rover Velar price} menos y tiene un maletero igual de grande. Pagas por el diseño y el interior."
+   ],
+   [
+    "Un poco de historia",
+    "El primer Land Rover apareció en 1948 como coche de granja con paneles de aluminio, porque el acero estaba racionado. El Range Rover llegó en 1970. Tata Motors es la dueña desde 2008."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Cuál es el Land Rover más barato?",
+    "El {Range Rover Evoque low price}, desde {Range Rover Evoque price}. También es el más corto y el más fácil de aparcar."
+   ],
+   [
+    "¿Cuál es mejor para siete personas?",
+    "El Discovery. Prueba tú la tercera fila y después cuenta las maletas: con ella puesta solo quedan {Discovery cargo3}."
+   ],
+   [
+    "¿Es un chollo un Range Rover usado?",
+    "El precio baja rápido y las reparaciones no. Reserva dinero para la suspensión neumática y la electrónica, y cómpralo solo con historial completo y garantía."
+   ]
+  ],
+  "links": [
+   "Más duros y sencillos, por menos.",
+   "El F-PACE es el Velar barato.",
+   "El X5, si te basta con la carretera.",
+   "Todos los SUV grandes, ordenados por precio."
+  ]
+ },
+ "lexus": {
+  "lead": "Silenciosos, bien hechos y casi nunca emocionantes, que es justo lo que buscan. Dos sedanes, dos SUV familiares y un gigante, el LX de {LX price}.",
+  "yes": [
+   "Quieres un coche de lujo que no acabe siendo una afición.",
+   "Los coches te duran mucho. Un historial completo valdrá dinero más adelante.",
+   "Te importa más ir cómodo que los tiempos por vuelta."
+  ],
+  "no": [
+   "Quieres sentir la carretera. Un BMW te irá mejor.",
+   "Miras el LX para ir a la compra. Gasta {LX mpg} de media.",
+   "No has probado el Toyota del que viene."
+  ],
+  "know": [
+   [
+    "IS o ES",
+    "Cuestan casi lo mismo y no se parecen en nada. El IS es más pequeño, deportivo y de tracción trasera, con {IS cargo} de maletero. El ES es largo y suave, con {ES hp} y {ES cargo}. Para la familia, el ES."
+   ],
+   [
+    "¿Es un Toyota bien vestido?",
+    "En parte. El ES tiene la misma base que el Camry, y el LX, la misma que el Land Cruiser. Pagas por el silencio, los materiales y el trato del concesionario. Prueba los dos y mira si lo notas."
+   ],
+   [
+    "El pequeño",
+    "El {UX low price} es el de acceso, por {UX price}, y el que menos gasta, {UX mpg}. También es lento, {UX sec} hasta 96 km/h, y justo detrás. Piensa en él como en un compacto alto."
+   ],
+   [
+    "Un poco de historia",
+    "Toyota lanzó Lexus en 1989 con el LS 400, un sedán pensado contra Mercedes-Benz. El RX de 1998 fue uno de los primeros crossovers de lujo, y su versión híbrida llegó en 2005."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Compensa un Lexus frente a un Toyota?",
+    "Si pasas horas en el coche, el silencio lo vale. El ES cuesta {ES vs toyota/Camry price} más que un Camry, así que decide después de probarlos seguidos."
+   ],
+   [
+    "¿RX o LX?",
+    "El RX, para casi todo el mundo. El LX tiene sentido si remolcas o cruzas terreno difícil. Cuesta {LX vs RX price} más."
+   ],
+   [
+    "¿Elijo el híbrido?",
+    "Si conduces por ciudad, sí: es donde más ahorra. Nuestras cifras son de las versiones de gasolina, así que pide los datos del coche exacto."
+   ]
+  ],
+  "links": [
+   "Las mismas raíces, por menos.",
+   "Más espectáculo, con más motores.",
+   "Lexus entre sus rivales.",
+   "El IS y el ES frente al resto."
+  ]
+ },
+ "lotus": {
+  "lead": "Deportivos pequeños y ligeros. El {Elise low lbs} pesa {Elise lbs}, poco más de la mitad que un SUV familiar, y por eso le bastan {Elise hp} para llegar a 96 km/h en {Elise sec}.",
+  "yes": [
+   "Quieres la dirección más pura que puedas pagar.",
+   "Tienes otro coche para el equipaje, la lluvia y las visitas a los suegros.",
+   "Conoces un especialista en Lotus, o lo vas a buscar antes."
+  ],
+  "no": [
+   "Eres alto o te duele la espalda. Entrar es un ejercicio.",
+   "Sería tu único coche. El maletero más grande de aquí es de {Evora cargo}.",
+   "Quieres cifras de potencia para presumir. Un Corvette gana a casi todos por menos dinero."
+  ],
+  "know": [
+   [
+    "Lo que puedes comprar nuevo",
+    "El Elise, el Exige y el Evora terminaron a la vez en diciembre de 2021. El Emira los sustituyó a los tres. Si el anuncio dice Elise, es un coche usado, tenga los kilómetros que tenga."
+   ],
+   [
+    "Emira o un Evora usado",
+    "El Emira es más nuevo y tiene un interior que puedes usar a diario. El Evora tiene {Evora hp} y unas plazas traseras donde cabe mejor una bolsa que una persona. Los dos llevan el mismo tipo de V6 con compresor y cambio manual."
+   ],
+   [
+    "El Evija es otro mundo",
+    "Un eléctrico de {Evija hp} que cuesta {Evija price}. Está aquí porque es un Lotus. Poco te va a enseñar sobre los demás."
+   ],
+   [
+    "Un poco de historia",
+    "Colin Chapman construyó su primer coche en 1948 y fundó la empresa en 1952. Su regla era añadir ligereza, y con ella ganó siete títulos de constructores de Fórmula 1. Geely controla Lotus desde 2017."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Con qué Lotus empiezo?",
+    "Con un Elise usado, si quieres la idea en estado puro. Con el Emira, si quieres usarlo también entre semana."
+   ],
+   [
+    "¿Son caros de mantener?",
+    "Menos que casi cualquier coche igual de rápido: pesan poco y desgastan menos neumáticos y frenos. Lo caro es la carrocería, así que revisa cada panel."
+   ],
+   [
+    "¿Qué reviso en un Elise viejo?",
+    "Antes que nada, si el chasis de aluminio pegado ha sufrido un golpe. Es difícil de reparar y una capa de pintura nueva puede taparlo."
+   ]
+  ],
+  "links": [
+   "También ligeros, con mucha más potencia y un precio mucho más alto.",
+   "El MX-5 te saca la misma sonrisa por mucho menos.",
+   "Todos los deportivos que comparamos.",
+   "Si además quieres ver el cielo."
+  ]
+ },
+ "mazda": {
+  "lead": "Precios normales, un interior que parece de una categoría superior y una dirección en la que alguien puso cariño. Cuatro de los cinco cuestan {MX-5 Miata price} o menos.",
+  "yes": [
+   "Quieres un coche normal que dé gusto conducir y en el que dé gusto ir sentado.",
+   "Estás mirando una marca de lujo y te gustaría gastar menos.",
+   "Quieres un descapotable pequeño que arranque cada mañana: el MX-5."
+  ],
+  "no": [
+   "Necesitas el maletero más grande. En el CR-V caben {honda/CR-V vs CX-5 cargo} más que en el CX-5.",
+   "Quieres un híbrido barato. Toyota tiene más donde elegir.",
+   "Van a viajar niños altos detrás en un Mazda3. Llévalos a la prueba."
+  ],
+  "know": [
+   [
+    "Un motor, tres coches",
+    "El Mazda3, el Mazda6 y el CX-5 comparten un motor 2.5 de gasolina de unos {CX-5 hp}. Tú eliges la carrocería: compacto, sedán o SUV. El {Mazda3 low price} es el más barato, {Mazda3 price}."
+   ],
+   [
+    "El MX-5 Miata",
+    "Tiene {MX-5 Miata hp}, pesa {MX-5 Miata lbs} y llega a 96 km/h en {MX-5 Miata sec}. En el maletero caben {MX-5 Miata cargo} y hay dos asientos. Pocos coches dan tanto gusto por {MX-5 Miata price}."
+   ],
+   [
+    "Dos que se han ido",
+    "El Mazda6 dejó de venderse en Estados Unidos después de 2021. El CX-9 terminó allí después de 2023 y el CX-90 ocupó su sitio. Con las tres filas puestas, un CX-9 deja {CX-9 cargo3} para equipaje."
+   ],
+   [
+    "Un poco de historia",
+    "Empezó en Hiroshima en 1920 fabricando corcho, con el nombre de Toyo Cork Kogyo. El primer coche, el R360, llegó en 1960. Mazda lanzó el MX-5 en 1989 y ganó Le Mans en 1991 con un motor rotativo."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Mazda3 o CX-5?",
+    "El CX-5 si llevas niños o un carrito: caben {CX-5 cargo} frente a {Mazda3 cargo}. Si no, el Mazda3 es más barato, corre más y gasta menos."
+   ],
+   [
+    "¿Es práctico el MX-5?",
+    "Para dos personas y dos bolsas blandas, sí. Gasta {MX-5 Miata mpg} de media y se aparca muy bien. No puede ser el único coche de una familia."
+   ],
+   [
+    "¿Un Mazda es tan bueno como un Audi?",
+    "El interior se le acerca por mucho menos dinero. Audi te da más motores, más tecnología y tracción total en más modelos."
+   ]
+  ],
+  "links": [
+   "Más amplio, e igual de sensato.",
+   "Más híbridos para elegir.",
+   "El CX-5 entre sus rivales.",
+   "El MX-5 y los demás descapotables."
+  ]
+ },
+ "mclaren": {
+  "lead": "Dos asientos, el motor a la espalda y una bañera de fibra de carbono: todos los McLaren siguen la misma receta. El más lento de aquí llega a 96 km/h en {GT sec}.",
+  "yes": [
+   "Lo que buscas es conducir, y tienes una carretera o un circuito a la altura.",
+   "Sabes lo que cuestan las revisiones, los neumáticos y el seguro de los dos primeros años.",
+   "El concesionario está cerca. No querrás mandar este coche en grúa cada vez."
+  ],
+  "no": [
+   "Necesitas plazas traseras o un maletero normal. Mira Aston Martin o Bentley.",
+   "Esperas ganar dinero con él. Casi todos los superdeportivos se deprecian como cualquier coche.",
+   "Tu calle tiene badenes y tu garaje, una rampa."
+  ],
+  "know": [
+   [
+    "GT o Artura",
+    "El GT es el de viajar, con {GT cargo} para equipaje. El Artura es un híbrido con un V6 y {Artura hp}. Cuesta {Artura vs GT price} más, gasta menos y puede salir de casa en eléctrico."
+   ],
+   [
+    "720S o 765LT",
+    "Uno llega a 96 km/h en {720S sec} y el otro en {765LT sec}. El 765LT pesa {720S vs 765LT lbs} menos, cuesta {765LT vs 720S price} más y está hecho para circuito. En carretera es más fácil el 720S, que ya tiene sustituto: el 750S."
+   ],
+   [
+    "El Senna",
+    "Tiene {Senna hp}, pesa {Senna lbs} y cuesta {Senna price}. McLaren hizo 500 y los vendió todos. Se llama así por Ayrton Senna, que ganó tres títulos con el equipo."
+   ],
+   [
+    "Un poco de historia",
+    "Bruce McLaren fundó su equipo de carreras en 1963. La empresa construyó el F1 de calle en los noventa y hace coches de calle sin parar desde 2011."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Con qué McLaren es más fácil convivir?",
+    "Con el GT. Es más blando que los demás y el que más equipaje lleva, {GT cargo}."
+   ],
+   [
+    "¿Qué reviso en un McLaren usado?",
+    "El historial completo del concesionario, el estado de la bañera de carbono y de los frenos y la fecha de los neumáticos. Paga a un especialista: la revisión cuesta mucho menos que un juego de frenos."
+   ],
+   [
+    "¿El Artura es eléctrico?",
+    "No. Es un híbrido enchufable. Hace trayectos cortos con la batería y el motor de gasolina se ocupa del resto."
+   ]
+  ],
+  "links": [
+   "Motor delante y más comodidad.",
+   "La misma idea de ligereza por mucho menos.",
+   "Todos los deportivos, uno al lado del otro.",
+   "El Corvette: motor a la espalda y precio normal."
+  ]
+ },
+ "mercedes": {
+  "lead": "Cuatro sedanes, una idea y cuatro tamaños. A, C, E y S van de {A-Class price} a {S-Class price}, y con cada paso compras más silencio y más asiento trasero.",
+  "yes": [
+   "Haces viajes largos y quieres llegar descansado.",
+   "Prefieres un coche tranquilo a uno nervioso.",
+   "Estás dispuesto a comprar una talla menos con las opciones adecuadas."
+  ],
+  "no": [
+   "Tu límite es el precio base. Las opciones que vas a querer no están incluidas.",
+   "Quieres botones. Los interiores nuevos lo llevan casi todo a una pantalla.",
+   "Compras por el tacto de la dirección. Prueba un BMW o un Alfa Romeo."
+  ],
+  "know": [
+   [
+    "Clase A o Clase C",
+    "El Clase A te da la estrella por {C-Class vs A-Class price} menos, con tracción delantera y {A-Class cargo} de maletero. El Clase C es el primero que se siente como un Mercedes grande. Los dos gastan unos {C-Class mpg}."
+   ],
+   [
+    "Hasta dónde subir",
+    "Nuestro Clase S es el S 450, con los mismos {S-Class hp} que el Clase E. El Clase E es más ligero, llega antes a 96 km/h, en {E-Class sec}, y cuesta {S-Class vs E-Class price} menos. A quien conduce, el Clase S le aporta poco. A quien va detrás, mucho."
+   ],
+   [
+    "El SUV",
+    "El GLE lleva el motor del Clase E y tiene {GLE cargo} de maletero, más del doble. Cuesta {GLE vs E-Class price} más y pesa {GLE lbs}."
+   ],
+   [
+    "Un poco de historia",
+    "Karl Benz patentó el primer coche de gasolina en 1886. Su empresa y Daimler se unieron en 1926 con el nombre Mercedes-Benz. Mercedes era la hija de un cliente que corría con los primeros coches."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Mercedes le va a una familia?",
+    "El GLE, por espacio. Si prefieres un sedán, en el Clase E van bien adultos detrás y tiene {E-Class cargo} de maletero."
+   ],
+   [
+    "¿El Clase A es un Mercedes de verdad?",
+    "Tiene las pantallas y el estilo, en un coche más pequeño y de tracción delantera. Si buscas el silencio por el que se conoce a la marca, empieza en el Clase C."
+   ],
+   [
+    "¿Es buena idea un Clase S usado?",
+    "Pierde valor deprisa, así que el precio tienta. Las piezas siguen costando lo que cuestan en un coche de {S-Class price}. Guarda dinero aparte o compra un Clase E más nuevo."
+   ]
+  ],
+  "links": [
+   "Más divertidos de conducir, talla por talla.",
+   "Precios parecidos, con un estilo más sobrio.",
+   "También silencioso, con menos versiones.",
+   "El Clase S entre sus rivales."
+  ]
+ },
+ "mini": {
+  "lead": "Pequeño, ágil y más caro de lo que sugiere su tamaño. El Cooper mide {Cooper L} y empieza en {Cooper price}. Pagas por lo que se siente al conducirlo.",
+  "yes": [
+   "Vives en una ciudad y quieres aparcar sin sufrir.",
+   "Viajáis dos y el asiento de atrás es para las bolsas.",
+   "Te gustan los coches que giran en cuanto se lo pides."
+  ],
+  "no": [
+   "Quieres espacio por tu dinero. Un Mazda3 cuesta menos y tiene la mitad más de maletero.",
+   "Tus calles están rotas. La suspensión es dura, y más con ruedas grandes.",
+   "La lista de extras es larga. Aquí suma más deprisa que en casi cualquier coche pequeño."
+  ],
+  "know": [
+   [
+    "Qué tamaño",
+    "El Cooper es la idea original: tres puertas y {Cooper cargo} de maletero. El Countryman es el familiar, con {Countryman cargo} y plazas traseras de verdad, por {Countryman vs Cooper price} más. El doble de maletero por alrededor de un 60 por ciento más de dinero."
+   ],
+   [
+    "El Clubman ya solo es usado",
+    "Tenía casi el mismo maletero que el Countryman en una carrocería más baja. El último salió de la fábrica de Oxford en febrero de 2024. Si te gusta, busca uno de los últimos con pocos kilómetros."
+   ],
+   [
+    "Eléctrico, pero ¿cuál?",
+    "El nuestro es el primer MINI eléctrico, con {Electric range} en la prueba americana. Es un coche de ciudad. El Cooper eléctrico posterior llega mucho más lejos, así que mira el año."
+   ],
+   [
+    "John Cooper Works",
+    "El nombre vale para varios coches. El nuestro es el pequeño de tres puertas, con cambio manual y {John Cooper Works hp}. El Countryman con el mismo emblema llega a 305 CV. Pregunta la potencia del coche que tienes delante."
+   ],
+   [
+    "Un poco de historia",
+    "Alec Issigonis diseñó el primer Mini, a la venta desde 1959, con el motor puesto de lado para dejar más sitio a las personas. Casi todos los coches pequeños lo han copiado desde entonces. BMW relanzó la marca en 2001."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Puede ser un MINI el único coche de la familia?",
+    "El Countryman sí, con uno o dos niños. El Cooper es un coche para dos que de vez en cuando lleva a cuatro."
+   ],
+   [
+    "¿Me basta el eléctrico para ir al trabajo?",
+    "Si haces menos de 100 km al día y puedes cargar en casa, sí. En invierno la autonomía baja, así que deja margen."
+   ],
+   [
+    "¿Qué reviso en un Cooper usado?",
+    "El historial, el arranque en frío y el cambio. Algunos de entre 2007 y 2010 dieron problemas con la cadena de distribución, así que escucha si suena un traqueteo en los primeros segundos."
+   ]
+  ],
+  "links": [
+   "Más coche por el mismo dinero.",
+   "El Golf es la opción adulta.",
+   "Todos los hatchbacks, ordenados por precio.",
+   "Otros coches pequeños para la ciudad."
+  ]
+ },
+ "mitsubishi": {
+  "lead": "Precios bajos y coches sencillos. El {Mirage low price} cuesta {Mirage price} y gasta {Mirage mpg} de media. El Outlander es el que deberían mirar casi todas las familias.",
+  "yes": [
+   "La cuota mensual es la primera condición.",
+   "Quieres una garantía más larga que los tres años habituales.",
+   "Necesitas un coche sencillo y no te importa que el del vecino sea más nuevo."
+  ],
+  "no": [
+   "Entras cada día en vías rápidas. El Mirage tarda {Mirage sec} en llegar a 96 km/h.",
+   "Te gusta conducir. Mira Mazda.",
+   "Quieres muchos modelos nuevos para elegir. La gama es corta."
+  ],
+  "know": [
+   [
+    "El Outlander tiene un primo",
+    "El Outlander actual usa la misma base que el Nissan Rogue (X-Trail en Europa), con los mismos {Outlander hp}. Cuestan más o menos igual. El Outlander añade una tercera fila pequeña; el Rogue, más maletero."
+   ],
+   [
+    "Outlander o Eclipse Cross",
+    "El Eclipse Cross cuesta {Outlander vs Eclipse Cross price} menos, con {Eclipse Cross hp} y {Eclipse Cross cargo} de maletero. Para una pareja basta. Con niños, paga el Outlander y sus {Outlander cargo}."
+   ],
+   [
+    "Tres del pasado",
+    "El último Pajero se fabricó en 2021. El Lancer dejó casi todos los países hacia 2017. El Mirage se retiró de Estados Unidos después de 2024. Trata a los tres como coches usados y mira primero el estado."
+   ],
+   [
+    "Un poco de historia",
+    "Mitsubishi construyó en 1917 el Model A, uno de los primeros coches japoneses hechos en serie. El Pajero, que en España se llamó Montero, ganó doce veces el Dakar. Nissan compró una gran parte de la empresa en 2016 y comparten plataformas."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Es bueno el Mirage como primer coche?",
+    "Sale barato de compra, de seguro y de gasolina, y cabe en cualquier sitio. También es lento y básico. Compáralo con un Honda Civic usado al mismo precio."
+   ],
+   [
+    "¿Outlander o Nissan Rogue?",
+    "El Outlander si necesitas las plazas extra de vez en cuando, y el Rogue si prefieres maletero. Compara también la garantía que dan en tu país."
+   ],
+   [
+    "¿Merece la pena un Pajero viejo?",
+    "Si necesitas un todoterreno diésel y duro, sí. Busca óxido en los bajos, comprueba la tracción a las cuatro ruedas y pregunta qué ha remolcado."
+   ]
+  ],
+  "links": [
+   "El Rogue es el primo del Outlander.",
+   "Más caros, y más fáciles de vender después.",
+   "El Outlander entre sus rivales.",
+   "Otros coches pequeños y baratos."
+  ]
+ },
+ "nio": {
+  "lead": "Eléctricos a los que se les cambia la batería por otra llena en pocos minutos. Es una respuesta ingeniosa a la carga, siempre que haya una estación de cambio en tu ruta.",
+  "yes": [
+   "Hay una estación de cambio de NIO cerca de casa o en tu viaje de siempre.",
+   "Quieres un eléctrico de lujo y te has cansado del interior de los Tesla.",
+   "Has comparado comprar la batería con alquilarla."
+  ],
+  "no": [
+   "Vives en Estados Unidos. NIO no vende coches allí.",
+   "No hay estación de cambio cerca. Sin ella pagas por algo que no puedes usar.",
+   "Necesitas un valor de reventa demostrado. En casi todos los países la marca lleva muy pocos años."
+  ],
+  "know": [
+   [
+    "ET5 o ET7",
+    "El ET5 cuesta {ET7 vs ET5 price} menos y llega algo más lejos, {ET5 range}. El ET7 tiene {ET7 hp} y una carrocería más larga para los de atrás. Para casi todos los conductores, el bueno es el ET5."
+   ],
+   [
+    "Los SUV",
+    "El ES6 y el EC6 son el mismo coche con dos techos. El cuadrado, el ES6, se carga mejor. El ES8 tiene tres filas, {ES8 cargo} de maletero con la última plegada y la autonomía más corta, {ES8 range}."
+   ],
+   [
+    "Pregunta por la batería",
+    "En varios países puedes comprar el coche y alquilar la batería cada mes. El precio baja y llega una cuota que no se acaba nunca. Suma cinco años antes de elegir."
+   ],
+   [
+    "Una autonomía no es como las demás",
+    "Cuatro de nuestras cifras son de la prueba europea. Los {EC6 range} del EC6 son de la prueba china, que da más, porque no encontramos un dato europeo. No lo tomes por el que llega más lejos."
+   ],
+   [
+    "Un poco de historia",
+    "William Li fundó NIO en Shanghái en 2014. El primer ES8 llegó a los clientes en 2018 y la red de cambio de baterías empezó ese mismo año."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Cómo funciona el cambio de batería?",
+    "Aparcas en una estación y una máquina cambia la batería por debajo mientras esperas. Tarda unos minutos. También se puede cargar con un cable, como cualquier otro."
+   ],
+   [
+    "¿Qué NIO miro primero?",
+    "El {ET5 low price}, desde {ET5 price}. Es el más barato y el que más recorre en la prueba europea."
+   ],
+   [
+    "¿Puedo comprar uno en Estados Unidos?",
+    "No. Lo impiden unos aranceles muy altos y una norma contra el software chino en coches conectados. El precio en dólares solo sirve para comparar."
+   ]
+  ],
+  "links": [
+   "El rival, con sus propios cargadores rápidos.",
+   "China y eléctrica, por menos.",
+   "La más grande de las marcas chinas.",
+   "Todos los eléctricos, ordenados por precio."
+  ]
+ },
+ "nissan": {
+  "lead": "Una marca familiar con una excepción famosa. El Rogue, que en Europa se llama X-Trail, tiene {Rogue cargo} de maletero y cuesta {Rogue price}. El GT-R llega a 96 km/h en {GT-R sec} y cuesta cuatro veces más.",
+  "yes": [
+   "Quieres un coche familiar fácil y vas a regatear.",
+   "Te importa el maletero: el Rogue y el Pathfinder andan sobrados.",
+   "Encuentras una buena oferta de uno usado con el historial completo."
+  ],
+  "no": [
+   "No soportas el zumbido de un cambio CVT. Casi todos los Nissan lo llevan.",
+   "Quieres el SUV familiar que menos gaste. Mira los híbridos de Toyota.",
+   "El coche usado no trae prueba de que se le haya cuidado el cambio."
+  ],
+  "know": [
+   [
+    "Altima o Rogue",
+    "El Altima gasta {Altima mpg} de media y el Rogue, {Rogue mpg}. El Rogue cuesta {Rogue vs Altima price} más y tiene más del doble de maletero. Por eso las familias compran el SUV."
+   ],
+   [
+    "¿Necesitas el Pathfinder?",
+    "Tiene tres filas, un V6 de {Pathfinder hp} y un automático normal de nueve velocidades. Cuesta {Pathfinder vs Rogue price} más que un Rogue. Si llenas cinco plazas y ninguna más, ahórrate el dinero."
+   ],
+   [
+    "Sobre el CVT",
+    "Nissan amplió en Estados Unidos la garantía de este cambio en varios modelos antiguos después de las quejas. En uno usado, pide las facturas del cambio de líquido y fíjate en si tiembla al arrancar."
+   ],
+   [
+    "Dos que terminaron",
+    "El Maxima se retiró después de 2023. El último GT-R salió de fábrica en agosto de 2025, tras 18 años. Su precio depende ya del estado y del historial."
+   ],
+   [
+    "Un poco de historia",
+    "Se fundó en 1933 y fuera de Japón se conoció como Datsun hasta los años ochenta. El Skyline GT-R se hizo un nombre en los circuitos. Nissan trabaja en alianza con Renault desde 1999."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Nissan es mejor para una familia?",
+    "El Rogue para cuatro o cinco personas, y el Pathfinder para seis o siete."
+   ],
+   [
+    "¿El CVT es motivo para descartar un Nissan?",
+    "Por sí solo, no. Es motivo para comprobarlo. Condúcelo media hora, hasta que esté caliente, y márchate si tiembla o silba."
+   ],
+   [
+    "¿Se puede usar un GT-R a diario?",
+    "Tiene cuatro asientos y {GT-R cargo} de maletero, así que se puede. Las revisiones, los neumáticos y los {GT-R mpg} te recordarán lo que es."
+   ]
+  ],
+  "links": [
+   "El CR-V es el rival a batir.",
+   "El Outlander comparte la base del Rogue.",
+   "El Rogue frente a los demás.",
+   "Dónde queda el GT-R."
+  ]
+ },
+ "peugeot": {
+  "lead": "Coches pequeños y bonitos con un interior que nadie más hace: un volante diminuto y bajo, y los relojes por encima. Siéntate en uno lo primero. En un minuto sabrás si te va.",
+  "yes": [
+   "Quieres un coche pequeño que no lo parezca.",
+   "El volante bajo le va a tu altura y ves bien los relojes.",
+   "Te importa el consumo: el 208 gasta {208 mpg} de media."
+  ],
+  "no": [
+   "Miras un 1.2 PureTech usado sin prueba de que se le haya cambiado la correa.",
+   "Necesitas el mayor maletero por tu dinero. En eso Škoda es mejor.",
+   "Vives en Estados Unidos. Peugeot no vende coches allí."
+  ],
+  "know": [
+   [
+    "208 o 2008",
+    "El 2008 es la misma idea, más alta. Cuesta {2008 vs 208 price} más y sube el maletero de {208 cargo} a {2008 cargo}. Si no llevas un carrito, el 208 pesa menos y sale más barato de usar."
+   ],
+   [
+    "La correa por la que hay que preguntar",
+    "Los motores PureTech 1.0 y 1.2 antiguos llevan una correa de distribución que trabaja en aceite y puede gastarse antes de tiempo. Stellantis ha ampliado su cobertura a 10 años, con límite de kilómetros y condiciones. Pide las facturas y confírmalo en un concesionario antes de pagar."
+   ],
+   [
+    "308 o 3008",
+    "El 308 es el compacto, con {308 hp} y {308 mpg}. El 3008 es el SUV familiar, {3008 vs 308 price} más caro y con {3008 cargo} de maletero. El sedán 508 tenía previsto su final para diciembre de 2024."
+   ],
+   [
+    "Un poco de historia",
+    "La familia Peugeot fabrica cosas en el este de Francia desde 1810: hojas de sierra, molinillos de café, bicicletas. Su primer coche, de 1889, iba a vapor. La marca es de Stellantis desde 2021."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Peugeot es mejor para un conductor novel?",
+    "El 208: mide {208 L}, gasta poco y se aparca fácil. Elige uno con todas las revisiones."
+   ],
+   [
+    "¿El motor PureTech es motivo para decir que no?",
+    "No siempre. Las versiones posteriores se cambiaron y a muchos antiguos ya se les ha hecho el trabajo. Sin un papel que lo demuestre, mira otro coche."
+   ],
+   [
+    "¿Y si no veo los relojes?",
+    "Sube el asiento, baja el volante y vuelve a probar. Si el aro los sigue tapando, elige otra marca. No te vas a acostumbrar."
+   ]
+  ],
+  "links": [
+   "La otra opción francesa, por menos.",
+   "Por qué una correa gastada puede acabar con un motor.",
+   "Más espacio por el mismo dinero.",
+   "El 208 y el 308 entre los demás."
+  ]
+ },
+ "porsche": {
+  "lead": "Deportivos que se pueden usar a diario, y dos SUV que los pagan. El {Macan low price} es la puerta de entrada, por {Macan price}. Las opciones suben el precio enseguida, así que lee la lista dos veces.",
+  "yes": [
+   "Quieres un solo coche para el fin de semana y para el lunes.",
+   "Vas a elegir las opciones con una calculadora al lado.",
+   "Te importa la reventa. El 911 mantiene su valor mejor que la mayoría."
+  ],
+  "no": [
+   "Tu presupuesto se acaba en el precio de partida. Casi ningún Porsche sale de fábrica sin opciones.",
+   "Quieres la mayor potencia por tu dinero. Un Corvette te da más por menos.",
+   "Necesitas un familiar silencioso. Un Lexus o un Volvo son más tranquilos."
+  ],
+  "know": [
+   [
+    "911 o 718 Boxster",
+    "El 911 tiene seis cilindros, {911 hp} y dos plazas diminutas detrás. El Boxster tiene dos asientos, un techo que se pliega y cuesta {911 vs 718 Boxster price} menos. Porsche ya no fabrica este Boxster, así que búscalo usado."
+   ],
+   [
+    "Macan o Cayenne",
+    "El Cayenne mide {Cayenne vs Macan L} más y tiene {Cayenne cargo} de maletero, frente a {Macan cargo}. El Macan se aparca mejor y cuesta {Cayenne vs Macan price} menos. En las versiones de nuestra lista, los dos son de gasolina."
+   ],
+   [
+    "El Taycan",
+    "La versión de nuestra lista recorre {Taycan range} en la prueba americana, que es poco. Los fabricados desde la actualización de 2025 llegan mucho más lejos, así que mira el año antes de comparar."
+   ],
+   [
+    "Un poco de historia",
+    "Ferdinand Porsche abrió su oficina de diseño en Stuttgart en 1931. El primer coche con el apellido de la familia, el 356, llegó en 1948, y el 911 se presentó en 1963. El motor sigue detrás desde entonces."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Porsche es mejor para cada día?",
+    "El Macan, para casi todo el mundo. Si quieres dos puertas, el 911 es uno de los pocos deportivos que va a gusto en un atasco."
+   ],
+   [
+    "¿Es buena idea un Porsche usado?",
+    "Puede serlo, con papeles. Pide el historial y paga la revisión de un especialista. Las piezas y la mano de obra cuestan lo mismo que en uno nuevo."
+   ],
+   [
+    "¿Por qué dos 911 cuestan tan distinto?",
+    "Hay muchas versiones y las opciones pesan mucho. Compáralos por la lista completa de equipamiento, nunca solo por el emblema."
+   ]
+  ],
+  "links": [
+   "El mismo grupo, con más sitio y menos drama.",
+   "Los M, por menos dinero.",
+   "El Corvette, el rival en relación calidad-precio.",
+   "El 911 y el Boxster entre los demás."
+  ]
+ },
+ "renault": {
+  "lead": "Baratos de comprar y muy baratos de usar. El {Clio low price} cuesta {Clio price} y gasta {Clio mpg} de media, una de las mejores cifras de toda la web entre los de gasolina.",
+  "yes": [
+   "Cuentas cada litro. Cuatro de los cinco gastan {Captur mpg} o menos.",
+   "Quieres un coche pequeño y cómodo de suspensión.",
+   "Aparcas en calles estrechas: el Clio mide {Clio L} y aun así tiene cinco puertas."
+  ],
+  "no": [
+   "Haces mucha autopista con el coche lleno. El Clio tiene {Clio hp}.",
+   "Quieres un coche que se revenda caro.",
+   "Vives en Estados Unidos. Renault se fue en los años ochenta."
+  ],
+  "know": [
+   [
+    "Clio o Captur",
+    "El Captur es un Clio con las piernas más largas. Cuesta {Captur vs Clio price} más, tiene {Captur cargo} de maletero y corre más, con {Captur hp}. Quédate con el Clio salvo que quieras ir sentado más alto."
+   ],
+   [
+    "El Mégane de nuestra tabla",
+    "Es el compacto de gasolina, con {Mégane hp} y {Mégane mpg}. El Megane E-Tech, más nuevo, se llama igual y es otro coche, totalmente eléctrico."
+   ],
+   [
+    "Dos que terminaron",
+    "El sedán Talisman acabó en 2022 y nada ocupó su sitio. El Kadjar dio paso al Austral ese mismo año. Los dos pueden ser buenas compras usadas, porque poca gente los busca."
+   ],
+   [
+    "Un poco de historia",
+    "Louis Renault y sus hermanos fundaron la empresa en 1899. Renault popularizó el hatchback con el R4 de 1961 y el R5 de 1972, y el monovolumen familiar con el Espace de 1984."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Es bastante grande el Clio para una familia?",
+    "Para dos adultos y un niño, sí. Con dos sillas y un carrito, mira el Captur o el Kadjar."
+   ],
+   [
+    "¿Qué Renault sale más barato de usar?",
+    "El {Clio high mpg}, con unos {Clio mpg}. A cambio, no corre: {Clio sec} hasta 96 km/h."
+   ],
+   [
+    "¿Son difíciles de reparar los coches franceses?",
+    "En Europa, no: las piezas son baratas y los conoce cualquier taller. Fuera de Europa, pregunta cuánto tarda en llegar una pieza corriente."
+   ]
+  ],
+  "links": [
+   "Más estilo, por un poco más de dinero.",
+   "Más amplios por lo que cuestan.",
+   "El Clio y el Mégane frente al resto.",
+   "Otros coches pequeños que gastan muy poco."
+  ]
+ },
+ "rolls-royce": {
+  "lead": "Lo primero es saber dónde te vas a sentar. El Phantom está hecho para quien va detrás, el Ghost para cualquiera de los dos asientos y el Wraith para quien conduce.",
+  "yes": [
+   "El silencio y la comodidad te importan más que la velocidad.",
+   "Quieres elegir tú la madera, el cuero y el hilo.",
+   "El coche pasará sus revisiones a tiempo, cuesten lo que cuesten."
+  ],
+  "no": [
+   "Quieres sentir el coche. Bentley piensa más en quien conduce.",
+   "Aparcas en la calle. El Ghost mide {Ghost L}.",
+   "Has encontrado uno barato. En estos coches, barato significa que hay una factura esperando."
+  ],
+  "know": [
+   [
+    "Phantom o Ghost",
+    "Los dos llevan un V12 de 6,75 litros y {Phantom hp}. El Phantom cuesta {Phantom vs Ghost price} más y es más solemne: el mejor sitio es el de atrás. El Ghost es más fácil de conducir tú mismo."
+   ],
+   [
+    "El SUV",
+    "El {Cullinan low price} es el más barato de aquí, {Cullinan price}, y el que más equipaje lleva, {Cullinan cargo}. Mide {Cullinan H} de alto, así que la vista va incluida en el precio."
+   ],
+   [
+    "Dos que se han ido",
+    "El cupé Wraith y el descapotable Dawn terminaron en 2023. El eléctrico Spectre es ahora el dos puertas de la gama. Si quieres un Rolls-Royce abierto, el Dawn es lo más reciente que hay."
+   ],
+   [
+    "Un poco de historia",
+    "Charles Rolls conoció a Henry Royce en Mánchester en 1904. El Silver Ghost les dio fama y el primer Phantom llegó en 1925. BMW fabrica los coches en Goodwood, en Inglaterra, desde 2003."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Cuánto cuesta de verdad un Rolls-Royce?",
+    "Más que la cifra de nuestra tabla. Pocos salen de fábrica sin opciones personales, y esas pueden sumar lo que vale un coche normal, o varios."
+   ],
+   [
+    "¿Es sensato comprar uno usado?",
+    "Solo con el historial completo y la revisión de un especialista. Compara con los más recientes, aún en garantía: cuestan más y dan menos sorpresas."
+   ],
+   [
+    "¿Gastan mucho combustible?",
+    "Sí. El Phantom y el Ghost gastan unos {Phantom mpg} de media, y cada vez hay que mover más de dos toneladas."
+   ]
+  ],
+  "links": [
+   "Igual de señorial, y más vivo al volante.",
+   "El Clase S te da el silencio por mucho menos.",
+   "Todos los coches de lujo, uno al lado del otro.",
+   "El Dawn entre los descapotables."
+  ]
+ },
+ "saic": {
+  "lead": "Puede que no te suene SAIC, pero MG sí. Este grupo chino fabrica MG, Roewe y Maxus, y su atractivo es sencillo: un coche nuevo y con garantía desde {MG5 price}.",
+  "yes": [
+   "Lo quieres nuevo, no usado, y vas justo de presupuesto.",
+   "MG tiene concesionario en tu ciudad y buenas opiniones de su taller.",
+   "Has mirado la nota de seguridad del modelo exacto."
+  ],
+  "no": [
+   "Te gusta conducir. Gasta un poco más en un Mazda.",
+   "Vives en Estados Unidos, donde no se vende ninguno.",
+   "Lo vas a cambiar en dos años. Pregunta por cuánto se vende uno usado."
+  ],
+  "know": [
+   [
+    "ZS o HS",
+    "En nuestra tabla cuestan casi igual, porque el ZS es un automático bien equipado y el HS, un manual básico. El HS tiene {MG HS hp} frente a {MG ZS hp}, llega antes a 96 km/h y es más amplio por dentro. El ZS es más corto y gasta menos."
+   ],
+   [
+    "Ojo con el nombre MG5",
+    "El nuestro es el sedán de gasolina, el que menos gasta de aquí, con {MG5 mpg}. En parte de Europa el MG5 era un familiar eléctrico, otro coche distinto. Comprueba a cuál se refiere el anuncio."
+   ],
+   [
+    "Maxus y Roewe",
+    "El Maxus D90 es un SUV grande con {Maxus D90 cargo} de maletero, por {Maxus D90 price}. El Roewe RX5 es el más potente de aquí, con {Roewe RX5 hp}. Los verás sobre todo en China y en unos pocos países más."
+   ],
+   [
+    "Un poco de historia",
+    "MG empezó en Oxford en 1924 e hizo los deportivos pequeños más queridos del Reino Unido. Tras la caída de MG Rover en 2005 el nombre pasó a China, y SAIC es la dueña desde 2007. SAIC también fabrica coches con Volkswagen y General Motors."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Un MG sigue siendo un coche británico?",
+    "El emblema, sí. Los coches se diseñan en China y en el Reino Unido y casi todos se fabrican en China."
+   ],
+   [
+    "¿Cuál es mejor para una familia?",
+    "El MG HS, salvo que necesites el tamaño del Maxus. Llévate las sillas de los niños y pruébalas detrás."
+   ],
+   [
+    "¿Hay MG eléctricos?",
+    "Sí, y son los coches más conocidos de la marca en Europa. Por ahora aquí solo comparamos los de gasolina."
+   ]
+  ],
+  "links": [
+   "El Coolray es el rival más directo del ZS.",
+   "El Haval H6, un poco más grande.",
+   "Todos los crossovers, ordenados por precio.",
+   "Coches pequeños por el mismo dinero."
+  ]
+ },
+ "seat": {
+  "lead": "Ingeniería de Volkswagen con la suspensión más firme y un precio más bajo. Cada uno tiene un primo en Škoda y otro en Volkswagen, así que compara tres precios antes de firmar.",
+  "yes": [
+   "Quieres sentir que llevas un Golf por menos dinero.",
+   "Te gustan los coches con un aire y un tacto algo más deportivos.",
+   "Vives en Europa, donde hay recambios y talleres en todas partes."
+  ],
+  "no": [
+   "Quieres la suspensión más blanda o el maletero más grande. En las dos cosas gana Škoda.",
+   "Esperas modelos nuevos. El grupo pone ahora su esfuerzo en Cupra.",
+   "Vives en Estados Unidos, donde SEAT no vende coches."
+  ],
+  "know": [
+   [
+    "Ibiza o Arona",
+    "El Arona es un Ibiza con zancos. Cuesta {Arona vs Ibiza price} más, tiene casi la misma potencia y gasta más: {Arona mpg} frente a {Ibiza mpg}. La única buena razón para elegirlo es ir sentado más alto."
+   ],
+   [
+    "El León",
+    "Es el que hay que probar primero. Tiene {León hp}, gasta {León mpg} de media y cuesta {León price}. El Škoda Octavia lleva una versión más fuerte del mismo motor y tiene más maletero, así que elige entre precio y espacio."
+   ],
+   [
+    "Ateca o Tarraco",
+    "El mismo motor y los mismos {Ateca hp}. El Tarraco tiene una tercera fila y, con ella plegada, {Tarraco cargo} de maletero, por {Tarraco vs Ateca price} más. No tiene sucesor directo, porque su sitio lo ocupa el Cupra Terramar."
+   ],
+   [
+    "Un poco de historia",
+    "SEAT se fundó en España en 1950 y puso al país sobre ruedas con el 600, un Fiat fabricado en Barcelona. El primer Ibiza llegó en 1984 y Volkswagen tomó el control en 1986. Cupra se convirtió en marca aparte en 2018."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Un SEAT es lo mismo que un Volkswagen?",
+    "Por debajo, casi: los mismos motores, cambios y plataformas. Cambian el diseño, el ajuste de la suspensión y el precio."
+   ],
+   [
+    "¿Qué ha pasado con Cupra?",
+    "Era la versión deportiva de SEAT y ahora es una marca propia, con sus modelos. El concesionario suele ser el mismo."
+   ],
+   [
+    "¿Qué SEAT es mejor para la ciudad?",
+    "El Ibiza. Mide {Ibiza L}, gasta {Ibiza mpg} de media y aun así tiene {Ibiza cargo} de maletero."
+   ]
+  ],
+  "links": [
+   "Las mismas piezas con más espacio.",
+   "Las mismas piezas con otro emblema.",
+   "El Ibiza y el León frente al resto.",
+   "El aceite correcto para un motor turbo pequeño."
+  ]
+ },
+ "skoda": {
+  "lead": "El mayor espacio por tu dinero dentro del Grupo Volkswagen. El Superb tiene {Superb cargo} de maletero y el Octavia, {Octavia cargo}, y ninguno cobra precio de marca de lujo.",
+  "yes": [
+   "Primero van el maletero y el asiento de atrás, y el emblema lo último.",
+   "Haces muchos kilómetros y quieres un coche tranquilo y sencillo.",
+   "Miras un Volkswagen y te preguntas qué más se compra con ese dinero."
+  ],
+  "no": [
+   "Quieres un coche deportivo. SEAT los ajusta más firmes.",
+   "Vives en Estados Unidos, donde Škoda no vende coches.",
+   "Solo comparas precios base. Suma las opciones y vuelve a mirar."
+  ],
+  "know": [
+   [
+    "Por dónde empezar",
+    "Por el Octavia. Tiene {Octavia hp}, gasta {Octavia mpg} de media y cuesta {Octavia price}. Parece un sedán, pero la luneta entera se levanta con la tapa del maletero, así que un carrito entra sin pelear."
+   ],
+   [
+    "El Superb",
+    "Aquí tiene {Superb hp} y llega a 96 km/h en {Superb sec}, con un asiento trasero hecho para adultos altos. Un Octavia cuesta menos y le basta a casi todas las familias."
+   ],
+   [
+    "Kodiaq o Tarraco",
+    "El SEAT Tarraco es el mismo coche por debajo, con los mismos {Kodiaq hp}, y cuesta {Kodiaq vs seat/Tarraco price} menos en nuestras cifras. El Kodiaq tiene más maletero. Pide los dos presupuestos."
+   ],
+   [
+    "Los pequeños",
+    "El {Fabia low price} cuesta {Fabia price} y gasta {Fabia mpg} de media. El Kamiq es algo más largo y más alto, por {Kamiq vs Fabia price} más."
+   ],
+   [
+    "Un poco de historia",
+    "Václav Laurin y Václav Klement empezaron con bicicletas en 1895 y construyeron su primer coche en 1905, en Mladá Boleslav. Škoda entró en el Grupo Volkswagen en 1991."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Octavia o Volkswagen Golf?",
+    "El Octavia es más largo y tiene más maletero. El Golf se aparca mejor. Los motores y los cambios salen de la misma estantería."
+   ],
+   [
+    "¿Qué Škoda es mejor para una familia de cinco?",
+    "El Superb si te gustan los sedanes, y el Kodiaq si quieres ir sentado más alto. El Superb corre más y sale más barato de usar."
+   ],
+   [
+    "¿Es mejor el manual o el DSG?",
+    "El automático DSG es más cómodo con tráfico y va bien. En uno usado, pide prueba de que se le ha cambiado el aceite al cambio."
+   ]
+  ],
+  "links": [
+   "Los mismos coches, más deportivos y algo más baratos.",
+   "Lo que cuesta el emblema más conocido.",
+   "Dónde queda el Fabia.",
+   "El Octavia y el Superb frente al resto."
+  ]
+ },
+ "subaru": {
+  "lead": "Tracción total de serie en los cinco, y ninguno es caro. Hechos para la nieve, los caminos y los perros, y sin prisa: el Crosstrek tarda {Crosstrek sec} en llegar a 96 km/h.",
+  "yes": [
+   "Vives con nieve, barro o cuestas mojadas.",
+   "Quieres ver bien hacia fuera. El Forester tiene ventanas grandes y el techo alto.",
+   "Los coches te duran hasta que no pueden más."
+  ],
+  "no": [
+   "Vives en una ciudad seca. Llevarías la tracción total para nada.",
+   "Quieres que empuje. El único rápido es el WRX.",
+   "Quieres un interior silencioso y rico. Prueba un Mazda."
+  ],
+  "know": [
+   [
+    "Outback o Forester",
+    "El mismo motor, los mismos {Forester hp} y casi el mismo maletero. El Outback es un familiar largo y bajo, para autopista. El Forester es más corto, más alto y {Outback vs Forester price} más barato, y se entra y se sale mejor."
+   ],
+   [
+    "La entrada barata",
+    "El {Crosstrek low price} cuesta {Crosstrek price} y tiene la tracción total de los demás. El motor es pequeño, {Crosstrek hp}, así que pruébalo en una cuesta con gente dentro."
+   ],
+   [
+    "Los otros dos",
+    "El Ascent tiene tres filas y {Ascent hp}, con {Ascent cargo3} detrás de la última. El WRX es el sedán deportivo, manual, con {WRX sec} hasta 96 km/h. Nuestras cifras del WRX son del coche de 2.0 litros que se vendió hasta 2021."
+   ],
+   [
+    "Un poco de historia",
+    "La empresa es de 1953 y se llama como las Pléyades, las estrellas de su emblema. Usa motores bóxer desde 1966 y vende un familiar con tracción a las cuatro ruedas desde 1972."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Basta la tracción total para el invierno?",
+    "Ayuda a arrancar. No ayuda a frenar. Para eso están unos buenos neumáticos de invierno, así que guarda dinero para ellos."
+   ],
+   [
+    "¿Qué es un motor bóxer?",
+    "Uno con los cilindros tumbados, unos frente a otros. Va muy bajo y eso ayuda en las curvas. En los más viejos, pregunta por el consumo de aceite y por la junta de culata."
+   ],
+   [
+    "¿Qué Subaru es mejor para un perro?",
+    "El Outback: un piso largo y bajo y {Outback cargo} con los asientos puestos. El Forester le sigue muy de cerca y es más alto."
+   ]
+  ],
+  "links": [
+   "Híbridos, también con tracción total.",
+   "Un interior más agradable, también con tracción total.",
+   "El Forester y el Crosstrek frente a los demás.",
+   "Si necesitas un coche más grande."
+  ]
+ },
+ "tesla": {
+  "lead": "Los eléctricos con los que es más fácil convivir, porque vienen con la red de carga y el planificador de rutas. Para casi todo el mundo la elección es entre dos: Model 3 y Model Y.",
+  "yes": [
+   "Puedes cargar en casa o tienes un Supercargador de camino.",
+   "Te gusta hacerlo todo en una pantalla.",
+   "Quieres mucha autonomía por lo que cuesta: el Model Y recorre {Model Y range}."
+  ],
+  "no": [
+   "Quieres un interior rico y silencioso. Prueba un BMW i4 o un Audi.",
+   "No hay un taller de Tesla cerca. Pregunta qué pasa si algo se rompe.",
+   "Pagas aparte por las ayudas a la conducción. Aun así tienes que mirar la carretera en todo momento."
+  ],
+  "know": [
+   [
+    "Model 3 o Model Y",
+    "El Model Y cuesta {Model Y vs Model 3 price} más, llega más lejos y tiene portón, así que se carga mucho mejor: {Model Y cargo} frente a {Model 3 cargo}. Nuestro Model 3 es el de acceso de 2021, con la batería pequeña. Con niños, el Model Y."
+   ],
+   [
+    "El S y el X se han acabado",
+    "Tesla dejó de aceptar pedidos del Model S y del Model X en 2026. Lo que queda es stock y coches usados. El Model S sigue siendo el que más autonomía tiene de aquí, {Model S range}, y el Model X tiene tres filas."
+   ],
+   [
+    "El Cybertruck se despide",
+    "Se anunció en 2019 por 39.900 $ y nunca costó eso. El nuestro es el de dos motores, {Cybertruck hp} y {Cybertruck range}. Su último precio publicado fue de {Cybertruck price}, en noviembre de 2026, con los pedidos en pausa. Tesla piensa dejar de fabricarlo hacia mediados de 2027."
+   ],
+   [
+    "Un poco de historia",
+    "La fundaron Martin Eberhard y Marc Tarpenning en California en 2003. Elon Musk entró como inversor en 2004. El Roadster llegó en 2008, el Model S en 2012 y el Model 3 en 2017."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Necesito un cargador en casa?",
+    "Es lo que hace fácil un eléctrico. Se puede vivir sin él si tienes un cargador en el trabajo o uno rápido en una ruta que haces cada semana."
+   ],
+   [
+    "¿Qué reviso en un Tesla usado?",
+    "La autonomía con la batería llena, el estado de los neumáticos y cuánta garantía le queda a la batería. Pregunta qué funciones de software se quedan con el coche después de la venta."
+   ],
+   [
+    "¿Pueden usar los Supercargadores otros eléctricos?",
+    "Ya pueden muchos, con el conector adecuado o un adaptador. Compruébalo antes de elegir un Tesla solo por su red."
+   ]
+  ],
+  "links": [
+   "Todos los eléctricos, ordenados por precio.",
+   "El mayor rival, fuera de Estados Unidos.",
+   "El Mustang Mach-E, por menos que un Model Y.",
+   "El i4, si te importa el interior."
+  ]
+ },
+ "toyota": {
+  "lead": "La opción segura, y muchas veces la acertada. El {Corolla low price} empieza en {Corolla price}. La pega es que lo sabe todo el mundo, así que los usados casi nunca son baratos.",
+  "yes": [
+   "Quieres un coche en el que no haya que pensar.",
+   "Te lo vas a quedar diez años, o lo venderás y te darán un precio justo.",
+   "Te conviene un híbrido: ciudad, atascos y sin enchufe en casa."
+  ],
+  "no": [
+   "Quieres disfrutar de la vuelta a casa. Prueba un Mazda.",
+   "Pagas por uno usado más de lo que cuesta un rival más nuevo.",
+   "Te importa el interior. Siéntate en un Honda y en un Mazda el mismo día."
+  ],
+  "know": [
+   [
+    "Camry o RAV4",
+    "El mismo motor y los mismos {Camry hp}. El Camry gasta {Camry mpg} de media y el RAV4, {RAV4 mpg}. El SUV cuesta {RAV4 vs Camry price} más y tiene más del doble de maletero. Esa es toda la decisión."
+   ],
+   [
+    "Gasolina o híbrido",
+    "Nuestras cifras son de las versiones de gasolina. Toyota solo hace híbrido el Camry desde 2025 y el RAV4 desde 2026, así que los de gasolina ya son usados o de stock. En ciudad los híbridos gastan mucho menos."
+   ],
+   [
+    "Highlander y Tacoma",
+    "El Highlander tiene tres filas y deja {Highlander cargo3} detrás de ellas. La Tacoma es una pickup mediana, {ford/F-150 vs Tacoma L} más corta que una Ford F-150 y más fácil de aparcar."
+   ],
+   [
+    "Un poco de historia",
+    "Kiichiro Toyoda fundó la empresa de coches en 1937, a partir de la fábrica de telares de su padre. El Corolla llegó en 1966 y es el nombre de coche más vendido de la historia. El Prius de 1997 fue el primer híbrido fabricado en serie."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Un Toyota es siempre la mejor compra?",
+    "No. Uno usado puede costar lo mismo que un Mazda o un Hyundai más nuevo. Compara juntos la edad, los kilómetros y el precio, no el emblema."
+   ],
+   [
+    "¿Se gastan las baterías de los híbridos?",
+    "Despacio. Muchas duran lo que el coche. En un híbrido usado, pide que comprueben la batería: en un concesionario se hace en menos de una hora."
+   ],
+   [
+    "¿Qué Toyota es mejor para una familia?",
+    "El RAV4 para cuatro personas y un perro, con {RAV4 cargo} de maletero. El Highlander si de vez en cuando necesitas seis o siete plazas."
+   ]
+  ],
+  "links": [
+   "El rival, modelo a modelo.",
+   "Un interior más agradable por el mismo dinero.",
+   "Toyota con más silencio.",
+   "El RAV4 entre sus rivales."
+  ]
+ },
+ "volkswagen": {
+  "lead": "Coches sólidos, a medio camino entre lo normal y el lujo. El Golf es el famoso, y el Tiguan, el que acaban comprando casi todas las familias.",
+  "yes": [
+   "Quieres un coche que se note sólido y no necesitas un emblema de lujo.",
+   "Necesitas espacio de verdad: el Atlas es uno de los coches más amplios de aquí.",
+   "Has mirado el mismo coche en Škoda o en SEAT, si vives en Europa."
+  ],
+  "no": [
+   "Quieres mandos sencillos. Varios modelos recientes llevan el volumen en una barra táctil.",
+   "Cuentas con hacer un viaje largo en el ID.4. Su autonomía es de {ID.4 range}.",
+   "El usado lleva cambio DSG y no hay prueba de los cambios de aceite."
+  ],
+  "know": [
+   [
+    "Nuestro Golf es el GTI",
+    "Tiene {Golf hp} y cambio manual, y llega a 96 km/h en {Golf sec}. Los Golf normales son más lentos y baratos. El GTI manual se acabó con los de 2024, así que los nuevos son automáticos."
+   ],
+   [
+    "Tiguan o Atlas",
+    "El Tiguan tiene {Tiguan cargo} de maletero con los asientos puestos. El Atlas llega a {Atlas cargo} con la tercera fila plegada y a {Atlas cargo3} con todas las plazas en uso. Cómpralo por esa tercera fila, en la que caben adultos."
+   ],
+   [
+    "El Passat tiene dos vidas",
+    "En Estados Unidos el último se fabricó en diciembre de 2021. En Europa sigue, como familiar. Nuestras cifras son del sedán americano."
+   ],
+   [
+    "El eléctrico",
+    "El ID.4 tiene {ID.4 hp} y cuesta {ID.4 price}. El Tesla Model Y llega más lejos y cuesta {tesla/Model Y vs ID.4 price} más. El ID.4 es más cómodo y más sencillo."
+   ],
+   [
+    "Un poco de historia",
+    "Volkswagen significa coche del pueblo. La empresa es de 1937 y vivió del Escarabajo hasta que el Golf lo sustituyó en 1974. El grupo también tiene Audi, Bentley, Porsche, SEAT y Škoda."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Qué Volkswagen le va a una familia?",
+    "El Tiguan para cuatro o cinco. El Atlas para seis o siete, donde se vende."
+   ],
+   [
+    "¿Sirve el Golf GTI para el día a día?",
+    "Sí. Corre cuando quieres y es discreto cuando no. Gasta {Golf mpg} de media y tiene {Golf cargo} de maletero."
+   ],
+   [
+    "¿Compensa pagar más que por un Škoda?",
+    "Muchas veces no. Los motores y los cambios son los mismos. Págalo si prefieres el interior o si el concesionario es mejor."
+   ]
+  ],
+  "links": [
+   "La misma base con más espacio.",
+   "La misma base con la suspensión más firme.",
+   "El CX-5 frente al Tiguan.",
+   "El Golf y sus rivales."
+  ]
+ },
+ "volvo": {
+  "lead": "Coches tranquilos, con asientos excelentes y una larga trayectoria en seguridad. El {XC40 low price} abre la gama por {XC40 price}. Nadie compra un Volvo para ganar en los semáforos, aunque el eléctrico EX30 ganaría.",
+  "yes": [
+   "Haces viajes largos y te duele la espalda.",
+   "La seguridad está entre lo primero de tu lista.",
+   "Te gustan los interiores con pocos botones y materiales claros."
+  ],
+  "no": [
+   "Quieres una dirección que te cuente cosas. Prueba un BMW.",
+   "No te llevas bien con las pantallas. En un Volvo casi todo está en una.",
+   "Necesitas una tercera fila grande. La del XC90 es para niños."
+  ],
+  "know": [
+   [
+    "XC40, XC60 o XC90",
+    "Pequeño, mediano y grande. El XC60 tiene {XC60 cargo} de maletero frente a {XC40 cargo} del XC40, por {XC60 vs XC40 price} más. El XC90 suma dos plazas y deja {XC90 cargo3} detrás de ellas."
+   ],
+   [
+    "El V60 Cross Country",
+    "Un familiar algo elevado y con tracción a las cuatro ruedas. Es {XC60 vs V60 Cross Country H} más bajo que el XC60, se conduce mejor y es más fácil cargarle el techo."
+   ],
+   [
+    "El EX30",
+    "Es el más pequeño y es eléctrico. El {EX30 high hp} es también el más potente del grupo, con {EX30 hp}. Recorre {EX30 range} en la prueba americana. El asiento trasero y el maletero son pequeños."
+   ],
+   [
+    "Un poco de historia",
+    "El primer Volvo salió de Gotemburgo en 1927. En 1959 su ingeniero Nils Bohlin inventó el cinturón de tres puntos, y la empresa dejó que lo usaran todos los demás. Volvo es de la china Geely desde 2010."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Son caros de mantener los Volvo?",
+    "Más o menos como un Audi o un BMW. Las revisiones y las piezas tienen precio de marca de lujo. Pregunta lo que cuestan las dos próximas revisiones antes de comprar."
+   ],
+   [
+    "¿Qué Volvo es mejor para una familia?",
+    "El XC60 para cuatro personas. El XC90 si de vez en cuando necesitas siete plazas."
+   ],
+   [
+    "¿Por qué los Volvo nuevos no pasan de 180 km/h?",
+    "La empresa limita sus coches a esa velocidad desde 2020 para que se corra menos. En un uso normal no lo notarás nunca."
+   ]
+  ],
+  "links": [
+   "Quattro y una imagen más afilada.",
+   "Más suaves, con una gama más amplia.",
+   "Igual de tranquilos y más sencillos de tener.",
+   "El XC60 entre sus rivales."
+  ]
+ },
+ "xpeng": {
+  "lead": "Eléctricos chinos que ponen el software por delante. Van desde {P5 price} por un sedán hasta {X9 price} por un monovolumen de siete plazas, algo que ofrecen pocas marcas eléctricas.",
+  "yes": [
+   "Te gusta la tecnología y la vas a usar de verdad.",
+   "Necesitas un eléctrico para siete: el X9 es uno de los pocos.",
+   "Xpeng tiene concesionarios y talleres propios en tu país."
+  ],
+  "no": [
+   "Vives en Estados Unidos, donde la marca no se vende.",
+   "Lo compras por las ayudas a la conducción que viste en un vídeo. Algunas solo funcionan en China, así que pregunta cuáles van en tus carreteras.",
+   "Quieres una marca con mucho recorrido."
+  ],
+  "know": [
+   [
+    "P5 o P7",
+    "El {P5 low price} es barato y modesto: {P5 hp} y {P5 sec} hasta 96 km/h. El P7 cuesta {P7 vs P5 price} más, tiene {P7 hp} y llega más lejos. Si puedes pagarlo, el P7 es mejor coche."
+   ],
+   [
+    "G3 o G9",
+    "Comparten una letra y poco más. El G3 es un SUV pequeño con {G3 hp} y la autonomía más corta de aquí. El G9 es grande y rápido, con {G9 range}, por {G9 vs G3 price} más."
+   ],
+   [
+    "El monovolumen",
+    "Tiene puertas correderas, siete plazas y {X9 hp}. El {X9 high range} es también el que más recorre con una carga, {X9 range}. Piensa dónde lo vas a aparcar: mide {X9 L}."
+   ],
+   [
+    "Sobre esas autonomías",
+    "Las cinco son de la prueba europea, que da más que la americana. Los anuncios chinos usan otra que da todavía más. Compara solo coches medidos igual."
+   ],
+   [
+    "Un poco de historia",
+    "Se fundó en Cantón en 2014 y la dirige He Xiaopeng, que venía del negocio del software. Volkswagen compró una parte en 2023 para desarrollar coches eléctricos con ella."
+   ]
+  ],
+  "faq": [
+   [
+    "¿Es mejor Xpeng que Tesla?",
+    "Ofrece formas que Tesla no tiene, como un monovolumen. Tesla tiene mejor red de carga y más recorrido. Prueba los dos el mismo día."
+   ],
+   [
+    "¿Qué Xpeng es mejor para una familia?",
+    "El G9 para cinco y el X9 para siete. Llévate a los niños y el carrito a la prueba."
+   ],
+   [
+    "¿Me fío de la autonomía que anuncian?",
+    "Para comparar un Xpeng con otro, sí. Para planear un viaje, busca la cifra que se usa en tu país o una prueba en carretera de la prensa local."
+   ]
+  ],
+  "links": [
+   "El mayor rival chino.",
+   "Más caros, con cambio de batería.",
+   "El X9 y su forma.",
+   "Todos los eléctricos, ordenados por precio."
+  ]
+ }
+}

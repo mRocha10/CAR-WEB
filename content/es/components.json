@@ -1,0 +1,326 @@
+{
+ "engine": {
+  "description": "Qué revisar en el motor antes de comprar: arranque en frío, humo, fugas, distribución y revisiones, explicado con palabras normales.",
+  "lead": "El motor es la pieza que puede costar más que el coche. Casi todo lo importante se ve en los dos primeros minutos después de arrancar en frío.",
+  "ask": [
+   {
+    "text": "¿Puedo ver cómo arranca en frío?"
+   },
+   {
+    "text": "¿Lleva correa o cadena de distribución, y cuándo se tocó por última vez?"
+   },
+   {
+    "text": "¿Puedo ver las facturas de los cambios de aceite y no solo los sellos del libro?"
+   }
+  ],
+  "warn": [
+   {
+    "text": "Humo azul o blanco que no se va en uno o dos minutos."
+   },
+   {
+    "text": "Un traqueteo al arrancar, o un testigo encendido que según el vendedor no es nada."
+   },
+   {
+    "text": "Restos blanquecinos bajo el tapón del aceite, o un olor dulce a refrigerante."
+   }
+  ],
+  "order": [
+   {
+    "label": "Antes de arrancar",
+    "text": "Mira el nivel y el color del aceite, busca gotas recientes debajo del coche y acerca la mano al motor para saber si está frío de verdad."
+   },
+   {
+    "label": "Al arrancar",
+    "text": "Escucha si hay traqueteos o golpes, mira el escape y comprueba que todos los testigos se encienden y se apagan."
+   },
+   {
+    "label": "Ya caliente",
+    "text": "Conduce al menos veinte minutos. La temperatura tiene que subir y quedarse quieta, y el ralentí debe ser estable cuando pares."
+   }
+  ],
+  "rows": [
+   {
+    "h": "Gasolina, diésel, híbrido o eléctrico",
+    "p": [
+     "Elige el motor según tus trayectos. La gasolina va bien para viajes cortos y variados. El diésel, para autopista larga y frecuente, porque su filtro de partículas necesita calor para limpiarse. Los híbridos ahorran sobre todo en ciudad. El eléctrico va mejor si puedes cargar donde aparcas."
+    ],
+    "items": []
+   },
+   {
+    "h": "Motores turbo",
+    "p": [
+     "Un turbo da más fuerza a bajas vueltas a un motor pequeño. También depende de que el aceite esté limpio, así que retrasar los cambios se paga más que en un motor sencillo."
+    ],
+    "items": []
+   },
+   {
+    "h": "Correa o cadena",
+    "p": [
+     "La correa de distribución se cambia cada cierto tiempo, y saltárselo puede destrozar el motor. La cadena no tiene fecha en casi ningún coche, pero puede estirarse, y suele avisar con un traqueteo al arrancar en frío."
+    ],
+    "items": []
+   },
+   {
+    "h": "Las cifras de potencia",
+    "p": [
+     "Los caballos hablan de lo que pasa a altas vueltas. El par, de la facilidad con la que el coche arranca y sube cuestas. Para el día a día dicen más el par y el peso."
+    ],
+    "items": []
+   },
+   {
+    "h": "El historial de revisiones",
+    "p": [
+     "Las facturas valen más que los sellos. Enseñan el aceite, las piezas y los kilómetros de cada día, y los huecos valen dinero al negociar."
+    ],
+    "items": []
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Es malo que un motor tenga muchos kilómetros?",
+    "a": "Por sí solo, no. Un motor con muchos kilómetros de autopista y sus cambios de aceite puede estar mejor que uno con pocos hechos solo en trayectos cortos."
+   },
+   {
+    "q": "¿Es más fiable un motor más grande?",
+    "a": "No. Eso lo deciden el diseño y el mantenimiento. Un motor grande trabaja más relajado a velocidad constante, pero suele costar más en revisiones y combustible."
+   },
+   {
+    "q": "¿Pago a un mecánico para que lo revise?",
+    "a": "Sí, si el coche es caro para ti o si te preocupa algo de esta página. Lo que cobra es poco al lado de una reparación de motor."
+   }
+  ],
+  "links": [
+   {
+    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "label": "Revisar un coche usado",
+    "note": "La vuelta completa al coche, en orden, de los papeles a la prueba."
+   },
+   {
+    "href": "../blog/timing-belt-vs-timing-chain-maintenance-guide.html",
+    "label": "Correa o cadena de distribución",
+    "note": "Cuál lleva el coche y qué va a necesitar."
+   },
+   {
+    "href": "../blog/engine-oil-grades-explained-5w30-vs-0w20.html",
+    "label": "Grados del aceite de motor",
+    "note": "Qué significan los números y cómo elegir."
+   }
+  ]
+ },
+ "exterior": {
+  "description": "Pintura, paneles, óxido, suspensión y frenos: cómo leer un coche usado por fuera y qué señales anuncian una reparación cara.",
+  "lead": "Por fuera se ve cómo ha vivido un coche. La pintura, las juntas, los neumáticos y los frenos enseñan arreglos y descuidos que ningún anuncio cuenta.",
+  "ask": [
+   {
+    "text": "¿Ha tenido un golpe, y hay factura de la reparación?"
+   },
+   {
+    "text": "¿Cuándo se cambiaron los discos, las pastillas y los neumáticos?"
+   },
+   {
+    "text": "¿Lleva tratamiento contra el óxido, y puedo verlo por debajo?"
+   }
+  ],
+  "warn": [
+   {
+    "text": "Tonos de pintura distintos entre paneles, o juntas desiguales."
+   },
+   {
+    "text": "Burbujas bajo la pintura en los estribos, los pasos de rueda o la parte baja de las puertas."
+   },
+   {
+    "text": "Un coche que se va hacia un lado o que da golpes en los baches."
+   }
+  ],
+  "order": [
+   {
+    "label": "Dale la vuelta en seco",
+    "text": "La lluvia tapa los arañazos y las diferencias de pintura. Mira cada lado desde la esquina, con luz de día, antes de abrir una puerta."
+   },
+   {
+    "label": "Lee los neumáticos",
+    "text": "Si se gastan por un borde, puede fallar la alineación o la suspensión. Cuatro neumáticos baratos y distintos dicen algo del resto del mantenimiento."
+   },
+   {
+    "label": "Frena y escucha",
+    "text": "Desde una velocidad segura, frena con fuerza en una recta. El coche tiene que parar recto, sin vibrar ni rascar."
+   }
+  ],
+  "rows": [
+   {
+    "h": "Pintura y paneles",
+    "p": [
+     "De fábrica, las juntas son iguales y los paneles, del mismo color. La pintura en las gomas o los tornillos con marcas enseñan que un panel se ha desmontado. Un arreglo no es motivo para descartar un coche; un arreglo oculto, sí."
+    ],
+    "items": []
+   },
+   {
+    "h": "Óxido",
+    "p": [
+     "El óxido superficial en un disco de freno o en el escape es normal. En los estribos, en el piso o donde se sujeta la suspensión afecta a la estructura, y es el más caro de arreglar."
+    ],
+    "items": []
+   },
+   {
+    "h": "Suspensión",
+    "p": [
+     "Empuja hacia abajo cada esquina: el coche tiene que subir una vez y quedarse quieto. Los golpes en baches pequeños suelen ser casquillos o rótulas gastados, algo común y casi siempre asumible. Los amortiguadores que pierden aceite se cambian de dos en dos."
+    ],
+    "items": []
+   },
+   {
+    "h": "Frenos",
+    "p": [
+     "Un reborde en el canto del disco indica desgaste. Si el pedal vibra, suele haber un disco deformado o desigual. Las pastillas son un gasto normal; discos, pastillas y pinzas a la vez, no."
+    ],
+    "items": []
+   },
+   {
+    "h": "Ruedas y neumáticos",
+    "p": [
+     "Las llantas grandes quedan bien, son más incómodas y sus neumáticos cuestan más. Mira también la fecha en el flanco, porque la goma envejece aunque quede dibujo."
+    ],
+    "items": []
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Cómo sé si un coche ha tenido un golpe?",
+    "a": "Compara las juntas y el tono de la pintura a los dos lados, busca restos de pintura y tornillos nuevos y mira el informe de historial. Si algo no cuadra, pregunta antes de seguir."
+   },
+   {
+    "q": "¿Es un problema el óxido superficial?",
+    "a": "En discos, escapes y tornillos es normal. En la carrocería o la estructura, haz que lo revisen antes de acordar un precio."
+   },
+   {
+    "q": "¿Cuándo hay que cambiar los frenos?",
+    "a": "Las pastillas se gastan antes y dependen de cómo conduces. Los discos suelen durar más de un juego de pastillas. Un ruido, una vibración o un pedal que baja más avisan de que toca mirarlos."
+   }
+  ],
+  "links": [
+   {
+    "href": "../blog/brake-pads-ceramic-vs-semi-metallic.html",
+    "label": "Pastillas de freno",
+    "note": "Cerámicas o semimetálicas, y cuáles le van a tu forma de conducir."
+   },
+   {
+    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "label": "Revisar un coche usado",
+    "note": "La vuelta completa al coche, en orden, de los papeles a la prueba."
+   },
+   {
+    "href": "../car-types.html",
+    "label": "Carrocerías",
+    "note": "Cómo cambian el tamaño y la forma de unas a otras."
+   }
+  ]
+ },
+ "interior": {
+  "description": "Asientos, mandos, humedad y desgaste: lo que el interior cuenta de un coche usado y lo que hay que probar antes de acordar el precio.",
+  "lead": "Vas a pasar aquí todo el tiempo, igual que el dueño anterior. El desgaste, los olores y los mandos que van a medias cuentan cómo lo han tratado.",
+  "ask": [
+   {
+    "text": "¿Funcionan todas las ventanillas, los motores de los asientos y la pantalla?"
+   },
+   {
+    "text": "¿Ha entrado agua alguna vez, y por dónde?"
+   },
+   {
+    "text": "¿Están las dos llaves, y funcionan las dos?"
+   }
+  ],
+  "warn": [
+   {
+    "text": "Moquetas húmedas, cristales empañados o un ambientador muy fuerte."
+   },
+   {
+    "text": "Un volante y unos pedales gastados en un coche que se vende con pocos kilómetros."
+   },
+   {
+    "text": "Un testigo de airbag que no se apaga, o que no se enciende nunca."
+   }
+  ],
+  "order": [
+   {
+    "label": "Siéntate antes de conducir",
+    "text": "Ajusta el asiento, el volante y los espejos a tu medida. Si en cinco minutos no estás cómodo, una hora no lo va a mejorar."
+   },
+   {
+    "label": "Pulsa todo",
+    "text": "Ventanillas, cierres, calefacción, aire acondicionado, cámaras, conexión del móvil. Cada fallo es pequeño, y juntos son una factura."
+   },
+   {
+    "label": "Prueba detrás",
+    "text": "Siéntate detrás de tu propio asiento, monta la silla del niño y pliega los asientos traseros. Es donde más se diferencian los coches parecidos."
+   }
+  ],
+  "rows": [
+   {
+    "h": "Asientos",
+    "p": [
+     "Un buen asiento se nota al cabo de una hora, no en el concesionario. Busca una base bastante larga, ajuste de altura y apoyo lumbar. En un usado, el lateral hundido significa mucho uso."
+    ],
+    "items": []
+   },
+   {
+    "h": "Pantallas y botones",
+    "p": [
+     "Prueba lo que haces en marcha: el volumen, la temperatura, desempañar. Si hacen falta tres toques en una pantalla, cada día apartarás la vista de la carretera."
+    ],
+    "items": []
+   },
+   {
+    "h": "Humedad y olores",
+    "p": [
+     "Levanta las alfombrillas, aprieta la moqueta y mira bajo el piso del maletero. El agua puede venir de desagües atascados, de las gomas o de la calefacción, y estropea la electrónica mucho después de secarse."
+    ],
+    "items": []
+   },
+   {
+    "h": "Materiales",
+    "p": [
+     "El cuero pide cuidados y se calienta o se enfría. La tela es cómoda y disimula el uso. Los colores claros quedan limpios en las fotos y al año lo enseñan todo."
+    ],
+    "items": []
+   },
+   {
+    "h": "Equipo de seguridad",
+    "p": [
+     "Todos los cinturones tienen que salir y bloquearse. El testigo del airbag debe encenderse con el contacto y apagarse después. Si no hace las dos cosas, no compres hasta que alguien lo revise."
+    ],
+    "items": []
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿El desgaste del interior enseña los kilómetros reales?",
+    "a": "Es una pista, no una prueba. Compara el volante, los pedales y el asiento del conductor con el historial, y pregunta si no cuadran."
+   },
+   {
+    "q": "¿Cómo busco una entrada de agua?",
+    "a": "Aprieta la moqueta con un pañuelo seco, mira bajo la rueda de repuesto y fíjate en si se empañan los cristales. Hazlo aunque haga sol, porque la humedad se queda debajo."
+   },
+   {
+    "q": "¿Compensa pagar por asientos calefactables y pantallas grandes?",
+    "a": "Paga por lo que vayas a usar cada semana. En cinco años importan más unos asientos cómodos, unas buenas luces y un climatizador que funcione que una pantalla mayor."
+   }
+  ],
+  "links": [
+   {
+    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "label": "Revisar un coche usado",
+    "note": "La vuelta completa al coche, en orden, de los papeles a la prueba."
+   },
+   {
+    "href": "../types/luxury.html",
+    "label": "Coches de lujo",
+    "note": "Donde la calidad del interior es el motivo para pagar más."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Comparar coches",
+    "note": "Pon dos o tres modelos cara a cara."
+   }
+  ]
+ }
+}

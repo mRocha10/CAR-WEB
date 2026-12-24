@@ -3,6 +3,7 @@ import { thumb, carUrl } from "./photo.js";
 import { icon } from "./icons.js";
 import { show } from "./specs.js";
 import { search, plain, STYLE } from "./search.js";
+import { es, t, base } from "./lang.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -14,9 +15,9 @@ const load = (file) => fetch(file).then((response) => {
 });
 let carsPromise;
 let pagesPromise;
-const getCars = () => (carsPromise ||= load("/data/cars.json").catch((error) => { carsPromise = null; throw error; }));
-const getPages = () => (pagesPromise ||= load("/data/pages.json").catch((error) => { pagesPromise = null; throw error; }));
-const compareUrl = (cars) => `/subPages/car-comparison.html?${cars.map((car, index) => `c${index + 1}b=${car.b}&c${index + 1}m=${car.m}`).join("&")}`;
+const getCars = () => (carsPromise ||= load(t("/data/cars.json", "/data/cars-es.json")).catch((error) => { carsPromise = null; throw error; }));
+const getPages = () => (pagesPromise ||= load(t("/data/pages.json", "/data/pages-es.json")).catch((error) => { pagesPromise = null; throw error; }));
+const compareUrl = (cars) => `${base}/subPages/car-comparison.html?${cars.map((car, index) => `c${index + 1}b=${car.b}&c${index + 1}m=${car.m}`).join("&")}`;
 
 /* Mobile menu */
 const nav = $("#nav");
@@ -24,7 +25,7 @@ const menuButton = $("[data-menu]");
 function setMenu(open) {
     nav.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.innerHTML = open ? `${icon.close}<span class="tool__label">Close</span>` : `${icon.menu}<span class="tool__label">Menu</span>`;
+    menuButton.innerHTML = open ? `${icon.close}<span class="tool__label">${t("Close", "Cerrar")}</span>` : `${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span>`;
     document.documentElement.style.overflow = open ? "hidden" : "";
 }
 menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
@@ -37,7 +38,7 @@ let taken = [];
 function buildSheet() {
     sheet = document.createElement("dialog");
     sheet.className = "sheet";
-    sheet.innerHTML = `<div class="sheet__top">${icon.search}<input type="text" role="combobox" aria-expanded="true" aria-controls="sheet-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sheet__close" type="button" aria-label="Close">${icon.close}</button></div><div class="sheet__list" id="sheet-list" role="listbox"></div>`;
+    sheet.innerHTML = `<div class="sheet__top">${icon.search}<input type="text" role="combobox" aria-expanded="true" aria-controls="sheet-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sheet__close" type="button" aria-label="${t("Close", "Cerrar")}">${icon.close}</button></div><div class="sheet__list" id="sheet-list" role="listbox"></div>`;
     document.body.append(sheet);
     const input = $("input", sheet);
     const list = $(".sheet__list", sheet);
@@ -72,6 +73,7 @@ function buildSheet() {
     sheet.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
 }
 
+const KIND = { Page: "Página", Brand: "Marca", "Body style": "Carrocería", Guide: "Guía", Component: "Componente" };
 async function fill(text) {
     const list = $(".sheet__list", sheet);
     const query = plain(text);
@@ -82,7 +84,7 @@ async function fill(text) {
             const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${STYLE[car.shape]}, ${show("price", car)}</small></span>`;
             return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${carUrl(car)}">${inner}${icon.arrow}</a>`;
         };
-        const pageHit = ([kind, name, href]) => `<a class="hit" role="option" href="${href}"><span>${name}<small>${kind}</small></span>${icon.arrow}</a>`;
+        const pageHit = ([kind, name, href]) => `<a class="hit" role="option" href="${href}"><span>${name}<small>${es ? KIND[kind] : kind}</small></span>${icon.arrow}</a>`;
         let html;
         if (query) {
             const items = [...pages.map((entry) => [entry[0], entry[1], entry[3] || "", pageHit(entry)]), ...free.map((car) => ["Car", car.name, `${car.engine} ${STYLE[car.shape]} ${car.styles.join(" ")} ${car.fuel}`, carHit(car)])];
@@ -96,11 +98,11 @@ async function fill(text) {
         }
         // The visitor may have typed more while the data was loading.
         if (query !== plain($("input", sheet).value)) return;
-        list.innerHTML = html || `<p class="sheet__none">Nothing matches "${text.replace(/[<>&"]/g, "")}". Try a brand or a shorter model name.</p>`;
+        list.innerHTML = html || `<p class="sheet__none">${t("Nothing matches", "No hay nada con")} "${text.replace(/[<>&"]/g, "")}". ${t("Try a brand or a shorter model name.", "Prueba con una marca o con un nombre más corto.")}</p>`;
         $$(".hit", list).forEach((hit, index) => { hit.id = `hit-${index}`; hit.tabIndex = -1; hit.setAttribute("aria-selected", String(index === 0 && Boolean(query))); });
         list.scrollTop = 0;
     } catch {
-        list.innerHTML = '<p class="sheet__none">The list did not load. Check your connection and try again.</p>';
+        list.innerHTML = `<p class="sheet__none">${t("The list did not load. Check your connection and try again.", "La lista no se ha cargado. Comprueba la conexión y prueba otra vez.")}</p>`;
     }
 }
 
@@ -109,10 +111,10 @@ function openSheet({ pick = null, exclude = [] } = {}) {
     onPick = pick;
     taken = exclude;
     const input = $("input", sheet);
-    const label = pick ? "Choose a car" : "Search cars, brands and guides";
+    const label = pick ? t("Choose a car", "Elige un coche") : t("Search cars, brands and guides", "Busca coches, marcas y guías");
     sheet.setAttribute("aria-label", label);
     input.setAttribute("aria-label", label);
-    input.placeholder = pick ? "Brand or model" : "Car, brand or guide";
+    input.placeholder = pick ? t("Brand or model", "Marca o modelo") : t("Car, brand or guide", "Coche, marca o guía");
     input.value = "";
     document.documentElement.style.overflow = "hidden";
     sheet.showModal();
@@ -141,7 +143,7 @@ async function drawTray(message = "") {
     $$("[data-add]").forEach((button) => {
         const on = ids.includes(button.dataset.add);
         button.setAttribute("aria-pressed", String(on));
-        if (button.classList.contains("add")) button.textContent = on ? "Added" : "Compare";
+        if (button.classList.contains("add")) button.textContent = on ? t("Added", "Añadido") : t("Compare", "Comparar");
     });
     document.dispatchEvent(new CustomEvent("shortlist", { detail: ids }));
     if (onComparePage) return;
@@ -155,16 +157,16 @@ async function drawTray(message = "") {
     if (!tray) {
         tray = document.createElement("aside");
         tray.className = "tray";
-        tray.setAttribute("aria-label", "Your shortlist");
+        tray.setAttribute("aria-label", t("Your shortlist", "Tu lista corta"));
         document.body.append(tray);
     }
-    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li><span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="Remove ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? "Add one more to compare." : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareUrl(cars)}">Compare ${cars.length} cars${icon.arrow}</a>` : ""}</div>`;
+    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li><span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="${t("Remove", "Quitar")} ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? t("Add one more to compare.", "Añade otro para comparar.") : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareUrl(cars)}">${t(`Compare ${cars.length} cars`, `Comparar ${cars.length} coches`)}${icon.arrow}</a>` : ""}</div>`;
 }
 function toggle(id) {
     const ids = readList();
     const at = ids.indexOf(id);
     if (at >= 0) ids.splice(at, 1);
-    else if (ids.length >= MAX) return drawTray("Three is the limit. Remove one first.");
+    else if (ids.length >= MAX) return drawTray(t("Three is the limit. Remove one first.", "El límite son tres. Quita uno antes."));
     else ids.push(id);
     try { sessionStorage.setItem(KEY, JSON.stringify(ids)); } catch { /* Private mode: the shortlist simply does not persist. */ }
     return drawTray();
@@ -176,6 +178,31 @@ document.addEventListener("click", (event) => {
 window.addEventListener("pageshow", () => drawTray());
 
 /* Page helpers */
+// The link to the other language keeps the cars or the filters in the address.
+const ASKED = "language-asked";
+const asked = () => { try { localStorage.setItem(ASKED, "1"); } catch { /* Private mode: the note may show again. */ } };
+$$("[data-language]").forEach((link) => link.addEventListener("click", () => { asked(); link.href = link.href.split(/[?#]/)[0] + window.location.search + (/#(rank|cost|specs|rivals|sources|models|results)$/.exec(window.location.hash)?.[0] || ""); }));
+
+// An English page read in a browser set to Spanish says once that it is also in Spanish. It never changes the page by itself.
+function speaksSpanish() {
+    const twin = $("[data-language]");
+    let seen = true;
+    try { seen = localStorage.getItem(ASKED); } catch { /* Without storage it would show on every page, so it stays out. */ }
+    // The shortlist needs the same place, and it goes first.
+    if (es || seen || !twin || !/^es\b/i.test(navigator.language) || readList().length) return;
+    const note = document.createElement("aside");
+    note.className = "speaks";
+    note.lang = "es";
+    note.setAttribute("aria-label", "Idioma");
+    note.innerHTML = `<p>Esta página también está en español.</p><button class="btn" type="button">Ver en español</button><button class="speaks__close" type="button" aria-label="Cerrar">${icon.close}</button>`;
+    const [go, close] = $$("button", note);
+    go.addEventListener("click", () => twin.click());
+    close.addEventListener("click", () => { asked(); note.hidden = true; });
+    document.addEventListener("shortlist", ({ detail }) => { if (detail.length) note.hidden = true; });
+    document.body.append(note);
+}
+speaksSpanish();
+
 $$("[data-year]").forEach((node) => { node.textContent = new Date().getFullYear(); });
 
 const filter = $("[data-filter]");
@@ -229,7 +256,7 @@ form?.addEventListener("submit", (event) => {
     const data = Object.fromEntries(new FormData(form));
     const body = `${data.message}\n\n${data.name}\n${data.email}`;
     window.location.href = `mailto:contact@enginestarters.org?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
-    $("[data-contact-status]").textContent = "Your email app should now show the draft. If nothing opened, write to contact@enginestarters.org.";
+    $("[data-contact-status]").textContent = t("Your email app should now show the draft. If nothing opened, write to contact@enginestarters.org.", "Tu programa de correo debería mostrar ya el borrador. Si no se ha abierto nada, escribe a contact@enginestarters.org.");
 });
 
 export { $, $$, getCars, openSheet, compareUrl, readList, toggle };

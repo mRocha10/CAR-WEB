@@ -1,21 +1,23 @@
 // The car finder: which cars pass the filters, in what order, and why. Pure functions, shared by the build and the page.
-import { show, economy, economyLabel } from "./specs.js";
+import { show, economy, economyLabel, SPRINT } from "./specs.js";
 import { monthly, money, DEFAULTS } from "./cost.js";
 import { carUrl, card } from "./photo.js";
+import { es, t, list } from "./lang.js";
 
-const BODIES = [["hatchback", "Hatchback"], ["sedan", "Sedan"], ["crossover", "Crossover"], ["suv", "SUV"], ["pickup", "Pickup"], ["minivan", "Minivan"], ["sports", "Sports"], ["muscle", "Muscle"], ["convertible", "Convertible"]];
-const FUELS = [["gas", "Gas"], ["hybrid", "Plug-in hybrid"], ["electric", "Electric"]];
+const BODIES = [["hatchback", "Hatchback"], ["sedan", t("Sedan", "Sedán")], ["crossover", "Crossover"], ["suv", "SUV"], ["pickup", "Pickup"], ["minivan", t("Minivan", "Monovolumen")], ["sports", t("Sports", "Deportivo")], ["muscle", t("Muscle", "Muscle car")], ["convertible", t("Convertible", "Descapotable")]];
+const FUELS = [["gas", t("Gas", "Gasolina")], ["hybrid", t("Plug-in hybrid", "Híbrido enchufable")], ["electric", t("Electric", "Eléctrico")]];
 // What matters most. The number is what gets ranked: higher is always better.
 const WANTS = {
-    price: ["A low price", "price", ({ car }) => (car.price ? -car.price : null)],
-    run: ["Low fuel cost", "fuel cost", ({ cost }) => (cost.energy === null ? null : -cost.energy)],
-    space: ["Cargo space", "space", ({ car }) => (car.bed ? null : car.cargo)],
-    park: ["Easy parking", "easy parking", ({ car }) => (car.L ? -car.L : null)],
-    pace: ["Quick", "pace", ({ car }) => (car.sec === null ? null : -car.sec)]
+    price: [t("A low price", "Que cueste poco"), t("price", "precio"), ({ car }) => (car.price ? -car.price : null)],
+    run: [t("Low fuel cost", "Que gaste poco"), t("fuel cost", "consumo"), ({ cost }) => (cost.energy === null ? null : -cost.energy)],
+    space: [t("Cargo space", "Mucho maletero"), t("space", "espacio"), ({ car }) => (car.bed ? null : car.cargo)],
+    park: [t("Easy parking", "Fácil de aparcar"), t("easy parking", "facilidad para aparcar"), ({ car }) => (car.L ? -car.L : null)],
+    pace: [t("Quick", "Que corra"), t("pace", "aceleración"), ({ car }) => (car.sec === null ? null : -car.sec)]
 };
 const PRICES = [20000, 25000, 30000, 35000, 40000, 50000, 60000, 80000, 100000, 150000, 250000, null];
 const MONTHS = [300, 400, 500, 600, 700, 800, 1000, 1250, 1500, 2000, 3000, null];
-const START = { by: "price", max: null, body: [], fuel: [], rows: false, want: [], us: true };
+// Readers in Spanish start with every brand: SEAT, Renault, Peugeot and Skoda are the ones they see on the street.
+const START = { by: "price", max: null, body: [], fuel: [], rows: false, want: [], us: !es };
 
 function finder(cars, state = START, values = DEFAULTS) {
     const all = cars.filter((car) => car.price).map((car) => ({ car, cost: monthly(car, values) }));
@@ -37,7 +39,7 @@ function finder(cars, state = START, values = DEFAULTS) {
     found.forEach((entry) => {
         entry.score = wants.length ? wants.reduce((sum, key) => sum + entry.scores[key], 0) / wants.length : 0;
         const good = wants.filter((key) => entry.scores[key] >= 0.75);
-        entry.why = good.length ? `Strong on ${good.map((key) => WANTS[key][1]).join(" and ")}` : "";
+        entry.why = good.length ? t(`Strong on ${good.map((key) => WANTS[key][1]).join(" and ")}`, `Destaca en ${list(good.map((key) => WANTS[key][1]))}`) : "";
     });
     found.sort((a, b) => b.score - a.score || (state.by === "month" ? a.cost.total - b.cost.total : a.car.price - b.car.price));
     // How many cars each choice would give, with the rest of the filters as they are.
@@ -52,6 +54,6 @@ function finder(cars, state = START, values = DEFAULTS) {
     };
 }
 
-const finderCard = ({ car, cost, why }, index = 9) => `<li class="found" data-found="${car.id}"><a href="${carUrl(car)}"><div class="photo">${card(car, { eager: index < 2, sizes: "(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 300px" })}</div><b>${car.name}</b><span>${car.version && !car.version.includes(car.model) ? car.version : car.engine}</span></a><p class="found__cost"><b>${show("price", car)}</b><span data-month>${money(cost.total)} a month</span></p><dl><div><dt>${economyLabel(car)}</dt><dd>${economy(car)}</dd></div><div><dt>0-60 mph</dt><dd>${show("sec", car)}</dd></div><div><dt>Cargo</dt><dd>${show("cargo", car)}</dd></div></dl>${why ? `<p class="found__why">${why}</p>` : ""}<button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="Add ${car.name} to comparison">Compare</button></li>`;
+const finderCard = ({ car, cost, why }, index = 9) => `<li class="found" data-found="${car.id}"><a href="${carUrl(car)}"><div class="photo">${card(car, { eager: index < 2, sizes: "(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 300px" })}</div><b>${car.name}</b><span>${car.version && !car.version.includes(car.model) ? car.version : car.engine}</span></a><p class="found__cost"><b>${show("price", car)}</b><span data-month>${money(cost.total)}${t(" a month", " al mes")}</span></p><dl><div><dt>${economyLabel(car)}</dt><dd>${economy(car)}</dd></div><div><dt>${SPRINT}</dt><dd>${show("sec", car)}</dd></div><div><dt>${t("Cargo", "Maletero")}</dt><dd>${show("cargo", car)}</dd></div></dl>${why ? `<p class="found__why">${why}</p>` : ""}<button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${car.name} to comparison`, `Añadir ${car.name} a la comparación`)}">${t("Compare", "Comparar")}</button></li>`;
 
 export { finder, finderCard, BODIES, FUELS, WANTS, PRICES, MONTHS, START };
