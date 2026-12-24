@@ -1,244 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add("js-nav");</script>
-    <title>Compare Cars Online | Specs, Efficiency, Price, and Ownership Signals</title>
-    <meta name="description" content="Compare up to three cars side by side by price, fuel economy, acceleration, horsepower, cargo space, and warranty details.">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://enginestarters.org/subPages/car-comparison.html">
-    <meta property="og:title" content="Compare Cars Online | Engine Starters">
-    <meta property="og:description" content="Use a cleaner comparison tool to check vehicle performance, efficiency, and ownership trade-offs side by side.">
-    <meta property="og:url" content="https://enginestarters.org/subPages/car-comparison.html">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://enginestarters.org/images/types/sedan.webp">
-    <link rel="icon" href="https://enginestarters.org/images/logo/web_logo.jpeg" type="image/jpeg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/global.min.css">
-    <link rel="stylesheet" href="../css/site-refresh.css">
-    <link rel="stylesheet" href="../css/interior-design.css">
-    <link rel="stylesheet" href="../css/comparison.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>
-    <meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Cars Side by Side, to Scale | Free Comparison Tool</title>
+<meta name="description" content="Compare up to three cars on price, power, 0-60, economy, cargo and size, drawn at the same scale. 180 models, free, with a link you can share.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://enginestarters.org/subPages/car-comparison.html">
+<meta name="theme-color" content="#eef0f1">
+<link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/logo/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..760&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<meta property="og:site_name" content="Engine Starters">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compare Cars Side by Side, to Scale | Free Comparison Tool">
+<meta property="og:description" content="Compare up to three cars on price, power, 0-60, economy, cargo and size, drawn at the same scale. 180 models, free, with a link you can share.">
+<meta property="og:url" content="https://enginestarters.org/subPages/car-comparison.html">
+<meta property="og:image" content="https://enginestarters.org/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://enginestarters.org/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://enginestarters.org/subPages/car-comparison.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I share a comparison?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page address changes with the cars you choose, so you can bookmark it or send it to someone."}},{"@type":"Question","name":"Why is fuel economy sometimes not ranked?","acceptedAnswer":{"@type":"Answer","text":"Miles per gallon, MPG-equivalent and electric range measure different things. A petrol car and an electric car are shown on their own scales instead of being forced into one winner."}},{"@type":"Question","name":"Are the drawings accurate?","acceptedAnswer":{"@type":"Answer","text":"The length and height are the listed figures, at the same scale for every car. The outline shows the body style, not the exact model."}},{"@type":"Question","name":"Are these prices current?","acceptedAnswer":{"@type":"Answer","text":"Treat them as a guide. Prices and equipment change with year, market and trim, and the list includes some past models. Confirm with the manufacturer or dealer before you decide."}}]}]}</script>
+<script type="module" src="/js/site.js"></script>
+<script type="module" src="/js/compare.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>
+<script defer src="/js/ads.js"></script>
 </head>
-<body class="site-page site-page--comparison">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <header class="site-header">
-        <div class="site-header__inner">
-            <a class="site-brand" href="../index.html">
-                <p class="site-brand__title">Engine Starters</p>
-                <p class="site-brand__tagline">Clear car buying help, ownership advice, and side-by-side comparisons.</p>
-            </a>
-            <nav class="site-nav" aria-label="Primary" data-site-nav data-open="false">
-                <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-list" data-nav-toggle>Menu</button>
-                <ul class="site-nav__list" id="site-nav-list">
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="car-types.html">Car Types</a></li>
-                    <li><a href="brands.html">Brands</a></li>
-                    <li><a href="components.html">Components</a></li>
-                    <li><a class="site-nav__link--active" href="car-comparison.html">Compare Cars</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main class="site-main" id="main-content">
-        <section class="site-section site-section--tight">
-            <div class="site-breadcrumbs"><a href="../index.html">Home</a> / Compare Cars</div>
-            <div class="site-section__header">
-                <span class="site-eyebrow">Side-by-side comparison</span>
-                <h1 class="site-title">Compare up to three vehicles using the metrics buyers actually use.</h1>
-                <p class="site-lead">Instead of flipping between tabs, line up pricing, fuel economy, acceleration, power, warranty, and practicality in one place. It works best when you are checking realistic finalists, not browsing at random.</p>
-            </div>
-        </section>
-
-        <section class="site-section">
-            <div class="site-grid site-grid--two">
-                <article class="site-note">
-                    <h2>What this comparison shows best</h2>
-                    <ul class="site-summary-list">
-                        <li><strong>Highlights trade-offs</strong><span>It shows when a car is stronger on efficiency, performance, or value rather than leaving everything visually equal.</span></li>
-                        <li><strong>Easy to revisit</strong><span>Your selections update the URL, so a shortlist can be shared or reopened later.</span></li>
-                        <li><strong>Balances specs with ownership</strong><span>Price, MPG, cargo space, and warranty matter as much as horsepower in most real buying decisions.</span></li>
-                    </ul>
-                </article>
-                <article class="site-highlight">
-                    <img class="site-card__image" src="../images/editorial/compare-cars.jpg" alt="Two modern cars being compared side by side." loading="lazy" decoding="async">
-                    <h2>Best way to compare here</h2>
-                    <p>Pick two or three cars that solve the same job, then check where price, MPG, cargo space, comfort, and warranty really separate them.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="site-section">
-            <div class="site-section__header">
-                <span class="site-eyebrow">Need help narrowing first?</span>
-                <h2 class="site-title">Use one of these routes before comparing specific cars</h2>
-            </div>
-            <div class="site-compare-helper">
-                <article class="site-card">
-                    <img class="site-card__image" src="../images/editorial/body-styles.jpg" alt="Different vehicle body styles lined up for comparison." loading="lazy" decoding="async">
-                    <h3>Still choosing the right body style?</h3>
-                    <p>Start with car types if you are still deciding between SUV, sedan, EV, pickup, crossover, or another category.</p>
-                    <a class="site-card__link" href="car-types.html">Open car types</a>
-                </article>
-                <article class="site-card">
-                    <img class="site-card__image" src="../images/editorial/brand-selection.jpg" alt="Different market-positioned cars in a forecourt." loading="lazy" decoding="async">
-                    <h3>Know the category but not the brands?</h3>
-                    <p>Use the brand directory if you need to sort out which manufacturers are strongest in the segment you want.</p>
-                    <a class="site-card__link" href="brands.html">Open brands</a>
-                </article>
-                <article class="site-card">
-                    <img class="site-card__image" src="../images/editorial/engine-interior.jpg" alt="An engine bay and interior shown together for technical context." loading="lazy" decoding="async">
-                    <h3>Need technical context first?</h3>
-                    <p>Use the component guides if engines, cabin quality, or used-car risks still need to be understood before you compare trims.</p>
-                    <a class="site-card__link" href="components.html">Open components</a>
-                </article>
-            </div>
-        </section>
-
-        <section class="site-section">
-            <form class="site-form site-compare-form" id="comparison-form">
-                <div class="site-compare-form__intro">
-                    <h2>Build a realistic shortlist</h2>
-                    <p>Pick cars that solve the same job, budget, and passenger needs. The clearer the shortlist, the more useful the comparison becomes.</p>
-                </div>
-                <div class="site-compare-form__grid">
-                    <div class="site-select-card">
-                        <h2>Vehicle 1</h2>
-                        <div class="site-field">
-                            <label for="car1-brand">Brand</label>
-                            <select id="car1-brand" name="car1-brand">
-                                <option value="">Select brand</option>
-                                <option value="alfaromeo">Alfa Romeo</option><option value="astonmartin">Aston Martin</option><option value="audi">Audi</option><option value="bentley">Bentley</option><option value="bmw">BMW</option><option value="byd">BYD</option><option value="cadillac">Cadillac</option><option value="chevrolet">Chevrolet</option><option value="dodge">Dodge</option><option value="ford">Ford</option><option value="geely">Geely</option><option value="greatwall">Great Wall</option><option value="honda">Honda</option><option value="jaguar">Jaguar</option><option value="jeep">Jeep</option><option value="landrover">Land Rover</option><option value="lexus">Lexus</option><option value="lotus">Lotus</option><option value="mazda">Mazda</option><option value="mclaren">McLaren</option><option value="mercedes">Mercedes-Benz</option><option value="mini">MINI</option><option value="mitsubishi">Mitsubishi</option><option value="nio">NIO</option><option value="nissan">Nissan</option><option value="peugeot">Peugeot</option><option value="renault">Renault</option><option value="rollsroyce">Rolls-Royce</option><option value="saic">SAIC</option><option value="seat">SEAT</option><option value="skoda">Skoda</option><option value="subaru">Subaru</option><option value="tesla">Tesla</option><option value="toyota">Toyota</option><option value="volkswagen">Volkswagen</option><option value="xpeng">Xpeng</option>
-                            </select>
-                        </div>
-                        <div class="site-field">
-                            <label for="car1-model">Model</label>
-                            <select id="car1-model" name="car1-model" disabled>
-                                <option value="">Select model</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="site-select-card">
-                        <h2>Vehicle 2</h2>
-                        <div class="site-field">
-                            <label for="car2-brand">Brand</label>
-                            <select id="car2-brand" name="car2-brand">
-                                <option value="">Select brand</option>
-                                <option value="alfaromeo">Alfa Romeo</option><option value="astonmartin">Aston Martin</option><option value="audi">Audi</option><option value="bentley">Bentley</option><option value="bmw">BMW</option><option value="byd">BYD</option><option value="cadillac">Cadillac</option><option value="chevrolet">Chevrolet</option><option value="dodge">Dodge</option><option value="ford">Ford</option><option value="geely">Geely</option><option value="greatwall">Great Wall</option><option value="honda">Honda</option><option value="jaguar">Jaguar</option><option value="jeep">Jeep</option><option value="landrover">Land Rover</option><option value="lexus">Lexus</option><option value="lotus">Lotus</option><option value="mazda">Mazda</option><option value="mclaren">McLaren</option><option value="mercedes">Mercedes-Benz</option><option value="mini">MINI</option><option value="mitsubishi">Mitsubishi</option><option value="nio">NIO</option><option value="nissan">Nissan</option><option value="peugeot">Peugeot</option><option value="renault">Renault</option><option value="rollsroyce">Rolls-Royce</option><option value="saic">SAIC</option><option value="seat">SEAT</option><option value="skoda">Skoda</option><option value="subaru">Subaru</option><option value="tesla">Tesla</option><option value="toyota">Toyota</option><option value="volkswagen">Volkswagen</option><option value="xpeng">Xpeng</option>
-                            </select>
-                        </div>
-                        <div class="site-field">
-                            <label for="car2-model">Model</label>
-                            <select id="car2-model" name="car2-model" disabled>
-                                <option value="">Select model</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="site-select-card">
-                        <h2>Vehicle 3</h2>
-                        <div class="site-field">
-                            <label for="car3-brand">Brand</label>
-                            <select id="car3-brand" name="car3-brand">
-                                <option value="">Select brand</option>
-                                <option value="alfaromeo">Alfa Romeo</option><option value="astonmartin">Aston Martin</option><option value="audi">Audi</option><option value="bentley">Bentley</option><option value="bmw">BMW</option><option value="byd">BYD</option><option value="cadillac">Cadillac</option><option value="chevrolet">Chevrolet</option><option value="dodge">Dodge</option><option value="ford">Ford</option><option value="geely">Geely</option><option value="greatwall">Great Wall</option><option value="honda">Honda</option><option value="jaguar">Jaguar</option><option value="jeep">Jeep</option><option value="landrover">Land Rover</option><option value="lexus">Lexus</option><option value="lotus">Lotus</option><option value="mazda">Mazda</option><option value="mclaren">McLaren</option><option value="mercedes">Mercedes-Benz</option><option value="mini">MINI</option><option value="mitsubishi">Mitsubishi</option><option value="nio">NIO</option><option value="nissan">Nissan</option><option value="peugeot">Peugeot</option><option value="renault">Renault</option><option value="rollsroyce">Rolls-Royce</option><option value="saic">SAIC</option><option value="seat">SEAT</option><option value="skoda">Skoda</option><option value="subaru">Subaru</option><option value="tesla">Tesla</option><option value="toyota">Toyota</option><option value="volkswagen">Volkswagen</option><option value="xpeng">Xpeng</option>
-                            </select>
-                        </div>
-                        <div class="site-field">
-                            <label for="car3-model">Model</label>
-                            <select id="car3-model" name="car3-model" disabled>
-                                <option value="">Select model</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="site-form__actions">
-                    <button class="site-button" type="submit" id="compare-btn">Compare selected vehicles</button>
-                    <a class="site-button--secondary site-button--secondary-light" href="car-comparison.html">Clear comparison</a>
-                    <p class="site-status" id="comparison-status" role="status" aria-live="polite">Vehicle data will load shortly.</p>
-                </div>
-            </form>
-        </section>
-
-        <section class="site-section">
-            <div id="comparison-results" aria-label="Vehicle comparison results">
-                <div class="site-note">
-                    <h2>Choose vehicles to begin</h2>
-                    <p>Select up to three vehicles to compare price, performance, fuel economy, cargo space, driver assistance, and warranty details.</p>
-                </div>
-            </div>
-        </section>
-
-        <aside class="site-ad-slot" data-ad-slot-key="compare_results" hidden aria-label="Sponsored content">
-            <div class="site-ad-slot__inner">
-                <p class="site-ad-slot__label">Sponsored</p>
-                <div class="site-ad-slot__frame" data-ad-frame></div>
-            </div>
-        </aside>
-
-        <section class="site-section">
-            <div class="site-faq">
-                <details>
-                    <summary>Which metrics matter most for buyers?</summary>
-                    <p>Price, fuel economy, acceleration, cargo space, and warranty usually create the clearest first-pass picture for most mainstream buyers.</p>
-                </details>
-                <details>
-                    <summary>Why are some values highlighted?</summary>
-                    <p>The table highlights relative strengths and weak spots so important trade-offs stand out faster when you compare more than one car.</p>
-                </details>
-                <details>
-                    <summary>Can I share a comparison?</summary>
-                    <p>Yes. The page updates the URL with your selected vehicles so the comparison can be bookmarked or shared.</p>
-                </details>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="site-footer__inner">
-            <div class="site-footer__grid">
-                <section>
-                    <h2>Engine Starters</h2>
-                    <p>Clear car buying help for everyday drivers, used-car shoppers, and enthusiasts.</p>
-                </section>
-                <section>
-                    <h3>Explore</h3>
-                    <ul class="site-footer__links">
-                        <li><a href="car-types.html">Car Types</a></li>
-                        <li><a href="brands.html">Brands</a></li>
-                        <li><a href="components.html">Components</a></li>
-                        <li><a href="blog.html">Blog</a></li>
-                    </ul>
-                </section>
-                <section>
-                    <h3>Trust</h3>
-                    <ul class="site-footer__links">
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="editorial-policy.html">Editorial Policy</a></li>
-                        <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
-                    </ul>
-                </section>
-            </div>
-            <ul class="site-footer__meta">
-                <li>&copy; <span data-current-year>2026</span> Engine Starters. All rights reserved.</li>
-            </ul>
-        </div>
-    </footer>
-
-    <script src="../js/ad-slots.js"></script>
-    <script src="../js/site.js"></script>
-    <script src="../js/ads.js"></script>
-    <script src="../js/car-comparison.js"></script>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="head"><div class="wrap head__in">
+<a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#101416"/><circle cx="15" cy="15" r="11.4" fill="#ffcc00"/><path d="M15 7.6v6.2" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/><path d="M10.9 10.7a6 6 0 1 0 8.2 0" fill="none" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/></svg>Engine Starters</a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/subPages/car-comparison.html" aria-current="page">Compare</a><a href="/subPages/car-types.html">Body styles</a><a href="/subPages/brands.html">Brands</a><a href="/subPages/blog.html">Guides</a><a href="/subPages/components.html">Components</a></nav>
+<div class="head__tools"><button class="tool" type="button" data-search ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="tool__label">Search</span></button><a class="btn btn--ink" href="/subPages/car-comparison.html">Compare cars</a><button class="tool menu-btn" type="button" data-menu aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span class="tool__label">Menu</span></button></div>
+</div></header>
+<main id="main">
+<nav class="wrap" aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Compare</span></li></ol></nav>
+<section class="wrap open"><div class="open__in"><h1>Compare cars</h1><p class="lead">Choose two or three. Every car is drawn at the same scale, and the better figure is marked in yellow.</p></div></section>
+<section class="section section--flush" style="padding-bottom:0"><div class="wrap"><div class="stage" data-stage="compare" style="--cars:2"></div><div class="compare-tools" data-tools></div><noscript><p class="note">The comparison tool needs JavaScript. You can still read every model's figures on the <a href="/subPages/brands.html">brand pages</a>.</p></noscript></div></section>
+<div data-results aria-live="polite"></div>
+<aside class="ad" data-ad-slot-key="compare_results" aria-label="Advertisement"><p class="ad__label">Advertisement</p><div data-ad-frame></div></aside>
+<section class="section surface"><div class="wrap"><div class="section__head"><h2>Comparisons to start from</h2></div><div class="links"><a href="/subPages/car-comparison.html?c1b=honda&amp;c1m=civic&amp;c2b=toyota&amp;c2m=corolla"><div><b>Honda Civic or Toyota Corolla</b><span>$24,000 against $20,025</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/subPages/car-comparison.html?c1b=toyota&amp;c1m=rav4&amp;c2b=honda&amp;c2m=crv"><div><b>Toyota RAV4 or Honda CR-V</b><span>$28,100 against $28,000</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/subPages/car-comparison.html?c1b=ford&amp;c1m=f150&amp;c2b=chevrolet&amp;c2m=silverado"><div><b>Ford F-150 or Chevrolet Silverado</b><span>$35,000 against $39,000</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/subPages/car-comparison.html?c1b=tesla&amp;c1m=model_3&amp;c2b=bmw&amp;c2m=i4"><div><b>Tesla Model 3 or BMW i4</b><span>$39,990 against $56,400</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/subPages/car-comparison.html?c1b=mazda&amp;c1m=mx5&amp;c2b=ford&amp;c2m=mustang"><div><b>Mazda MX-5 Miata or Ford Mustang</b><span>$26,000 against $42,000</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/subPages/car-comparison.html?c1b=volkswagen&amp;c1m=golf&amp;c2b=mazda&amp;c2m=mazda3"><div><b>Volkswagen Golf or Mazda3</b><span>$30,530 against $22,750</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></section>
+<section class="section "><div class="wrap"><div class="split"><h2>How this works</h2><div class="faq"><details><summary>Can I share a comparison?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. The page address changes with the cars you choose, so you can bookmark it or send it to someone.</p></details><details><summary>Why is fuel economy sometimes not ranked?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Miles per gallon, MPG-equivalent and electric range measure different things. A petrol car and an electric car are shown on their own scales instead of being forced into one winner.</p></details><details><summary>Are the drawings accurate?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>The length and height are the listed figures, at the same scale for every car. The outline shows the body style, not the exact model.</p></details><details><summary>Are these prices current?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Treat them as a guide. Prices and equipment change with year, market and trim, and the list includes some past models. Confirm with the manufacturer or dealer before you decide.</p></details></div></div></div></section>
+</main>
+<footer class="foot dark"><div class="wrap">
+<div class="foot__grid">
+<div><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#101416"/><circle cx="15" cy="15" r="11.4" fill="#ffcc00"/><path d="M15 7.6v6.2" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/><path d="M10.9 10.7a6 6 0 1 0 8.2 0" fill="none" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/></svg>Engine Starters</a><p>Side-by-side car comparisons, drawn to scale, with plain buying and ownership advice.</p></div>
+<div><h2>Find a car</h2><ul><li><a href="/subPages/car-comparison.html">Compare cars</a></li><li><a href="/subPages/car-types.html">Body styles</a></li><li><a href="/subPages/brands.html">Brands</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="/subPages/blog.html">Guides</a></li><li><a href="/subPages/components.html">Components</a></li><li><a href="/subPages/about.html">About</a></li></ul></div>
+<div><h2>Trust</h2><ul><li><a href="/subPages/editorial-policy.html">Editorial policy</a></li><li><a href="/subPages/privacy-policy.html">Privacy</a></li><li><a href="/subPages/terms-and-conditions.html">Terms</a></li><li><a href="/subPages/contact.html">Contact</a></li></ul></div>
+</div>
+<div class="foot__base"><p>&copy; <span data-year>2026</span> Engine Starters</p><p>Prices and figures are a guide. Confirm them with the manufacturer before you buy.</p></div>
+</div></footer>
 </body>
 </html>
-
-

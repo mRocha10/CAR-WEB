@@ -1,5 +1,7 @@
 # Engine Starters site review
 
+> Superseded: this describes the design before the December 2026 rebuild. The site is now built with `node tools/build.mjs` and checked with `node tools/audit.mjs`. The notes on data sources and privacy still apply.
+
 Scope: 67 HTML pages, the detail-page generator, shared CSS and JavaScript, comparison data, comments workflow, and representative live browser flows. This is a technical/editorial review, not a certification of every model specification or legal requirement.
 
 ## Changes applied

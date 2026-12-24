@@ -1,0 +1,335 @@
+{
+ "engine": {
+  "title": "Engine Components Guide | Function, Technology, and Ownership Impact",
+  "image": "../../images/components/engine.png",
+  "alt": "Engine Components illustration",
+  "description": "What to check on a car engine before you buy: cold start, smoke, leaks, timing system and service history, explained in plain English.",
+  "lead": "The engine is the part that can cost more than the car. You can learn most of what matters in the first two minutes after a cold start.",
+  "ask": [
+   {
+    "text": "Can I see the engine started from cold?"
+   },
+   {
+    "text": "Does it have a timing belt or a chain, and when was it last done?"
+   },
+   {
+    "text": "Can I see invoices for oil changes, not only stamps in a book?"
+   }
+  ],
+  "warn": [
+   {
+    "text": "Blue or white smoke that does not clear after a minute or two."
+   },
+   {
+    "text": "A rattle at start-up, or a warning light the seller says is nothing."
+   },
+   {
+    "text": "Milky residue under the oil cap, or a sweet smell of coolant."
+   }
+  ],
+  "order": [
+   {
+    "label": "Before it starts",
+    "text": "Check the oil level and colour, look under the car for fresh drips, and put a hand near the engine to feel if it is really cold."
+   },
+   {
+    "label": "As it starts",
+    "text": "Listen for rattles and knocks, watch the exhaust, and see that every warning light comes on and then goes out."
+   },
+   {
+    "label": "Once it is warm",
+    "text": "Drive for at least twenty minutes. The temperature should settle and stay there, and the idle should be steady when you stop."
+   }
+  ],
+  "rows": [
+   {
+    "h": "Petrol, diesel, hybrid or electric",
+    "p": [
+     "Match the engine to the trips. Petrol suits short and mixed driving. Diesel suits long, regular motorway runs, because its particulate filter needs heat to clean itself. Hybrids save most in town. Electric works best if you can charge where you park."
+    ],
+    "items": []
+   },
+   {
+    "h": "Turbo engines",
+    "p": [
+     "A turbo gives a small engine more pull at low speed. It also depends on clean oil, so late oil changes matter more here than on a simple engine."
+    ],
+    "items": []
+   },
+   {
+    "h": "Belt or chain",
+    "p": [
+     "A timing belt is replaced at a set interval, and skipping it can destroy the engine. A chain has no set interval in most cars, but it can stretch, and a rattle on cold start is the usual warning."
+    ],
+    "items": []
+   },
+   {
+    "h": "Power figures",
+    "p": [
+     "Horsepower describes the top of the rev range. Torque describes how easily the car pulls away and climbs. For daily driving, torque and weight tell you more."
+    ],
+    "items": []
+   },
+   {
+    "h": "Service history",
+    "p": [
+     "Invoices beat stamps. They show the oil used, the parts replaced and the mileage on the day, and gaps in them are worth money when you negotiate."
+    ],
+    "items": []
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is high mileage bad for an engine?",
+    "a": "Not on its own. An engine with many motorway miles and regular oil changes can be in better shape than a low-mileage one used only for short trips."
+   },
+   {
+    "q": "Is a bigger engine more reliable?",
+    "a": "No. Design and maintenance decide that. A larger engine works less hard at a steady speed, but it is usually more expensive to service and fuel."
+   },
+   {
+    "q": "Should I pay for a mechanic to inspect it?",
+    "a": "Yes, if the car is expensive for you or anything on this page worries you. The fee is small next to an engine repair."
+   }
+  ],
+  "links": [
+   {
+    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "label": "Used-car inspection checklist",
+    "note": "The full walk-around, in order, from paperwork to road test."
+   },
+   {
+    "href": "../blog/timing-belt-vs-timing-chain-maintenance-guide.html",
+    "label": "Timing belt or timing chain",
+    "note": "Which one the car has, and what it will need."
+   },
+   {
+    "href": "../blog/engine-oil-grades-explained-5w30-vs-0w20.html",
+    "label": "Engine oil grades",
+    "note": "What the numbers mean and how to choose."
+   }
+  ]
+ },
+ "exterior": {
+  "title": "Exterior & Chassis Components Guide | Function, Technology, and Ownership Impact",
+  "image": "../../images/components/exterior.png",
+  "alt": "Exterior & Chassis Components illustration",
+  "description": "Paint, panels, rust, suspension and brakes: how to read the outside of a used car and which signs point to an expensive repair.",
+  "lead": "The outside tells you how a car has lived. Paint, gaps, tyres and brakes show repairs and neglect that no advert mentions.",
+  "ask": [
+   {
+    "text": "Has the car been in an accident, and is there an invoice for the repair?"
+   },
+   {
+    "text": "When were the brake discs, pads and tyres last changed?"
+   },
+   {
+    "text": "Has it had rust treatment, and can I see underneath?"
+   }
+  ],
+  "warn": [
+   {
+    "text": "Different paint shades between panels, or gaps that are not even."
+   },
+   {
+    "text": "Bubbles under the paint on sills, arches or the bottom of the doors."
+   },
+   {
+    "text": "A car that pulls to one side or knocks over bumps."
+   }
+  ],
+  "order": [
+   {
+    "label": "Walk around it dry",
+    "text": "Rain hides scratches and paint differences. Look along each side from the corner, in daylight, before you open a door."
+   },
+   {
+    "label": "Read the tyres",
+    "text": "Wear on one edge suggests alignment or suspension trouble. Four different cheap tyres say something about the rest of the maintenance."
+   },
+   {
+    "label": "Brake and listen",
+    "text": "From a safe speed, brake firmly on a straight road. The car should stop straight, with no vibration or grinding."
+   }
+  ],
+  "rows": [
+   {
+    "h": "Paint and panels",
+    "p": [
+     "Factory gaps are even and panel colours match. Overspray on rubber seals or bolts with chipped paint show that a panel has been off. A repair is not a reason to refuse a car, but a hidden one is."
+    ],
+    "items": []
+   },
+   {
+    "h": "Rust",
+    "p": [
+     "Surface rust on a brake disc or an exhaust is normal. Rust on the sills, the floor or where the suspension attaches is structural, and it is the most expensive kind to put right."
+    ],
+    "items": []
+   },
+   {
+    "h": "Suspension",
+    "p": [
+     "Push down on each corner: the car should rise once and settle. Knocks over small bumps often mean worn bushes or joints, which are common and usually affordable. Leaking shock absorbers should be replaced in pairs."
+    ],
+    "items": []
+   },
+   {
+    "h": "Brakes",
+    "p": [
+     "A lip at the edge of the disc shows wear. Vibration through the pedal often means a warped or uneven disc. Pads are a routine cost; discs, pads and calipers together are not."
+    ],
+    "items": []
+   },
+   {
+    "h": "Wheels and tyres",
+    "p": [
+     "Bigger wheels look good and ride worse, and their tyres cost more. Check the date code on the sidewall too, because tyres age even when the tread is deep."
+    ],
+    "items": []
+   }
+  ],
+  "faq": [
+   {
+    "q": "How can I tell if a car has been in an accident?",
+    "a": "Compare panel gaps and paint shades on both sides, look for overspray and new bolts, and check the history report. If something does not match, ask before you go further."
+   },
+   {
+    "q": "Is surface rust a problem?",
+    "a": "On discs, exhausts and bolts it is normal. On the body or the structure, have it inspected before you agree a price."
+   },
+   {
+    "q": "When do brakes need replacing?",
+    "a": "Pads wear fastest and depend on how you drive. Discs usually last through more than one set of pads. Noise, vibration or a longer pedal all mean it is time to look."
+   }
+  ],
+  "links": [
+   {
+    "href": "../blog/brake-pads-ceramic-vs-semi-metallic.html",
+    "label": "Brake pads compared",
+    "note": "Ceramic or semi-metallic, and which suits your driving."
+   },
+   {
+    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "label": "Used-car inspection checklist",
+    "note": "The full walk-around, in order, from paperwork to road test."
+   },
+   {
+    "href": "../car-types.html",
+    "label": "Body styles",
+    "note": "See how size and shape change between them."
+   }
+  ]
+ },
+ "interior": {
+  "title": "Interior Components Guide | Function, Technology, and Ownership Impact",
+  "image": "../../images/components/interior.png",
+  "alt": "Interior Components illustration",
+  "description": "Seats, controls, damp and wear: what the cabin tells you about a used car, and what to test before you agree a price.",
+  "lead": "You will spend all your time here, and so did the last owner. Wear, smells and controls that half work tell you how the car was treated.",
+  "ask": [
+   {
+    "text": "Does every window, seat motor and screen function work?"
+   },
+   {
+    "text": "Has there been a leak, and where did the water come from?"
+   },
+   {
+    "text": "Are both keys here, and do they both work?"
+   }
+  ],
+  "warn": [
+   {
+    "text": "Damp carpets, misted windows or a strong air freshener."
+   },
+   {
+    "text": "A worn wheel and pedals on a car sold with low mileage."
+   },
+   {
+    "text": "An airbag light that stays on, or one that never lights up."
+   }
+  ],
+  "order": [
+   {
+    "label": "Sit before you drive",
+    "text": "Set the seat, wheel and mirrors for you. If you cannot get comfortable in five minutes, an hour will not improve it."
+   },
+   {
+    "label": "Press everything",
+    "text": "Windows, locks, heater, air conditioning, cameras, phone connection. Each fault is small, and together they are a bill."
+   },
+   {
+    "label": "Try the back",
+    "text": "Sit behind your own driving position, fit the child seat and fold the rear seats. This is where similar cars differ most."
+   }
+  ],
+  "rows": [
+   {
+    "h": "Seats",
+    "p": [
+     "Good support shows after an hour, not in the showroom. Look for a long enough seat base, height adjustment and lumbar support. On a used car, a collapsed side bolster means heavy use."
+    ],
+    "items": []
+   },
+   {
+    "h": "Screens and buttons",
+    "p": [
+     "Try the things you do while moving: volume, temperature, defrost. If they need three taps on a screen, you will take your eyes off the road every day."
+    ],
+    "items": []
+   },
+   {
+    "h": "Damp and smells",
+    "p": [
+     "Lift the mats and press the carpet, then look under the boot floor. Water can come from blocked drains, seals or the heater, and it damages electronics long after it dries."
+    ],
+    "items": []
+   },
+   {
+    "h": "Materials",
+    "p": [
+     "Leather needs care and gets hot or cold. Cloth is comfortable and hides wear. Light colours look clean in photos and show everything after a year."
+    ],
+    "items": []
+   },
+   {
+    "h": "Safety equipment",
+    "p": [
+     "All seat belts should pull and lock. The airbag light should come on with the ignition and then go out. If it does neither, do not buy until someone has checked it."
+    ],
+    "items": []
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does interior wear show the real mileage?",
+    "a": "It is a clue, not proof. Compare the wheel, the pedals and the driver's seat with the service records, and ask if they do not match."
+   },
+   {
+    "q": "How do I check for a water leak?",
+    "a": "Press the carpets with a dry tissue, look under the spare wheel and check for misted windows. Do it even on a sunny day, because damp stays under the carpet."
+   },
+   {
+    "q": "Are heated seats and big screens worth paying for?",
+    "a": "Pay for what you will use every week. Comfortable seats, good lights and working climate control matter more over five years than a larger screen."
+   }
+  ],
+  "links": [
+   {
+    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "label": "Used-car inspection checklist",
+    "note": "The full walk-around, in order, from paperwork to road test."
+   },
+   {
+    "href": "../types/luxury.html",
+    "label": "Luxury cars",
+    "note": "Where cabin quality is the reason to pay more."
+   },
+   {
+    "href": "../car-comparison.html",
+    "label": "Compare cars",
+    "note": "Put two or three models side by side."
+   }
+  ]
+ }
+}

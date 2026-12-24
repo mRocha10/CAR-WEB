@@ -1,0 +1,5 @@
+# GitHub Pages: these folders build the site and are not part of it.
+exclude:
+  - tools
+  - content
+  - data/car-data.json

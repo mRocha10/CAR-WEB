@@ -1,0 +1,3089 @@
+{
+ "compact": {
+  "title": "Compact Cars Guide | Features, Uses, and Ownership Fit",
+  "description": "Compact cars work best when low running costs, easy parking, and efficient daily transport matter more than maximum passenger space.",
+  "h1": "Compact Cars",
+  "lead": "Easy to park, cheap to run and light on fuel. The trade is space: the back seat and the boot fill up fast.",
+  "image": "../../images/types/editorial-compact.jpg",
+  "alt": "Representative vehicle in the compact cars category",
+  "faq": [
+   {
+    "q": "What is the difference between a compact car and a hatchback?",
+    "a": "Compact describes size, hatchback describes the rear door. Many cars are both, which is why several models appear on both of our pages."
+   },
+   {
+    "q": "Is a compact car enough for a family?",
+    "a": "It can be with one or two small children. Try the car with the child seat you own, because rear-seat space is where compact cars differ most."
+   },
+   {
+    "q": "Are compact cars comfortable on the motorway?",
+    "a": "Some are and some are tiring. Seat support, noise and gearing matter more than size, so judge it at motorway speed and not around the block."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Compact Cars are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Urban commuting and short-to-medium trips."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Rear-seat space and boot capacity can become limiting quickly."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Price and monthly running cost."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Compact cars work best when low running costs, easy parking, and efficient daily transport matter more than maximum passenger space."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Urban commuting and short-to-medium trips."
+     },
+     {
+      "text": "Singles, couples, or small households prioritising value."
+     },
+     {
+      "text": "Buyers who need easy parking and lower ownership cost."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Rear-seat space and boot capacity can become limiting quickly."
+     },
+     {
+      "text": "Motorway comfort and noise levels vary more than buyers expect."
+     },
+     {
+      "text": "Do not assume every compact feels cheap; compare trims carefully."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Small dimensions help in town, but check whether the car still feels settled on your usual faster roads."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Compare insurance, tyre sizes, and motorway fuel use; a cheap purchase is less useful if the car is strained on your regular route."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Rear-seat and luggage flexibility."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Fuel economy or EV range for your routine."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "hatchback.html",
+      "label": "Check hatchbacks too",
+      "note": "Useful if you want similar footprint with more cargo flexibility."
+     },
+     {
+      "href": "crossover.html",
+      "label": "Compare compact vs crossover",
+      "note": "Helpful when ride height is tempting but efficiency still matters."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/mini.html",
+      "label": "See MINI compact options",
+      "note": "Useful if you want more personality in a small footprint."
+     },
+     {
+      "href": "../brands/honda.html",
+      "label": "See Honda compact options",
+      "note": "Helpful for efficient, sensible daily-use shortlists."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare compact cars",
+      "note": "Use the tool once you have two or three realistic choices."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Compact Cars can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Rear-seat space and boot capacity can become limiting quickly."
+     },
+     {
+      "text": "Motorway comfort and noise levels vary more than buyers expect."
+     },
+     {
+      "text": "Do not assume every compact feels cheap; compare trims carefully."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "A short car changes town driving more than any gadget. Gaps you used to skip become parking spaces, and tight streets stop being a problem."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Compare insurance, tyre size and motorway fuel use before price alone. A small engine working hard on a long commute can use more than you expect."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Take it on your fastest regular road. Listen for wind and engine noise at a steady speed, then sit behind your own driving position."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "convertible": {
+  "title": "Convertibles Guide | Features, Uses, and Ownership Fit",
+  "description": "Convertibles are lifestyle-first cars, best for buyers who will genuinely use open-top driving enough to justify the compromises.",
+  "h1": "Convertibles",
+  "lead": "You buy a convertible for the days with the roof down. The question is what it asks of you on all the others.",
+  "image": "../../images/types/editorial-convertible.jpg",
+  "alt": "Representative vehicle in the convertibles category",
+  "faq": [
+   {
+    "q": "Soft top or hard top?",
+    "a": "A folding fabric roof is lighter and usually leaves more boot space. A folding metal roof is quieter and feels more like a coupe, but it is heavier and more complex."
+   },
+   {
+    "q": "Can I use a convertible all year?",
+    "a": "Yes. Modern roofs seal well, but check for damp carpets, stiff seals and water marks on any used example."
+   },
+   {
+    "q": "What should I check on a used convertible?",
+    "a": "Run the roof through a full cycle, look for tears or cloudy rear windows, and feel for damp under the mats and in the boot."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Convertibles are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Drivers in climates and routines that suit roof-down use."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Boot space, rear seats, and year-round usability usually suffer."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Roof mechanism practicality."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Convertibles are lifestyle-first cars, best for buyers who will genuinely use open-top driving enough to justify the compromises."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Drivers in climates and routines that suit roof-down use."
+     },
+     {
+      "text": "Buyers prioritising style and occasion value."
+     },
+     {
+      "text": "Shoppers comparing premium coupes and roadsters."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Boot space, rear seats, and year-round usability usually suffer."
+     },
+     {
+      "text": "Insurance and structural rigidity trade-offs matter."
+     },
+     {
+      "text": "Road noise and visibility can change the ownership experience."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Try the roof, cabin storage, and motorway noise on the actual model before committing to open-air driving."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Budget for roof maintenance, insurance, and seasonal use as well as the purchase price."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Boot space with the roof open or closed."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Ride comfort and noise at motorway speeds."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "sports.html",
+      "label": "Check sports cars too",
+      "note": "Useful if driving feel matters more than open-top theatre."
+     },
+     {
+      "href": "luxury.html",
+      "label": "Compare with luxury cars",
+      "note": "Helpful when comfort and premium feel matter more than roof-down use."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/bmw.html",
+      "label": "See BMW options",
+      "note": "Useful for premium convertibles with broader lineup support."
+     },
+     {
+      "href": "../brands/aston-martin.html",
+      "label": "See Aston Martin options",
+      "note": "Helpful when grand-touring luxury is part of the appeal."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare convertibles",
+      "note": "Check real practicality before buying on emotion alone."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Convertibles can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Boot space, rear seats, and year-round usability usually suffer."
+     },
+     {
+      "text": "Insurance and structural rigidity trade-offs matter."
+     },
+     {
+      "text": "Road noise and visibility can change the ownership experience."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Expect a smaller boot, tighter rear seats or none, and more noise with the roof up. If it is your only car, those are the limits you will notice."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Add roof care to the usual list. Seals, fabric and motors age, and a repair on a complicated roof can be expensive on an older car."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Open and close the roof yourself, twice. Load the boot with the roof folded, then drive on a motorway with it closed."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "crossover": {
+  "title": "Crossovers Guide | Features, Uses, and Ownership Fit",
+  "description": "Crossovers usually make sense for buyers wanting hatchback-like ease with a touch more height, access, and family practicality.",
+  "h1": "Crossovers",
+  "lead": "A crossover is a taller hatchback more than a small off-roader. It earns its price when the height makes your day easier.",
+  "image": "../../images/types/editorial-crossover.jpg",
+  "alt": "Representative vehicle in the crossovers category",
+  "faq": [
+   {
+    "q": "Is a crossover better than a hatchback?",
+    "a": "Only if you will use the height. A hatchback of the same length is normally cheaper, lighter and easier on fuel, with a similar boot."
+   },
+   {
+    "q": "Is a crossover the same as an SUV?",
+    "a": "A crossover is built like a car, with a one-piece body. Larger SUVs may use a truck-style frame or tougher running gear, which suits towing and rough ground."
+   },
+   {
+    "q": "Do I need all-wheel drive?",
+    "a": "For normal roads, usually not. If you see regular snow, mud or steep tracks it helps, but good tyres often make the bigger difference."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Decide whether you need the extra height and family access, or whether a hatchback or smaller SUV would solve the same problem better."
+    ],
+    "items": [
+     {
+      "label": "Start with real access needs",
+      "text": "Crossovers are usually about easier entry, cargo flexibility, and urban-family convenience rather than rugged capability."
+     },
+     {
+      "label": "Watch the hidden price creep",
+      "text": "Ride height, larger wheels, and styling often increase cost without adding much useful space."
+     },
+     {
+      "label": "Then test the nearest rival shape",
+      "text": "Compare a crossover against both a hatchback and a fuller SUV before deciding the category is settled."
+     }
+    ],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Crossovers make sense when",
+    "p": [
+     "You want everyday access and family flexibility without committing to full SUV bulk or cost."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Where buyers drift wrong",
+    "p": [
+     "Many crossovers sell SUV image more convincingly than they deliver meaningful extra practicality."
+    ],
+    "items": [],
+    "kicker": "Main caution",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What decides the shortlist",
+    "p": [
+     "Rear-seat access, boot shape, parking ease, and tyre cost usually matter more than rugged styling cues."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Crossovers are strongest when buyers want easier access and flexible daily family use, but many only become the right answer after being tested against a hatchback below and an SUV above."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Families who want easy entry and flexible space without a full SUV footprint."
+     },
+     {
+      "text": "Drivers needing urban usability plus weekend versatility."
+     },
+     {
+      "text": "Buyers who do not truly need heavy off-road capability."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Some crossovers give SUV image without meaningful extra space."
+     },
+     {
+      "text": "Larger wheels and higher ride height can hurt efficiency."
+     },
+     {
+      "text": "Do not confuse crossover convenience with towing or rough-road strength."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "The higher seat is useful only if it makes entry, visibility, or cargo loading meaningfully easier."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Crossovers often cost more than equivalent hatchbacks, so check whether the height gain is worth the extra payment, tyre bill, and fuel use."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "The main win is easier access and a more flexible family shape, not serious off-road ability or massive extra room."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Parking ease, tyre size, rear-seat packaging, and visibility matter more here than the SUV image many buyers focus on."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "hatchback.html",
+      "label": "Check hatchbacks too",
+      "note": "Useful if you want easier parking and lower running costs."
+     },
+     {
+      "href": "suv.html",
+      "label": "Compare crossover vs SUV",
+      "note": "Helpful when you are unsure whether you need the extra size."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [
+     "Crossovers become truly useful only when they beat both the hatchback below and the SUV above on the real things your week demands, not on image alone."
+    ],
+    "items": [
+     {
+      "href": "../brands/subaru.html",
+      "label": "See Subaru crossover-style options",
+      "note": "Helpful if weather confidence and outdoor use matter."
+     },
+     {
+      "href": "../brands/toyota.html",
+      "label": "See Toyota crossover options",
+      "note": "Useful for hybrid-led mainstream crossovers."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare crossover shortlists",
+      "note": "Check cargo, MPG, and size before choosing a badge."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "How to decide whether a crossover is actually right for you",
+    "p": [],
+    "items": [
+     {
+      "text": "Check whether a crossover fits the daily problem better than the closest alternative body style."
+     }
+    ],
+    "kicker": "Decision steps",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Crossovers often win because they are convenient, but they disappoint when buyers expect the practicality of a large SUV without accepting that many are only slightly taller hatchbacks."
+    ],
+    "items": [
+     {
+      "text": "Some crossovers give SUV image without meaningful extra space."
+     },
+     {
+      "text": "Larger wheels and higher ride height can hurt efficiency."
+     },
+     {
+      "text": "Do not confuse crossover convenience with towing or rough-road strength."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Why the crossover became the default answer",
+    "p": [
+     "Crossovers took over because they offer easy entry, flexible cargo use, and a family-friendly seating height without committing to full SUV bulk. That broad usefulness is real, but it also makes the category easy to overbuy."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where a crossover genuinely earns its place",
+    "p": [
+     "A crossover is usually strongest when the buyer needs a middle ground rather than a statement."
+    ],
+    "items": [
+     {
+      "text": "School runs, urban parking, and mixed family errands where easy access matters."
+     },
+     {
+      "text": "Drivers who want more height than a hatchback but do not need the weight, cost, or scale of an SUV."
+     },
+     {
+      "text": "Households that value flexible cargo shapes more than towing or serious rough-road ability."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where the category disappoints",
+    "p": [
+     "Crossovers often disappoint when buyers expect SUV authority and hatchback efficiency at the same time without compromise."
+    ],
+    "items": [
+     {
+      "text": "Some are only marginally more useful than the hatchbacks they replace."
+     },
+     {
+      "text": "Wheel size and ride-height styling can raise cost faster than usefulness."
+     },
+     {
+      "text": "A hatchback or larger SUV can be the smarter answer once the real family routine is measured honestly."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to compare next",
+    "p": [],
+    "items": [
+     {
+      "href": "../components/interior.html",
+      "label": "Check cabin-use priorities",
+      "note": "Useful when child seats, storage, and daily access matter more than exterior image."
+     },
+     {
+      "href": "suv.html",
+      "label": "Decide if you need a full SUV",
+      "note": "Helpful if the crossover is drifting upward in size and cost."
+     },
+     {
+      "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+      "label": "Read the used-family-car checklist",
+      "note": "Use it to inspect cargo wear, seat condition, and daily-practicality compromises."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "The gain is the seat height: easier to get in, easier to fasten a child, easier to see out. The boot is often close to that of the hatchback it is based on."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Crossovers usually cost more than the matching hatchback and use bigger tyres. Ask what the extra money buys apart from height."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Get in and out several times, load something bulky and reverse into a tight space. Those three moments decide it."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "electric": {
+  "title": "Electric Vehicles (EVs) Guide | Features, Uses, and Ownership Fit",
+  "description": "Electric vehicles suit buyers whose charging routine, mileage pattern, and ownership plan genuinely align with EV use rather than only with the idea of it.",
+  "h1": "Electric Vehicles (EVs)",
+  "lead": "An electric car suits a routine more than a personality. If you can charge at home or at work, most of the difficulty disappears.",
+  "image": "../../images/types/editorial-electric.jpg",
+  "alt": "Representative vehicle in the electric vehicles (evs) category",
+  "faq": [
+   {
+    "q": "How much range do I need?",
+    "a": "Take your longest regular day and add a healthy margin, because cold weather and motorway speed both reduce range. A bigger battery you never use is money and weight."
+   },
+   {
+    "q": "What matters more, range or charging speed?",
+    "a": "For daily use with home charging, range. For frequent long trips, charging speed, because it decides how long each stop lasts."
+   },
+   {
+    "q": "What should I check on a used electric car?",
+    "a": "Ask for a battery health report, check the remaining battery warranty and confirm the charging cable and connector match what you will use."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Decide whether your charging routine, route profile, and ownership expectations genuinely suit electric driving before range numbers take over the conversation."
+    ],
+    "items": [
+     {
+      "label": "Start with charging reality",
+      "text": "Home, workplace, and dependable public charging matter more than brochure excitement."
+     },
+     {
+      "label": "Watch real-world range conditions",
+      "text": "Motorway speed, weather, tyres, and family load can all reshape whether an EV still feels effortless."
+     },
+     {
+      "label": "Then compare total ownership",
+      "text": "Battery confidence, warranty, software, insurance, and depreciation belong in the same decision."
+     }
+    ],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "EVs make sense when",
+    "p": [
+     "Your weekly charging routine is simple enough that electric driving will feel normal rather than strategic."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Where buyers drift wrong",
+    "p": [
+     "Range headlines and acceleration can distract from winter use, charging friction, and total ownership cost."
+    ],
+    "items": [],
+    "kicker": "Main caution",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What decides the shortlist",
+    "p": [
+     "Charging speed, real route range, cabin usability, and warranty matter more than the loudest EV marketing claim."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "EVs are strongest when charging routine, mileage pattern, and ownership expectations all line up; when they do not, the category can feel impressive on paper but inconvenient in practice."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Drivers with easy home or workplace charging."
+     },
+     {
+      "text": "Buyers doing predictable daily mileage."
+     },
+     {
+      "text": "Shoppers prioritising efficiency, software, and smooth performance."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Charging access matters more than brochure range."
+     },
+     {
+      "text": "Cold weather, motorway use, and tyre choice can change real range meaningfully."
+     },
+     {
+      "text": "Insurance, tyre wear, and depreciation still need normal comparison."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Charging access and real trip length matter more than an advertised range figure in isolation."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "The real cost story depends on home charging price, incentives, insurance, and depreciation, not just the fuel saving headline."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Range matters, but routine matters more: school runs, motorway speed, winter weather, and charging access decide whether EV ownership feels effortless."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Battery confidence, charging speed, software usability, and tyre wear often shape EV satisfaction more than acceleration figures."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "sedan.html",
+      "label": "Check EV sedans",
+      "note": "Useful if efficiency and motorway manners matter more than height."
+     },
+     {
+      "href": "crossover.html",
+      "label": "Check EV crossovers",
+      "note": "Helpful when family practicality matters as much as charging logic."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [
+     "EVs become a strong shortlist only when charging routine, route profile, and ownership expectations all support the switch together rather than one at a time."
+    ],
+    "items": [
+     {
+      "href": "../brands/tesla.html",
+      "label": "See Tesla EV angles",
+      "note": "Useful if ecosystem and charging matter most."
+     },
+     {
+      "href": "../brands/byd.html",
+      "label": "See BYD EV angles",
+      "note": "Helpful when value and battery story are central."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare EV specs",
+      "note": "Check listed price, cargo space, and warranty; verify range separately with the manufacturer."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "How to decide whether an EV is actually right for you",
+    "p": [],
+    "items": [
+     {
+      "text": "Check whether an EV fits the daily problem better than the closest alternative body style."
+     }
+    ],
+    "kicker": "Decision steps",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "EVs can feel transformational when the daily routine fits and frustrating when the buyer is solving for charging problems that should have been settled before the test drive."
+    ],
+    "items": [
+     {
+      "text": "Charging access matters more than brochure range."
+     },
+     {
+      "text": "Cold weather, motorway use, and tyre choice can change real range meaningfully."
+     },
+     {
+      "text": "Insurance, tyre wear, and depreciation still need normal comparison."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Why EV ownership is different in practice",
+    "p": [
+     "Electric cars change more than the fuel source. They change how buyers think about charging time, route planning, winter performance, home setup, and software confidence, which is why the category can feel excellent for one household and awkward for another."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where EVs are strongest",
+    "p": [
+     "EVs deliver their cleanest value when the daily pattern already supports them."
+    ],
+    "items": [
+     {
+      "text": "Reliable home or workplace charging removes most ownership friction."
+     },
+     {
+      "text": "Predictable daily mileage makes real-world range much easier to live with."
+     },
+     {
+      "text": "Drivers who value smoothness, quiet running, and software-led ownership often feel the category's strengths immediately."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where buyers should slow down",
+    "p": [
+     "The category becomes harder when buyers try to solve charging uncertainty after choosing the car rather than before."
+    ],
+    "items": [
+     {
+      "text": "Test winter range and motorway use against your real route, not an online argument."
+     },
+     {
+      "text": "Compare charging speed, warranty, tyre wear, and insurance as part of the same cost story."
+     },
+     {
+      "text": "Move into model comparison only after the ownership pattern itself already makes sense."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to compare next",
+    "p": [],
+    "items": [
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare listed EV specifications",
+      "note": "Line up price, cargo space, and warranty; this tool does not calculate charging costs or range."
+     },
+     {
+      "href": "../components/interior.html",
+      "label": "Check cabin and software usability",
+      "note": "Useful when screen logic, storage, and seat comfort matter as much as the battery."
+     },
+     {
+      "href": "../brands/tesla.html",
+      "label": "See software-led EV context",
+      "note": "Helpful if charging ecosystem and interface quality are deciding the shortlist."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Charging overnight replaces the fuel station. Without a regular place to charge, plan where and when before you choose a model."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Look at the price of electricity where you will charge, then insurance, tyres and resale value. The fuel saving alone does not tell you the total."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Try it at motorway speed and watch the predicted range. Then use the screen for things you do every day, such as heating and navigation."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "hatchback": {
+  "title": "Hatchbacks Guide | Features, Uses, and Ownership Fit",
+  "description": "Hatchbacks remain one of the smartest body styles for buyers who want practical daily packaging without the size or weight of an SUV.",
+  "h1": "Hatchbacks",
+  "lead": "Small outside, useful inside. A hatchback carries more than its size suggests because the whole back opens.",
+  "image": "../../images/types/editorial-hatchback.jpg",
+  "alt": "Representative vehicle in the hatchbacks category",
+  "faq": [
+   {
+    "q": "Hatchback or crossover?",
+    "a": "Start with the hatchback. Move up only if you need the higher seat, because the space inside is often similar and the price is not."
+   },
+   {
+    "q": "Hatchback or sedan?",
+    "a": "A hatchback takes bulky things more easily. A sedan keeps luggage out of sight and is often a little quieter at speed."
+   },
+   {
+    "q": "Can a hatchback be a family car?",
+    "a": "Yes, for many families. Take the child seats and the buggy to the test drive, since rear space varies widely between models."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Hatchbacks are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Urban and suburban daily drivers."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Rear-seat space differs a lot between models."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Boot opening and loading practicality."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Hatchbacks remain one of the smartest body styles for buyers who want practical daily packaging without the size or weight of an SUV."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Urban and suburban daily drivers."
+     },
+     {
+      "text": "Small families needing flexible cargo access."
+     },
+     {
+      "text": "Buyers wanting value, efficiency, and manageable size."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Rear-seat space differs a lot between models."
+     },
+     {
+      "text": "Some stylish hatchbacks trade visibility or boot shape for design."
+     },
+     {
+      "text": "A crossover may only be worth the extra money if you need the height."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "The rear opening is the practical advantage; test your actual luggage rather than relying on volume figures."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Compare insurance, tyre sizes, and real-world economy; a smaller car is not automatically cheaper in every trim."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Rear-seat comfort for real passengers."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Price and MPG against crossover alternatives."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "compact.html",
+      "label": "Compare with compact cars",
+      "note": "Useful if value and footprint are the first priorities."
+     },
+     {
+      "href": "crossover.html",
+      "label": "Check crossover alternatives",
+      "note": "Helpful if you want easier entry or a taller seating position."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/mazda.html",
+      "label": "See Mazda hatchback-style options",
+      "note": "Useful for buyers wanting a more premium mainstream feel."
+     },
+     {
+      "href": "../brands/volkswagen.html",
+      "label": "See Volkswagen hatchback options",
+      "note": "Helpful for balanced European family hatchbacks."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare hatchbacks",
+      "note": "Use the tool to check price, MPG, and cargo differences."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Hatchbacks can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Rear-seat space differs a lot between models."
+     },
+     {
+      "text": "Some stylish hatchbacks trade visibility or boot shape for design."
+     },
+     {
+      "text": "A crossover may only be worth the extra money if you need the height."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Fold the rear seats and a short car takes a bicycle or a wardrobe. That tall opening is the reason to choose one over a sedan."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Purchase price, tyres and fuel tend to be lower than for a crossover of the same length. Sporty trims with large wheels are the exception."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Look at the height of the boot lip and the shape of the opening. Then check the view over your shoulder, which styling often spoils."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "luxury": {
+  "title": "Luxury Cars Guide | Features, Uses, and Ownership Fit",
+  "description": "Luxury cars suit buyers who truly prioritise comfort, cabin quality, refinement, and image over the lowest ownership cost.",
+  "h1": "Luxury Cars",
+  "lead": "You are paying for quiet, comfort and materials. They are worth it if you spend hours in the car, and easy to overpay for if you do not.",
+  "image": "../../images/types/editorial-luxury.jpg",
+  "alt": "Representative vehicle in the luxury cars category",
+  "faq": [
+   {
+    "q": "Is a used luxury car a good idea?",
+    "a": "It can be, if you budget for repairs at the price level of a new one. Look for a full service history and have it inspected before you pay."
+   },
+   {
+    "q": "Which options are worth having?",
+    "a": "The ones you feel on every trip: better seats, good lights and sound insulation. Many others add price without adding resale value."
+   },
+   {
+    "q": "Is a luxury SUV better than a luxury sedan?",
+    "a": "The SUV is easier to get into and carries more. The sedan is usually quieter, rides better and uses less fuel."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Luxury Cars are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Drivers who spend long hours in the car and value refinement."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Options and trim choice can change the car more than the badge itself."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Ride quality and cabin noise."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Luxury cars suit buyers who truly prioritise comfort, cabin quality, refinement, and image over the lowest ownership cost."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Drivers who spend long hours in the car and value refinement."
+     },
+     {
+      "text": "Buyers seeking premium cabins, quieter rides, and stronger brand signalling."
+     },
+     {
+      "text": "Shoppers choosing between BMW, Mercedes-Benz, Audi, and Lexus."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Options and trim choice can change the car more than the badge itself."
+     },
+     {
+      "text": "Luxury does not guarantee reliability or better daily practicality."
+     },
+     {
+      "text": "Insurance, tyres, and maintenance should be part of the first comparison, not the last."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Refinement varies widely by wheel size and trim, so test comfort on the roads you actually use."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Allow for depreciation, premium tyres, insurance, and out-of-warranty repairs, not just cabin comfort."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Front and rear passenger comfort."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Warranty and ownership cost, not just badge appeal."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "sedan.html",
+      "label": "Check luxury sedans",
+      "note": "Useful when refinement matters more than SUV image."
+     },
+     {
+      "href": "suv.html",
+      "label": "Check luxury SUVs",
+      "note": "Helpful if family height and access are part of the brief."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/mercedes.html",
+      "label": "See Mercedes-Benz luxury fit",
+      "note": "Helpful when comfort and premium image lead the shortlist."
+     },
+     {
+      "href": "../brands/lexus.html",
+      "label": "See Lexus luxury fit",
+      "note": "Useful when reliability matters as much as comfort."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare luxury cars",
+      "note": "Check real size, features, and warranty before deciding."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Luxury Cars can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Options and trim choice can change the car more than the badge itself."
+     },
+     {
+      "text": "Luxury does not guarantee reliability or better daily practicality."
+     },
+     {
+      "text": "Insurance, tyres, and maintenance should be part of the first comparison, not the last."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Seats, sound insulation and ride matter more than the number of screens. Large wheels can undo the comfort you paid for."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Depreciation is usually the largest cost. Tyres, insurance and repairs after the warranty also follow the original price of the car, not what you paid used."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Drive on the worst road you use. Then sit in the back for ten minutes, since many luxury cars are chosen for the rear seat."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "minivan": {
+  "title": "Minivans Guide | Features, Uses, and Ownership Fit",
+  "description": "Minivans are usually the best choice for maximum passenger practicality, even when image-driven buyers initially think they want an SUV instead.",
+  "h1": "Minivans",
+  "lead": "Nothing else moves six or seven people and their luggage this easily. Image is the only reason most buyers skip it.",
+  "image": "../../images/types/editorial-minivan.jpg",
+  "alt": "Representative vehicle in the minivans category",
+  "faq": [
+   {
+    "q": "Minivan or seven-seat SUV?",
+    "a": "For people and luggage together, the minivan. Choose the SUV if you tow heavy loads or drive on rough ground."
+   },
+   {
+    "q": "Why do you list so few minivans?",
+    "a": "Our comparison data covers five models per brand and most of those brands no longer sell one. We are adding more over time."
+   },
+   {
+    "q": "What should I check on a used minivan?",
+    "a": "Test every sliding door several times, all the seat mechanisms and the rear air conditioning. Family use wears those parts first."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Minivans are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Large families and multi-passenger routines."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Many buyers avoid minivans for image reasons, not practical reasons."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Seat access and sliding-door practicality."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Minivans are usually the best choice for maximum passenger practicality, even when image-driven buyers initially think they want an SUV instead."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Large families and multi-passenger routines."
+     },
+     {
+      "text": "Buyers needing easy child-seat access and sliding doors."
+     },
+     {
+      "text": "Drivers prioritising cabin flexibility over style."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Many buyers avoid minivans for image reasons, not practical reasons."
+     },
+     {
+      "text": "A large SUV may still deliver worse access and cargo flexibility."
+     },
+     {
+      "text": "Check third-row usability instead of assuming every large vehicle is family-friendly."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Sliding doors and three-row access are most valuable when you use every seat routinely."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Check fuel use, insurance, and tyre costs against an SUV with the same number of usable seats."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Third-row comfort and cargo room behind it."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Family-use storage and daily loading ease."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "suv.html",
+      "label": "Compare with SUVs",
+      "note": "Useful if image is pulling you away from the most practical answer."
+     },
+     {
+      "href": "crossover.html",
+      "label": "Check large crossovers",
+      "note": "Helpful when you want family usability with a smaller footprint."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/honda.html",
+      "label": "See Honda family-focused options",
+      "note": "Helpful when practicality and reliability matter most."
+     },
+     {
+      "href": "../brands/toyota.html",
+      "label": "See Toyota family-focused options",
+      "note": "Useful for efficient family-hauler shortlists."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare family vehicles",
+      "note": "Use the tool to compare cargo and passenger trade-offs."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Minivans can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Many buyers avoid minivans for image reasons, not practical reasons."
+     },
+     {
+      "text": "A large SUV may still deliver worse access and cargo flexibility."
+     },
+     {
+      "text": "Check third-row usability instead of assuming every large vehicle is family-friendly."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Sliding doors open in tight parking spaces and a flat, low floor helps children and older passengers climb in."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Compare it with an SUV that has the same number of seats adults can use. The minivan often gives more room for similar money."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Put adults in the third row and leave the luggage in the boot at the same time. Many seven-seat cars fail that test."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "muscle": {
+  "title": "Muscle Cars Guide | Features, Uses, and Ownership Fit",
+  "description": "Muscle cars suit buyers who genuinely want engine drama, image, and straight-line performance more than low-cost daily practicality.",
+  "h1": "Muscle Cars",
+  "lead": "A big engine, a long bonnet and rear-wheel drive. You buy the sound and the shove, and you accept what they cost to feed.",
+  "image": "../../images/types/editorial-muscle.jpg",
+  "alt": "Representative vehicle in the muscle cars category",
+  "faq": [
+   {
+    "q": "Muscle car or sports car?",
+    "a": "A muscle car is about power in a straight line and presence. A sports car is lighter and built around corners."
+   },
+   {
+    "q": "Can a muscle car be a daily car?",
+    "a": "Yes, if you accept the fuel use and rarely carry adults in the back. In a wet or snowy climate, budget for proper winter tyres."
+   },
+   {
+    "q": "Do I need the V8?",
+    "a": "Not for speed alone: smaller engines in the same cars are quick. The V8 is about sound and character, and it costs more to run."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Muscle Cars are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Drivers who value sound, theatre, and performance image."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Fuel, tyres, and insurance can shift the ownership decision quickly."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Insurance and tyre cost."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Muscle cars suit buyers who genuinely want engine drama, image, and straight-line performance more than low-cost daily practicality."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Drivers who value sound, theatre, and performance image."
+     },
+     {
+      "text": "Buyers willing to accept heavier running costs for character."
+     },
+     {
+      "text": "Shoppers deciding between American performance brands."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Fuel, tyres, and insurance can shift the ownership decision quickly."
+     },
+     {
+      "text": "Rear-seat and luggage usefulness may not match the styling promise."
+     },
+     {
+      "text": "Daily ride comfort and winter usability deserve honest testing."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "The engine character is the appeal, but visibility, traction, and fuel use shape ordinary journeys."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Budget for fuel, tyres, insurance, and performance-related maintenance before judging the sticker price."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Acceleration versus overall daily comfort."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Rear-seat and boot practicality if it will be used often."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "sports.html",
+      "label": "Compare with sports cars",
+      "note": "Useful if handling matters as much as engine drama."
+     },
+     {
+      "href": "sedan.html",
+      "label": "Check performance sedans",
+      "note": "Helpful when you still need four-door usability."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/dodge.html",
+      "label": "See Dodge muscle-car context",
+      "note": "Helpful if drama and straight-line pace are the main draw."
+     },
+     {
+      "href": "../brands/ford.html",
+      "label": "See Ford performance context",
+      "note": "Useful when comparing broader brand depth with muscle appeal."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare muscle-car options",
+      "note": "Use real specs and costs instead of buying only on image."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Muscle Cars can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Fuel, tyres, and insurance can shift the ownership decision quickly."
+     },
+     {
+      "text": "Rear-seat and luggage usefulness may not match the styling promise."
+     },
+     {
+      "text": "Daily ride comfort and winter usability deserve honest testing."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "They cruise happily and are easy to like. Thick pillars, long doors and a small back seat are the things you will notice in town."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Fuel, rear tyres and insurance are the bills to plan for. Ask for an insurance quote before you fall for a colour."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Drive slowly first. Check visibility, ride and how it behaves in traffic, because that is most of what you will do with it."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "pickup": {
+  "title": "Pickup Trucks Guide | Features, Uses, and Ownership Fit",
+  "description": "Pickups are strongest when payload, towing, bed utility, or rough-duty use are real needs rather than occasional wants.",
+  "h1": "Pickup Trucks",
+  "lead": "A pickup is a tool. If you tow, haul or work outdoors it repays its size every week; if not, you pay for that size every day.",
+  "image": "../../images/types/editorial-pickup.jpg",
+  "alt": "Representative vehicle in the pickup trucks category",
+  "faq": [
+   {
+    "q": "How much towing capacity do I need?",
+    "a": "Weigh what you really tow, loaded, and leave a margin. The rating depends on engine, axle and equipment, so check the figure for the exact truck."
+   },
+   {
+    "q": "What is payload?",
+    "a": "The weight of people, cargo and trailer load the truck can carry. It often runs out before towing capacity does."
+   },
+   {
+    "q": "Pickup or SUV with a trailer?",
+    "a": "If you carry dirty or bulky loads often, the open bed wins. If it happens a few times a year, a trailer behind an SUV is cheaper to live with."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Pickup Trucks are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Drivers who truly need towing, payload, or open-bed utility."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Many private buyers overbuy truck size and underuse truck capability."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Payload and towing for your real use."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Pickups are strongest when payload, towing, bed utility, or rough-duty use are real needs rather than occasional wants."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Drivers who truly need towing, payload, or open-bed utility."
+     },
+     {
+      "text": "Work and mixed work-family use cases."
+     },
+     {
+      "text": "Buyers who need tougher-road durability or outdoor utility."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Many private buyers overbuy truck size and underuse truck capability."
+     },
+     {
+      "text": "Fuel economy, parking, and rear-seat comfort can become daily pain points."
+     },
+     {
+      "text": "Cabin quality and ride vary widely between work-focused and lifestyle trims."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Measure your parking space and payload needs before paying for towing capability you may never use."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Include fuel, commercial-use insurance, tyres, and parking costs alongside the towing or payload benefit."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Rear-seat comfort if it doubles as family transport."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Parking footprint and total running cost."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "suv.html",
+      "label": "Check SUVs too",
+      "note": "Useful if you want utility but may not truly need an open bed."
+     },
+     {
+      "href": "crossover.html",
+      "label": "Compare with crossovers",
+      "note": "Helpful when daily comfort may matter more than truck capability."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/ford.html",
+      "label": "See Ford truck context",
+      "note": "Helpful for mainstream pickup benchmarks."
+     },
+     {
+      "href": "../brands/great-wall.html",
+      "label": "See Great Wall utility context",
+      "note": "Useful when value-led pickup shopping is the priority."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare pickups",
+      "note": "Line up towing, bed, and efficiency figures directly."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Pickup Trucks can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Many private buyers overbuy truck size and underuse truck capability."
+     },
+     {
+      "text": "Fuel economy, parking, and rear-seat comfort can become daily pain points."
+     },
+     {
+      "text": "Cabin quality and ride vary widely between work-focused and lifestyle trims."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Overview",
+    "p": [
+     "Pickup trucks represent the pinnacle of automotive utility and capability, engineered to handle demanding tasks while offering increasing levels of comfort and technology. These robust vehicles feature body-on-frame construction, providing exceptional strength for towing and hauling heavy loads. Modern pickup trucks combine rugged durability with sophisticated engineering, incorporating advanced powertrains, high-strength steel frames, and innovative cargo management solutions. With payload capacities often exceeding 2,000 pounds and towing capabilities surpassing 10,000 pounds (and reaching over 30,000 pounds in heavy-duty models), pickup trucks are designed for work and recreation. Contemporary designs blend functionality with refined interiors, advanced driver-assistance systems, and efficient engine options, including powerful V6, V8, diesel, and even hybrid powertrains."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Distinctive Features",
+    "p": [
+     "Pickup trucks are defined by their body-on-frame construction, where the body is mounted separately onto a rigid ladder frame, providing superior load-bearing capacity and durability. High-strength steel frames contribute to impressive payload ratings (typically 1,500-3,500 lbs for light-duty, up to 7,500+ lbs for heavy-duty) and towing capacities (ranging from 5,000 lbs to over 37,000 lbs for heavy-duty models with gooseneck hitches). Advanced suspension systems, often featuring independent front suspension and solid rear axles with leaf springs (or multi-link coil springs in some modern light-duty trucks), are designed to handle heavy loads while providing acceptable ride comfort. Four-wheel drive (4WD) systems with low-range gearing are common, offering exceptional off-road capability and traction in adverse conditions.",
+     "Cargo beds are a key feature, available in various lengths (typically 5.5 to 8 feet) and featuring durable liners, integrated tie-down points, and available features like built-in lighting, power outlets (e.g., Ford's Pro Power Onboard), and innovative tailgate designs (e.g., GMC's MultiPro Tailgate, Ram's Multifunction Tailgate) that offer multiple configurations for easier loading and access. Cab configurations range from regular cabs (two doors, single row of seating) to extended cabs (small rear doors, limited rear seating) and crew cabs (four full doors, spacious rear seating rivaling SUVs). Modern trucks feature advanced towing technology, including integrated trailer brake controllers, trailer sway control, blind-spot monitoring that covers the trailer length, and sophisticated camera systems providing multiple views for easier hitching and maneuvering."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Pickup Categories",
+    "p": [
+     "The pickup truck market is segmented primarily by size and capability. Compact/Mid-size trucks (e.g., Ford Ranger, Toyota Tacoma) offer a balance of utility and maneuverability, suitable for lighter duties and easier urban driving, with payload capacities around 1,000-1,600 lbs and towing up to 7,500 lbs. Full-size light-duty trucks (e.g., Ford F-150, Ram 1500, Chevrolet Silverado 1500) are the most popular segment, offering a wide range of configurations, powerful engine options (including V6, V8, diesel, hybrid), significant payload (1,800-3,300 lbs), and towing capabilities (up to 14,000 lbs).",
+     "Heavy-duty (HD) trucks (e.g., Ford Super Duty F-250/F-350, Ram 2500/3500, Chevy Silverado 2500HD/3500HD) are designed for serious work, featuring reinforced frames, heavy-duty suspension and axles, and powerful diesel engines (often producing over 1,000 lb-ft of torque) enabling massive payload (up to 7,800 lbs) and towing capacities (up to 37,000+ lbs with fifth-wheel/gooseneck hitches). Electric pickup trucks (e.g., Ford F-150 Lightning, Rivian R1T) are an emerging category, offering instant torque, significant onboard power export capabilities, and impressive performance, though towing significantly impacts range."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Lifestyle Integration",
+    "p": [
+     "Pickup trucks cater to a wide range of lifestyles, from contractors and tradespeople relying on their hauling and towing capabilities for work, to outdoor enthusiasts needing off-road prowess and space for recreational gear (boats, trailers, ATVs). Modern trucks, especially crew cab models, increasingly serve as family vehicles, offering spacious and luxurious interiors equipped with advanced infotainment systems, premium materials, and comprehensive safety features rivaling luxury SUVs. Features like multi-zone climate control, heated/ventilated seats, large touchscreens, and premium audio systems enhance comfort for daily driving and long trips.",
+     "The versatility of the cargo bed allows for diverse uses, from hauling building materials and furniture to carrying camping equipment and bicycles. Available accessories like tonneau covers, bed extenders, and cargo management systems further enhance utility. Advanced towing assistance features make hitching and maneuvering trailers less daunting for less experienced drivers. While fuel economy can be a consideration, modern engine technologies, including hybridization and efficient diesel options, have improved efficiency compared to older models. Pickup trucks embody a spirit of capability, freedom, and rugged individualism, appealing to those who need or desire a vehicle that can handle almost any task or adventure."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Length is the first thing you notice: parking, turning and garages all get harder. Measure your space before you visit a dealer."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Fuel, tyres and insurance are higher than for most cars. Work use may also need a different insurance policy."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Drive it empty, since that is how it will usually be. Then check the rear seat if it doubles as the family car."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "sedan": {
+  "title": "Sedans Guide | Features, Uses, and Ownership Fit",
+  "description": "Sedans still suit buyers who want efficient road manners, lower centres of gravity, and cleaner motorway comfort than many crossovers offer.",
+  "h1": "Sedans",
+  "lead": "Low, quiet and efficient. If you spend your time on the road and not loading furniture, a sedan still makes the most sense.",
+  "image": "../../images/types/editorial-sedan.jpg",
+  "alt": "Representative vehicle in the sedans category",
+  "faq": [
+   {
+    "q": "Sedan or crossover?",
+    "a": "Choose the sedan for comfort, economy and handling. Choose the crossover if getting in and out, or loading tall things, matters every day."
+   },
+   {
+    "q": "Is a sedan boot big enough?",
+    "a": "Often it is large but the opening is narrow. Bring the biggest thing you carry regularly, such as a buggy or a golf bag."
+   },
+   {
+    "q": "Are sedans going away?",
+    "a": "Some brands have dropped them in favour of SUVs, so there is less choice than before. That can also mean good prices on used ones."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Decide whether your real need is efficient road comfort and calmer handling, not just whether the market currently prefers taller vehicles."
+    ],
+    "items": [
+     {
+      "label": "Start with road use",
+      "text": "Sedans often shine when motorway comfort, efficiency, and cleaner handling matter more than height or image."
+     },
+     {
+      "label": "Watch the cargo compromise",
+      "text": "The trunk format can become the deciding weakness if family loading and bulky gear matter often."
+     },
+     {
+      "label": "Then compare against taller rivals",
+      "text": "A sedan should beat the equivalent crossover on efficiency and road manners clearly enough to justify its shape."
+     }
+    ],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Sedans make sense when",
+    "p": [
+     "You want calmer road behaviour and lower running costs without paying for height you do not need."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Where buyers drift wrong",
+    "p": [
+     "Some buyers underestimate trunk-opening limits and rear-headroom differences until daily family use exposes them."
+    ],
+    "items": [],
+    "kicker": "Main caution",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What decides the shortlist",
+    "p": [
+     "Rear-seat fit, motorway refinement, boot practicality, and fuel economy usually settle the argument."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Sedans remain one of the smartest choices when buyers genuinely value efficient road comfort and cleaner handling more than height, image, or cargo-opening flexibility."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Commuters and family buyers who do not need SUV ride height."
+     },
+     {
+      "text": "Drivers prioritising efficiency and cleaner on-road manners."
+     },
+     {
+      "text": "Shoppers wanting a traditional car shape with good luggage separation."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Rear-headroom and boot opening flexibility can trail hatchbacks and crossovers."
+     },
+     {
+      "text": "The market shift to SUVs means some sedan choices are narrower than before."
+     },
+     {
+      "text": "Do not pay SUV prices if your real needs suit a sedan better."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "A separate trunk can be quiet and secure, but its opening may be awkward for bulky equipment."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Sedans often deliver better efficiency and lower tyre bills than similar SUVs, but only if the trunk format still fits your life."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "The biggest win is cleaner road manners and easier motorway comfort, while the main compromise is cargo-opening flexibility versus hatchbacks and crossovers."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "If you do not need height or rugged image, a sedan can be the calmer long-term answer with fewer unnecessary running-cost penalties."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "hatchback.html",
+      "label": "Check hatchbacks too",
+      "note": "Useful if cargo opening flexibility matters more than trunk separation."
+     },
+     {
+      "href": "suv.html",
+      "label": "Compare with SUVs",
+      "note": "Helpful when family practicality and easier access are the main question."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [
+     "Sedans earn their place when they clearly beat taller alternatives on road manners, efficiency, and everyday calm instead of simply defending tradition."
+    ],
+    "items": [
+     {
+      "href": "../brands/bmw.html",
+      "label": "See BMW sedan context",
+      "note": "Useful for driver-led premium saloon shortlists."
+     },
+     {
+      "href": "../brands/toyota.html",
+      "label": "See Toyota sedan context",
+      "note": "Helpful when practical daily ownership is the goal."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare sedans",
+      "note": "Use the tool to judge price, MPG, and warranty differences."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "How to decide whether a sedan is actually right for you",
+    "p": [],
+    "items": [
+     {
+      "text": "Check whether a sedan fits the daily problem better than the closest alternative body style."
+     }
+    ],
+    "kicker": "Decision steps",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Sedans are easy to underrate in an SUV-heavy market, but they also punish buyers who underestimate trunk limitations or overestimate how rarely they need flexible cargo access."
+    ],
+    "items": [
+     {
+      "text": "Rear-headroom and boot opening flexibility can trail hatchbacks and crossovers."
+     },
+     {
+      "text": "The market shift to SUVs means some sedan choices are narrower than before."
+     },
+     {
+      "text": "Do not pay SUV prices if your real needs suit a sedan better."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Why sedans still deserve a real look",
+    "p": [
+     "Sedans remain relevant because they often deliver cleaner aerodynamics, calmer road manners, and more efficient motorway use than taller alternatives chasing the same everyday job."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where a sedan still shines",
+    "p": [
+     "The shape makes the most sense when the road itself matters more than the image of versatility."
+    ],
+    "items": [
+     {
+      "text": "Longer commutes and motorway trips where refinement and efficiency matter."
+     },
+     {
+      "text": "Drivers who want lower centres of gravity and cleaner on-road behaviour."
+     },
+     {
+      "text": "Households that rarely need the taller loading access of a crossover or SUV."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where the compromise becomes visible",
+    "p": [
+     "Sedans stop being clever when buyers ignore the trunk format and the way family life often exposes loading limitations."
+    ],
+    "items": [
+     {
+      "text": "Bulky gear, pets, or frequent child-seat juggling may suit a hatchback or crossover better."
+     },
+     {
+      "text": "Rear headroom and rear-door opening can differ more than sedan loyalists expect."
+     },
+     {
+      "text": "The sedan should outperform the rival crossover clearly enough to justify its lower flexibility."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to compare next",
+    "p": [],
+    "items": [
+     {
+      "href": "hatchback.html",
+      "label": "Check hatchbacks too",
+      "note": "Useful if you want better cargo-opening flexibility without moving into SUV bulk."
+     },
+     {
+      "href": "../components/interior.html",
+      "label": "Check comfort and cabin logic",
+      "note": "Helpful when rear-seat comfort, driving position, and infotainment will decide long-term satisfaction."
+     },
+     {
+      "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+      "label": "Read the used-sedan checklist",
+      "note": "Use it to inspect wear, suspension feel, and trunk practicality honestly."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "A lower car leans less and slips through the air more easily, so long drives are calmer and use less fuel than in a similar SUV."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Sedans are often cheaper than the crossover beside them in the showroom, with smaller tyres and better economy."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Check headroom in the back and the size of the boot opening, not only its volume. Then drive it at motorway speed."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "sports": {
+  "title": "Sports Cars Guide | Features, Uses, and Ownership Fit",
+  "description": "Sports cars are best for buyers who actively prioritise driving involvement and are comfortable accepting clear comfort and practicality compromises.",
+  "h1": "Sports Cars",
+  "lead": "Everything here serves the drive. Comfort, luggage and passengers come second, so be sure that is the deal you want.",
+  "image": "../../images/types/editorial-sports.jpg",
+  "alt": "Representative vehicle in the sports cars category",
+  "faq": [
+   {
+    "q": "Does more power make a better sports car?",
+    "a": "Not by itself. Low weight, steering and balance decide how a car feels on a normal road, and they are free to enjoy at legal speeds."
+   },
+   {
+    "q": "Sports car or grand tourer?",
+    "a": "A sports car puts the driving first. A grand tourer is a fast coupe that also crosses countries in comfort, with more luggage space."
+   },
+   {
+    "q": "What should I check on a used sports car?",
+    "a": "Service history, tyre and brake wear, and signs of track use or accident repair. An inspection by a specialist is money well spent."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Sports Cars are worth considering when they suit your passengers, roads, cargo needs, parking reality, and running costs better than the closest alternative."
+    ],
+    "items": [],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "Strong fit",
+    "p": [
+     "Enthusiasts buying primarily for handling and driver engagement."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Easy mistake",
+    "p": [
+     "Ride comfort, luggage space, and daily usability usually take a hit."
+    ],
+    "items": [],
+    "kicker": "Main risk",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Key metric",
+    "p": [
+     "Driver engagement and steering feel."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "Sports cars are best for buyers who actively prioritise driving involvement and are comfortable accepting clear comfort and practicality compromises."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Enthusiasts buying primarily for handling and driver engagement."
+     },
+     {
+      "text": "Second-car buyers or those with limited passenger needs."
+     },
+     {
+      "text": "Drivers choosing emotion and road feel over versatility."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Ride comfort, luggage space, and daily usability usually take a hit."
+     },
+     {
+      "text": "Insurance and tyre costs can be much higher than ordinary coupes."
+     },
+     {
+      "text": "Some buyers really want a fast GT or hot hatch, not a true sports car."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Drive the car on familiar roads and check whether the seating, visibility, and luggage space still work."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "Estimate insurance, specialist tyres, servicing, and depreciation before buying for weekend driving alone."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "Ride quality on roads you actually use."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Insurance, tyres, and storage practicality."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "convertible.html",
+      "label": "Check convertibles too",
+      "note": "Useful if occasion value matters as much as handling purity."
+     },
+     {
+      "href": "muscle.html",
+      "label": "Compare with muscle cars",
+      "note": "Helpful when straight-line drama competes with lighter driver focus."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [],
+    "items": [
+     {
+      "href": "../brands/lotus.html",
+      "label": "See Lotus sports-car context",
+      "note": "Helpful for lightweight purist sports-car thinking."
+     },
+     {
+      "href": "../brands/bmw.html",
+      "label": "See BMW performance context",
+      "note": "Useful when deciding between purist sports cars and more usable performance cars."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare sports cars",
+      "note": "Check weight, price, and day-to-day practicality directly."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "Sports Cars can be an excellent fit when the body style solves the right problem, but it becomes expensive clutter when buyers choose it for image instead of use."
+    ],
+    "items": [
+     {
+      "text": "Ride comfort, luggage space, and daily usability usually take a hit."
+     },
+     {
+      "text": "Insurance and tyre costs can be much higher than ordinary coupes."
+     },
+     {
+      "text": "Some buyers really want a fast GT or hot hatch, not a true sports car."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Low seats, firm springs and small boots are part of the design. Speed bumps, ramps and car parks will tell you if you can live with it."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Specialist tyres, brakes, servicing and insurance add up quickly. Look at a full year, not at the monthly payment."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Use a road you know well. Good steering and brakes show at normal speed, so you do not need to drive fast to feel them."
+    ],
+    "items": []
+   }
+  ]
+ },
+ "suv": {
+  "title": "Sport Utility Vehicles (SUVs) Guide | Features, Uses, and Ownership Fit",
+  "description": "SUVs make the most sense when buyers genuinely need easier access, higher seating, more family flexibility, or rougher-road confidence than a hatchback or sedan provides.",
+  "h1": "Sport Utility Vehicles (SUVs)",
+  "lead": "Height, space and confidence on bad roads. Make sure you need at least two of the three, because you pay for all of them.",
+  "image": "../../images/types/editorial-suv.jpg",
+  "alt": "Representative vehicle in the sport utility vehicles (suvs) category",
+  "faq": [
+   {
+    "q": "SUV or crossover?",
+    "a": "If you stay on normal roads and do not tow, a crossover is usually enough. Pick the larger SUV for towing, rough tracks or a third row."
+   },
+   {
+    "q": "Is an SUV safer?",
+    "a": "Weight and height help in some crashes and hurt in others, such as rollovers. Compare crash-test results for the exact model instead of the body style."
+   },
+   {
+    "q": "Do SUVs always have more space?",
+    "a": "No. Some give up room to styling or to the mechanical parts under the floor. Compare the cargo figures and then load the car yourself."
+   }
+  ],
+  "blocks": [
+   {
+    "h": "What matters first",
+    "p": [
+     "Decide whether you truly need the extra height, family access, or rougher-road confidence, because those benefits come with real cost and size penalties."
+    ],
+    "items": [
+     {
+      "label": "Start with the physical need",
+      "text": "SUVs earn their place when entry height, child-seat loading, road conditions, or towing genuinely matter."
+     },
+     {
+      "label": "Watch the cost of size",
+      "text": "Fuel use, tyres, parking footprint, and unnecessary bulk can quietly outweigh the versatility story."
+     },
+     {
+      "label": "Then compare the obvious alternatives",
+      "text": "Crossovers and minivans often answer the same family brief more efficiently."
+     }
+    ],
+    "kicker": "Ownership fit first",
+    "box": "site-note site-note--success"
+   },
+   {
+    "h": "SUVs make sense when",
+    "p": [
+     "You need easier access, family space, or rough-road confidence often enough to justify the bigger footprint."
+    ],
+    "items": [],
+    "kicker": "Best fit",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "Where buyers drift wrong",
+    "p": [
+     "Many buyers pay SUV running costs for image even when a crossover or sedan would solve normal life more cleanly."
+    ],
+    "items": [],
+    "kicker": "Main caution",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What decides the shortlist",
+    "p": [
+     "Cargo shape, second-row comfort, parking ease, tyre cost, and powertrain fit usually matter most."
+    ],
+    "items": [],
+    "kicker": "Key check",
+    "box": "site-insight-card"
+   },
+   {
+    "h": "What matters most",
+    "p": [
+     "SUVs are strongest when the extra height, access, and family flexibility solve a real daily problem, because the category becomes expensive clutter when buyers choose it mostly for image."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "Who this body style suits best",
+    "p": [],
+    "items": [
+     {
+      "text": "Families wanting space, easier ingress, and flexible cargo layouts."
+     },
+     {
+      "text": "Drivers needing a more commanding seating position."
+     },
+     {
+      "text": "Buyers facing mixed roads, weather, or occasional towing needs."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Common trade-offs to watch",
+    "p": [],
+    "items": [
+     {
+      "text": "Not every SUV gives better space or value than a crossover or minivan."
+     },
+     {
+      "text": "Fuel use, tyre cost, and size can rise fast with large SUVs."
+     },
+     {
+      "text": "Many buyers choose SUVs for image when a hatchback or sedan would work better."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note site-note--warning"
+   },
+   {
+    "h": "What this body style changes once you live with it",
+    "p": [
+     "Try the rear seats and cargo floor before assuming a taller body gives you more usable space."
+    ],
+    "items": [],
+    "kicker": "Daily reality",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "What this changes in cost",
+    "p": [
+     "SUV ownership usually means paying more for tyres, fuel, and size, so the extra height needs to solve a real problem."
+    ],
+    "items": [],
+    "kicker": "Money lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes in daily use",
+    "p": [
+     "SUVs help when you need easier entry, child-seat height, rough-road confidence, or a more upright seating position."
+    ],
+    "items": [],
+    "kicker": "Practical lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "What this changes after you buy",
+    "p": [
+     "Parking footprint, turning ease, roof height, and cargo shape matter more than the broad marketing promise of 'versatility'."
+    ],
+    "items": [],
+    "kicker": "Ownership lens",
+    "box": "site-topic-card"
+   },
+   {
+    "h": "Closest alternatives worth test-driving too",
+    "p": [],
+    "items": [
+     {
+      "href": "crossover.html",
+      "label": "Check crossovers too",
+      "note": "Useful if you want SUV feel without full SUV bulk."
+     },
+     {
+      "href": "minivan.html",
+      "label": "Compare with minivans",
+      "note": "Helpful when family practicality matters more than image."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to narrow the shortlist",
+    "p": [
+     "SUVs deserve shortlist space when the extra height and versatility solve a real daily problem often enough to repay the extra running cost and footprint."
+    ],
+    "items": [
+     {
+      "href": "../brands/toyota.html",
+      "label": "See Toyota SUV options",
+      "note": "Useful for efficient family SUV shortlists."
+     },
+     {
+      "href": "../brands/land-rover.html",
+      "label": "See Land Rover SUV context",
+      "note": "Helpful when premium SUV image and capability matter."
+     },
+     {
+      "href": "../car-comparison.html",
+      "label": "Compare SUVs",
+      "note": "Use the tool once two or three SUV candidates are realistic."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   },
+   {
+    "h": "How to decide whether an SUV is actually right for you",
+    "p": [],
+    "items": [
+     {
+      "text": "Check whether an SUV fits the daily problem better than the closest alternative body style."
+     }
+    ],
+    "kicker": "Decision steps",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Where this category wins, and where it quietly disappoints",
+    "p": [
+     "SUVs can be brilliant family tools when the use case is honest, but they become expensive clutter when buyers mainly want the image of versatility instead of the discipline of comparison."
+    ],
+    "items": [
+     {
+      "text": "Not every SUV gives better space or value than a crossover or minivan."
+     },
+     {
+      "text": "Fuel use, tyre cost, and size can rise fast with large SUVs."
+     },
+     {
+      "text": "Many buyers choose SUVs for image when a hatchback or sedan would work better."
+     }
+    ],
+    "kicker": "What buyers miss",
+    "box": "site-detail-feature__header"
+   },
+   {
+    "h": "Why SUVs became the dominant family choice",
+    "p": [
+     "SUVs won buyers over by combining easier entry, higher seating, and flexible family packaging with a sense of confidence on mixed roads. Those gains are real, but they arrive with meaningful penalties in size, fuel use, and tyre cost."
+    ],
+    "items": [],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where an SUV genuinely earns its footprint",
+    "p": [
+     "The category is strongest when the height and space solve a repeated daily problem rather than a vague ambition."
+    ],
+    "items": [
+     {
+      "text": "Families loading children, bulky gear, or older passengers regularly."
+     },
+     {
+      "text": "Drivers who value easier ingress, higher sightlines, and rougher-road confidence."
+     },
+     {
+      "text": "Use cases where towing, upright cargo space, or mixed-surface travel matter often enough to justify the size."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where the category gets wasteful",
+    "p": [
+     "SUVs become expensive clutter when buyers pay for height, weight, and wheel size without using the space or capability honestly."
+    ],
+    "items": [
+     {
+      "text": "Crossovers or minivans often solve the same family brief more efficiently."
+     },
+     {
+      "text": "Parking stress and tyre bills can become daily reminders of overbuying."
+     },
+     {
+      "text": "A good SUV should justify itself on access, seating, cargo, or terrain, not just on stance."
+     }
+    ],
+    "kicker": "",
+    "box": "site-note"
+   },
+   {
+    "h": "Where to compare next",
+    "p": [],
+    "items": [
+     {
+      "href": "crossover.html",
+      "label": "Check crossovers before oversizing",
+      "note": "Useful if easier access matters but full SUV bulk may be unnecessary."
+     },
+     {
+      "href": "../components/interior.html",
+      "label": "Check family-cabin priorities",
+      "note": "Helpful when child seats, visibility, and second-row comfort will decide the winner."
+     },
+     {
+      "href": "../components/engine.html",
+      "label": "Understand powertrain trade-offs",
+      "note": "Use engine context before paying more for torque, towing, or hybrid claims."
+     }
+    ],
+    "kicker": "",
+    "box": "site-highlight"
+   }
+  ],
+  "live": [
+   {
+    "h": "Every day",
+    "p": [
+     "Loading children and luggage is easier at this height. Parking, turning and multi-storey car parks are not."
+    ],
+    "items": []
+   },
+   {
+    "h": "What it costs",
+    "p": [
+     "Larger tyres, more weight and more fuel follow the car for life. A crossover or a minivan may do the same job for less."
+    ],
+    "items": []
+   },
+   {
+    "h": "On the test drive",
+    "p": [
+     "Sit in every row and look at the cargo floor with all the seats in use. A tall body does not always mean usable space."
+    ],
+    "items": []
+   }
+  ]
+ }
+}
