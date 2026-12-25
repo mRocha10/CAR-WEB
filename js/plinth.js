@@ -134,7 +134,6 @@ function plinth(frame, model) {
         at = Object.fromEntries(["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "R"].map((name) => [name, gl.getUniformLocation(program, name)]));
         gl.uniform1f(at.wide, model.wide);
         gl.uniform1f(at.high, model.high);
-        gl.uniform1f(at.R, RADIUS / model.size); // the same platform for both cars, so their sizes can be compared
     };
     frame.prepend(canvas);
     let drawn = "";
@@ -143,7 +142,7 @@ function plinth(frame, model) {
         draw(eye, target, lens) {
             const thick = Math.min(window.devicePixelRatio || 1, 1.5);
             const [w, h] = [Math.round(frame.clientWidth * thick), Math.round(frame.clientHeight * thick)];
-            const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + w + "x" + h;
+            const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + model.size + w + "x" + h;
             if (now === drawn || !w || !h || !works) return;
             if (!at) prepare();
             if (!at) return;
@@ -161,6 +160,7 @@ function plinth(frame, model) {
             gl.uniform3f(at.up, ...up);
             gl.uniform3f(at.ahead, ...ahead);
             gl.uniform1f(at.lens, lens);
+            gl.uniform1f(at.R, RADIUS / model.size); // the same platform for both cars, so their sizes can be compared
             gl.uniform1f(at.azimuth, Math.atan2(-ahead[1], -ahead[0]));
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         },

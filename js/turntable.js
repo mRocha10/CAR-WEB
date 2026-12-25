@@ -1,4 +1,4 @@
-// The cars in 3D: how one is brought in, and what turns it. The garage of each brand (js/showroom.js) and the full screen view (js/turn.js) use it.
+// The cars in 3D: how one is brought in, and what turns it. The photos that turn into a car (js/live.js) and the full screen view (js/turn.js) use it.
 // The models are not ours and are not copied here. They are shown in Sketchfab's own viewer, and nothing is asked of Sketchfab until one of those two asks for a car.
 import { load } from "./site.js";
 import { icon } from "./icons.js";
@@ -38,12 +38,13 @@ function distance(model, rise, frame) {
     return Math.max(across, up / (2 * half * 0.82) + 0.3 * Math.cos(rise));
 }
 
-// inline: it is part of a page that scrolls. onLoad: how much of it has arrived, from 0 to 1.
-function viewer(model, frame, { inline = false, onLoad = () => {} } = {}) {
+// inline: it is part of a page that scrolls. color: the one it comes in with, or nothing for its own. onLoad: how much of it has arrived, from 0 to 1.
+function viewer(model, frame, { inline = false, color = null, onLoad = () => {} } = {}) {
     let api;
     let late;
     let light;
     let box;
+    let coat = () => {}; // changes the color of the bodywork
     const floor = plinth(frame, model);
     const [cos, sin] = [Math.cos(model.nose), Math.sin(model.nose)];
     // Between the axes of the model and those of the car: x to its nose, in lengths of the car.
@@ -73,23 +74,27 @@ function viewer(model, frame, { inline = false, onLoad = () => {} } = {}) {
         box.title = t(`${model.name} in 3D`, `${model.name} en 3D`);
         box.allow = "autoplay; fullscreen; xr-spatial-tracking";
         frame.append(box);
-        late = setTimeout(() => reject(new Error("too slow")), PATIENCE);
+        // A big model on a slow line takes its time. It is given up only when nothing arrives any more.
+        // Off the screen, browsers hold the viewer back, so that time does not count.
+        const wait = () => { clearTimeout(late); late = setTimeout(() => { if (it.away) wait(); else reject(new Error("too slow")); }, PATIENCE); };
+        wait();
         new window.Sketchfab(box).init(model.uid, {
             autostart: 1, preload: 1, camera: 0, dnt: 1, scrollwheel: inline ? 0 : 1, ui_stop: 0, ui_theme: "dark", annotations_visible: 0, max_texture_size: window.innerWidth < 760 ? 1024 : 2048,
             success(ready) {
                 api = ready;
                 api.start();
-                api.addEventListener("modelLoadProgress", (value) => onLoad((typeof value === "number" ? value : value?.progress) || 0));
+                api.addEventListener("modelLoadProgress", (value) => { wait(); onLoad((typeof value === "number" ? value : value?.progress) || 0); });
                 api.addEventListener("viewerready", async () => {
                     clearTimeout(late);
                     // Some models come with beams of light in front of the headlights, longer than the car.
                     if (model.hide) Object.values((await ask("getNodeMap")) || {}).filter((node) => node.type === "MatrixTransform" && `${node.name}`.startsWith(model.hide)).forEach((node) => api.hide(node.instanceID));
                     // A few open their doors on a loop. They stay as they start: closed and still.
                     if ((await ask("getAnimations"))?.length) { await ask("pause"); await ask("seekTo", 0); }
-                    if (model.paint || model.clear) {
+                    if (model.paint || model.clear || model.body) {
                         const [materials, tools] = await Promise.all([ask("getMaterialList"), import("./paint.js")]);
                         if (materials && model.paint) tools.paint(api, materials, model.paint);
                         if (materials && model.clear) tools.clear(api, materials, model.clear);
+                        if (materials && model.body) { coat = tools.coat(api, materials, model.body.is); if (color) coat(color, true); }
                     }
                     light = await ask("getEnvironment");
                     if (!light?.enabled) light = null;
@@ -106,7 +111,11 @@ function viewer(model, frame, { inline = false, onLoad = () => {} } = {}) {
     const touched = (x, y) => { api.mouseDown({ x, y }); api.mouseUp({ x, y }); };
     // Its buttons hide while the camera moves. This brings them back, as moving the mouse over the car would.
     const wake = () => api.mouseMove({ x: frame.clientWidth / 2, y: frame.clientHeight / 2 });
-    return { model, frame, start, place, read, shine, touched, wake, gone() { clearTimeout(late); floor.gone(); }, get box() { return box; } };
+    // Its menus can leave the car as a drawing of its mesh, in flat color. mesh() says which one, if any, and plain() goes back to the car.
+    const mesh = async () => { const seen = await ask("getWireframe"); return seen?.enabled ? seen.color : null; };
+    const plain = () => { api.setWireframe(false); api.setShadingStyle?.("pbr", { type: "lit" }); };
+    const it = { model, frame, away: false, start, place, read, shine, touched, wake, mesh, plain, dress(to) { color = to; coat(to); }, gone() { clearTimeout(late); floor.gone(); }, get box() { return box; } };
+    return it;
 }
 
 /* What moves the cars: your hand, the buttons, or nobody, and then they turn by themselves. With two, both move at once. */
@@ -120,8 +129,9 @@ const mix = (from, to, part) => from + (to - from) * part;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const soften = (part) => 1 - (1 - part) ** 4;
 
-// home: what takes the focus back from the viewer. inline: up and down, and the wheel, belong to the page.
-function motion(views, { home, isOpen, onSpin, inline = false }) {
+// home: what takes the focus back from the viewer. onMesh: someone picked a color in the viewer's own menu. inline: up and down, and the wheel, belong to the page.
+function motion(list, { home, isOpen, onSpin, onMesh = () => {}, inline = false }) {
+    let views = [];
     const [, across, rise] = ANGLES[0];
     const pose = { turn: across + 0.9, rise: rise + 0.07, zoom: 1.12, aside: [0, 0, 0] };
     let near = null; // how close the wheel or the fingers have asked to be
@@ -138,6 +148,10 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
     let tabbed = 0;
     let poked = 0;
     let running = false;
+    let asked = 0;
+    let eyeline = 0;
+    const rest = (view) => (home || view.frame.parentElement).focus({ preventScroll: true });
+    const shown = () => views.filter((view) => !view.away); // on a phone, one of the two may be off the screen
 
     // Both cars at the scale of the one that needs more room, so the longer one looks longer.
     function measure() {
@@ -145,9 +159,11 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
         views.forEach((view) => { view.base = scale / view.model.size; });
     }
     // And both on the same ground: the camera looks at the same height above it, a little under the middle of the taller one.
-    const eyeline = Math.max(...views.map((view) => view.model.high * view.model.size)) / 2 - UP;
-    views.forEach((view) => { view.level = eyeline / view.model.size - view.model.high / 2; });
-    const put = (but) => views.forEach((view) => {
+    function level() {
+        eyeline = Math.max(...views.map((view) => view.model.high * view.model.size)) / 2 - UP;
+        views.forEach((view) => { view.level = eyeline / view.model.size - view.model.high / 2; });
+    }
+    const put = (but) => shown().forEach((view) => {
         if (view === but) return;
         const part = 1 / view.model.size;
         view.place({ turn: pose.turn, rise: pose.rise, far: view.base * pose.zoom, target: pose.aside.map((value, axis) => value * part + (axis === 2 ? view.level : 0)) });
@@ -183,15 +199,22 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
     }
     function take() {
         guest = null;
-        views.forEach((view) => view.frame.classList.remove("is-lent"));
+        views.forEach((view) => { view.frame.classList.remove("is-lent"); if (view.used) { view.used = false; view.plain(); } });
         // With the focus back, the next touch on the viewer can be noticed.
-        if (views.some((view) => view.box === document.activeElement)) home.focus({ preventScroll: true });
+        const used = views.find((view) => view.box === document.activeElement);
+        if (used) rest(used);
         since = 0;
         onSpin(spins);
     }
     // The car obeys the viewer; the platform, the light and the other car follow.
     async function follow() {
         const { view } = guest;
+        // Someone may be picking a color in the viewer's menu. Those are for the lines of its mesh, and nobody expects that.
+        if (guest.focused && performance.now() - asked > 250) {
+            asked = performance.now();
+            view.used = true;
+            view.mesh().then((code) => { if (code && guest?.view === view) { onMesh(view, code); since = guest.since = performance.now(); } });
+        }
         // Under a finger they would hide again before the finger got there.
         if (touch.matches && performance.now() - guest.woken > 2000 && performance.now() - guest.since > 600) { guest.woken = performance.now(); view.wake(); }
         const seen = await view.read();
@@ -215,7 +238,7 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
         before = now;
         const used = views.find((view) => view.box === document.activeElement || view.box === document.fullscreenElement);
         // The first drag is passed on to the viewer, which then takes the focus. That is not someone opening a menu.
-        if (used && (held || now - poked < 900)) home.focus({ preventScroll: true });
+        if (used && (held || now - poked < 900)) rest(used);
         else if (used && (guest?.view !== used || guest.wait < MENU && !guest.focused)) { lend(used, now - tabbed < 600 ? Infinity : MENU); guest.focused = true; }
         // Whoever came in with the keyboard has left again.
         if (guest?.wait === Infinity && guest.focused && !used) { guest.wait = STUDY; guest.since = now; }
@@ -223,8 +246,8 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
             if (document.fullscreenElement === guest.view.box) guest.since = now;
             if (!spins || now - guest.since < guest.wait) {
                 follow();
-                if (slow < 40 && (lit === null || Math.abs(pose.turn - lit) > 0.0015)) { lit = pose.turn; views.forEach((view) => view.shine(lit - across)); }
-                views.forEach((view) => { if (view !== guest?.view) view.read(); });
+                if (slow < 40 && (lit === null || Math.abs(pose.turn - lit) > 0.0015)) { lit = pose.turn; shown().forEach((view) => view.shine(lit - across)); }
+                shown().forEach((view) => { if (view !== guest?.view) view.read(); });
                 requestAnimationFrame(step);
                 return;
             }
@@ -261,8 +284,8 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
             slow = past > 45 ? slow + 1 : Math.max(0, slow - 0.25);
         }
         // On a slow machine the light stays on the car, which is less work.
-        if (slow < 40 && (lit === null || Math.abs(pose.turn - lit) > 0.0015)) { lit = pose.turn; views.forEach((view) => view.shine(lit - across)); }
-        views.forEach((view) => { view.read(); });
+        if (slow < 40 && (lit === null || Math.abs(pose.turn - lit) > 0.0015)) { lit = pose.turn; shown().forEach((view) => view.shine(lit - across)); }
+        shown().forEach((view) => { view.read(); });
         requestAnimationFrame(step);
     }
 
@@ -339,11 +362,22 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
             closer(Math.exp(clamp(event.deltaY * (event.deltaMode ? 30 : 1) * (event.ctrlKey ? 5 : 1), -160, 160) * 0.0014), spot(event.clientX, event.clientY));
         }, { passive: false });
     }
-    views.forEach(grip);
-
-    measure();
-    put();
+    // Which cars it turns. One that arrives later comes in as the others are at that moment.
+    function seat(next) {
+        if (guest && !next.includes(guest.view)) take();
+        next.filter((view) => !views.includes(view)).forEach(grip);
+        views = next;
+        if (guest) views.forEach((view) => view.frame.classList.add("is-lent"));
+        if (!views.length) { near = null; held = false; return; }
+        level();
+        measure();
+        lit = null;
+        put();
+    }
+    seat(list);
     return {
+        seat,
+        get spins() { return spins; },
         begin() { if (running) return; running = true; before = performance.now(); requestAnimationFrame(step); },
         // Whatever was going on ends here: another car takes its place.
         rest() { if (guest) take(); near = null; held = false; },
@@ -362,7 +396,7 @@ function motion(views, { home, isOpen, onSpin, inline = false }) {
             since = performance.now();
             return true;
         },
-        fit() { measure(); put(); },
+        fit() { if (!views.length) return; measure(); put(); },
         // The mouse came out of the viewer without touching anything.
         out(target) { if (guest?.hover && !guest.focused && !guest.view.frame.contains(target)) take(); },
         spin() { spins = guest ? true : !spins; if (guest) take(); since = 0; onSpin(spins); }

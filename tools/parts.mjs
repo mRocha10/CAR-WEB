@@ -1,4 +1,6 @@
 // Shared pieces of every page: head, header, footer, icons and small helpers.
+import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { icon } from "../js/icons.js";
 import { es, t } from "../js/lang.js";
 
@@ -10,6 +12,12 @@ export const SITE = "https://enginestarters.org";
 // Where the pages of this language start.
 export const PLACE = es ? "/es" : "";
 export const HOME = SITE + PLACE;
+
+// Browsers keep the scripts for some minutes. With the version in the address, a new page never runs with half of the old ones: the map below sends every import to it.
+const here = new URL("../", import.meta.url);
+const versions = {};
+const versioned = (file) => (versions[file] ||= `${file}?v=${createHash("sha256").update(fs.readFileSync(new URL(`.${file}`, here), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 8)}`);
+const scriptMap = JSON.stringify({ imports: Object.fromEntries(fs.readdirSync(new URL("js/", here)).filter((name) => name.endsWith(".js") && !["glide.js", "ads.js"].includes(name)).sort().map((name) => [`/js/${name}`, versioned(`/js/${name}`)])) });
 export const MAIL = "contact@enginestarters.org";
 export const esc = (text) => String(text).replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -74,8 +82,9 @@ ${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hr
 <link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/logo/touch.png">
 <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/js/glide.js"></script>
-<link rel="stylesheet" href="/css/site.css">
+<script src="${versioned("/js/glide.js")}"></script>
+<link rel="stylesheet" href="${versioned("/css/site.css")}">
+<script type="importmap">${scriptMap}</script>
 <meta property="og:site_name" content="Engine Starters">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${t("en_US", "es_ES")}">
@@ -84,9 +93,9 @@ ${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hr
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
-${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="module" src="/js/site.js"></script>
+${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="module" src="${versioned("/js/site.js")}"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-${head}${scripts.map((src) => `<script type="module" src="${src}"></script>\n`).join("")}${ads ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="/js/ads.js"></script>\n' : ""}</head>
+${head}${(main.includes(" data-live=") ? [...scripts, "/js/live.js"] : scripts).map((src) => `<script type="module" src="${versioned(src)}"></script>\n`).join("")}${ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="${versioned("/js/ads.js")}"></script>\n` : ""}</head>
 <body${dark || cls ? ` class="${[dark && "on-dark", cls].filter(Boolean).join(" ")}"` : ""}>
 ${header(path)}
 <main id="main">
@@ -101,10 +110,11 @@ ${footer(path)}
 }
 
 // A page that opens in the showroom: one photo from edge to edge, the name over it and a few words at its foot.
-export const scene = ({ trail = "", kicker = "", name, photo, alt = "", foot = "", wrap = false, shade = false }) => `<section class="walk walk--one${shade ? " walk--shade" : ""}">
+// live: the car of the photo, { id, name }, when it has a 3D model. js/live.js brings it in; called says its name in the credit, on the pages that are not about it.
+export const scene = ({ trail = "", kicker = "", name, photo, alt = "", foot = "", wrap = false, shade = false, live = null, called = false }) => `<section class="walk walk--one${shade ? " walk--shade" : ""}">
 <div class="walk__top">${trail}</div>
-<div class="bay"><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photo.tall}" width="900" height="1080"><img src="${photo.wide}" width="1920" height="1104" alt="${alt}" fetchpriority="high" decoding="async"></picture>
-<div class="wrap bay__in"><h1${wrap ? ' class="is-long"' : ` style="--n:${name.length}"`}>${kicker ? `<span>${esc(kicker)}</span> ` : ""}${esc(name)}</h1><div class="bay__foot">${foot}</div></div></div>
+<div class="bay"${live ? ` data-live="${live.id}"${called ? ` data-called="${esc(live.name)}"` : ""}` : ""}><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photo.tall}" width="900" height="1080"><img src="${photo.wide}" width="1920" height="1104" alt="${alt}" fetchpriority="high" decoding="async"></picture>
+<div class="wrap bay__in"><h1${wrap ? ' class="is-long"' : ` style="--n:${name.length}"`}>${kicker ? `<span>${esc(kicker)}</span> ` : ""}${esc(name)}</h1><div class="bay__foot">${foot}</div>${live ? '<p class="live__by" data-said></p>' : ""}</div></div>
 </section>`;
 
 export const more = (href, label) => `<a class="more" href="${href}">${label}${icon.arrow}</a>`;

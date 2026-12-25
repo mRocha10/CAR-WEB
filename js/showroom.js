@@ -1,15 +1,13 @@
 // Brand page: the garage of the brand. You pick a car in the row at the foot and its photo is there at once. Its 3D model loads behind the photo and takes over by itself when it is ready.
 import { $, $$ } from "./site.js";
-import { viewer, motion, getModels, getScript, spinner, touch } from "./turntable.js";
+import { motion, touch } from "./turntable.js";
+import { seat, onMesh, whenIdle, calm } from "./live.js";
 import { t } from "./lang.js";
 
 const garage = $("[data-garage]");
 const track = $("[data-walk]", garage);
 const index = $("[data-walk-index]", garage);
 const links = $$("a", index);
-// state: nothing yet, "loading", "ready", or "still" when it stays as a photo.
-const cars = $$(".bay", track).map((bay, i) => ({ bay, link: links[i], id: bay.dataset.car, note: $("[data-said]", bay), larger: $("[data-turn]", bay), state: $("[data-turn]", bay) ? "" : "still" }));
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Every car in 3D takes a good piece of the graphics card. A computer keeps the last two, so going back is immediate.
 const KEEP = touch.matches ? 1 : 2;
 const START = 0.05; // the least the line of a car shows while it loads
@@ -19,29 +17,22 @@ let begun = false;
 let timer = 0;
 let order = []; // the cars in 3D, the last one seen at the end
 
-// With little data, a slow line or little memory the photo stays, and the 3D view is one tap away.
-function sparing(model) {
-    const net = navigator.connection;
-    return Boolean(net?.saveData) || /2g|3g/.test(net?.effectiveType || "") || navigator.deviceMemory < 3 || (net?.type === "cellular" && model.mb > 20);
-}
 const say = (car, text) => { car.note.textContent = text; };
 const label = (car, text) => { $("[data-label]", car.larger).textContent = text; };
 const line = (car, part) => { if (part === null) car.link.style.removeProperty("--load"); else car.link.style.setProperty("--load", Math.max(START, part).toFixed(3)); };
+// seat: where its 3D model goes. A car without one stays as a photo.
+const cars = $$(".bay", track).map((bay, i) => {
+    const car = { bay, link: links[i], note: $("[data-said]", bay), larger: $("[data-turn]", bay), get state() { return car.seat ? car.seat.state : "still"; } };
+    if (car.larger) car.seat = seat({ id: bay.dataset.car, host: bay, photo: $(".bay__photo", bay), onLoad: (part) => line(car, part), onSpin: () => car.engine.spin() });
+    return car;
+});
 const isOpen = (car) => car === cars[now] && car.state === "ready" && inView && !$("dialog[open]");
 const resume = () => { if (isOpen(cars[now])) cars[now].engine.begin(); };
 
 function drop(car) {
-    car.visit = null;
     car.engine?.rest();
-    car.view?.gone();
-    car.stage?.remove();
-    car.stop?.remove();
-    car.stage = null;
-    car.view = null;
     car.engine = null;
-    car.stop = null;
-    car.state = "";
-    car.bay.classList.remove("is-ready");
+    car.seat.drop();
     order = order.filter((other) => other !== car);
     label(car, t("In 3D", "En 3D"));
     say(car, "");
@@ -49,59 +40,21 @@ function drop(car) {
 }
 
 async function bring(car) {
-    const visit = {};
-    const gone = () => car.visit !== visit; // dropped in the meantime
-    car.visit = visit;
-    car.state = "loading";
-    line(car, 0);
     say(car, t("Loading it in 3D…", "Cargándolo en 3D…"));
-    try {
-        const all = await getModels();
-        if (gone()) return;
-        const model = { size: 1, ...all[car.id] };
-        if (sparing(model)) {
-            car.state = "still";
-            line(car, null);
-            say(car, t(`To save data it does not load in 3D by itself: it is about ${Math.round(model.mb)} MB.`, `Para ahorrar datos no se carga solo en 3D: son unos ${Math.round(model.mb)} MB.`));
-            return;
-        }
-        await getScript();
-        if (gone()) return;
-        car.stage = document.createElement("div");
-        car.stage.className = "bay__stage";
-        car.stage.tabIndex = -1;
-        car.stage.inert = true; // until it can be seen
-        car.stage.innerHTML = '<div class="turn__frame"></div>';
-        $(".bay__photo", car.bay).after(car.stage);
-        car.view = viewer(model, car.stage.firstChild, { inline: true, onLoad(part) { if (!gone()) line(car, part * 0.96); } });
-        await car.view.start();
-        if (gone()) return;
-        car.stop = document.createElement("button");
-        car.stop.type = "button";
-        car.stop.className = "btn btn--line bay__stop";
-        car.stop.innerHTML = spinner(!calm.matches);
-        car.stop.addEventListener("click", () => car.engine.spin());
-        car.engine = motion([car.view], { home: car.stage, inline: true, isOpen: () => isOpen(car), onSpin(on) { car.stop.innerHTML = spinner(on); } });
-        await new Promise((resolve) => { setTimeout(resolve, 260); });
-        if (gone()) return;
-        car.larger.before(car.stop);
-        label(car, t("Enlarge", "Ampliar"));
-        say(car, "");
+    if (!await car.seat.bring()) {
+        if (car.state !== "still") return; // sent away in the meantime
         line(car, null);
-        car.state = "ready";
-        car.stage.inert = false;
-        car.bay.classList.add("is-ready");
-        order.push(car);
-        order.filter((other) => other !== car && other !== cars[now]).slice(0, Math.max(0, order.length - KEEP)).forEach(drop);
-        car.engine.go(0, 2200);
-        resume();
-    } catch {
-        if (gone()) return;
-        drop(car);
-        car.state = "still";
-        line(car, null);
-        say(car, t("The 3D model did not load, so the photo stays.", "El 3D no ha cargado, así que se queda la foto."));
+        say(car, car.seat.why);
+        return;
     }
+    car.engine = motion([car.seat.view], { inline: true, isOpen: () => isOpen(car), onMesh, onSpin: (on) => car.seat.spinning(on) });
+    label(car, t("Enlarge", "Ampliar"));
+    say(car, "");
+    line(car, null);
+    order.push(car);
+    order.filter((other) => other !== car && other !== cars[now]).slice(0, Math.max(0, order.length - KEEP)).forEach(drop);
+    car.engine.go(0, 2200);
+    resume();
 }
 
 // The car on screen comes in, and whatever nobody is waiting for any more stops loading.
@@ -168,7 +121,7 @@ garage.addEventListener("keydown", (event) => {
 let from = null;
 track.addEventListener("pointerdown", (event) => {
     const words = event.pointerType === "mouse" && event.target.closest(".bay__in"); // someone may be selecting them
-    from = event.button || words || event.target.closest("a, button, .bay__stage") ? null : [event.clientX, event.clientY];
+    from = event.button || words || event.target.closest("a, button, .live") ? null : [event.clientX, event.clientY];
 });
 track.addEventListener("pointerup", (event) => {
     if (!from) return;
@@ -191,6 +144,4 @@ cars.forEach((car, i) => { car.bay.classList.toggle("is-on", i === 0); car.bay.i
 garage.classList.add("is-live");
 if (window.location.hash) pick(cars.findIndex((car) => `#${car.bay.id}` === window.location.hash));
 requestAnimationFrame(() => requestAnimationFrame(() => garage.classList.add("is-set")));
-const soon = window.requestIdleCallback || ((run) => setTimeout(run, 200));
-const begin = () => soon(() => { begun = true; follow(0); }, { timeout: 1500 });
-if (document.readyState === "complete") begin(); else window.addEventListener("load", begin, { once: true });
+whenIdle(() => { begun = true; follow(0); });

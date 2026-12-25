@@ -1,4 +1,6 @@
 // Some models come in plain white, with their pieces named but not colored. This gives them color from those names. The shape is not touched.
+import { calm } from "./flow.js";
+
 const TRIM = [0.02, 0.02, 0.022];
 // The name of the piece, its color (none for the bodywork, which takes the car's own), how metallic it is and how rough. The first match wins.
 const PIECES = [
@@ -37,4 +39,43 @@ export function clear(api, materials, start) {
         Object.assign(material.channels.Opacity, { enable: true, type: "alphaBlend", factor: 0 });
         api.setMaterial(material);
     });
+}
+
+// The bodywork in another color. names: the pieces that carry the paint. Gives back what changes it: a color, or nothing for the one the model came with.
+const PAINT = ["AlbedoPBR", "DiffusePBR", "DiffuseColor"]; // where a piece keeps its color, depending on how it was made
+export function coat(api, materials, names) {
+    const pieces = materials.filter((material) => names.includes(material.name)).map((material) => ({ material, own: structuredClone(material.channels) }));
+    const flat = (channel) => (channel?.texture ? null : channel?.color);
+    // Bare metal in white is chrome, and nobody sells a car like that. Our colors are paint: the darker, the more metal they can carry.
+    const metal = (color) => (!color ? 1 : Math.min(...color) > 0.6 ? 0.08 : 0.5);
+    let on = null;
+    let turn = 0;
+    const put = (color, most = metal(color)) => pieces.forEach(({ material, own }) => {
+        PAINT.forEach((name) => {
+            const channel = material.channels[name];
+            if (!channel || !(own[name].enable || name === "AlbedoPBR")) return;
+            if (!color) { delete channel.color; Object.assign(channel, structuredClone(own[name])); return; }
+            delete channel.texture;
+            Object.assign(channel, { enable: true, color, factor: 1 });
+        });
+        if (own.MetalnessPBR?.enable) material.channels.MetalnessPBR.factor = Math.min(own.MetalnessPBR.factor ?? 1, most);
+        api.setMaterial(material);
+    });
+    return (color, atOnce = calm.matches) => {
+        const mine = ++turn;
+        const first = pieces[0]?.own;
+        const from = on || flat(first?.AlbedoPBR) || flat(first?.DiffusePBR);
+        const to = color || from;
+        const [before, after] = [metal(on), metal(color)];
+        on = color;
+        if (atOnce || !from || !to) { put(color); return; }
+        // The new color comes in over the old one instead of jumping.
+        const start = performance.now();
+        const step = (now) => {
+            if (mine !== turn) return;
+            const part = Math.min(1, Math.max(0, (now - start) / 320));
+            if (part === 1) put(color); else { put(from.map((value, i) => value + (to[i] - value) * part), before + (after - before) * part); requestAnimationFrame(step); }
+        };
+        requestAnimationFrame(step);
+    };
 }

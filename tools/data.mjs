@@ -7,6 +7,7 @@ import { SHAPE, FROM_IMAGE, styles } from "./shapes.mjs";
 import { photoOf, carUrl, esc } from "./parts.mjs";
 import { es } from "../js/lang.js";
 import { inSpanish } from "./spec-es.mjs";
+import { SHADES } from "../js/colors.js";
 
 export { carUrl };
 
@@ -95,6 +96,9 @@ for (const entry of cars) {
 for (const [id, model] of Object.entries(models)) {
     car(id);
     if (!/^[0-9a-f]{32}$/.test(model.uid) || !model.by || !["by", "by-sa"].includes(model.licence) || !(model.mb > 0) || model.at?.length !== 3 || !(model.long > 0) || !(model.wide > 0) || !(model.high > 0) || typeof model.nose !== "number") throw new Error(`${id}: 3D model without all its data in content/models.json`);
+    // body: the pieces that carry the paint, and the color they came with, or the one of ours they start with.
+    const { body } = model;
+    if (body && (!body.is?.length || !(/^#[0-9a-f]{6}$/.test(body.own) || SHADES[body.start]) || body.only?.some((key) => !SHADES[key]))) throw new Error(`${id}: bodywork without its pieces or its color in content/models.json`);
 }
 // The same rule for the photos of the guides and the components.
 for (const [name, { alt, by, licence, page: href }] of Object.entries(pictures)) {
