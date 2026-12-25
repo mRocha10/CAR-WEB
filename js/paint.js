@@ -1,5 +1,6 @@
-// Some models come in plain white, with their pieces named but not colored. This gives them color from those names. The shape is not touched.
+// Some models come in plain white, with their pieces named but not colored. This gives them color from those names, before finish.js gives each one its surface. The shape is not touched.
 import { calm } from "./flow.js";
+import { under } from "./finish.js";
 
 const TRIM = [0.02, 0.02, 0.022];
 // The name of the piece, its color (none for the bodywork, which takes the car's own), how metallic it is and how rough. The first match wins.
@@ -16,7 +17,7 @@ const PIECES = [
     [/chrome|silver|mirror|logo|rim|badge/i, [0.62, 0.64, 0.67], 1, 0.24]
 ];
 
-export function paint(api, materials, color) {
+export function paint(materials, color) {
     materials.forEach((material) => {
         const [, own, metal, rough] = PIECES.find(([name]) => name.test(material.name)) || [null, TRIM, 0, 0.5];
         const { channels } = material;
@@ -29,25 +30,16 @@ export function paint(api, materials, color) {
         set("MetalnessPBR", { factor: metal });
         set("RoughnessPBR", { factor: rough });
         ["GlossinessPBR", "SpecularPBR"].forEach((channel) => { if (channels[channel]) channels[channel].enable = false; });
-        api.setMaterial(material);
     });
 }
 
-// Pieces that are not part of the car, such as the drawing lines left by the program it was made with.
-export function clear(api, materials, start) {
-    materials.filter((material) => material.name.startsWith(start)).forEach((material) => {
-        Object.assign(material.channels.Opacity, { enable: true, type: "alphaBlend", factor: 0 });
-        api.setMaterial(material);
-    });
-}
-
-// The bodywork in another color. names: the pieces that carry the paint. Gives back what changes it: a color, or nothing for the one the model came with.
+// The bodywork in another color. names: the pieces that carry the paint. ours: whether the car has our finish, which changes a little with the color. Gives back what changes it: a color, or nothing for the one the model came with.
 const PAINT = ["AlbedoPBR", "DiffusePBR", "DiffuseColor"]; // where a piece keeps its color, depending on how it was made
-export function coat(api, materials, names) {
+export function coat(api, materials, names, ours) {
     const pieces = materials.filter((material) => names.includes(material.name)).map((material) => ({ material, own: structuredClone(material.channels) }));
     const flat = (channel) => (channel?.texture ? null : channel?.color);
     // Bare metal in white is chrome, and nobody sells a car like that. Our colors are paint: the darker, the more metal they can carry.
-    const metal = (color) => (!color ? 1 : Math.min(...color) > 0.6 ? 0.08 : 0.5);
+    const metal = (color) => (!color ? 1 : Math.min(...color) > 0.38 ? 0.08 : 0.5);
     let on = null;
     let turn = 0;
     const put = (color, most = metal(color)) => pieces.forEach(({ material, own }) => {
@@ -58,6 +50,11 @@ export function coat(api, materials, names) {
             delete channel.texture;
             Object.assign(channel, { enable: true, color, factor: 1 });
         });
+        if (ours) {
+            const { rough, shine } = under(color ? Math.max(...color) : 1);
+            if (material.channels.RoughnessPBR) material.channels.RoughnessPBR.factor = color ? rough : own.RoughnessPBR.factor;
+            if (material.channels.SpecularF0) material.channels.SpecularF0.factor = color ? shine : own.SpecularF0.factor;
+        }
         if (own.MetalnessPBR?.enable) material.channels.MetalnessPBR.factor = Math.min(own.MetalnessPBR.factor ?? 1, most);
         api.setMaterial(material);
     });

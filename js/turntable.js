@@ -9,6 +9,7 @@ import { t } from "./lang.js";
 const API = "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
 const LENS = 24; // degrees. The same lens for every car, long enough not to bend its lines.
 const PATIENCE = 60000;
+const DRESSING = 25000; // the longest a car keeps its photo while the viewer puts its finish on
 const touch = window.matchMedia("(pointer: coarse)");
 // Where to look from: the angle around the car, 0 at its nose, and the height above the ground, in radians.
 const ANGLES = [
@@ -51,7 +52,20 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
     const inside = (point) => { const [x, y, z] = point.map((value, axis) => (value - model.at[axis]) / model.long); return [cos * x + sin * y, cos * y - sin * x, z]; };
     const outside = ([x, y, z]) => [cos * x - sin * y, sin * x + cos * y, z].map((value, axis) => value * model.long + model.at[axis]);
     // An answer that never comes must not stop the car from showing.
-    const ask = (method, ...args) => new Promise((resolve) => { setTimeout(resolve, 2500, null); api[method](...args, (error, value) => resolve(error ? null : value)); });
+    const answer = (most, method, ...args) => new Promise((resolve) => { setTimeout(resolve, most, null); api[method](...args, (error, value) => resolve(error ? null : value)); });
+    const ask = (...args) => answer(2500, ...args);
+    // A big model holds the viewer for some seconds while all this is put on. What it cannot go without is waited for longer.
+    const sure = (...args) => answer(DRESSING, ...args);
+    // And its picture is not right until it answers at once again.
+    const quiet = async () => {
+        const until = performance.now() + DRESSING;
+        for (let quick = 0; quick < 3 && performance.now() < until;) {
+            await new Promise((resolve) => { setTimeout(resolve, 130); });
+            const asked = performance.now();
+            await sure("getFov");
+            quick = performance.now() - asked < 120 ? quick + 1 : 0;
+        }
+    };
     // Where the camera is: the angle around the car, the height, how far, and the point it looks at.
     const place = ({ turn, rise, far, target }) => {
         const eye = [Math.cos(turn) * Math.cos(rise), Math.sin(turn) * Math.cos(rise), Math.sin(rise)].map((value, axis) => value * far + target[axis]);
@@ -68,7 +82,8 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
         return { raw: [...eye, ...target], turn: Math.atan2(way[1], way[0]), rise: Math.asin(way[2] / far), far, target };
     };
     // The light stays where it is while the car turns under it, as in a showroom.
-    const shine = (angle) => { if (light) api.setEnvironment({ rotation: light.rotation - angle }); };
+    let facing = ANGLES[0][1];
+    const shine = (angle) => { facing = angle; if (light) api.setEnvironment({ rotation: light.rotation - angle }); };
     const start = () => new Promise((resolve, reject) => {
         box = document.createElement("iframe");
         box.title = t(`${model.name} in 3D`, `${model.name} en 3D`);
@@ -86,22 +101,34 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
                 api.addEventListener("modelLoadProgress", (value) => { wait(); onLoad((typeof value === "number" ? value : value?.progress) || 0); });
                 api.addEventListener("viewerready", async () => {
                     clearTimeout(late);
+                    // Its background goes black so that the platform shows through (see .turn__frame in the styles).
+                    sure("setBackground", { color: [0, 0, 0] });
                     // Some models come with beams of light in front of the headlights, longer than the car.
-                    if (model.hide) Object.values((await ask("getNodeMap")) || {}).filter((node) => node.type === "MatrixTransform" && `${node.name}`.startsWith(model.hide)).forEach((node) => api.hide(node.instanceID));
+                    if (model.hide) Object.values((await sure("getNodeMap")) || {}).filter((node) => node.type === "MatrixTransform" && `${node.name}`.startsWith(model.hide)).forEach((node) => api.hide(node.instanceID));
                     // A few open their doors on a loop. They stay as they start: closed and still.
-                    if ((await ask("getAnimations"))?.length) { await ask("pause"); await ask("seekTo", 0); }
-                    if (model.paint || model.clear || model.body) {
-                        const [materials, tools] = await Promise.all([ask("getMaterialList"), import("./paint.js")]);
-                        if (materials && model.paint) tools.paint(api, materials, model.paint);
-                        if (materials && model.clear) tools.clear(api, materials, model.clear);
-                        if (materials && model.body) { coat = tools.coat(api, materials, model.body.is); if (color) coat(color, true); }
+                    if ((await sure("getAnimations"))?.length) { await ask("pause"); await ask("seekTo", 0); }
+                    // A few models were well finished and well lit by their author, and stay as they are. The rest get our finish and the light of one studio.
+                    const own = model.look === "own";
+                    const [materials, tools, { STUDIO, FILM, finish }] = await Promise.all([sure("getMaterialList"), import("./paint.js"), import("./finish.js")]);
+                    if (materials) {
+                        if (model.paint) tools.paint(materials, model.paint);
+                        if (!own) finish(api, materials, model);
+                        if (model.body) { coat = tools.coat(api, materials, model.body.is, !own); if (color) coat(color, true); }
                     }
-                    light = await ask("getEnvironment");
+                    light = own ? await sure("getEnvironment") : { enabled: true, rotation: STUDIO.turn - model.nose };
                     if (!light?.enabled) light = null;
-                    // The car keeps its own light. What goes is its background, which turns black so that the platform shows through (see .turn__frame in the styles), the glow, the darkened border and the blur, which would show where the page ends and the viewer starts.
-                    await Promise.all([ask("setFov", LENS), ask("setBackground", { color: [0, 0, 0] }), ask("setPostProcessing", { bloomEnable: false, vignetteEnable: false, grainEnable: false, chromaticAberrationEnable: false, dofEnable: false }), ask("setWireframe", false)]);
+                    // The glow, the darkened border and the blur go too: they would show where the page ends and the viewer starts.
+                    const small = window.innerWidth < 760;
+                    await Promise.all([
+                        sure("setFov", LENS), sure("setWireframe", false),
+                        sure("setPostProcessing", { ...(own ? {} : FILM), ...(small ? { ssaoEnable: false } : {}), bloomEnable: false, vignetteEnable: false, grainEnable: false, chromaticAberrationEnable: false, dofEnable: false }),
+                        !own && sure("setEnvironment", { uid: STUDIO.uid, exposure: STUDIO.exposure, lightIntensity: 1, shadowEnabled: true, blur: 0, rotation: light.rotation - facing }),
+                        // The lamps of its author go dark. Taking them away would make the viewer build the whole picture again, some seconds in a big model.
+                        ...(own ? [] : [0, 1, 2].map((lamp) => ask("setLight", lamp, { intensity: 0 })))
+                    ]);
                     // Its loading screen takes a moment to go. Over a photo that is already there, nobody needs to see it.
-                    setTimeout(resolve, inline ? 1000 : 0);
+                    if (inline) await new Promise((done) => { setTimeout(done, 1000); }); else await quiet();
+                    resolve();
                 });
             },
             error() { clearTimeout(late); reject(new Error("no model")); }
@@ -114,7 +141,7 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
     // Its menus can leave the car as a drawing of its mesh, in flat color. mesh() says which one, if any, and plain() goes back to the car.
     const mesh = async () => { const seen = await ask("getWireframe"); return seen?.enabled ? seen.color : null; };
     const plain = () => { api.setWireframe(false); api.setShadingStyle?.("pbr", { type: "lit" }); };
-    const it = { model, frame, away: false, start, place, read, shine, touched, wake, mesh, plain, dress(to) { color = to; coat(to); }, gone() { clearTimeout(late); floor.gone(); }, get box() { return box; } };
+    const it = { model, frame, away: false, start, quiet, place, read, shine, touched, wake, mesh, plain, dress(to) { color = to; coat(to); }, gone() { clearTimeout(late); floor.gone(); }, get box() { return box; } };
     return it;
 }
 

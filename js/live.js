@@ -49,14 +49,16 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {} }) {
                 it.view.seat = it;
                 it.view.away = it.seen === false;
                 await it.view.start();
-                await wait(260);
+                if (!it.view.away) await it.view.quiet();
                 if (gone()) return false;
                 const row = $("[data-paints]", it.stage);
                 if (row) it.wear = connect(row, it.model, () => it.view);
                 $("[data-stop]", it.stage).addEventListener("click", () => onSpin());
                 it.state = "ready";
-                it.stage.inert = false;
-                host.classList.add("is-ready");
+                const show = () => { it.stage.inert = false; host.classList.add("is-ready"); };
+                // Off the screen browsers do not let the viewer draw. The photo stays until someone gets there and the car has been drawn once.
+                if (it.view.away) it.late = async () => { it.late = null; await it.view.quiet(); if (!gone()) show(); };
+                else show();
                 return true;
             } catch {
                 if (gone()) return false;
@@ -73,6 +75,7 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {} }) {
             it.view = null;
             it.stage = null;
             it.wear = null;
+            it.late = null;
             it.state = "";
             it.why = "";
             host.classList.remove("is-ready");
@@ -137,7 +140,7 @@ function row(find) {
     const isOpen = () => ready().some((it) => it.seen) && !open();
     const near = new IntersectionObserver((entries) => { entries.forEach((entry) => { entry.target.seat.near = entry.isIntersecting; }); settle(); }, { rootMargin: "70% 0px" });
     const seen = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { const it = entry.target.seat; it.seen = entry.isIntersecting; if (it.view) it.view.away = !it.seen; });
+        entries.forEach((entry) => { const it = entry.target.seat; it.seen = entry.isIntersecting; if (it.view) it.view.away = !it.seen; if (it.seen) it.late?.(); });
         if (isOpen()) { engine.fit(); engine.begin(); }
         settle();
     }, { threshold: 0.1 });

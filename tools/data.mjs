@@ -8,6 +8,7 @@ import { photoOf, carUrl, esc } from "./parts.mjs";
 import { es } from "../js/lang.js";
 import { inSpanish } from "./spec-es.mjs";
 import { SHADES } from "../js/colors.js";
+import { SURFACES } from "../js/finish.js";
 
 export { carUrl };
 
@@ -99,6 +100,8 @@ for (const [id, model] of Object.entries(models)) {
     // body: the pieces that carry the paint, and the color they came with, or the one of ours they start with.
     const { body } = model;
     if (body && (!body.is?.length || !(/^#[0-9a-f]{6}$/.test(body.own) || SHADES[body.start]) || body.only?.some((key) => !SHADES[key]))) throw new Error(`${id}: bodywork without its pieces or its color in content/models.json`);
+    // look: "own" if the model keeps its author's finish and light, or what a piece is when its name does not say it.
+    if (model.look && model.look !== "own" && Object.values(model.look).some((kind) => !SURFACES.includes(kind))) throw new Error(`${id}: piece of an unknown kind in content/models.json`);
 }
 // The same rule for the photos of the guides and the components.
 for (const [name, { alt, by, licence, page: href }] of Object.entries(pictures)) {

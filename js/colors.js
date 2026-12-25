@@ -16,8 +16,8 @@ const hex = (color) => `#${color.map((value) => Math.round(255 * (value <= 0.003
 const linear = (code) => [1, 3, 5].map((at) => parseInt(code.slice(at, at + 2), 16) / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
 // A car that came in white does not need our white too.
 const alike = (one, other, far) => [1, 3, 5].reduce((sum, at) => sum + Math.abs(parseInt(one.slice(at, at + 2), 16) - parseInt(other.slice(at, at + 2), 16)), 0) < far;
-// dim: some models bring so much light that silver looks white. Their paints go darker.
-const shade = (key, model) => { const color = SHADES[key]?.[1]; return color ? color.map((value) => value * (model.body?.dim || 1)) : null; };
+// The studio has more light than the models that keep their own, so under it the same paint goes darker.
+const shade = (key, model) => { const color = SHADES[key]?.[1]; return color ? color.map((value) => value * (model.look === "own" ? 1 : 0.55)) : null; };
 const said = (key) => (SHADES[key] ? SHADES[key][0] : t("Original color", "Color original"));
 
 const dot = (key, name, color, on) => `<button class="shade" type="button" data-shade="${key}" aria-pressed="${on}" aria-label="${name}" title="${name}" style="--c:${color}"></button>`;
