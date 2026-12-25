@@ -20,6 +20,7 @@
     --radius: 8px;
     --ease: cubic-bezier(.23, 1, .32, 1);
     --header: 72px;
+    --curve: clamp(20px, 2.4vw, 34px);
 }
 
 /* Mona Sans, SIL Open Font License (fonts/OFL.txt). The second file has the letters of names such as Škoda. */
@@ -34,7 +35,16 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* From page to page: the header stays, its yellow line slides to the new section, the photo you clicked becomes the opening (js/glide.js) and the rest crossfades. */
 @view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: var(--ease); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: .28s; animation-timing-function: ease-out; }
+::view-transition-group(opening) { animation-duration: .56s; overflow: clip; }
+::view-transition-old(opening), ::view-transition-new(opening) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; animation-duration: .24s; }
+::view-transition-group(here) { z-index: 1; }
+.has-travelled .bay:first-child::after { animation: none; }
+.is-travelling .on-dark { background: var(--hall); }
+.is-travelling .on-dark .section:not(.surface, .dark, .hall *) { background: var(--ground); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 1.5rem); scrollbar-color: var(--ink) var(--ground); }
@@ -71,10 +81,22 @@ h3 { font-size: 1.1875rem; font-weight: 680; line-height: 1.3; letter-spacing: -
 .section--flush { padding-top: 0; }
 .section__head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .section__head--split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 1.5rem 4rem; }
-.surface { background: var(--surface); }
+/* White comes and goes inside the padding, so two light sections meet without a line. */
+.surface { --fade: clamp(3.5rem, 7vw, 6.25rem); background: linear-gradient(var(--ground), var(--surface) var(--fade), var(--surface) calc(100% - var(--fade)), var(--ground)); }
 .surface :is(.links a, .verdict:not(.verdict--no), .answer) { background: var(--ground); }
 .dark { background: var(--dark); color: #fff; }
 .dark .muted, .dark .lead { color: var(--dark-muted); }
+
+/* Where the colour does change, the next section is a sheet laid over the last one: its two top corners show the colour it covers. */
+.section, .close, .foot { position: relative; }
+.section.dark, .close, .foot { --from: var(--ground); }
+:is(.walk, .local, .garage) + .section, .garage + div > .section:first-child, .hall + .ad:not(:has(ins[data-ad-status="filled"])) + .section { --from: var(--hall); }
+.section.dark + .section { --from: var(--dark); }
+main:has(> .close:last-child) + .foot { --from: var(--yellow); }
+:is(.walk, .local, .garage, .section.dark) + .section::before, .garage + div > .section:first-child::before, .hall + .ad:not(:has(ins[data-ad-status="filled"])) + .section::before, .section.dark::before, .close::before, .foot::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: var(--curve); pointer-events: none;
+    background: radial-gradient(circle at 100% 100%, transparent calc(var(--curve) - .5px), var(--from) calc(var(--curve) + .5px)) left / var(--curve) 100% no-repeat, radial-gradient(circle at 0 100%, transparent calc(var(--curve) - .5px), var(--from) calc(var(--curve) + .5px)) right / var(--curve) 100% no-repeat;
+}
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; padding: .75rem 1rem; background: var(--ink); color: #fff; border-radius: var(--radius); }
@@ -114,7 +136,7 @@ h3 { font-size: 1.1875rem; font-weight: 680; line-height: 1.3; letter-spacing: -
 .head__tools svg { flex: none; }
 .nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 .75rem; font-size: .9688rem; font-weight: 560; text-decoration: none; }
 .nav a::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .5rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
-.nav a[aria-current]::after { transform: none; background: var(--yellow); height: 3px; }
+.nav a[aria-current]::after { transform: none; background: var(--yellow); height: 3px; view-transition-name: here; }
 .head__tools { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
 .nav + .head__tools { margin-left: 0; }
 .tool { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px; padding: 0 .875rem; border: 0; border-radius: var(--radius); background: transparent; font-size: .9688rem; font-weight: 560; }
@@ -257,6 +279,19 @@ h3 { font-size: 1.1875rem; font-weight: 680; line-height: 1.3; letter-spacing: -
         .bay__in { animation: words linear both; animation-timeline: --bay; }
     }
 }
+/* Moving down the page: what comes in rises the last few pixels with your own scroll, and the photo of the opening stays a little behind.
+   Tied to the scroll and not to a clock, so it never makes anyone wait. Browsers without it show everything still. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry 0px entry 10rem) {
+        .section > .wrap > :not(.styles, .duels, .guides, .makers, .links, .verdicts, .founds), .section > .wrap > :is(.styles, .duels, .guides, .makers, .links, .verdicts) > *, .close__in > * {
+            animation: rise cubic-bezier(.25, .6, .4, 1) both; animation-timeline: view(); animation-range: entry 0px entry 10rem;
+        }
+        .walk--one { view-timeline: --opening block; }
+        .walk--one .bay__photo img { animation: behind linear both; animation-timeline: --opening; animation-range: exit 0% exit 100%; }
+    }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(2.25rem); } }
+@keyframes behind { to { transform: translateY(16%); } }
 @keyframes lights { from { opacity: 1; } to { opacity: 0; } }
 @keyframes pass { 0%, 100% { opacity: .9; } 50% { opacity: 0; } }
 @keyframes drift { from { transform: translateX(-2.6%); } to { transform: translateX(2.6%); } }
@@ -273,7 +308,7 @@ h3 { font-size: 1.1875rem; font-weight: 680; line-height: 1.3; letter-spacing: -
     .walk { --index: 4.75rem; --photo: min(max(56svh, 27rem), 118vw); --name: clamp(2.75rem, 14vw, 4.5rem); height: auto; }
     .walk h1 { margin-top: .5rem; }
     .bay { height: auto; }
-    .bay__photo { inset: 0 -3% auto; height: var(--photo); }
+    .bay__photo { inset: 0 -3% auto; height: var(--photo); overflow: hidden; }
     .bay__photo img { object-position: 50% 62%; }
     .bay::before { inset: 0 0 auto; height: var(--photo); background: linear-gradient(rgb(8 9 10 / .5), transparent 40%, transparent 74%, var(--hall) 99%); }
     .bay__in { display: grid; align-content: start; gap: 0; padding: 5.5rem 0 calc(var(--index) + 1.5rem); }
@@ -397,6 +432,8 @@ button.duel .photo { width: 100%; margin: 0; }
 .faq summary svg { flex: none; transition: transform .3s var(--ease); }
 .faq details[open] summary svg { transform: rotate(45deg); }
 .faq details > p { max-width: 44rem; padding-bottom: 1.5rem; color: var(--muted); }
+.faq details[open] > :not(summary) { animation: answer .4s ease-out; }
+@keyframes answer { from { opacity: 0; } }
 .faq + .faq { border-top: 0; }
 .fold { display: grid; gap: .875rem; max-width: 44rem; padding-bottom: 1.75rem; color: var(--muted); }
 .fold ul { display: grid; gap: .5rem; }
@@ -702,10 +739,17 @@ button.duel .photo { width: 100%; margin: 0; }
 
 /* Search and car picker */
 .sheet { width: min(100% - 2rem, 680px); max-height: min(760px, 86dvh); margin: 7dvh auto auto; padding: 0; border: 0; border-radius: 14px; background: var(--surface); color: var(--ink); overflow: hidden; box-shadow: 0 30px 80px rgba(16, 20, 22, .35); }
-.sheet[open] { display: flex; flex-direction: column; animation: sheet .35s var(--ease); }
-.sheet::backdrop { background: rgba(16, 20, 22, .55); animation: fade .25s; }
-@keyframes sheet { from { opacity: 0; transform: translateY(16px); } }
-@keyframes fade { from { opacity: 0; } }
+/* It opens a little slower than it closes */
+.sheet { opacity: 0; transform: translateY(8px) scale(.99); transition: opacity .16s ease-out, transform .16s ease-out, overlay .16s allow-discrete, display .16s allow-discrete; }
+.sheet[open] { display: flex; flex-direction: column; opacity: 1; transform: none; transition-duration: .3s; transition-timing-function: var(--ease); }
+.sheet::backdrop { background: rgba(16, 20, 22, .55); opacity: 0; transition: opacity .16s ease-out, overlay .16s allow-discrete, display .16s allow-discrete; }
+.sheet[open]::backdrop { opacity: 1; transition-duration: .3s; }
+@starting-style {
+    .sheet[open] { opacity: 0; transform: translateY(16px) scale(.98); }
+    .sheet[open]::backdrop { opacity: 0; }
+}
+@keyframes menu { from { opacity: 0; transform: translateY(14px); } }
+@keyframes turn { from { opacity: 0; transform: rotate(-60deg); } }
 .sheet__top { display: flex; align-items: center; gap: .75rem; padding: .75rem .75rem .75rem 1.25rem; border-bottom: 1px solid var(--line); }
 .sheet__top input { flex: 1; min-width: 0; height: 48px; border: 0; background: none; font-size: 1.1875rem; font-weight: 560; outline: none; }
 .sheet__top input::placeholder { color: #66727a; font-weight: 440; }
@@ -732,9 +776,87 @@ button.duel .photo { width: 100%; margin: 0; }
 .tray li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tray li button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; }
 
+/* The 3D view: the car takes the whole window, on the same dark floor as the photos */
+.turn { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--hall); color: #fff; overflow: hidden; opacity: 0; transition: opacity .2s ease-out, overlay .2s allow-discrete, display .2s allow-discrete; }
+.turn[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; opacity: 1; transition-duration: .35s; }
+@starting-style { .turn[open] { opacity: 0; } }
+.turn::backdrop { background: var(--hall); }
+.turn :focus-visible { outline-color: var(--yellow); }
+.turn__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .875rem var(--gutter); }
+.turn__title { font-size: clamp(1.25rem, 1.8vw, 1.625rem); font-weight: 680; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.2; }
+.turn__shut { display: inline-flex; flex: none; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem 0 .75rem; border: 0; border-radius: var(--radius); background: rgb(255 255 255 / .12); color: #fff; font-weight: 600; }
+.turn__cars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); min-height: 0; }
+.turn__car { position: relative; min-height: 0; }
+.turn__frame { position: absolute; inset: 0; overflow: hidden; }
+.turn__frame :is(img, iframe, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Where the hand takes hold of the car. Above and below it are the viewer's own buttons and its logo. */
+.turn__grip { position: absolute; inset: 3.5rem 0 3.25rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.turn__frame.has-play .turn__grip { bottom: 5.25rem; }
+.turn__grip.is-held { cursor: grabbing; }
+.turn__frame img { object-fit: cover; object-position: 53% 60%; opacity: .5; transition: opacity .7s var(--ease); }
+.turn__frame :is(iframe, canvas) { opacity: 0; transition: opacity .7s var(--ease); }
+.turn.is-ready .turn__frame img { opacity: 0; }
+.turn.is-ready .turn__frame :is(iframe, canvas) { opacity: 1; }
+.turn__wait { position: absolute; inset: auto 0 50%; justify-self: center; width: max-content; max-width: min(calc(100% - 2 * var(--gutter)), 34rem); margin-inline: auto; padding: .875rem 1.25rem; border-radius: var(--radius); background: rgb(8 9 10 / .82); font-weight: 560; text-align: center; overflow: hidden; transition: opacity .3s; }
+.turn__wait i { position: absolute; inset: auto 0 0; height: 3px; background: #fff; transform: scaleX(.3); transform-origin: left; }
+.turn__wait.is-lost i { display: none; }
+.turn.is-ready .turn__wait { opacity: 0; visibility: hidden; }
+.turn__foot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 3rem; align-items: center; padding: 1rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom)); }
+.turn__angles { display: flex; flex-wrap: wrap; gap: .5rem; opacity: .35; pointer-events: none; transition: opacity .3s; }
+.turn.is-ready .turn__angles { opacity: 1; pointer-events: auto; }
+.turn .chip { gap: .5rem; border-color: #4a555c; color: #fff; }
+.turn__notes { justify-self: end; max-width: 46rem; color: #c3ccd1; font-size: .875rem; line-height: 1.45; text-align: right; text-wrap: pretty; }
+.turn__notes b { color: #fff; }
+@media (hover: hover) and (pointer: fine) { .turn__shut:hover { background: rgb(255 255 255 / .2); } }
+@media (prefers-reduced-motion: no-preference) {
+    .turn__wait i { animation: bring 1.4s ease-in-out infinite; }
+    @keyframes bring { from { transform: translateX(-100%) scaleX(.4); } to { transform: translateX(100%) scaleX(.4); } }
+}
+@media (max-width: 760px) {
+    .turn__foot { grid-template-columns: 1fr; gap: .875rem; }
+    .turn__notes { justify-self: start; font-size: .8125rem; text-align: left; }
+    .turn__angles { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+    .turn__angles .chip { flex: 1 0 auto; justify-content: center; padding-inline: .75rem; }
+    .turn__angles [data-spin] { flex: 0 0 44px; padding: 0; }
+    .turn__angles [data-spin] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 440px) { .turn__angles { gap: .375rem; } .turn__angles .chip { padding-inline: .5rem; font-size: .875rem; } }
+@media (max-width: 599px) {
+    .bay__does { gap: .625rem; width: 100%; }
+    .bay__does .btn { flex: 1 0 auto; width: auto; padding-inline: .75rem; font-size: .9375rem; }
+    .bay__does [data-turn] + .btn svg { display: none; }
+}
+@media (max-width: 760px) and (orientation: portrait) { .turn__cars { grid-template-columns: 1fr; grid-template-rows: repeat(var(--n), minmax(0, 1fr)); } }
+@media (max-height: 480px) { .turn__notes { display: none; } .turn__foot { padding-block: .5rem; } .turn__top { padding-block: .375rem; } }
+
+/* One photo across the page, with a few words over its foot */
+.band { position: relative; display: grid; align-items: end; min-height: clamp(30rem, 78svh, 50rem); overflow: hidden; background: var(--hall); color: #fff; }
+.band__photo { position: absolute; inset: 0; }
+.band__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 53% 60%; }
+.band::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 40%, rgb(8 9 10 / .74) 74%, var(--hall) 98%); }
+.band__in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: end; padding-block: clamp(2.5rem, 5vw, 4rem); }
+@media (max-width: 760px) {
+    /* The words go under the car, not on top of it. */
+    .band { min-height: clamp(36rem, 82svh, 44rem); }
+    .band__photo, .band::before { bottom: 17.5rem; }
+    .band::before { background: linear-gradient(transparent 62%, var(--hall) 99%); }
+    .band__in { grid-template-columns: minmax(0, 1fr); }
+}
+.band h2 { grid-column: 1 / -1; font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.04em; }
+.band .lead { max-width: 34rem; color: #d3dade; }
+.band .btn--line { background: rgb(8 9 10 / .4); color: #fff; }
+.band :focus-visible { outline-color: var(--yellow); }
+.credits .credits__plain { gap: .875rem 1.5rem; }
+.credits .credits__plain li { display: block; }
+
+/* Buttons that sit together at the foot of an opening */
+.bay__does { display: flex; flex: none; flex-wrap: wrap; gap: .75rem; }
+.bay .btn--line { background: rgb(8 9 10 / .4); color: #fff; }
+
 /* Says once, on an English page, that the site is also in Spanish */
 .speaks { position: fixed; right: var(--gutter); bottom: 1rem; z-index: 47; display: flex; align-items: center; gap: 1rem; padding: .625rem .625rem .625rem 1.125rem; border-radius: 12px; background: var(--dark); color: #fff; font-weight: 600; font-size: .9688rem; box-shadow: 0 0 0 1px var(--dark-line), 0 10px 30px rgba(16, 20, 22, .3); animation: tray .45s var(--ease); }
-.speaks[hidden] { display: none; }
+.speaks { transition: transform .24s cubic-bezier(.4, 0, 1, 1), display .24s allow-discrete; }
+.speaks[hidden] { transform: translateY(calc(100% + 2rem)); }
 .speaks .btn { width: auto; min-height: 44px; background: #fff; padding: .5rem 1rem; font-size: .9688rem; white-space: nowrap; }
 .speaks__close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: -.625rem; border: 0; background: none; color: inherit; }
 .speaks :focus-visible { outline-color: var(--yellow); }
@@ -756,14 +878,22 @@ button.duel .photo { width: 100%; margin: 0; }
 @media (min-width: 1101px) and (max-width: 1179px) { .head .btn { display: none; } }
 @media (min-width: 1101px) and (max-width: 1365px) { :lang(es) > body .head .btn { display: none; } }
 @media (max-width: 1100px) {
-    .nav { display: none; }
+    .nav { position: fixed; inset: var(--header) 0 0; z-index: 60; display: none; flex-direction: column; gap: 0; margin: 0; padding: 1rem var(--gutter) 2rem; background: var(--ground); overflow-y: auto; opacity: 0; transition: opacity .2s ease-out, display .2s allow-discrete; }
+    .nav.is-open { display: flex; opacity: 1; }
+    @starting-style { .nav.is-open { opacity: 0; } }
     .head .btn { display: none; }
     .menu-btn { display: inline-flex; }
     .nav + .head__tools { margin-left: auto; }
     .toc { display: none; }
-    .nav.is-open { position: fixed; inset: var(--header) 0 0; z-index: 60; display: flex; flex-direction: column; gap: 0; margin: 0; padding: 1rem var(--gutter) 2rem; background: var(--ground); overflow-y: auto; animation: fade .2s; }
-    .nav.is-open a { min-height: 64px; padding: 0; border-bottom: 1px solid var(--line); font-stretch: 118%; font-size: 1.5rem; font-weight: 700; letter-spacing: -.025em; }
-    .nav.is-open a::after { display: none; }
+    .nav a { min-height: 64px; padding: 0; border-bottom: 1px solid var(--line); font-stretch: 118%; font-size: 1.5rem; font-weight: 700; letter-spacing: -.025em; }
+    .nav a::after { display: none; }
+    .nav.is-open a { animation: menu .42s var(--ease) both; }
+    .nav a:nth-child(2) { animation-delay: .03s; }
+    .nav a:nth-child(3) { animation-delay: .06s; }
+    .nav a:nth-child(4) { animation-delay: .09s; }
+    .nav a:nth-child(5) { animation-delay: .12s; }
+    .nav a:nth-child(6) { animation-delay: .15s; }
+    .menu-btn[aria-expanded="true"] svg { animation: turn .3s var(--ease); }
     .hero__top { grid-template-columns: minmax(0, 1fr); }
     .map { grid-template-columns: minmax(0, 1fr); }
     .map__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2rem; }
@@ -771,8 +901,8 @@ button.duel .photo { width: 100%; margin: 0; }
     .map__card dl { grid-row: 1 / span 2; grid-column: 2; }
     .styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .makers, .duels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .on-dark .nav.is-open { background: var(--hall); }
-    .on-dark .nav.is-open a { border-color: #2a3338; }
+    .on-dark .nav { background: var(--hall); }
+    .on-dark .nav a { border-color: #2a3338; }
     .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .read { grid-template-columns: minmax(0, 1fr); }
     .aside { position: static; }

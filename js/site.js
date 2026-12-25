@@ -4,6 +4,7 @@ import { icon } from "./icons.js";
 import { show } from "./specs.js";
 import { search, plain, STYLE } from "./search.js";
 import { es, t, base } from "./lang.js";
+import { flow, calm } from "./flow.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -19,14 +20,22 @@ const getCars = () => (carsPromise ||= load(t("/data/cars.json", "/data/cars-es.
 const getPages = () => (pagesPromise ||= load(t("/data/pages.json", "/data/pages-es.json")).catch((error) => { pagesPromise = null; throw error; }));
 const compareUrl = (cars) => `${base}/subPages/car-comparison.html?${cars.map((car, index) => `c${index + 1}b=${car.b}&c${index + 1}m=${car.m}`).join("&")}`;
 
+// While a panel is open the page behind stays still, and it does not get wider when the scrollbar goes.
+function hold(on) {
+    const root = document.documentElement;
+    root.style.paddingRight = on ? `${window.innerWidth - root.clientWidth}px` : "";
+    root.style.overflow = on ? "hidden" : "";
+}
+
 /* Mobile menu */
 const nav = $("#nav");
 const menuButton = $("[data-menu]");
 function setMenu(open) {
+    if (open === nav.classList.contains("is-open")) return;
     nav.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.innerHTML = open ? `${icon.close}<span class="tool__label">${t("Close", "Cerrar")}</span>` : `${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span>`;
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    hold(open);
 }
 menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
 window.matchMedia("(min-width: 1101px)").addEventListener("change", (event) => event.matches && setMenu(false));
@@ -35,6 +44,7 @@ window.matchMedia("(min-width: 1101px)").addEventListener("change", (event) => e
 let sheet;
 let onPick;
 let taken = [];
+const closeSheet = () => { sheet.close(); hold(false); };
 function buildSheet() {
     sheet = document.createElement("dialog");
     sheet.className = "sheet";
@@ -61,16 +71,16 @@ function buildSheet() {
             (hits[at] || hits[0])?.click();
         }
     });
-    $(".sheet__close", sheet).addEventListener("click", () => sheet.close());
+    $(".sheet__close", sheet).addEventListener("click", closeSheet);
     sheet.addEventListener("click", (event) => {
-        if (event.target === sheet) sheet.close();
+        if (event.target === sheet) closeSheet();
         const car = event.target.closest("[data-car]");
         if (car && onPick) {
             onPick(car.dataset.car);
-            sheet.close();
+            closeSheet();
         }
     });
-    sheet.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+    sheet.addEventListener("close", () => hold(false));
 }
 
 const KIND = { Page: "Página", Brand: "Marca", "Body style": "Carrocería", Guide: "Guía", Component: "Componente" };
@@ -116,7 +126,7 @@ function openSheet({ pick = null, exclude = [] } = {}) {
     input.setAttribute("aria-label", label);
     input.placeholder = pick ? t("Brand or model", "Marca o modelo") : t("Car, brand or guide", "Coche, marca o guía");
     input.value = "";
-    document.documentElement.style.overflow = "hidden";
+    hold(true);
     sheet.showModal();
     input.focus();
     fill("");
@@ -149,8 +159,13 @@ async function drawTray(message = "") {
     if (onComparePage) return;
     document.body.classList.toggle("has-tray", ids.length > 0);
     if (!ids.length) {
-        tray?.remove();
+        // It goes down the way it came up; the next shortlist gets a new one.
+        const old = tray;
         tray = null;
+        if (!old) return;
+        old.inert = true;
+        if (calm.matches) old.remove();
+        else old.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 240, easing: "cubic-bezier(.4, 0, 1, 1)", fill: "forwards" }).finished.finally(() => old.remove());
         return;
     }
     const cars = (await getCars()).filter((car) => ids.includes(car.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
@@ -209,11 +224,12 @@ const filter = $("[data-filter]");
 filter?.addEventListener("input", () => {
     const query = plain(filter.value).replace(/ /g, "");
     let left = 0;
-    $$("[data-logos] > a").forEach((logo) => {
+    const logos = $$("[data-logos] > a");
+    flow(() => logos, () => logos.forEach((logo) => {
         const match = plain(logo.dataset.name).replace(/ /g, "").includes(query);
         logo.hidden = !match;
         left += match;
-    });
+    }));
     $("[data-none]").hidden = left > 0;
 });
 
@@ -227,19 +243,64 @@ $$("[data-sortable]").forEach((table) => table.addEventListener("click", (event)
     const column = cell.cellIndex;
     const value = (row) => { const raw = row.cells[column].dataset.value; return raw === "" ? null : Number(raw); };
     // Cars without the figure always go last.
-    $$("tbody tr", table).sort((a, b) => {
+    const rows = $$("tbody tr", table);
+    flow(() => rows, () => [...rows].sort((a, b) => {
         const [x, y] = [value(a), value(b)];
         if (x === null || y === null) return (x === null) - (y === null);
         return up ? x - y : y - x;
-    }).forEach((row) => table.tBodies[0].append(row));
+    }).forEach((row) => table.tBodies[0].append(row)));
 }));
 
 $$("[data-all]").forEach((button) => button.addEventListener("click", () => {
     const box = button.previousElementSibling;
-    box.classList.remove("is-short");
-    button.remove();
+    flow(() => $$("tbody tr", box), () => {
+        box.classList.remove("is-short");
+        button.remove();
+    });
     $("tbody tr:nth-child(13) a", box)?.focus({ preventScroll: true });
 }));
+
+// Opening a question pushes the rest of the page down, and closing it brings it back, instead of a jump.
+document.addEventListener("click", (event) => {
+    const box = event.target.closest(".faq summary")?.parentElement;
+    if (!box) return;
+    event.preventDefault();
+    const rest = [];
+    for (let node = box; node && node !== document.body; node = node.parentElement) {
+        for (let next = node.nextElementSibling; next; next = next.nextElementSibling) if (!next.matches("script, dialog, .tray, .speaks") && getComputedStyle(next).position !== "sticky") rest.push(next);
+    }
+    // Two columns side by side do not push each other.
+    flow(() => rest, () => { box.open = !box.open; }, { time: 380, far: Infinity });
+});
+
+// Links to a part of the same page go there with a smooth scroll. Only while the click lasts: the browser still restores positions at once.
+document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || calm.matches || link.matches(".skip")) return;
+    const root = document.documentElement;
+    root.style.scrollBehavior = "smooth";
+    const stop = () => { root.style.scrollBehavior = ""; };
+    if ("onscrollend" in window) window.addEventListener("scrollend", stop, { once: true });
+    setTimeout(stop, 1200);
+});
+
+// Photos that load later come up softly instead of popping in.
+if (!calm.matches) document.addEventListener("load", (event) => {
+    const image = event.target;
+    if (image.tagName === "IMG" && image.loading === "lazy" && !image.closest(".sheet")) image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
+}, true);
+
+/* The 3D view. Its code only loads when someone opens it. Without JavaScript the link goes to the model on Sketchfab. */
+const openTurn = async (ids) => (await import("./turn.js")).openTurn(ids);
+document.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-turn]");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    openTurn(link.dataset.turn.split(","));
+});
+// The address of a car with #3d at the end opens straight in 3D, so it can be shared.
+const own = window.location.hash === "#3d" && $("[data-turn]");
+if (own) openTurn(own.dataset.turn.split(","));
 
 const toc = $("[data-toc]");
 if (toc) {
@@ -259,4 +320,4 @@ form?.addEventListener("submit", (event) => {
     $("[data-contact-status]").textContent = t("Your email app should now show the draft. If nothing opened, write to contact@enginestarters.org.", "Tu programa de correo debería mostrar ya el borrador. Si no se ha abierto nada, escribe a contact@enginestarters.org.");
 });
 
-export { $, $$, getCars, openSheet, compareUrl, readList, toggle };
+export { $, $$, load, hold, getCars, openSheet, compareUrl, readList, toggle };

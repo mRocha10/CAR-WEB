@@ -5,6 +5,7 @@ import { card as photo, carUrl } from "./photo.js";
 import { headline, show, economy, economyLabel, metric, SPRINT } from "./specs.js";
 import { icon } from "./icons.js";
 import { es, t, number, metric as units } from "./lang.js";
+import { appear, calm } from "./flow.js";
 
 const cars = await getCars();
 const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
@@ -60,7 +61,8 @@ function frontier(list, low) {
     });
 }
 
-function drawPlot() {
+// moving: another figure or another body style was picked, so each dot travels from where it was.
+function drawPlot(moving = false) {
     const { width, height } = plot.getBoundingClientRect();
     const view = VIEWS[state.view];
     const low = metric(state.view).better === "low";
@@ -77,6 +79,7 @@ function drawPlot() {
     const x = (price) => scale(price, cheap, dear, pad.left + 8, width - pad.right, true);
     const y = (value) => scale(value, min, max, low ? pad.top : height - pad.bottom - 8, low ? height - pad.bottom - 8 : pad.top, view.log);
 
+    const old = moving && !calm.matches ? new Map(points.map((point) => [point.car.id, point])) : null;
     points = known.map((car) => ({ car, value: car[state.view], x: x(car.price), y: y(car[state.view]), on: !state.style || car.styles.includes(state.style) })).sort((a, b) => a.car.price - b.car.price);
     const shown = points.filter((point) => point.on);
     const line = frontier(shown, low);
@@ -87,6 +90,13 @@ function drawPlot() {
     const narrow = width < 520;
 
     plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${ticks.filter(([, tick]) => tick >= min && tick <= max).map(([label, tick]) => `<line x1="${pad.left}" x2="${width - pad.right + 8}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${width - pad.right + 14}" y="${y(tick) + 4}">${number(label)}</text>`).join("")}${PRICES.filter((price) => price >= cheap && price <= dear && !(narrow && [50000, 200000, 1000000].includes(price))).map((price) => `<text x="${x(price)}" y="${height - 14}" text-anchor="middle">${money(price)}</text>`).join("")}<text x="${pad.left}" y="24">${view.unit}, ${t("better at the top", "lo mejor arriba")}</text><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>${points.map((point) => `<circle class="dot${point.on ? "" : " is-off"}${line.includes(point) ? " is-front" : ""}" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${narrow ? 4.5 : 5.5}"/>`).join("")}<g data-focus></g></svg>`;
+    if (old) {
+        $$("svg > :not(circle)", plot).forEach((node) => appear(node, 500));
+        $$("svg > circle", plot).forEach((node, index) => {
+            const before = old.get(points[index].car.id);
+            node.animate([before ? { transform: `translate(${before.x - points[index].x}px, ${before.y - points[index].y}px)` } : { opacity: 0 }, before ? { transform: "none" } : {}], { duration: 620, easing: "cubic-bezier(.23, 1, .32, 1)" });
+        });
+    }
     if (!shown.some((point) => point.car.id === state.id)) state.id = (line[Math.floor(line.length / 2)] || points[0]).car.id;
     note.textContent = t(`The line joins the cars that no cheaper model beats: for ${view.best}, you have to pay more.`, `La línea une los coches a los que ninguno más barato supera: si quieres ${view.best}, toca pagar más.`) + (state.view === "mpg" ? t(" Electric cars are left out because they do not use fuel.", " Los eléctricos no salen porque no gastan gasolina.") : "");
     focus(state.id);
@@ -108,7 +118,10 @@ function focus(id) {
     $("text", group).setAttribute("x", 10);
     $("text", group).setAttribute("y", 19);
     const added = readList().includes(id);
+    // The last photo stays behind while the next one loads.
+    const last = $(".map__car img", card)?.currentSrc;
     card.innerHTML = `<h3><a href="${carUrl(car)}">${name}</a></h3><div class="map__car">${photo(car, { sizes: "340px" })}</div><dl>${[[t("Price", "Precio"), show("price", car)], [t("Power", "Potencia"), show("hp", car)], [SPRINT, show("sec", car)], [economyLabel(car), economy(car)], [t("Cargo", "Maletero"), show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}${t("Remove from comparison", "Quitar de la comparación")}` : `${icon.plus}${t("Add to comparison", "Añadir a la comparación")}`}</button>`;
+    if (last) $(".map__car", card).style.background = `url("${last}") 50% 72% / cover`;
 }
 
 const nearest = (event) => {
@@ -143,8 +156,8 @@ card.addEventListener("click", (event) => {
 document.addEventListener("shortlist", () => points.length && focus(state.id));
 
 const press = (group, on) => group.forEach((chip) => chip.setAttribute("aria-pressed", String(chip === on)));
-$$("[data-view]").forEach((chip, _, group) => chip.addEventListener("click", () => { state.view = chip.dataset.view; press(group, chip); drawPlot(); }));
-$$("[data-style]").forEach((chip, _, group) => chip.addEventListener("click", () => { state.style = chip.dataset.style; press(group, chip); drawPlot(); }));
+$$("[data-view]").forEach((chip, _, group) => chip.addEventListener("click", () => { state.view = chip.dataset.view; press(group, chip); drawPlot(true); }));
+$$("[data-style]").forEach((chip, _, group) => chip.addEventListener("click", () => { state.style = chip.dataset.style; press(group, chip); drawPlot(true); }));
 let lastWidth = 0;
 new ResizeObserver(([entry]) => {
     if (Math.round(entry.contentRect.width) !== lastWidth) {

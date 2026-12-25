@@ -41,9 +41,13 @@ function brandTexts() {
 export const content = { brands: brandTexts(), types: spanish("types.json") || json("content/types.json"), components: spanish("components.json") || json("content/components.json") };
 export const credits = json("content/photos.json");
 export const pictures = json("content/pictures.json");
+// The 3D models, shown in Sketchfab's viewer: who published each one, and where its car stands, how big it is and which way it looks.
+export const models = json("content/models.json");
 if (es) {
     const { shows, alt } = spanish("photos.json");
     Object.entries(credits).filter(([, credit]) => credit.shows).forEach(([id, credit]) => { if (!shows[id]) throw new Error(`${id}: no Spanish note for its photo`); credit.shows = shows[id]; });
+    const said = spanish("models.json");
+    Object.entries(models).filter(([, model]) => model.shows).forEach(([id, model]) => { if (!said[id]) throw new Error(`${id}: no Spanish note for its 3D model`); model.shows = said[id]; });
     Object.entries(pictures).forEach(([name, credit]) => { if (!alt[name]) throw new Error(`${name}: no Spanish alt text`); credit.alt = alt[name]; });
 }
 // Brands with no dealers in the United States. Their dollar prices are conversions.
@@ -66,6 +70,7 @@ export const cars = brands.flatMap((brand) => {
         if (car.range !== null && !car.test) throw new Error(`${car.id}: the range does not say its test (EPA, WLTP or CLTC)`);
         car.styles = styles(car);
         if (es) inSpanish(car);
+        if (models[car.id]) car.turn = 1;
         // Only the build needs these, so they stay out of data/cars.json.
         Object.defineProperty(car, "notes", { value: { model: name, sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint } });
         return car;
@@ -86,6 +91,10 @@ for (const entry of cars) {
     const credit = credits[entry.id];
     if (!credit?.by || !credit.page || !LICENCE[credit.licence]) throw new Error(`${entry.id}: photo without a complete credit in content/photos.json`);
     ["wide", "tall", "card", "thumb"].forEach((size) => { if (!fs.existsSync(path.join(root, photoOf(entry, size)))) throw new Error(`${entry.id}: no ${photoOf(entry, size)}`); });
+}
+for (const [id, model] of Object.entries(models)) {
+    car(id);
+    if (!/^[0-9a-f]{32}$/.test(model.uid) || !model.by || !["by", "by-sa"].includes(model.licence) || !(model.mb > 0) || model.at?.length !== 3 || !(model.long > 0) || !(model.wide > 0) || !(model.high > 0) || typeof model.nose !== "number") throw new Error(`${id}: 3D model without all its data in content/models.json`);
 }
 // The same rule for the photos of the guides and the components.
 for (const [name, { alt, by, licence, page: href }] of Object.entries(pictures)) {

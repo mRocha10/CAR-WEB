@@ -3,6 +3,7 @@ import { headline } from "./specs.js";
 import { slot, facts, size } from "./slot.js";
 import { card } from "./photo.js";
 import { t } from "./lang.js";
+import { appear } from "./flow.js";
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 const longest = (cars) => Math.max(...cars.map((car) => car.L || 0), 1);
@@ -48,6 +49,9 @@ function createStage(root, { removable = false, sizes } = {}) {
             node.querySelector(".slot__pick span span").textContent = car.engine;
             node.querySelector("[data-drop]")?.setAttribute("aria-label", `${t("Remove", "Quitar")} ${car.name}`);
             node.querySelector("[data-facts]").innerHTML = facts(result.facts[index]);
+            // The winner may change on both sides, so the figures of both come up together.
+            appear(node.querySelector("[data-facts]"));
+            if (moved) appear(node.querySelector(".slot__pick span"));
             node.querySelector("[data-size]").textContent = size(car);
             node.querySelector(".slot__size i").style.setProperty("--share", (car.L || max) / max);
             if (moved) swapPhoto(node, car);

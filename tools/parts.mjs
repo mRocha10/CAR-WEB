@@ -3,7 +3,7 @@ import { icon } from "../js/icons.js";
 import { es, t } from "../js/lang.js";
 
 export { icon };
-export { slot, inches } from "../js/slot.js";
+export { slot, inches, size } from "../js/slot.js";
 export { carUrl, photoOf, card, thumb } from "../js/photo.js";
 
 export const SITE = "https://enginestarters.org";
@@ -41,7 +41,7 @@ const header = (path) => `<a class="skip" href="#main">${t("Skip to main content
 const footer = (path) => `<footer class="foot dark"><div class="wrap">
 <div class="foot__grid">
 <div><a class="brand" href="/">${mark}Engine Starters</a><p>${t("A buyer's guide to cars: side-by-side comparisons, real photos and plain ownership advice.", "Una guía para elegir coche: comparaciones cara a cara, fotos reales y consejos claros.")}</p></div>
-<div><h2>${t("Find a car", "Elige coche")}</h2><ul><li><a href="/subPages/find-your-car.html">${t("Find your car", "Busca tu coche")}</a></li><li><a href="/subPages/car-comparison.html">${t("Compare cars", "Comparar coches")}</a></li><li><a href="/subPages/car-types.html">${t("Body styles", "Carrocerías")}</a></li><li><a href="/subPages/brands.html">${t("Brands", "Marcas")}</a></li></ul></div>
+<div><h2>${t("Find a car", "Elige coche")}</h2><ul><li><a href="/subPages/find-your-car.html">${t("Find your car", "Busca tu coche")}</a></li><li><a href="/subPages/car-comparison.html">${t("Compare cars", "Comparar coches")}</a></li><li><a href="/subPages/car-types.html">${t("Body styles", "Carrocerías")}</a></li><li><a href="/subPages/brands.html">${t("Brands", "Marcas")}</a></li><li><a href="/subPages/cars-in-3d.html">${t("Cars in 3D", "Coches en 3D")}</a></li></ul></div>
 <div><h2>${t("Learn", "Aprende")}</h2><ul><li><a href="/subPages/blog.html">${t("Guides", "Guías")}</a></li><li><a href="/subPages/components.html">${t("Components", "Componentes")}</a></li><li><a href="/subPages/about.html">${t("About", "Quiénes somos")}</a></li><li>${other(path, "foot__lang")}</li></ul></div>
 <div><h2>${t("Trust", "Confianza")}</h2><ul><li><a href="/subPages/editorial-policy.html">${t("Editorial policy", "Política editorial")}</a></li><li><a href="/subPages/photo-credits.html">${t("Photo credits", "Autores de las fotos")}</a></li><li><a href="/subPages/privacy-policy.html">${t("Privacy", "Privacidad")}</a></li><li><a href="/subPages/terms-and-conditions.html">${t("Terms", "Condiciones")}</a></li><li><a href="/subPages/contact.html">${t("Contact", "Contacto")}</a></li></ul></div>
 </div>
@@ -74,6 +74,7 @@ ${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hr
 <link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/logo/touch.png">
 <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/glide.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <meta property="og:site_name" content="Engine Starters">
 <meta property="og:type" content="website">
@@ -84,6 +85,7 @@ ${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hr
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 ${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="module" src="/js/site.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 ${head}${scripts.map((src) => `<script type="module" src="${src}"></script>\n`).join("")}${ads ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="/js/ads.js"></script>\n' : ""}</head>
 <body${dark || cls ? ` class="${[dark && "on-dark", cls].filter(Boolean).join(" ")}"` : ""}>
 ${header(path)}
@@ -95,7 +97,7 @@ ${footer(path)}
 </html>
 `;
     // Every address in the templates is the English one. The Spanish pages live under /es/.
-    return (es ? html.replace(/ href="\/(?=subPages\/|[#"])/g, ' href="/es/') : html).replaceAll('href="@other"', `href="${es ? "" : "/es"}${address}"`);
+    return (es ? html.replace(/ href="\/(?=subPages\/|[#"])/g, ' href="/es/').replace(/(\d) \$/g, "$1\u00a0$$") : html).replaceAll('href="@other"', `href="${es ? "" : "/es"}${address}"`);
 }
 
 // A page that opens in the showroom: one photo from edge to edge, the name over it and a few words at its foot.
@@ -107,6 +109,8 @@ export const scene = ({ trail = "", kicker = "", name, photo, alt = "", foot = "
 
 export const more = (href, label) => `<a class="more" href="${href}">${label}${icon.arrow}</a>`;
 export const button = (href, label, style = "") => `<a class="btn${style}" href="${href}">${label}${icon.arrow}</a>`;
+// Opens the 3D view (js/turn.js). Without JavaScript it goes to the first one on Sketchfab.
+export const turner = (ids, uid, label, style = " btn--line") => `<a class="btn${style}" href="https://sketchfab.com/3d-models/${uid}" data-turn="${ids.join(",")}">${icon.cube}${label}</a>`;
 export const ad = (key) => `<aside class="ad" data-ad-slot-key="${key}" aria-label="${t("Advertisement", "Publicidad")}"><p class="ad__label">${t("Advertisement", "Publicidad")}</p><div data-ad-frame></div></aside>`;
 
 export function photo(name, alt, { eager = false, sizes = "(max-width: 760px) 92vw, 600px" } = {}) {

@@ -3,6 +3,7 @@ import { $, $$, getCars, readList } from "./site.js";
 import { finder, finderCard, BODIES, FUELS, WANTS, PRICES, MONTHS, START } from "./finder.js";
 import { es, t, list as sayList } from "./lang.js";
 import { read, save, values, money, FIELDS } from "./cost.js";
+import { flow } from "./flow.js";
 
 const form = $("[data-finder]");
 const list = $("[data-found-list]");
@@ -13,6 +14,7 @@ const slider = form.elements.max;
 const PAGE = 12;
 let shown = PAGE;
 let costs = read();
+let first = true; // the page arrives with its list already drawn
 const cars = await getCars();
 
 function fromAddress() {
@@ -59,7 +61,7 @@ function draw() {
     const picked = readList();
     // Cards already on the page keep their photo; only their order and numbers change.
     const old = Object.fromEntries([...list.children].map((node) => [node.dataset.found, node]));
-    list.replaceChildren(...found.slice(0, shown).map((entry, index) => {
+    flow(() => (first ? [] : [...list.children]), () => list.replaceChildren(...found.slice(0, shown).map((entry, index) => {
         const holder = document.createElement("template");
         holder.innerHTML = finderCard(entry, index);
         const node = holder.content.firstElementChild;
@@ -70,7 +72,8 @@ function draw() {
         add.setAttribute("aria-pressed", String(on));
         if (on) add.textContent = t("Added", "Añadido");
         return node;
-    }));
+    })), { key: (node) => node.dataset.found });
+    first = false;
     none.hidden = found.length > 0;
     moreButton.hidden = found.length <= shown;
     moreButton.textContent = t(`Show ${Math.min(PAGE, found.length - shown)} more`, `Ver ${Math.min(PAGE, found.length - shown)} más`);

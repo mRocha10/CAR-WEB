@@ -6,6 +6,7 @@ import { rivals } from "./rivals.js";
 import { results, sizes, GARAGE, LIMITS, dollars } from "./verdict.js";
 import { card } from "./photo.js";
 import { icon } from "./icons.js";
+import { appear, shift } from "./flow.js";
 import { t, or } from "./lang.js";
 
 const root = $('[data-stage="compare"]');
@@ -47,14 +48,17 @@ const isOwn = (list) => list.map((car) => car.id).join() === own.join();
 
 const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Compare it with", "Compáralo con")}</h2><p class="lead">${t(`The closest to the ${car.name} in body, price and size. Or choose any other car above.`, `Los más parecidos al ${car.name} en forma, precio y tamaño. O elige cualquier otro arriba.`)}</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo photo--one">${card(other, { sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${Math.abs(other.price - car.price) < 100 ? t("About the same price", "Casi el mismo precio") : `${dollars(Math.abs(other.price - car.price))} ${other.price > car.price ? t("more", "más") : t("less", "menos")}`}</span></button>`).join("")}</div></div></section>`;
 
-const toolbar = (count) => `${count === 2 ? `<button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third car", "Añadir un tercer coche")}</button>` : ""}${count > 1 ? `<button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button>` : ""}`;
+// Two cars can be turned side by side. With three, or with one that has no 3D model, there is no button.
+const both = () => (stage.cars.length === 2 && stage.cars.every((car) => car.turn) ? `<button class="btn btn--line" type="button" data-turn="${stage.cars.map((car) => car.id).join()}">${icon.cube}${t("Both in 3D", "Los dos en 3D")}</button>` : "");
+const toolbar = (count) => `${count === 2 ? `<button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third car", "Añadir un tercer coche")}</button>` : ""}${count > 1 ? `<button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button>` : ""}${both()}`;
 
-function update(next, { replace = false } = {}) {
+function draw(next, { replace = false } = {}) {
     if (next.length > 1 && next.length === stage.cars.length) stage.change(next);
     else stage.render(next);
     if (next.length < 2) root.insertAdjacentHTML("beforeend", `<div class="slot"><button class="slot__empty" type="button" data-new>${icon.plus}${t("Choose a car to compare", "Elige un coche para comparar")}</button></div>`);
     tools.innerHTML = toolbar(next.length);
     box.innerHTML = next.length > 1 ? results(next, garage) : next.length ? suggest(next[0]) : "";
+    if (!replace && next.length > 1) appear(box);
     const pair = next.map((car) => car.name).join(" vs ");
     if (heading) heading.textContent = isOwn(next) ? firstHeading : next.length > 1 ? (next.length === 2 ? or(next[0].model, next[1].model) : next.map((car) => car.model).join(t(" or ", ", "))) : t("Compare cars", "Comparar coches");
     document.title = isOwn(next) ? firstTitle : next.length > 1 ? `${pair} | Engine Starters` : t("Compare Cars Side by Side | Engine Starters", "Comparador de coches | Engine Starters");
@@ -63,19 +67,33 @@ function update(next, { replace = false } = {}) {
     document.documentElement.classList.remove("is-swapping");
 }
 
+// With one car more or fewer, each car slides to its new place in the row.
+const mark = (on) => [...root.children].forEach((node) => { node.style.viewTransitionName = on && node.dataset.slot ? `car-${node.dataset.slot.replace(/\W/g, "-")}` : ""; });
+async function update(next, { top = false } = {}) {
+    if (next.length === stage.cars.length) return draw(next);
+    mark(true);
+    const move = shift(() => {
+        draw(next);
+        mark(true);
+        if (top) window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    move.finished.then(() => mark(false));
+    return move.done;
+}
+
 const choose = (index) => openSheet({
     exclude: stage.cars.map((car) => car.id),
-    pick: (id) => {
-        update(index < stage.cars.length ? stage.cars.map((car, i) => (i === index ? byId[id] : car)) : [...stage.cars, byId[id]]);
+    pick: async (id) => {
+        await update(index < stage.cars.length ? stage.cars.map((car, i) => (i === index ? byId[id] : car)) : [...stage.cars, byId[id]]);
         focusSlot(index);
     }
 });
 // The row may have been rebuilt, so the keyboard goes back to the car that changed.
 const focusSlot = (index) => setTimeout(() => root.children[Math.min(index, root.children.length - 1)]?.querySelector("button")?.focus({ preventScroll: true }), 0);
-root.addEventListener("click", (event) => {
+root.addEventListener("click", async (event) => {
     const index = [...root.children].indexOf(event.target.closest(".slot"));
     if (event.target.closest("[data-drop]")) {
-        update(stage.cars.filter((_, i) => i !== index));
+        await update(stage.cars.filter((_, i) => i !== index));
         focusSlot(index);
     } else if (event.target.closest("[data-pick], [data-new]")) choose(index);
 });
@@ -93,11 +111,10 @@ tools.addEventListener("click", async (event) => {
         setTimeout(() => { label.textContent = t("Copy link", "Copiar enlace"); }, 2400);
     }
 });
-box.addEventListener("click", (event) => {
+box.addEventListener("click", async (event) => {
     const rival = event.target.closest("[data-rival]");
     if (!rival) return;
-    update([...stage.cars, byId[rival.dataset.rival]]);
-    root.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    await update([...stage.cars, byId[rival.dataset.rival]], { top: true });
     focusSlot(1);
 });
 const drawSizes = () => { $("[data-sizes]", box).innerHTML = sizes(stage.cars, garage); };
@@ -110,7 +127,7 @@ box.addEventListener("input", (event) => {
     drawSizes();
 });
 box.addEventListener("submit", (event) => event.preventDefault());
-window.addEventListener("popstate", () => update(fromAddress().map((id) => byId[id]), { replace: true }));
+window.addEventListener("popstate", () => draw(fromAddress().map((id) => byId[id]), { replace: true }));
 
 const first = fromAddress().map((id) => byId[id]);
 if (isOwn(first)) {
@@ -120,4 +137,4 @@ if (isOwn(first)) {
         Object.keys(GARAGE).forEach((key) => { $(`#garage-${key}`, box).value = garage[key]; });
         drawSizes();
     }
-} else update(first, { replace: true });
+} else draw(first, { replace: true });

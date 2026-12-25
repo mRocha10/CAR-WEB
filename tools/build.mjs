@@ -8,10 +8,10 @@ import { metric, show, economy, economyLabel, headline, SPRINT } from "../js/spe
 import { results } from "../js/verdict.js";
 import { rivals } from "../js/rivals.js";
 import { DEFAULTS, fields, monthly, money } from "../js/cost.js";
-import { es, t, number, dollars, and, or, metric as units } from "../js/lang.js";
+import { es, t, number, dollars, and, or, list, metric as units } from "../js/lang.js";
 import { finder, finderCard, BODIES, FUELS, WANTS, PRICES, START } from "../js/finder.js";
-import { page, crumbs, faqData, faq, more, button, ad, photo, photoOf, card, thumb, slot, icon, esc, scene, SITE, HOME, PLACE, MAIL } from "./parts.mjs";
-import { root, read, json, write, slugify, content, credits, picture, pictures, signed, brands, cars, byId, car, LICENCE, pictured, source, pick, modelOf, starters, pairs, pairUrl, compareUrl, carUrl, spanish } from "./data.mjs";
+import { page, crumbs, faqData, faq, more, button, turner, ad, photo, photoOf, card, thumb, slot, size, icon, esc, scene, SITE, HOME, PLACE, MAIL } from "./parts.mjs";
+import { root, read, json, write, slugify, content, credits, models, picture, pictures, signed, brands, cars, byId, car, LICENCE, pictured, source, pick, modelOf, starters, pairs, pairUrl, compareUrl, carUrl, spanish } from "./data.mjs";
 import { fill } from "./fill.mjs";
 import { carPage } from "./car-page.mjs";
 
@@ -22,6 +22,8 @@ function publish(options) {
 }
 
 write(t("data/cars.json", "data/cars-es.json"), JSON.stringify(cars));
+// What the 3D view needs. The browser asks for it only when someone opens that view.
+write(t("data/models.json", "data/models-es.json"), JSON.stringify(Object.fromEntries(Object.entries(models).map(([id, model]) => [id, { name: byId[id].name, page: byId[id].page, inches: byId[id].L, ...model }]))));
 
 /* ---------- Pieces that need the data ---------- */
 
@@ -86,6 +88,9 @@ const TYPES = [
 const finderLink = (type) => (["compact", "luxury", "electric"].includes(type.slug) ? (type.slug === "electric" ? `<p class="to-finder">${more("/subPages/find-your-car.html?fuel=electric", t("Filter these by budget and what matters to you", "Fíltralos por presupuesto y por lo que te importa"))}</p>` : "") : `<p class="to-finder">${more(`/subPages/find-your-car.html?body=${type.slug}`, t("Filter these by budget and what matters to you", "Fíltralos por presupuesto y por lo que te importa"))}</p>`);
 const styleGrid = `<div class="styles">${TYPES.map((type) => `<a class="style" href="/subPages/types/${type.slug}.html"><div class="photo">${card(type.face, { alt: pictured(type.face), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${type.name}</b><span>${type.list.length} ${type.list.length === 1 ? t("model", "modelo") : t("models", "modelos")} ${t("to compare", "para comparar")}</span></a>`).join("")}</div>`;
 const logoGrid = `<div class="logos">${brands.map((brand) => `<a class="logo" href="/subPages/brands/${brand.slug}.html"><img src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><span>${esc(brand.name)}</span></a>`).join("")}</div>`;
+// The cars with a 3D model, and the one that stands for all of them.
+const turned = cars.filter((entry) => models[entry.id]);
+const TURNED = turned.find((entry) => entry.id === "chevrolet.corvette") || turned[0];
 // The brand's cars in the order you walk past them: the ones named in "walk" first, then the rest.
 const walkOrder = (brand) => {
     const list = cars.filter((car) => car.b === brand.key);
@@ -172,6 +177,9 @@ ${section(t("Or start with what you can spend.", "O empieza por lo que puedes ga
 
 ${section(t(`${brands.length} brands, five models each.`, `${brands.length} marcas, cinco modelos de cada una.`), logoGrid, { lead: t("Walk past the five cars of each brand, then see what the badge does well and where to be careful.", "Pasea por los cinco coches de cada marca y mira qué hace bien y dónde conviene ir con cuidado.") })}
 
+<section class="band"><picture class="band__photo"><source media="(max-width: 599px)" srcset="${photoOf(TURNED, "tall")}" width="900" height="1080"><img src="${photoOf(TURNED, "wide")}" width="1920" height="1104" alt="${pictured(TURNED)}" loading="lazy" decoding="async"></picture>
+<div class="wrap band__in"><h2>${t("Walk around it.", "Dale la vuelta.")}</h2><p class="lead">${t(`${turned.length} cars in 3D. Turn one with your finger, get close, or put two next to each other at the same scale.`, `${turned.length} coches en 3D. Gira uno con el dedo, acércate o pon dos juntos a la misma escala.`)}</p><div class="bay__does">${turner([TURNED.id], models[TURNED.id].uid, t(`Turn the ${TURNED.model}`, `Girar el ${TURNED.model}`), "")}${`<a class="btn btn--line" href="/subPages/cars-in-3d.html">${t("All the cars in 3D", "Todos los coches en 3D")}</a>`}</div></div></section>
+
 ${ad("home_primary")}
 
 <section class="section surface"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Know what you are looking at.", "Aprende a mirar un coche.")}</h2><p class="lead">${t("Short guides for the checks that save the most money.", "Guías cortas con las comprobaciones que más dinero ahorran.")}</p></div><div class="guides guides--lead">${guideCard(guides[0])}<div class="guides__list">${guides.slice(1, 5).map((guide) => guideCard(guide)).join("")}</div></div><p class="mores">${more("/subPages/blog.html", t(`All ${guides.length} guides`, `Las ${guides.length} guías`))}${more("/subPages/components.html", t("Engine, exterior and interior explained", "Motor, exterior e interior, explicados"))}</p></div></section>
@@ -221,7 +229,7 @@ function walk(brand, list, trail) {
     const bay = (car, index) => {
         const facts = [[t("Price", "Precio"), show("price", car)], [economyLabel(car), economy(car).replace(/ \((\w+)\)$/, " <small>$1</small>")], [SPRINT, show("sec", car)], [t("Power", "Potencia"), show("hp", car)]];
         return `<li class="bay" id="${car.m}"><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photoOf(car, "tall")}" width="900" height="1080"><img src="${photoOf(car, "wide")}" width="1920" height="1104" alt="${pictured(car)}"${index ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>
-<div class="wrap bay__in"><h2 style="--n:${car.model.length}">${esc(car.model)}</h2><div class="bay__foot"><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>${button(carUrl(car), car.model.length > 10 ? `${t("See this car", "Ver este coche")}<span class="sr">: ${esc(car.model)}</span>` : `${t("See the", "Ver el")} ${esc(car.model)}`)}</div></div></li>`;
+<div class="wrap bay__in"><h2 style="--n:${car.model.length}">${esc(car.model)}</h2><div class="bay__foot"><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${models[car.id] ? turner([car.id], models[car.id].uid, `${t("In 3D", "En 3D")}<span class="sr">: ${esc(car.model)}</span>`) : ""}${button(carUrl(car), car.model.length > 10 ? `${t("See this car", "Ver este coche")}<span class="sr">: ${esc(car.model)}</span>` : `${t("See the", "Ver el")} ${esc(car.model)}`)}</div></div></div></li>`;
     };
     return `<section class="walk" aria-label="${t(`${esc(brand.name)} showroom`, `Salón de ${esc(brand.name)}`)}">
 <div class="walk__top">${trail}<div class="wrap"><h1>${esc(brand.name)}</h1></div></div>
@@ -411,7 +419,7 @@ const duel = (pair) => `<a class="duel" href="${compareUrl(pair)}"><div class="p
 function compareStage(pair) {
     const result = headline(pair);
     const longest = Math.max(...pair.map((entry) => entry.L || 0), 1);
-    return `<div class="stage" data-stage="compare" data-cars="${pair.map((entry) => entry.id)}" style="--cars:2">${pair.map((entry, index) => slot(entry, longest, result.facts[index], { removable: true, sizes: "(max-width: 760px) 92vw, 46vw" })).join("")}</div><div class="compare-tools" data-tools><button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third car", "Añadir un tercer coche")}</button><button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button></div><noscript><p class="note">${t("Changing the cars needs JavaScript. Every model also has its own page: see the", "Para cambiar los coches hace falta JavaScript. Cada modelo tiene además su página: mira las")} <a href="/subPages/brands.html">${t("brands", "marcas")}</a>.</p></noscript>`;
+    return `<div class="stage" data-stage="compare" data-cars="${pair.map((entry) => entry.id)}" style="--cars:2">${pair.map((entry, index) => slot(entry, longest, result.facts[index], { removable: true, sizes: "(max-width: 760px) 92vw, 46vw" })).join("")}</div><div class="compare-tools" data-tools><button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third car", "Añadir un tercer coche")}</button><button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button>${pair.every((entry) => models[entry.id]) ? turner(pair.map((entry) => entry.id), models[pair[0].id].uid, t("Both in 3D", "Los dos en 3D")) : ""}</div><noscript><p class="note">${t("Changing the cars needs JavaScript. Every model also has its own page: see the", "Para cambiar los coches hace falta JavaScript. Cada modelo tiene además su página: mira las")} <a href="/subPages/brands.html">${t("brands", "marcas")}</a>.</p></noscript>`;
 }
 // Runs before anything is drawn: when the address or the shortlist asks for other cars, the finished pair stays hidden until they are ready.
 const HOLD = (always) => `<script>(function(){var s=false;try{s=(sessionStorage.getItem("shortlist")||"[]").length>4}catch(e){}if(/[?&]c1b=/.test(location.search)${always ? "" : "||s"})document.documentElement.classList.add("is-swapping");setTimeout(function(){document.documentElement.classList.remove("is-swapping")},4000)})()</script>`;
@@ -526,6 +534,34 @@ publish({
 <section class="section"><div class="wrap">${linkCards([{ href: "/subPages/car-comparison.html", label: t("Compare cars", "Comparar coches"), note: t("Two or three models side by side.", "Dos o tres modelos, cara a cara.") }, { href: "/subPages/brands.html", label: t("Brands", "Marcas"), note: t(`${brands.length} brands and their models.`, `${brands.length} marcas y sus modelos.`) }, { href: "/subPages/car-types.html", label: t("Body styles", "Carrocerías"), note: t("Twelve shapes and the models that fit them.", "Doce formas y sus modelos.") }], "/404.html")}</div></section>`
 });
 
+/* ---------- Cars in 3D ---------- */
+
+const makers = new Set(turned.map((entry) => models[entry.id].by)).size;
+const spun = pairs.filter((pair) => pair.every((entry) => models[entry.id] && entry.L));
+const duels3d = [...starters.filter((pair) => spun.includes(pair)), ...spun].filter((pair, index, all) => all.indexOf(pair) === index).slice(0, 6);
+const FIRST = 24;
+const painted = turned.filter((entry) => models[entry.id].paint);
+const heaviest = Math.max(...turned.map((entry) => models[entry.id].mb));
+publish({
+    path: "/subPages/cars-in-3d.html", dark: true, scripts: ["/js/gallery.js"], image: photoOf(TURNED, "wide"),
+    title: t(`${turned.length} Cars in 3D to Turn Around | Engine Starters`, `${turned.length} coches en 3D para girarlos | Engine Starters`),
+    description: t(`Turn ${turned.length} cars around in 3D: from the front, the side, the back or above. Put two next to each other at the same scale to see which is bigger.`, `Gira ${turned.length} coches en 3D: por delante, de lado, por detrás o desde arriba. Pon dos juntos a la misma escala y mira cuál es más grande.`),
+    trail: [[t("Home", "Inicio"), "/"], [t("Cars in 3D", "Coches en 3D"), ""]],
+    main: `${scene({ trail: crumbs([[t("Home", "Inicio"), "/"], [t("Cars in 3D", "Coches en 3D")]]), name: t("Cars in 3D", "Coches en 3D"), photo: sceneOf(TURNED), alt: pictured(TURNED), foot: `<p class="bay__lead">${t(`${turned.length} cars on a turning platform. Take hold of one with your finger or the mouse and turn it yourself.`, `${turned.length} coches sobre una plataforma que gira. Coge uno con el dedo o con el ratón y gíralo tú.`)}</p>${turner([TURNED.id], models[TURNED.id].uid, t(`Start with the ${TURNED.model}`, `Empieza por el ${TURNED.model}`), "")}` })}
+${section(t("Two at the same scale.", "Dos a la misma escala."), `<div class="duels">${duels3d.map((pair) => `<a class="duel" href="https://sketchfab.com/3d-models/${models[pair[0].id].uid}" data-turn="${pair.map((entry) => entry.id)}"><div class="photo">${pair.map(thumb).join("")}</div><b>${or(esc(pair[0].name), esc(pair[1].name))}</b><span>${pair.map(size).join(t(" and ", " y "))}</span></a>`).join("")}</div>`, { cls: "dark", lead: t("Side by side, each at its real length. Turn one and the other turns with it.", "Uno junto al otro, cada uno con su longitud real. Gira uno y el otro gira con él.") })}
+<section class="section" id="cars"><div class="wrap"><div class="section__head"><h2>${t("Choose a car.", "Elige un coche.")}</h2></div>
+<div class="finder" data-gallery-tools hidden><div class="field"><label for="turn-filter">${t("Brand or model", "Marca o modelo")}</label><input id="turn-filter" type="search" autocomplete="off"></div><div class="chips" role="group" aria-label="${t("Body style", "Carrocería")}"><button class="chip" type="button" data-shape="" aria-pressed="true">${t("All", "Todos")}</button>${["hatchback", "sedan", "crossover", "suv", "pickup", "sports", "convertible", "electric"].map((slug) => TYPES.find((type) => type.slug === slug)).filter((type) => type.list.some((entry) => models[entry.id])).map((type) => `<button class="chip" type="button" data-shape="${type.slug}" aria-pressed="false">${type.name}</button>`).join("")}</div></div>
+<div class="styles" data-gallery data-first="${FIRST}">${turned.map((entry) => `<a class="style" href="https://sketchfab.com/3d-models/${models[entry.id].uid}" data-turn="${entry.id}" data-shapes="${entry.styles.join(" ")}"><div class="photo">${card(entry, { alt: pictured(entry), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${esc(entry.name)}</b>${models[entry.id].shows ? `<span>${esc(models[entry.id].shows)}</span>` : ""}</a>`).join("")}</div>
+<p class="note" data-gallery-none hidden>${t("No car in 3D matches that. Try another name or body style.", "Ningún coche en 3D coincide. Prueba con otro nombre u otra carrocería.")}</p>
+<p style="margin-top:2.5rem" data-gallery-more hidden><button class="btn btn--line" type="button">${t(`Show all ${turned.length}`, `Ver los ${turned.length}`)}</button></p></div></section>
+<section class="section surface" id="models"><div class="wrap"><div class="split"><h2>${t("Where the models come from", "De dónde salen los modelos")}</h2><div class="prose">
+<p>${t(`We did not make them. ${makers} people published them on Sketchfab under a Creative Commons license, and you see them in Sketchfab's own viewer with the name of whoever uploaded each one. We do not keep a copy. Only the platform under them is ours.`, `No los hemos hecho nosotros. Los han publicado ${makers} personas en Sketchfab con licencia Creative Commons, y los ves en el visor de Sketchfab con el nombre de quien subió cada uno. No guardamos ninguna copia. Solo la plataforma que tienen debajo es nuestra.`)}</p>
+<p>${t(`${painted.length} of them were published in plain white: the ${esc(list(painted.map((entry) => entry.name)))}. The shape is the author's and the colors are ours.`, `${painted.length} se publicaron en blanco: ${esc(list(painted.map((entry) => entry.name)))}. La forma es del autor y los colores son nuestros.`)}</p>
+<p>${t("They are for looking at, not for measuring. A model can have another trim, another year or details that are wrong. When we know it shows a different version, we say so under its name. The figures on each car's page do not come from the model.", "Son para mirar, no para medir. Un modelo puede tener otro acabado, ser de otro año o fallar en algún detalle. Cuando sabemos que enseña otra versión, lo ponemos debajo del nombre. Las cifras de la ficha de cada coche no salen del modelo.")}</p>
+<p>${t(`Sketchfab receives your request only when you open a car in 3D. Each one downloads between 1 and ${heaviest} MB, so use Wi-Fi if your data is limited.`, `Sketchfab solo recibe tu visita cuando abres un coche en 3D. Cada uno descarga entre 1 y ${heaviest} MB: mejor con wifi si tienes pocos datos.`)}</p>
+<p>${t("Is one of them yours and you want it off this page? Write to", "¿Alguno es tuyo y no quieres que salga aquí? Escribe a")} <a href="mailto:${MAIL}">${MAIL}</a> ${t("and we will take it down.", "y lo quitamos.")} ${t("The full list is in the", "La lista completa está en los")} <a href="/subPages/photo-credits.html#models">${t("credits", "créditos")}</a>.</p></div></div></div></section>`
+});
+
 /* ---------- Photo credits ---------- */
 
 const authors = new Set([...Object.values(credits), ...Object.values(pictures)].map((credit) => credit.by)).size;
@@ -539,6 +575,7 @@ publish({
 <section class="section section--flush"><div class="wrap">
 <div class="prose" style="max-width:46rem"><h2>${t("What we changed", "Qué hemos cambiado")}</h2><p>${t("We cropped every photo, darkened and blurred what is behind the car, adjusted the light and hid license plates. In a few we also removed a sign or a passer-by behind the car. The cars themselves are as they were photographed.", "Recortamos todas las fotos, oscurecimos y desenfocamos lo que hay detrás del coche, ajustamos la luz y tapamos las matrículas. En algunas quitamos también un cartel o una persona que pasaba por detrás. Los coches están tal como se fotografiaron.")}</p><p>${t("Photos under a CC BY-SA license keep it: you can reuse our version on the same terms, with credit to the photographer. The photographers have no part in this site and do not endorse what it says.", "Las fotos con licencia CC BY-SA la conservan: puedes reutilizar nuestra versión con las mismas condiciones y citando al autor. Los fotógrafos no tienen relación con esta web ni avalan lo que dice.")}</p></div>
 ${brands.map((brand) => `<section class="credits" id="${brand.slug}"><h2>${esc(brand.name)}</h2><ul>${cars.filter((car) => car.b === brand.key).map((car) => `<li>${thumb(car)}<div><b>${esc(car.model)}</b>${credits[car.id].shows ? `<span>${t("Shows the", "Muestra el")} ${esc(credits[car.id].shows)}</span>` : ""}<span>${t("Photo by", "Foto de")} ${esc(credits[car.id].by)}</span><span><a href="${esc(credits[car.id].page)}">Original ${t("on", "en")} ${credits[car.id].licence === "Unsplash" ? "Unsplash" : "Wikimedia Commons"}</a>, <a href="${LICENCE[credits[car.id].licence]}">${credits[car.id].licence === "Unsplash" ? t("Unsplash License", "Licencia de Unsplash") : credits[car.id].licence}</a></span></div></li>`).join("")}</ul></section>`).join("\n")}
+<section class="credits" id="models"><h2>${t("3D models", "Modelos 3D")}</h2><p class="note">${t("Published on Sketchfab and shown in its viewer. We do not keep a copy.", "Publicados en Sketchfab y mostrados en su visor. No guardamos ninguna copia.")}</p><ul class="credits__plain">${turned.map((entry) => { const model = models[entry.id]; return `<li><b>${esc(entry.name)}</b><span>${model.shows ? `${t("Shows the", "Muestra el")} ${esc(model.shows)}. ` : ""}${t("Published by", "Publicado por")} <a href="https://sketchfab.com/3d-models/${model.uid}">${esc(model.by)}</a>, <a href="https://creativecommons.org/licenses/${model.licence}/4.0/">CC ${model.licence.toUpperCase()} 4.0</a>${model.paint ? t(", colors by us", ", colores nuestros") : ""}</span></li>`; }).join("")}</ul></section>
 <section class="credits" id="guides"><h2>${t("Guides and components", "Guías y componentes")}</h2><ul>${Object.entries(pictures).map(([name, credit]) => `<li><img src="/images/photos/${name}-640.webp" width="640" height="451" alt="" loading="lazy" decoding="async"><div><b>${esc(credit.alt)}</b><span>${t("Photo by", "Foto de")} ${esc(credit.by)}</span><span><a href="${esc(credit.page)}">${t("Original on Wikimedia Commons", "Original en Wikimedia Commons")}</a>, <a href="${LICENCE[credit.licence]}">${credit.licence}</a></span></div></li>`).join("")}</ul></section>
 </div></section>`
 });
@@ -565,6 +602,7 @@ if (!es) for (const [from, to, label] of json("content/redirects.json")) {
 }
 write(t("data/pages.json", "data/pages-es.json"), JSON.stringify([
     ["Page", t("Find your car", "Busca tu coche"), `${PLACE}/subPages/find-your-car.html`, t("cheap budget price monthly payment loan finder help choose family", "barato presupuesto precio cuota mensual prestamo financiar buscador ayuda elegir familia")], ["Page", t("Compare cars", "Comparar coches"), `${PLACE}/subPages/car-comparison.html`, t("comparison versus vs tool", "comparador comparacion comparativa versus vs")],
+    ["Page", t("Cars in 3D", "Coches en 3D"), `${PLACE}/subPages/cars-in-3d.html`, t("3d view turn around rotate model 360", "3d vista girar rotar modelo 360 tres dimensiones")],
     ...brands.map((brand) => ["Brand", brand.name, `${PLACE}/subPages/brands/${brand.slug}.html`]), ...TYPES.map((type) => ["Body style", type.name, `${PLACE}/subPages/types/${type.slug}.html`]),
     ...guides.map((guide) => ["Guide", guide.h1, `${PLACE}/subPages/blog/${guide.slug}.html`]), ...PARTS.map(([slug, name]) => ["Component", name, `${PLACE}/subPages/components/${slug}.html`]),
     ["Page", t("About", "Quiénes somos"), `${PLACE}/subPages/about.html`], ["Page", t("Contact", "Contacto"), `${PLACE}/subPages/contact.html`], ["Page", t("Editorial policy", "Política editorial"), `${PLACE}/subPages/editorial-policy.html`], ["Page", t("Photo credits", "Autores de las fotos"), `${PLACE}/subPages/photo-credits.html`]

@@ -4,8 +4,8 @@ import { es, t, number, list as and, metric as units } from "../js/lang.js";
 import { rivals } from "../js/rivals.js";
 import { dollars, sizeText, cargoText } from "../js/verdict.js";
 import { DEFAULTS, fields, monthly, money } from "../js/cost.js";
-import { esc, icon, button, card, photoOf, crumbs, scene } from "./parts.mjs";
-import { cars, brands, credits, pictured, source, compareUrl, carUrl } from "./data.mjs";
+import { esc, icon, button, turner, card, photoOf, crumbs, scene } from "./parts.mjs";
+import { cars, brands, credits, models, pictured, source, compareUrl, carUrl } from "./data.mjs";
 import { fill } from "./fill.mjs";
 
 /* Where it stands */
@@ -144,7 +144,7 @@ export function carPage(car) {
         path: from, trail, dark: true, scripts: ["/js/car.js"], image: photoOf(car, "wide"), cls: "car-page",
         title: [`${short} | Engine Starters`, short, t(`${car.name}: Price, Size and Rivals`, `${car.name}: precio, medidas y rivales`)].find((text) => text.length <= 62) || car.name,
         description: `${car.version && car.version.length < 40 ? `${car.version}: ` : ""}${show("price", car)}, ${show("hp", car)}${car.sec === null ? "" : t(`, 0-60 in ${show("sec", car)}`, `, 0-96 km/h en ${show("sec", car)}`)}, ${economy(car)}. ${t(`See how the ${car.name} ranks, its monthly cost and its rivals.`, `Mira en qué destaca el ${car.name}, lo que cuesta al mes y sus rivales.`)}`.slice(0, 165),
-        main: `${scene({ trail: crumbs([trail[0], trail[1], trail[2], [car.model]]), kicker: car.brand, name: car.model, photo: { wide: photoOf(car, "wide"), tall: photoOf(car, "tall") }, alt: pictured(car), foot: `<dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>${button(`/subPages/car-comparison.html?c1b=${car.b}&amp;c1m=${car.m}`, t("Compare this car", "Comparar este coche"))}` })}
+        main: `${scene({ trail: crumbs([trail[0], trail[1], trail[2], [car.model]]), kicker: car.brand, name: car.model, photo: { wide: photoOf(car, "wide"), tall: photoOf(car, "tall") }, alt: pictured(car), foot: `<dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${models[car.id] ? turner([car.id], models[car.id].uid, t("See it in 3D", "Ver en 3D")) : ""}${button(`/subPages/car-comparison.html?c1b=${car.b}&amp;c1m=${car.m}`, t("Compare this car", "Comparar este coche"))}</div>` })}
 <nav class="local" aria-label="${t("On this page", "En esta página")}"><div class="wrap local__in"><b>${esc(car.model)}</b><div class="local__links" data-local><a href="#rank">${t("Ranking", "Posición")}</a><a href="#cost">${t("Monthly cost", "Coste al mes")}</a><a href="#specs">${t("All figures", "Cifras")}</a><a href="#rivals">${t("Rivals", "Rivales")}</a><a href="#sources">${t("Sources", "Fuentes")}</a></div><button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${esc(car.name)} to comparison`, `Añadir ${esc(car.name)} a la comparación`)}">${t("Compare", "Comparar")}</button></div></nav>
 <section class="section" id="rank"><div class="wrap"><p class="say">${esc(verdict(car, ranks))}</p>
 <div class="rank__head"><h2>${t("Against the other", "Frente a los demás")} ${group.name}</h2><p class="muted">${t("Each dot is a car. Further right is better.", "Cada punto es un coche. Más a la derecha, mejor.")}</p></div>

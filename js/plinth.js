@@ -1,0 +1,149 @@
+// The platform under a car in 3D. The car is in Sketchfab's viewer, on a clear background, and this is drawn behind it with the same camera, so the two move as one.
+// Everything is measured in lengths of the car: the origin is on the ground under its middle, x points to its nose and z up.
+const RADIUS = 0.62;
+const DEEP = 0.042; // how thick the platform is
+
+const VERTEX = "attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }";
+const FRAGMENT = `precision highp float;
+uniform vec2 size; uniform vec3 eye, right, up, ahead; uniform float lens, azimuth, wide, high, R;
+const float H = ${DEEP};
+const vec3 HALL = vec3(0.000493, 0.000638, 0.000805); // --hall, without the curve of the screen
+const vec3 LED = vec3(.86, .94, 1.);
+float box(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+vec2 turned(vec2 p, float a) { float c = cos(a), s = sin(a); return vec2(c * p.x + s * p.y, c * p.y - s * p.x); }
+
+// What a polished surface sees: a wide soft light hanging behind the car, and the car itself in front of it.
+vec3 mirror(vec3 p, vec3 ray) {
+    vec2 to = turned(ray.xy, azimuth);
+    float lamp = exp(-pow((ray.z - .34) / .2, 2.)) * exp(-pow(to.y / .75, 2.)) * smoothstep(.35, -.45, to.x);
+    vec3 half3 = vec3(.5, wide * .5, high * .62), mid = vec3(0., 0., high * .42);
+    vec3 a = (p - mid) / half3, b = ray / half3;
+    float near = length(a + b * max(0., -dot(a, b) / dot(b, b)));
+    return LED * lamp * .5 * smoothstep(.78, 1.35, near) + vec3(.004);
+}
+vec3 top(vec3 p, vec3 view) {
+    float r = length(p.xy);
+    vec2 seen = turned(p.xy, azimuth); // x towards you, y to your right
+    vec3 col = vec3(.026, .029, .032) * (.35 + 1.25 * exp(-dot(seen - vec2(-.1, .12), seen - vec2(-.1, .12)) / .22));
+    // Turned on a lathe: the light opens in two fans, like on a record.
+    vec3 light = normalize(vec3(cos(azimuth + 2.5), sin(azimuth + 2.5), .8));
+    float along = dot(vec3(-p.y, p.x, 0.) / max(r, .001), normalize(view + light));
+    col += vec3(.085, .092, .1) * pow(max(0., 1. - along * along), 34.) * smoothstep(.0, .3, r);
+    float bare = 1. - max(view.z, 0.), gloss = .05 + .8 * bare * bare * bare * bare * bare;
+    col += mirror(p, reflect(-view, vec3(0., 0., 1.))) * gloss;
+    // A groove, and the marks of a dial near the edge. They go round with the car.
+    float fine = fwidth(r);
+    col *= 1. - .6 * (1. - smoothstep(.0012, .0012 + fine * 1.4, abs(r - .885 * R)));
+    float turn = atan(p.y, p.x) / 6.2831853 * 72., mark = abs(fract(turn) - .5), big = step(abs(fract(turn / 6. + 1. / 12.) - 1. / 12.), 1. / 12.);
+    float wideOf = (.5 - mark) * 6.2831853 / 72. * r;
+    float inside = smoothstep(.0, .004, r - mix(.945, .918, big) * R) * smoothstep(.0, .004, .968 * R - r);
+    float line = 1. - smoothstep(.0011, .0011 + max(fine * .5, .0012), wideOf);
+    col += LED * line * inside * mix(.07, .3, big);
+    // Under the car the light does not get in.
+    float gap = box(p.xy, vec2(.47, wide * .45), .08);
+    col *= mix(.1, 1., smoothstep(-.06, .075, gap)) * mix(.5, 1., smoothstep(-.02, .26, gap));
+    // And where the tires rest it is darkest: that is what makes it stand on the floor.
+    vec2 tire = vec2(p.x > 0. ? p.x - .315 : p.x + .29, abs(p.y) - wide * .4) / vec2(.075, .06);
+    col *= 1. - .9 * exp(-dot(tire, tire));
+    // The edge catches the light.
+    col += LED * smoothstep(R - .007, R - .0025, r) * (.05 + .2 * pow(.5 + .5 * dot(normalize(seen), normalize(vec2(-.7, .6))), 3.));
+    return col;
+}
+vec3 side(vec3 p) {
+    float down = -p.z;
+    float edge = dot(normalize(turned(p.xy, azimuth)), vec2(1., 0.));
+    vec3 col = vec3(.011, .0125, .014) * (.4 + .6 * edge);
+    float strip = smoothstep(.0095, .0115, down) * smoothstep(.0185, .0165, down);
+    col += LED * (strip * .82 + .05 * exp(-abs(down - .014) / .007));
+    return col;
+}
+vec3 ground(vec3 p) {
+    float out1 = length(p.xy) - R;
+    return HALL + LED * (.034 * exp(-out1 / .075) + .010 * exp(-out1 / .24)) * (1. - .75 * exp(-out1 / .012));
+}
+// The last number says how much of it is platform.
+vec4 look(vec2 at) {
+    vec2 uv = (at / size * 2. - 1.) * vec2(size.x / size.y, 1.) * lens;
+    vec3 ray = normalize(ahead + uv.x * right + uv.y * up);
+    vec3 col = HALL;
+    if (ray.z < -.0005 && eye.z > 0.) {
+        vec3 low = eye + ray * ((-H - eye.z) / ray.z);
+        float away = length(low.xy);
+        col = mix(ground(low), HALL, smoothstep(R, R * 2.1, away));
+        vec3 high1 = eye + ray * (-eye.z / ray.z);
+        if (length(high1.xy) < R) return vec4(top(high1, -ray), 1.);
+        float a = dot(ray.xy, ray.xy), b = dot(eye.xy, ray.xy), d = b * b - a * (dot(eye.xy, eye.xy) - R * R);
+        if (d > 0.) { vec3 wall = eye + ray * ((-b - sqrt(d)) / a); if (wall.z < 0. && wall.z > -H) return vec4(side(wall), 1.); }
+    }
+    return vec4(col, 0.);
+}
+void main() {
+    vec2 at = gl_FragCoord.xy;
+    vec4 seen = (look(at + vec2(-.375, .125)) + look(at + vec2(.125, .375)) + look(at + vec2(.375, -.125)) + look(at + vec2(-.125, -.375))) * .25;
+    vec2 uv = at / size * 2. - 1.;
+    // A breath of light behind the car, so that the dark ones stand out.
+    vec2 back = (uv - vec2(0., .05)) * vec2(2., 2.1);
+    vec3 col = seen.rgb + vec3(.0062, .0068, .0075) * max(0., exp(-dot(back, back)) - .02);
+    // At the edges it has to be the color of the page: the light on the floor fades from far, the platform only at the very end. And from under the ground there is no platform.
+    vec2 soft = smoothstep(vec2(1.), vec2(.45), abs(uv)), rim = smoothstep(vec2(1.), vec2(.92, .86), abs(uv));
+    col = mix(HALL, col, mix(soft.x * soft.y, rim.x * rim.y, seen.a) * smoothstep(0., .02, eye.z));
+    float grain = fract(sin(dot(at, vec2(12.9898, 78.233))) * 43758.5453) - .5;
+    gl_FragColor = vec4(pow(max(col, 0.), vec3(1. / 2.2)) + grain / 255., 1.);
+}`;
+
+function plinth(frame, model) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "turn__plinth";
+    canvas.setAttribute("aria-hidden", "true");
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
+    if (!gl || !gl.getExtension("OES_standard_derivatives")) return { draw() {}, gone() {} };
+    const program = gl.createProgram();
+    [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, `#extension GL_OES_standard_derivatives : enable\n${FRAGMENT}`]].forEach(([kind, source]) => {
+        const shader = gl.createShader(kind);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+    });
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return { draw() {}, gone() {} };
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const spot = (name) => gl.getUniformLocation(program, name);
+    const at = Object.fromEntries(["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "R"].map((name) => [name, spot(name)]));
+    gl.uniform1f(at.wide, model.wide);
+    gl.uniform1f(at.high, model.high);
+    gl.uniform1f(at.R, RADIUS / model.size); // the same platform for both cars, so their sizes can be compared
+    frame.prepend(canvas);
+    let drawn = "";
+    return {
+        // The eye and the point it looks at, from the middle of the car, in its own axes.
+        draw(eye, target, lens) {
+            const thick = Math.min(window.devicePixelRatio || 1, 1.5);
+            const [w, h] = [Math.round(frame.clientWidth * thick), Math.round(frame.clientHeight * thick)];
+            const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + w + "x" + h;
+            if (now === drawn || !w || !h) return;
+            drawn = now;
+            if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+            const way = eye.map((value, axis) => target[axis] - value);
+            const reach = Math.hypot(...way);
+            const ahead = way.map((value) => value / reach);
+            const flat = Math.hypot(ahead[0], ahead[1]) || 1e-6;
+            const right = [ahead[1] / flat, -ahead[0] / flat, 0];
+            const up = [right[1] * ahead[2], -right[0] * ahead[2], right[0] * ahead[1] - right[1] * ahead[0]];
+            gl.uniform2f(at.size, w, h);
+            gl.uniform3f(at.eye, eye[0], eye[1], eye[2] + model.high / 2);
+            gl.uniform3f(at.right, ...right);
+            gl.uniform3f(at.up, ...up);
+            gl.uniform3f(at.ahead, ...ahead);
+            gl.uniform1f(at.lens, lens);
+            gl.uniform1f(at.azimuth, Math.atan2(-ahead[1], -ahead[0]));
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+        },
+        gone() { gl.getExtension("WEBGL_lose_context")?.loseContext(); }
+    };
+}
+
+export { plinth, RADIUS, DEEP };
