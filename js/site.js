@@ -290,7 +290,7 @@ if (!calm.matches) document.addEventListener("load", (event) => {
     if (image.tagName === "IMG" && image.loading === "lazy" && !image.closest(".sheet")) image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
 }, true);
 
-/* The 3D view. Its code only loads when someone opens it. Without JavaScript the link goes to the model on Sketchfab. */
+/* The full screen 3D view. Its code only loads when someone opens it. Without JavaScript the link goes to the model on Sketchfab. */
 const openTurn = async (ids) => (await import("./turn.js")).openTurn(ids);
 document.addEventListener("click", (event) => {
     const link = event.target.closest("[data-turn]");

@@ -6,6 +6,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { metric, show, economy, economyLabel, headline, SPRINT } from "../js/specs.js";
 import { results } from "../js/verdict.js";
+import { credit } from "../js/credit.js";
 import { rivals } from "../js/rivals.js";
 import { DEFAULTS, fields, monthly, money } from "../js/cost.js";
 import { es, t, number, dollars, and, or, list, metric as units } from "../js/lang.js";
@@ -91,11 +92,13 @@ const logoGrid = `<div class="logos">${brands.map((brand) => `<a class="logo" hr
 // The cars with a 3D model, and the one that stands for all of them.
 const turned = cars.filter((entry) => models[entry.id]);
 const TURNED = turned.find((entry) => entry.id === "chevrolet.corvette") || turned[0];
-// The brand's cars in the order you walk past them: the ones named in "walk" first, then the rest.
+// The brand's cars in the order they stand in its garage: the ones named in "walk" first, then the rest.
 const walkOrder = (brand) => {
     const list = cars.filter((car) => car.b === brand.key);
     const first = (brand.text.walk || []).map((name) => modelOf(name, brand));
-    return [...first, ...list.filter((car) => !first.includes(car))];
+    const order = [...first, ...list.filter((car) => !first.includes(car))];
+    const opener = order.find((car) => models[car.id]); // the garage opens with a car that has a 3D model, if there is one
+    return opener ? [opener, ...order.filter((car) => car !== opener)] : order;
 };
 const makerGrid = () => `<div class="makers" data-logos>${brands.map((brand) => {
     const list = walkOrder(brand);
@@ -175,7 +178,7 @@ ${section(t("Or start with what you can spend.", "O empieza por lo que puedes ga
 <p class="map__note" data-map-note></p>
 </div></div></section>
 
-${section(t(`${brands.length} brands, five models each.`, `${brands.length} marcas, cinco modelos de cada una.`), logoGrid, { lead: t("Walk past the five cars of each brand, then see what the badge does well and where to be careful.", "Pasea por los cinco coches de cada marca y mira qué hace bien y dónde conviene ir con cuidado.") })}
+${section(t(`${brands.length} brands, five models each.`, `${brands.length} marcas, cinco modelos de cada una.`), logoGrid, { lead: t("Step into the garage of each brand to see its five cars, most of them in 3D. Then see what the badge does well and where to be careful.", "Entra en el garaje de cada marca para ver sus cinco coches, casi todos en 3D, y mira qué hace bien y dónde conviene ir con cuidado.") })}
 
 <section class="band"><picture class="band__photo"><source media="(max-width: 599px)" srcset="${photoOf(TURNED, "tall")}" width="900" height="1080"><img src="${photoOf(TURNED, "wide")}" width="1920" height="1104" alt="${pictured(TURNED)}" loading="lazy" decoding="async"></picture>
 <div class="wrap band__in"><h2>${t("Walk around it.", "Dale la vuelta.")}</h2><p class="lead">${t(`${turned.length} cars in 3D. Turn one with your finger, get close, or put two next to each other at the same scale.`, `${turned.length} coches en 3D. Gira uno con el dedo, acércate o pon dos juntos a la misma escala.`)}</p><div class="bay__does">${turner([TURNED.id], models[TURNED.id].uid, t(`Turn the ${TURNED.model}`, `Girar el ${TURNED.model}`), "")}${`<a class="btn btn--line" href="/subPages/cars-in-3d.html">${t("All the cars in 3D", "Todos los coches en 3D")}</a>`}</div></div></section>
@@ -195,7 +198,7 @@ publish({
     description: t(`Browse ${brands.length} car brands. See photos, prices, power and economy of every model, plus who the brand suits and what to check first.`, `Recorre ${brands.length} marcas de coches: fotos, precio, potencia y consumo de cada modelo, a quién le va cada marca y qué mirar primero.`),
     trail: [[t("Home", "Inicio"), "/"], [t("Brands", "Marcas"), ""]], dark: true,
     main: `<div class="hall">${crumbs([[t("Home", "Inicio"), "/"], [t("Brands", "Marcas")]])}
-<section class="wrap open"><div class="open__in"><h1>${t("Car brands", "Marcas de coches")}</h1><p class="lead">${t("Pick a brand to walk past its cars, see what they cost, and find which rivals to check before you decide.", "Elige una marca para pasear por sus coches, ver lo que cuestan y saber qué rivales mirar antes de decidir.")}</p></div></section>
+<section class="wrap open"><div class="open__in"><h1>${t("Car brands", "Marcas de coches")}</h1><p class="lead">${t("Pick a brand to step into its garage, see what its cars cost, and find which rivals to check before you decide.", "Elige una marca para entrar en su garaje, ver lo que cuestan sus coches y saber qué rivales mirar antes de decidir.")}</p></div></section>
 <section class="section section--flush"><div class="wrap"><div class="finder"><div class="field"><label for="brand-filter">${t("Filter by name", "Filtrar por nombre")}</label><input id="brand-filter" type="search" autocomplete="off" data-filter></div></div>${makerGrid()}<p class="note" data-none hidden style="margin-top:1.25rem">${t("No brand matches that name.", "No hay ninguna marca con ese nombre.")}</p></div></section></div>
 ${ad("brands_directory")}
 ${section(t("The badge is a starting point.", "La marca es solo el principio."), steps([
@@ -224,17 +227,18 @@ ${CLOSE}`
 
 /* ---------- Brand pages ---------- */
 
-// The page opens with a walk past the brand's cars: one photo per car, side by side, and an index at the foot.
+// The page opens in the brand's garage: one car at a time, and the row at the foot to pick another. js/showroom.js puts the 3D model in place of the photo when it has loaded. Without JavaScript the cars stand side by side.
 function walk(brand, list, trail) {
     const bay = (car, index) => {
         const facts = [[t("Price", "Precio"), show("price", car)], [economyLabel(car), economy(car).replace(/ \((\w+)\)$/, " <small>$1</small>")], [SPRINT, show("sec", car)], [t("Power", "Potencia"), show("hp", car)]];
-        return `<li class="bay" id="${car.m}"><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photoOf(car, "tall")}" width="900" height="1080"><img src="${photoOf(car, "wide")}" width="1920" height="1104" alt="${pictured(car)}"${index ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>
-<div class="wrap bay__in"><h2 style="--n:${car.model.length}">${esc(car.model)}</h2><div class="bay__foot"><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${models[car.id] ? turner([car.id], models[car.id].uid, `${t("In 3D", "En 3D")}<span class="sr">: ${esc(car.model)}</span>`) : ""}${button(carUrl(car), car.model.length > 10 ? `${t("See this car", "Ver este coche")}<span class="sr">: ${esc(car.model)}</span>` : `${t("See the", "Ver el")} ${esc(car.model)}`)}</div></div></div></li>`;
+        const model = models[car.id];
+        return `<li class="bay" id="${car.m}" data-car="${car.id}"><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photoOf(car, "tall")}" width="900" height="1080"><img src="${photoOf(car, "wide")}" width="1920" height="1104" alt="${pictured(car)}"${index ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>
+<div class="wrap bay__in"><h2 style="--n:${car.model.length}">${esc(car.model)}</h2><div class="bay__foot"><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${button(carUrl(car), car.model.length > 10 ? `${t("See this car", "Ver este coche")}<span class="sr">: ${esc(car.model)}</span>` : `${t("See the", "Ver el")} ${esc(car.model)}`)}${model ? turner([car.id], model.uid, `<span data-label>${t("In 3D", "En 3D")}</span><span class="sr">: ${esc(car.model)}</span>`) : ""}</div><div class="bay__note">${model ? `<p class="bay__by">${t("Drag it to turn it.", "Arrástralo para girarlo.")} ${credit(model)}</p>` : ""}<p data-said>${model ? "" : t("There is no free 3D model of this car.", "No hay un modelo 3D libre de este coche.")}</p></div></div></div></li>`;
     };
-    return `<section class="walk" aria-label="${t(`${esc(brand.name)} showroom`, `Salón de ${esc(brand.name)}`)}">
+    return `<section class="walk walk--garage" data-garage aria-label="${t(`${esc(brand.name)} garage`, `Garaje de ${esc(brand.name)}`)}">
 <div class="walk__top">${trail}<div class="wrap"><h1>${esc(brand.name)}</h1></div></div>
 <ul class="walk__track" data-walk tabindex="0" aria-label="${t(`${esc(brand.name)} models. Use the left and right arrow keys to move between cars.`, `Modelos de ${esc(brand.name)}. Usa las flechas izquierda y derecha para pasar de un coche a otro.`)}">${list.map(bay).join("\n")}</ul>
-<nav class="walk__index" data-walk-index aria-label="${t(`${esc(brand.name)} models`, `Modelos de ${esc(brand.name)}`)}"><div class="wrap">${list.map((car, index) => `<a href="#${car.m}"${index ? "" : ' aria-current="true"'}><b>${esc(car.model)}</b><span>${show("price", car)}</span></a>`).join("")}</div></nav>
+<nav class="walk__index" data-walk-index aria-label="${t(`${esc(brand.name)} models`, `Modelos de ${esc(brand.name)}`)}"><div class="wrap">${list.map((car, index) => `<a href="#${car.m}"${models[car.id] ? ' style="--load:.05"' : ""}${index ? "" : ' aria-current="true"'}><img src="${photoOf(car, "thumb")}" width="360" height="240" alt="" decoding="async"><b>${esc(car.model)}</b><span>${show("price", car)}</span></a>`).join("")}</div></nav>
 </section>`;
 }
 
@@ -558,7 +562,7 @@ ${section(t("Two at the same scale.", "Dos a la misma escala."), `<div class="du
 <p>${t(`We did not make them. ${makers} people published them on Sketchfab under a Creative Commons license, and you see them in Sketchfab's own viewer with the name of whoever uploaded each one. We do not keep a copy. Only the platform under them is ours.`, `No los hemos hecho nosotros. Los han publicado ${makers} personas en Sketchfab con licencia Creative Commons, y los ves en el visor de Sketchfab con el nombre de quien subió cada uno. No guardamos ninguna copia. Solo la plataforma que tienen debajo es nuestra.`)}</p>
 <p>${t(`${painted.length} of them were published in plain white: the ${esc(list(painted.map((entry) => entry.name)))}. The shape is the author's and the colors are ours.`, `${painted.length} se publicaron en blanco: ${esc(list(painted.map((entry) => entry.name)))}. La forma es del autor y los colores son nuestros.`)}</p>
 <p>${t("They are for looking at, not for measuring. A model can have another trim, another year or details that are wrong. When we know it shows a different version, we say so under its name. The figures on each car's page do not come from the model.", "Son para mirar, no para medir. Un modelo puede tener otro acabado, ser de otro año o fallar en algún detalle. Cuando sabemos que enseña otra versión, lo ponemos debajo del nombre. Las cifras de la ficha de cada coche no salen del modelo.")}</p>
-<p>${t(`Sketchfab receives your request only when you open a car in 3D. Each one downloads between 1 and ${heaviest} MB, so use Wi-Fi if your data is limited.`, `Sketchfab solo recibe tu visita cuando abres un coche en 3D. Cada uno descarga entre 1 y ${heaviest} MB: mejor con wifi si tienes pocos datos.`)}</p>
+<p>${t(`Sketchfab receives your request when you open a car in 3D here, or the page of a brand, where they load by themselves. Each one downloads between 1 and ${heaviest} MB, so use Wi-Fi if your data is limited.`, `Sketchfab recibe tu visita cuando abres aquí un coche en 3D, o la página de una marca, donde se cargan solos. Cada uno descarga entre 1 y ${heaviest} MB: mejor con wifi si tienes pocos datos.`)}</p>
 <p>${t("Is one of them yours and you want it off this page? Write to", "¿Alguno es tuyo y no quieres que salga aquí? Escribe a")} <a href="mailto:${MAIL}">${MAIL}</a> ${t("and we will take it down.", "y lo quitamos.")} ${t("The full list is in the", "La lista completa está en los")} <a href="/subPages/photo-credits.html#models">${t("credits", "créditos")}</a>.</p></div></div></div></section>`
 });
 

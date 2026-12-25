@@ -120,17 +120,22 @@ function plinth(frame, model) {
         gl.attachShader(program, shader);
     });
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return { draw() {}, gone() {} };
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const spot = (name) => gl.getUniformLocation(program, name);
-    const at = Object.fromEntries(["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "R"].map((name) => [name, spot(name)]));
-    gl.uniform1f(at.wide, model.wide);
-    gl.uniform1f(at.high, model.high);
-    gl.uniform1f(at.R, RADIUS / model.size); // the same platform for both cars, so their sizes can be compared
+    // Asking for the result now would hold the whole page for a quarter of a second. The graphics card compiles while the car downloads, and the first drawing picks it up.
+    let at = null;
+    let works = true;
+    const prepare = () => {
+        works = gl.getProgramParameter(program, gl.LINK_STATUS);
+        if (!works) return;
+        gl.useProgram(program);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        at = Object.fromEntries(["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "R"].map((name) => [name, gl.getUniformLocation(program, name)]));
+        gl.uniform1f(at.wide, model.wide);
+        gl.uniform1f(at.high, model.high);
+        gl.uniform1f(at.R, RADIUS / model.size); // the same platform for both cars, so their sizes can be compared
+    };
     frame.prepend(canvas);
     let drawn = "";
     return {
@@ -139,7 +144,9 @@ function plinth(frame, model) {
             const thick = Math.min(window.devicePixelRatio || 1, 1.5);
             const [w, h] = [Math.round(frame.clientWidth * thick), Math.round(frame.clientHeight * thick)];
             const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + w + "x" + h;
-            if (now === drawn || !w || !h) return;
+            if (now === drawn || !w || !h || !works) return;
+            if (!at) prepare();
+            if (!at) return;
             drawn = now;
             if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
             const way = eye.map((value, axis) => target[axis] - value);

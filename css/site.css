@@ -227,18 +227,17 @@ main:has(> .close:last-child) + .foot { --from: var(--yellow); }
 .dark .chip[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .chip:hover { border-color: currentColor; } }
 
-/* Showroom walk: one photo per car, side by side. The light of each bay comes up as you reach it. */
+/* The showroom: one car from edge to edge. The pages of a car, a body style or a guide open with one; those of a brand with its garage, further down. */
 .walk { position: relative; overflow: hidden; background: var(--hall); color: #fff; --index: 5.5rem; --tall: clamp(600px, calc(100svh - var(--header)), 1080px); --lift: clamp(.75rem, 2.2vh, 1.5rem); height: var(--tall); }
 .walk :focus-visible { outline-color: var(--yellow); }
 .walk__top { position: absolute; z-index: 5; inset: 0 0 auto; pointer-events: none; }
 .walk__top a { pointer-events: auto; }
 .walk .crumbs { padding-top: 1.25rem; color: #d3dade; }
 .walk h1 { margin-top: var(--lift); font-size: clamp(1.25rem, 1.8vw, 1.625rem); letter-spacing: -.02em; }
-.walk__track { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.walk__track { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .walk__track::-webkit-scrollbar { display: none; }
-.walk__track.is-held { cursor: grabbing; scroll-snap-type: none; }
 .walk__track:focus-visible { outline-offset: -6px; }
-.bay { position: relative; flex: none; width: 100%; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; view-timeline: --bay inline; }
+.bay { position: relative; flex: none; width: 100%; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
 .bay__photo { position: absolute; inset: 0 -3%; }
 .bay__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 53% 60%; -webkit-user-select: none; user-select: none; }
 /* Shade for the words: top left for the name, foot for the figures */
@@ -257,28 +256,11 @@ main:has(> .close:last-child) + .foot { --from: var(--yellow); }
 .bay dd { font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 700; font-stretch: 112%; letter-spacing: -.025em; line-height: 1.25; white-space: nowrap; }
 .bay dd small { font-size: .9375rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: #c3ccd1; }
 .bay .btn { flex: none; white-space: nowrap; }
-.walk__index { position: absolute; z-index: 4; inset: auto 0 0; }
-.walk__index .wrap { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; }
-.walk__index a { position: relative; display: grid; align-content: center; height: var(--index); color: #c3ccd1; text-decoration: none; line-height: 1.35; transition: color .3s var(--ease); }
-.walk__index b { overflow: hidden; font-weight: 640; font-size: 1.0625rem; text-overflow: ellipsis; white-space: nowrap; }
-.walk__index span { font-size: .9375rem; }
-.walk__index a::before, .walk__index a::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: rgb(255 255 255 / .26); }
-.walk__index a::after { background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
-.walk__index a[aria-current] { color: #fff; }
-.walk__index a[aria-current]::after { transform: none; }
 .walk__say { padding-bottom: 0; }
 .walk__say .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: end; }
 .say { max-width: 46rem; font-size: clamp(1.5rem, 2.7vw, 2.375rem); font-weight: 640; font-stretch: 112%; line-height: 1.18; letter-spacing: -.03em; text-wrap: pretty; }
 .walk__credit { max-width: 62rem; margin-top: .75rem; font-size: .875rem; }
-@media (hover: hover) and (pointer: fine) { .walk__index a:hover { color: #fff; } }
-@media (prefers-reduced-motion: no-preference) {
-    .bay:first-child::after { animation: lights 1.5s var(--ease) both; }
-    @supports (animation-timeline: view()) {
-        .bay__photo { animation: drift linear both; animation-timeline: --bay; }
-        .bay:not(:first-child)::after { animation: pass linear both; animation-timeline: --bay; }
-        .bay__in { animation: words linear both; animation-timeline: --bay; }
-    }
-}
+@media (prefers-reduced-motion: no-preference) { .bay:first-child::after { animation: lights 1.5s var(--ease) both; } }
 /* Moving down the page: what comes in rises the last few pixels with your own scroll, and the photo of the opening stays a little behind.
    Tied to the scroll and not to a clock, so it never makes anyone wait. Browsers without it show everything still. */
 @media (prefers-reduced-motion: no-preference) {
@@ -293,9 +275,6 @@ main:has(> .close:last-child) + .foot { --from: var(--yellow); }
 @keyframes rise { from { opacity: 0; transform: translateY(2.25rem); } }
 @keyframes behind { to { transform: translateY(16%); } }
 @keyframes lights { from { opacity: 1; } to { opacity: 0; } }
-@keyframes pass { 0%, 100% { opacity: .9; } 50% { opacity: 0; } }
-@keyframes drift { from { transform: translateX(-2.6%); } to { transform: translateX(2.6%); } }
-@keyframes words { 0%, 22% { opacity: 0; } 50% { opacity: 1; } 78%, 100% { opacity: 0; } }
 @media (max-width: 899px) {
     .walk--one h1 { font-size: min(var(--name), (100vw - 2 * var(--gutter)) / var(--n) / .6); }
     .walk--one h1.is-long { height: auto; font-size: clamp(2.35rem, 11.6vw, 3.4rem); line-height: 1.02; }
@@ -316,9 +295,6 @@ main:has(> .close:last-child) + .foot { --from: var(--yellow); }
     .bay__foot { display: grid; justify-content: stretch; gap: 1.5rem; margin-top: calc(var(--photo) - 5.5rem - var(--name) * .94 + .5rem); }
     .bay dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
     .bay dd { font-size: 1.375rem; }
-    .walk__index { overflow-x: auto; scrollbar-width: none; }
-    .walk__index::-webkit-scrollbar { display: none; }
-    .walk__index .wrap { width: max-content; margin-inline: var(--gutter); grid-auto-columns: minmax(7.25rem, max-content); }
     .walk__say .wrap { grid-template-columns: 1fr; }
 }
 
@@ -799,10 +775,12 @@ button.duel .photo { width: 100%; margin: 0; }
 .turn__grip { position: absolute; z-index: 3; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 3.25rem 100%, 3.25rem calc(100% - 3.25rem), 0 calc(100% - 3.25rem)); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .turn__grip.is-held { cursor: grabbing; }
 .turn__frame.is-lent .turn__grip { display: none; }
+/* The name of the car gives way while someone uses the viewer, whose own bar is under it. */
+.bay:has(.is-lent) h2 { opacity: 0; }
 .turn__frame img { object-fit: cover; object-position: 53% 60%; opacity: .5; transition: opacity .7s var(--ease); }
 .turn__frame :is(iframe, canvas) { opacity: 0; transition: opacity .7s var(--ease); }
 .turn.is-ready .turn__frame img { opacity: 0; }
-.turn.is-ready .turn__frame :is(iframe, canvas) { opacity: 1; }
+:is(.turn, .bay).is-ready .turn__frame :is(iframe, canvas) { opacity: 1; }
 .turn__wait { position: absolute; inset: auto 0 50%; justify-self: center; width: max-content; max-width: min(calc(100% - 2 * var(--gutter)), 34rem); margin-inline: auto; padding: .875rem 1.25rem; border-radius: var(--radius); background: rgb(8 9 10 / .82); font-weight: 560; text-align: center; overflow: hidden; transition: opacity .3s; }
 .turn__wait i { position: absolute; inset: auto 0 0; height: 3px; background: #fff; transform: scaleX(.3); transform-origin: left; }
 .turn__wait.is-lost i { display: none; }
@@ -830,8 +808,11 @@ button.duel .photo { width: 100%; margin: 0; }
 @media (max-width: 599px) {
     .bay__does { gap: .625rem; width: 100%; }
     .bay__does .btn { flex: 1 0 auto; width: auto; padding-inline: .75rem; font-size: .9375rem; }
-    .bay__does [data-turn] + .btn svg { display: none; }
+    .bay__does > .btn:first-child svg { display: none; }
+    .bay__does .bay__stop { flex: 0 0 52px; padding: 0; }
+    .bay__stop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+@media (max-width: 400px) { .bay.is-ready .bay__does { flex-wrap: nowrap; } .bay.is-ready .bay__does [data-turn] svg { display: none; } }
 @media (max-width: 760px) and (orientation: portrait) { .turn__cars { grid-template-columns: 1fr; grid-template-rows: repeat(var(--n), minmax(0, 1fr)); } }
 @media (max-height: 480px) { .turn__notes { display: none; } .turn__foot { padding-block: .5rem; } .turn__top { padding-block: .375rem; } }
 
@@ -858,6 +839,92 @@ button.duel .photo { width: 100%; margin: 0; }
 /* Buttons that sit together at the foot of an opening */
 .bay__does { display: flex; flex: none; flex-wrap: wrap; gap: .75rem; }
 .bay .btn--line { background: rgb(8 9 10 / .4); color: #fff; }
+
+/* The garage of a brand: its cars parked in a row at the foot, and the one you pick on the platform. The photo is there first; the 3D model comes up in the same place (js/showroom.js). */
+.walk--garage { --index: 7.5rem; --words: clamp(17.5rem, 27vw, 23rem); --edge: max(var(--gutter), (100vw - var(--wrap)) / 2); --left: calc(var(--edge) + var(--words)); }
+.walk--garage .bay__in { pointer-events: none; }
+.walk--garage .bay__in :is(h2, dl, a, button, p) { pointer-events: auto; }
+.walk--garage .bay__in h2 { width: max-content; transition: opacity .35s var(--ease); }
+/* Who made the model has its place from the start, so nothing moves when the car comes in. */
+.bay__note { display: grid; color: #c3ccd1; font-size: .875rem; line-height: 1.45; text-wrap: pretty; }
+.bay__note p { grid-area: 1 / 1; transition: opacity .5s var(--ease); }
+.bay__by { visibility: hidden; opacity: 0; }
+.bay.is-ready .bay__by { visibility: visible; opacity: 1; }
+.bay__note a { color: inherit; }
+.bay__stage { position: absolute; z-index: 2; pointer-events: none; }
+.bay__stage:focus { outline: 0; }
+.bay.is-ready .bay__stage { pointer-events: auto; }
+.bay__stage .turn__grip { touch-action: pan-y; }
+/* The photo goes down as the platform lights up. */
+.bay__photo { transition: opacity .8s var(--ease); }
+.bay.is-ready .bay__photo { opacity: 0; }
+.bay__stage .turn__frame :is(iframe, canvas) { transition: opacity 1.3s cubic-bezier(.4, 0, .2, 1) .12s; }
+.walk__index { position: absolute; z-index: 4; inset: auto 0 0; }
+.walk__index .wrap { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; padding-bottom: 1rem; }
+.walk__index a { position: relative; display: grid; align-content: end; height: calc(var(--index) - 1rem); padding: .625rem .875rem; overflow: hidden; isolation: isolate; border-radius: var(--radius); background: #101314; color: #d3dade; text-decoration: none; line-height: 1.3; transition: color .3s var(--ease); -webkit-tap-highlight-color: transparent; }
+.walk__index a:active img { opacity: .85; }
+.walk__index img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: .5; transition: opacity .5s var(--ease), transform .8s var(--ease); }
+.walk__index a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(8 9 10 / 0) 18%, rgb(8 9 10 / .86) 88%); }
+.walk__index b { overflow: hidden; font-weight: 640; font-size: 1.0625rem; text-overflow: ellipsis; white-space: nowrap; }
+.walk__index span { font-size: .9375rem; }
+/* The line of the car you are looking at fills up while its 3D model loads. */
+.walk__index a::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #fff; opacity: 0; transform: scaleX(var(--load, 1)); transform-origin: left; transition: transform .6s var(--ease), opacity .3s var(--ease); }
+.walk__index a[aria-current] { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .42); }
+.walk__index a[aria-current]::after, .walk__index a[aria-current] img { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+    .walk__index a:hover { color: #fff; }
+    .walk__index a:hover img { opacity: 1; transform: scale(1.03); }
+}
+/* With JavaScript the cars take turns in the same place instead of standing side by side. They only fade once they are set up: the page opens with one car, not with five on top of each other. */
+.walk.is-live .walk__track { display: grid; overflow: hidden; }
+.walk.is-live .bay { grid-area: 1 / 1; min-width: 0; touch-action: pan-y; opacity: 0; pointer-events: none; }
+.walk.is-live .bay.is-on { opacity: 1; pointer-events: auto; }
+.walk.is-set .bay { transition: opacity .22s ease-out; }
+.walk.is-set .bay.is-on { transition: opacity .6s var(--ease) .06s; }
+@media (prefers-reduced-motion: no-preference) {
+    .walk.is-set .bay__in > * { transition: transform .22s ease-out, opacity .35s var(--ease); }
+    .walk.is-live .bay:not(.is-on) .bay__in > * { transform: translateY(12px); }
+    .walk.is-set .bay.is-on .bay__in > * { transition: transform .7s var(--ease) .08s, opacity .35s var(--ease); }
+}
+@media (min-width: 900px) {
+    /* The words to the left, the car to the right, and the photo with its car where the platform will be */
+    .walk--garage .bay__photo, .walk--garage .bay::before { inset: 0 0 var(--index); }
+    .walk--garage .bay__photo { --high: calc(var(--tall) - var(--index)); left: calc((100% + var(--left)) / 2 - var(--high) * .87); right: auto; width: calc(var(--high) * 1.74); -webkit-mask: linear-gradient(90deg, transparent, #000 20%); mask: linear-gradient(90deg, transparent, #000 20%); }
+    .walk--garage .bay::before { background: linear-gradient(90deg, var(--hall) 6%, transparent 46%), linear-gradient(transparent 74%, var(--hall) 99%); }
+    .walk--garage .bay__stage { inset: 1rem 0 calc(var(--index) + .5rem) var(--left); }
+    .walk--garage .bay__in { padding-bottom: calc(var(--index) + 1rem); }
+    .walk--garage .bay__foot { display: grid; justify-content: start; gap: clamp(.875rem, 2.4vh, 1.5rem); width: calc(var(--words) - 1.5rem); }
+    .walk--garage .bay dl { display: grid; grid-template-columns: repeat(2, max-content); gap: .75rem 2rem; }
+    .walk--garage .bay dd { font-size: clamp(1.25rem, 1.7vw, 1.5rem); }
+    .walk--garage .bay__does { gap: .5rem; }
+    .walk--garage .bay__does > .btn:first-child { flex: 1 0 100%; justify-content: space-between; }
+    .walk--garage .bay__does > .btn--line { flex: 1 1 auto; justify-content: center; padding-inline: .875rem; }
+}
+/* A laptop window is often this low: everything a little tighter, so that the row of cars stays on screen. */
+@media (min-width: 900px) and (max-height: 760px) {
+    .walk--garage { --index: 5.75rem; --tall: max(30rem, calc(100svh - var(--header))); --lift: .5rem; }
+    .walk--garage .crumbs { padding-top: .875rem; }
+    .walk--garage .bay__in { padding-top: 4.75rem; }
+    .walk--garage .bay h2 { font-size: min(clamp(2.75rem, 5vw, 5rem), 10.5svh, 44vw / var(--n) / .6); }
+    .walk--garage .bay__foot { gap: .5rem; }
+    .walk--garage .bay dl { gap: .375rem 1.75rem; }
+    .walk--garage .bay dt { font-size: .875rem; }
+    .walk--garage .bay dd { font-size: 1.1875rem; }
+    .walk--garage .bay__does .btn { min-height: 44px; padding-block: .5rem; }
+    .walk--garage .bay__note { font-size: .8125rem; }
+    .walk__index a { padding: .4375rem .75rem; }
+}
+@media (max-width: 899px) {
+    /* On a phone the row of cars goes right under the car */
+    .walk--garage { --index: 6rem; }
+    .walk--garage .walk__index { inset: var(--photo) 0 auto; overflow-x: auto; scrollbar-width: none; }
+    .walk__index::-webkit-scrollbar { display: none; }
+    .walk__index .wrap { width: max-content; min-width: calc(100% - 2 * var(--gutter)); margin-inline: var(--gutter); padding-bottom: 0; grid-auto-columns: minmax(8.5rem, 1fr); }
+    .walk__index a { height: var(--index); padding: .5rem .75rem; }
+    .walk--garage .bay__in { padding-bottom: 1.5rem; }
+    .walk--garage .bay__foot { gap: 1.25rem; margin-top: calc(var(--photo) - 5.5rem - var(--name) * .94 + var(--index) + 1.5rem); }
+    .walk--garage .bay__stage { inset: calc(5.5rem + var(--name) * .94) 0 auto; height: calc(var(--photo) - 5.5rem - var(--name) * .94); }
+}
 
 /* Says once, on an English page, that the site is also in Spanish */
 .speaks { position: fixed; right: var(--gutter); bottom: 1rem; z-index: 47; display: flex; align-items: center; gap: 1rem; padding: .625rem .625rem .625rem 1.125rem; border-radius: 12px; background: var(--dark); color: #fff; font-weight: 600; font-size: .9688rem; box-shadow: 0 0 0 1px var(--dark-line), 0 10px 30px rgba(16, 20, 22, .3); animation: tray .45s var(--ease); }
