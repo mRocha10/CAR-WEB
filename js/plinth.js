@@ -1,4 +1,5 @@
-// The platform under a car in 3D. The car is in Sketchfab's viewer, on a clear background, and this is drawn behind it with the same camera, so the two move as one.
+// The platform under a car in 3D. The car is in Sketchfab's viewer, on a black background, and this is drawn behind it with the same camera, so the two move as one.
+// The viewer is added to this as light, so whatever is drawn where the car is would show through it. That is why the shape of the car is left black.
 // Everything is measured in lengths of the car: the origin is on the ground under its middle, x points to its nose and z up.
 const RADIUS = 0.62;
 const DEEP = 0.042; // how thick the platform is
@@ -61,6 +62,19 @@ vec3 ground(vec3 p) {
     float out1 = length(p.xy) - R;
     return HALL + LED * (.034 * exp(-out1 / .075) + .010 * exp(-out1 / .24)) * (1. - .75 * exp(-out1 / .012));
 }
+// How far a point is from the car, taken as a body and a cabin with round corners. Less than nothing is inside.
+float solid(vec3 p, vec2 b, float low, float tall, float r) { float flat2 = box(p.xy, b, r), up2 = abs(p.z - (low + tall) * .5) - (tall - low) * .5; return length(max(vec2(flat2, up2) + .03, 0.)) + min(max(flat2, up2) + .03, 0.) - .03; }
+float car(vec3 p) {
+    float belt = high * mix(.66, .46, smoothstep(.12, .5, p.x));
+    return min(solid(p, vec2(.495, wide * .45), 0., belt, mix(.12, .17, step(0., p.x))), solid(p + vec3(.08, 0., 0.), vec2(.34, wide * .36), 0., high * .97, .12));
+}
+float covered(vec2 at) {
+    vec2 uv = (at / size * 2. - 1.) * vec2(size.x / size.y, 1.) * lens;
+    vec3 ray = normalize(ahead + uv.x * right + uv.y * up);
+    float gone = max(0., length(eye) - .75), end = gone + 1.5, least = 1.;
+    for (int i = 0; i < 28; i++) { float d = car(eye + ray * gone); least = min(least, d); if (least < -.01 || gone > end) break; gone += max(abs(d) * .8, .012); }
+    return smoothstep(.05, -.008, least);
+}
 // The last number says how much of it is platform.
 vec4 look(vec2 at) {
     vec2 uv = (at / size * 2. - 1.) * vec2(size.x / size.y, 1.) * lens;
@@ -83,7 +97,8 @@ void main() {
     vec2 uv = at / size * 2. - 1.;
     // A breath of light behind the car, so that the dark ones stand out.
     vec2 back = (uv - vec2(0., .05)) * vec2(2., 2.1);
-    vec3 col = seen.rgb + vec3(.0062, .0068, .0075) * max(0., exp(-dot(back, back)) - .02);
+    float hidden = seen.b > HALL.b * 1.6 ? covered(at) : 0.; // where there is no light there is nothing to hide
+    vec3 col = mix(seen.rgb, min(seen.rgb, HALL), hidden) + vec3(.0062, .0068, .0075) * max(0., exp(-dot(back, back)) - .02);
     // At the edges it has to be the color of the page: the light on the floor fades from far, the platform only at the very end. And from under the ground there is no platform.
     vec2 soft = smoothstep(vec2(1.), vec2(.45), abs(uv)), rim = smoothstep(vec2(1.), vec2(.92, .86), abs(uv));
     col = mix(HALL, col, mix(soft.x * soft.y, rim.x * rim.y, seen.a) * smoothstep(0., .02, eye.z));
