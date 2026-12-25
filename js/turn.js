@@ -99,7 +99,7 @@ function viewer(model, frame) {
             error() { clearTimeout(late); reject(new Error("no model")); }
         });
     });
-    // The viewer keeps its drawing of a hand until someone touches it. The first touch is passed on.
+    // The viewer keeps its drawing of a hand until someone touches it. The first drag is passed on.
     const touched = (x, y) => { api.mouseDown({ x, y }); api.mouseUp({ x, y }); };
     // Its buttons hide while the camera moves. This brings them back, as moving the mouse over the car would.
     const wake = () => api.mouseMove({ x: frame.clientWidth / 2, y: frame.clientHeight / 2 });
@@ -209,7 +209,7 @@ function motion(views, isOpen, onSpin) {
         const past = Math.min(now - before, 60);
         before = now;
         const used = views.find((view) => view.box === document.activeElement || view.box === document.fullscreenElement);
-        // The first touch is passed on to the viewer, which then takes the focus. That is not someone opening a menu.
+        // The first drag is passed on to the viewer, which then takes the focus. That is not someone opening a menu.
         if (used && (held || now - poked < 900)) panel.focus({ preventScroll: true });
         else if (used && (guest?.view !== used || guest.wait < MENU && !guest.focused)) { lend(used, now - tabbed < 600 ? Infinity : MENU); guest.focused = true; }
         if (guest && !trip) {
@@ -274,7 +274,6 @@ function motion(views, isOpen, onSpin) {
             if (event.button) return;
             pad.setPointerCapture(event.pointerId);
             fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-            if (first) { const box = view.frame.getBoundingClientRect(); view.touched(event.clientX - box.left, event.clientY - box.top); first = false; poked = performance.now(); }
             held = true;
             path = 0;
             trip = null;
@@ -289,6 +288,8 @@ function motion(views, isOpen, onSpin) {
             const old = fingers.size === 2 ? spread() : null;
             const [x, y] = [event.clientX - finger.x, event.clientY - finger.y];
             path += Math.hypot(x, y);
+            // Not with a tap: the viewer hides its buttons for a second after this, and a tap is for them.
+            if (first && path >= 6) { const box = view.frame.getBoundingClientRect(); view.touched(event.clientX - box.left, event.clientY - box.top); first = false; poked = performance.now(); }
             finger.x = event.clientX;
             finger.y = event.clientY;
             const pace = 3.6 / clamp(view.frame.clientWidth, 340, 900) / fingers.size;
