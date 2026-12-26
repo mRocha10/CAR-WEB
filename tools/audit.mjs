@@ -87,6 +87,9 @@ for (const file of pages) {
 }
 pages.filter((file) => !linked.has(file) && !html[file].includes('http-equiv="refresh"') && path.basename(file) !== "404.html").forEach((file) => issues.push(`${path.relative(root, file)}: nothing links here`));
 
+// The lamps of the cars in 3D: each one needs its picture.
+for (const car of Object.keys(JSON.parse(fs.readFileSync(path.join(root, "content/lamps.json"), "utf8")))) if (!fs.existsSync(path.join(root, `images/lamps/${car.replace(".", "-")}.webp`))) issues.push(`content/lamps.json: no picture of the lamps of ${car}`);
+
 console.log(`${pages.length - redirects} pages and ${redirects} redirects checked, ${issues.length} issues`);
 issues.forEach((issue) => console.log(`- ${issue}`));
 process.exitCode = issues.length ? 1 : 0;

@@ -2,6 +2,7 @@
 // The room is a single shader: a polished floor, plaster walls, a ring of light over each car and the name of the brand at the end. Nothing in it is a picture.
 // The cars are pictures of their 3D models, taken from every place the camera goes through (js/track.js). Each one is put on a rough relief of a car, so that between two pictures it still turns as a solid thing would.
 import { SIDE, STEP, EYE, STOP, SHOTS, BEST, FAR, shot, inRoom } from "./track.js";
+import { ends, surface, picture, seenFrom, LAMP_VERTEX, LAMP_FRAGMENT, GLOW } from "./lamps.js";
 
 const WALL = 8.8; // from the middle of the room to each side wall
 const TALL = 5.4;
@@ -15,7 +16,9 @@ in vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }`;
 const ROOM_FRAGMENT = `#version 300 es
 precision highp float;
 uniform vec2 size, lens, sign2; uniform float px; uniform vec3 eye, right, up, ahead; uniform float end, first, base; uniform int count; uniform float on[${MOST}]; uniform vec4 body[${MOST}]; // length, width, height and the ring in the floor
+uniform vec4 beam[${MOST}]; // its headlights: how far ahead of its middle, how far to each side, how high, and how much of their light is on
 uniform sampler2D name;
+uniform float dusk; // the room goes a little darker when the cars have their lights on
 out vec4 color;
 const float SIDE = ${SIDE.toFixed(3)}, STEP = ${STEP.toFixed(3)}, WALL = ${WALL.toFixed(3)}, TALL = ${TALL.toFixed(3)}, LAMP = ${LAMP.toFixed(3)};
 const float RING = 2.15;
@@ -162,7 +165,7 @@ void main() {
         float blur = .016 + .022 * rough, tr;
         vec3 seen = around(p, bent, blur, tr) + shine(p, bent, blur);
         // The cars hide the lights behind them.
-        float dark = 1.;
+        float dark = 1., thrown = 0.;
         for (int s = 0; s < 2; s++) { float side = s == 0 ? -1. : 1.; int i = near(side, p.y, 0.); if (i < 0 || i >= count) continue;
             // In the axes of the car: its body as a soft box on the floor.
             vec2 d = p.xy - spot(side, i); vec2 nose = vec2(-side * ${Math.sin(Math.PI / 3).toFixed(5)}, -.5);
@@ -173,12 +176,20 @@ void main() {
             vec2 edge = circle(eye, ray, spot(side, i), body[i].w, 0.);
             col += COOL * lit(i) * (line(edge, .012, px) * .95 + (.035 * exp(-edge.x / .10) + .012 * exp(-edge.x / .4)) * smoothstep(1., .78, abs(p.y - float(i) * STEP) / STEP));
         }
+        // The headlights on the floor: two pools for each car, that open as they go and join. They cross the aisle and come toward the door.
+        for (int k = 0; k < 3; k++) { int j = int(ceil((p.y - 1.9) / ${STEP.toFixed(1)})) + k; if (j < 0 || j >= count || beam[j].w <= 0.) continue;
+            float side = j % 2 == 0 ? first : -first; vec2 nose = vec2(-side * ${Math.sin(Math.PI / 3).toFixed(5)}, -.5), e = p.xy - spot(side, j);
+            float a = dot(e, nose) - beam[j].x, b = dot(e, vec2(-nose.y, nose.x)), far = max(a, 0.), wide2 = .22 + .22 * far, out2 = beam[j].y + .04 * far;
+            float one = exp(-min(pow((b - out2) / wide2, 2.), 30.)) + exp(-min(pow((b + out2) / wide2, 2.), 30.));
+            thrown += beam[j].w * one * smoothstep(-.1, .7, a) * exp(-far / 1.7) * smoothstep(1.9, .6, e.y) * smoothstep(-7., -4.5, e.y);
+        }
+        col += vec3(.93, .97, 1.) * thrown * .62 / dusk * (.8 + .35 * rough);
         col = col * dark * (1. - .35 * joint) + seen * gloss * (1. - .5 * joint) * mix(.6, 1., dark);
     }
     col += rings(eye, ray, px * .75);
     col = mix(col, vec3(.010, .0105, .011) * base, 1. - exp(-t / 70.));
     // As a camera would develop it.
-    col = col * 1.15; col = (col * (2.51 * col + .03)) / (col * (2.43 * col + .59) + .14);
+    col = col * 1.15 * dusk; col = (col * (2.51 * col + .03)) / (col * (2.43 * col + .59) + .14);
     float grain = hash(gl_FragCoord.xy * .713) - .5;
     color = vec4(pow(max(max(col, 0.), HALL), vec3(1. / 2.2)) + grain / 255., 1.);
 }`;
@@ -213,6 +224,18 @@ void main() {
     c.rgb = mix(c.rgb, vec3(.10, .103, .106) * light * c.a, haze * .8);
     color = c * part;
 }`;
+
+// The glow around the headlights of a car.
+const AURA_FRAGMENT = `precision highp float;
+uniform vec2 size, lens; uniform vec4 spot[8]; uniform float most;
+${GLOW}
+void main() {
+    vec2 p = (gl_FragCoord.xy / size * 2. - 1.) * lens; float sum = 0.;
+    for (int i = 0; i < 8; i++) sum += spot[i].w * halo(length(p - spot[i].xy) * spot[i].z, .42);
+    gl_FragColor = vec4(min(vec3(.84, .93, 1.) * sum * most, 1.), 1.);
+}`;
+const REACH = 0.55; // how far that glow goes, in lengths of the car
+const DUSK = 0.3; // how much darker the room is with every headlight on
 
 const minus = (a, b) => a.map((value, axis) => value - b[axis]);
 
@@ -254,6 +277,7 @@ const program = (gl, vertex, fragment) => {
     [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]].forEach(([kind, source]) => { const shader = gl.createShader(kind); gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(made, shader); });
     gl.bindAttribLocation(made, 0, "at");
     gl.bindAttribLocation(made, 1, "uv");
+    gl.bindAttribLocation(made, 2, "facing");
     gl.linkProgram(made);
     return made;
 };
@@ -266,11 +290,16 @@ export function room(canvas, cars, word) {
     const slow = gl.getExtension("KHR_parallel_shader_compile");
     const hall = program(gl, ROOM_VERTEX, ROOM_FRAGMENT);
     const auto = program(gl, CAR_VERTEX, CAR_FRAGMENT);
+    const glass = program(gl, LAMP_VERTEX, LAMP_FRAGMENT);
+    const aura = program(gl, ROOM_VERTEX.replace("#version 300 es\nin", "attribute"), AURA_FRAGMENT);
+    const all = [hall, auto, glass, aura];
     const end = (cars.length - 1) * STEP + 8.5;
     let ready = false;
-    let [h, a] = [];
+    let [h, a, l, u] = [];
     const lights = new Float32Array(MOST);
-    const kept = cars.map(() => ({ views: null, near: null, mesh: [] }));
+    const lamps = new Float32Array(MOST); // how much of its headlights is on
+    const beams = new Float32Array(MOST * 4);
+    const kept = cars.map(() => ({ views: null, near: null, mesh: [], lamps: null }));
     const flat = gl.createVertexArray();
     const order = gl.createBuffer();
     let sign;
@@ -304,8 +333,8 @@ export function room(canvas, cars, word) {
         [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([what, how]) => gl.texParameteri(gl.TEXTURE_2D, what, how));
     }
     function prepare() {
-        if (!gl.getProgramParameter(hall, gl.LINK_STATUS) || !gl.getProgramParameter(auto, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(hall), gl.getProgramInfoLog(auto)); return false; }
-        [h, a] = [places(gl, hall), places(gl, auto)];
+        if (!all.every((made) => gl.getProgramParameter(made, gl.LINK_STATUS))) { console.warn(...all.map((made) => gl.getProgramInfoLog(made))); return false; }
+        [h, a, l, u] = all.map((made) => places(gl, made));
         gl.bindVertexArray(flat);
         gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -349,11 +378,70 @@ export function room(canvas, cars, word) {
         return made;
     };
     const frame = () => new Promise(requestAnimationFrame);
+    // The headlights of a car, over its picture: their shape, and the glow around them. mirror: 1, or -1 for the polish of the floor.
+    function shine(index, { eye, right, up, ahead, lens }, mirror) {
+        const { size: [long, , high], side } = cars[index];
+        const own = kept[index].lamps;
+        const light = lamps[index] * Math.min(1, lights[index] * 1.5);
+        if (!own || light < 0.004) return;
+        const [x, y] = [side * SIDE, index * STEP];
+        const [cos, sin] = inRoom(side, 1, 0);
+        const way = [eye[0] - x, eye[1] - y];
+        const seen = [way[0] * cos + way[1] * sin, way[1] * cos - way[0] * sin, eye[2] - high / 2].map((value) => value / long);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR);
+        gl.disable(gl.CULL_FACE);
+        gl.useProgram(glass);
+        gl.uniform2f(l.lens, ...lens);
+        gl.uniform3f(l.eye, ...eye);
+        gl.uniform3f(l.right, ...right);
+        gl.uniform3f(l.up, ...up);
+        gl.uniform3f(l.ahead, ...ahead);
+        gl.uniform4f(l.stand, x, y, cos, sin);
+        gl.uniform3f(l.scale, long, high / 2, mirror);
+        gl.uniform1f(l.power, Math.min(1, light * 1.6) * (mirror < 0 ? 0.45 : 1.7));
+        gl.uniform1f(l.open, lamps[index]);
+        gl.uniform1f(l.rear, 0);
+        gl.uniform1f(l.soft, mirror < 0 ? 4 : 0);
+        gl.bindTexture(gl.TEXTURE_2D, own.shape);
+        gl.bindVertexArray(own.mesh);
+        gl.drawArrays(gl.TRIANGLES, 0, own.front);
+        // The glow is worked out only around the lamps.
+        const box = [1, 1, -1, -1];
+        const spots = own.end.spots.flatMap((places2, which) => {
+            const bright = light * seenFrom(own.end, which, seen);
+            return places2.flatMap((one) => {
+                const [px, py, pz] = one.at.map((value) => value * long);
+                const to = minus([x + px * cos - py * sin, y + px * sin + py * cos, (pz + high / 2) * mirror], eye);
+                const deep = to.reduce((sum, value, n) => sum + value * ahead[n], 0);
+                if (deep < 0.4) return [0, 0, 1, 0];
+                const at = [right, up].map((axis) => axis.reduce((sum, value, n) => sum + value * to[n], 0) / deep);
+                const reach = (REACH * long) / deep;
+                at.forEach((value, n) => { box[n] = Math.min(box[n], (value - reach) / lens[n]); box[n + 2] = Math.max(box[n + 2], (value + reach) / lens[n]); });
+                return [...at, deep / long, bright * one.light];
+            });
+        });
+        const [left, low, wide, tall] = [box[0], box[1], box[2] - box[0], box[3] - box[1]].map((value, n) => Math.round((n < 2 ? (Math.max(-1, value) + 1) / 2 : Math.min(2, value) / 2) * (n % 2 ? canvas.height : canvas.width)));
+        if (wide > 0 && tall > 0) {
+            gl.enable(gl.SCISSOR_TEST);
+            gl.scissor(left, low, wide, tall);
+            gl.useProgram(aura);
+            gl.uniform2f(u.size, canvas.width, canvas.height);
+            gl.uniform2f(u.lens, ...lens);
+            gl.uniform1f(u.most, mirror < 0 ? 0.9 : 3.6);
+            gl.uniform4fv(u.spot, spots);
+            gl.bindVertexArray(flat);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            gl.disable(gl.SCISSOR_TEST);
+        }
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        if (mirror < 0) gl.enable(gl.CULL_FACE);
+        gl.useProgram(auto);
+    }
     return {
-        cars, end, lights,
+        cars, end, lights, lamps,
         // The graphics card prepares the shaders on its own time. Without this, the first picture of the room stops the page for half a second.
         async warm() {
-            for (let tries = 0; slow && tries < 600 && !gl.isContextLost() && ![hall, auto].every((made) => gl.getProgramParameter(made, slow.COMPLETION_STATUS_KHR)); tries += 1) await frame();
+            for (let tries = 0; slow && tries < 600 && !gl.isContextLost() && !all.every((made) => gl.getProgramParameter(made, slow.COMPLETION_STATUS_KHR)); tries += 1) await frame();
             if (gl.isContextLost() || (!ready && !prepare())) return false;
             // Some cards finish their work with the first picture, so it is drawn now, in the dark.
             this.draw({ eye: [0, -STOP, EYE], ahead: [0, 1, 0], right: [1, 0, 0], up: [0, 0, 1], lens: [0.5, 0.5] }, 0);
@@ -388,6 +476,30 @@ export function room(canvas, cars, word) {
             if (old) gl.deleteTexture(old);
             kept[index][near ? "near" : "views"] = made;
         },
+        // Its headlights. data: where they are (content/lamps.json).
+        async dress(index, data, file) {
+            const own = ends(data)[0];
+            if (!own) return;
+            const image = await picture(file);
+            if (gl.isContextLost()) return;
+            const { points, front } = surface([own, null]);
+            const made = gl.createVertexArray();
+            gl.bindVertexArray(made);
+            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+            [[0, 3, 0], [2, 3, 12], [1, 2, 24]].forEach(([where, many, from]) => { gl.enableVertexAttribArray(where); gl.vertexAttribPointer(where, many, gl.FLOAT, false, 32, from); });
+            gl.bindVertexArray(null);
+            const shape = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, shape);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, image);
+            gl.generateMipmap(gl.TEXTURE_2D);
+            [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([what, how]) => gl.texParameteri(gl.TEXTURE_2D, what, how));
+            const { size: [long, , high] } = cars[index];
+            const [x, y, z] = own.spots[0][2].at;
+            beams.set([x * long, Math.abs(y) * long, z * long + high / 2, 0], index * 4);
+            kept[index].lamps = { end: own, mesh: made, front, shape };
+        },
         leave(index) { if (kept[index].near) { gl.deleteTexture(kept[index].near); kept[index].near = null; } },
         has: (index, what = "views") => Boolean(kept[index][what]),
         // Where a point of the room falls on the canvas, from -1 to 1, and how far it is.
@@ -414,6 +526,10 @@ export function room(canvas, cars, word) {
             gl.uniform1f(h.px, (2 * lens[1]) / canvas.height);
             gl.uniform1f(h.base, base);
             gl.uniform1fv(h.on, lights);
+            cars.forEach((_, index) => { beams[index * 4 + 3] = kept[index].lamps ? lamps[index] * Math.min(1, lights[index] * 1.5) : 0; });
+            gl.uniform4fv(h.beam, beams);
+            const dusk = 1 - DUSK * cars.reduce((sum, _, index) => sum + beams[index * 4 + 3], 0) / cars.length;
+            gl.uniform1f(h.dusk, dusk);
             gl.bindVertexArray(flat);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -435,7 +551,7 @@ export function room(canvas, cars, word) {
                     const soft = part * part * (3 - 2 * part);
                     const [cos, sin] = inRoom(car.side, 1, 0);
                     gl.uniform4f(a.stand, car.side * SIDE, index * STEP, cos, sin);
-                    gl.uniform1f(a.light, Math.min(1, lights[index]));
+                    gl.uniform1f(a.light, Math.min(1, lights[index]) * dusk ** 0.45);
                     [[before, 1], [next, soft]].forEach(([view, weight], turn) => {
                         if (weight < 0.004 || (!turn && soft > 0.996)) return;
                         const near = mirror > 0 && view === BEST && kept[index].near;
@@ -446,6 +562,7 @@ export function room(canvas, cars, word) {
                         gl.bindVertexArray(mesh(index, view));
                         gl.drawElements(gl.TRIANGLES, (COLS - 1) * (ROWS - 1) * 6, gl.UNSIGNED_SHORT, 0);
                     });
+                    shine(index, { eye, right, up, ahead, lens }, mirror);
                 }
             }
             gl.bindVertexArray(null);

@@ -1,17 +1,36 @@
 // The platform under a car in 3D. The car is in Sketchfab's viewer, on a black background, and this is drawn behind it with the same camera, so the two move as one.
 // The viewer is added to this as light, so whatever is drawn where the car is would show through it. That is why the shape of the car is left black.
 // Everything is measured in lengths of the car: the origin is on the ground under its middle, x points to its nose and z up.
+// The light of its lamps is drawn here too (js/lamps.js): added to the viewer, it falls on the car and on the floor alike.
+import { power, wakes, ends, surface, fileOf, picture, seenFrom, LAMP_VERTEX, LAMP_FRAGMENT, GLOW } from "./lamps.js";
+
 const RADIUS = 0.62;
 const DEEP = 0.042; // how thick the platform is
 
 const VERTEX = "attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }";
 const FRAGMENT = `precision highp float;
 uniform vec2 size; uniform vec3 eye, right, up, ahead; uniform float lens, azimuth, wide, high, R;
+uniform vec4 spot[16]; // the lamps as the eye sees them, four places along each: two in front, two behind
+uniform vec3 nose, tail; uniform float lamps; // where the lamps are, and how much of their light is on
 const float H = ${DEEP};
 const vec3 HALL = vec3(0.000493, 0.000638, 0.000805); // --hall, without the curve of the screen
 const vec3 LED = vec3(.86, .94, 1.);
 float box(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 vec2 turned(vec2 p, float a) { float c = cos(a), s = sin(a); return vec2(c * p.x + s * p.y, c * p.y - s * p.x); }
+
+${GLOW}
+// The light of the lamps on the floor: two white pools ahead that open and join, and a little red behind.
+vec3 thrown(vec2 p) {
+    if (lamps <= 0.) return vec3(0.);
+    float front = 0., back = 0.;
+    for (int i = 0; i < 2; i++) {
+        float s = i == 0 ? 1. : -1., a = max(p.x - nose.x, -.1), far = max(a, 0.), b = (p.y - s * (nose.y + .04 * far)) / (.055 + .34 * far);
+        front += smoothstep(-.03, .13, a) * exp(-min(b * b, 40.)) * exp(-far / .5) * step(.001, nose.z);
+        a = max(tail.x - p.x, -.2); far = max(a, 0.); b = (p.y - s * tail.y) / (.10 + .5 * far);
+        back += smoothstep(-.06, .06, a) * exp(-min(b * b, 40.)) * exp(-far / .14) * step(.001, tail.z);
+    }
+    return lamps * (vec3(.93, .97, 1.) * front * .42 + vec3(1., .035, .02) * back * .11);
+}
 
 // What a polished surface sees: a wide soft light hanging behind the car, and the car itself in front of it.
 vec3 mirror(vec3 p, vec3 ray) {
@@ -83,9 +102,9 @@ vec4 look(vec2 at) {
     if (ray.z < -.0005 && eye.z > 0.) {
         vec3 low = eye + ray * ((-H - eye.z) / ray.z);
         float away = length(low.xy);
-        col = mix(ground(low), HALL, smoothstep(R, R * 2.1, away));
+        col = mix(ground(low) + thrown(low.xy) * .5, HALL, smoothstep(R, R * 2.1, away));
         vec3 high1 = eye + ray * (-eye.z / ray.z);
-        if (length(high1.xy) < R) return vec4(top(high1, -ray), 1.);
+        if (length(high1.xy) < R) return vec4(top(high1, -ray) + thrown(high1.xy), 1.);
         float a = dot(ray.xy, ray.xy), b = dot(eye.xy, ray.xy), d = b * b - a * (dot(eye.xy, eye.xy) - R * R);
         if (d > 0.) { vec3 wall = eye + ray * ((-b - sqrt(d)) / a); if (wall.z < 0. && wall.z > -H) return vec4(side(wall), 1.); }
     }
@@ -102,8 +121,17 @@ void main() {
     // At the edges it has to be the color of the page: the light on the floor fades from far, the platform only at the very end. And from under the ground there is no platform.
     vec2 soft = smoothstep(vec2(1.), vec2(.45), abs(uv)), rim = smoothstep(vec2(1.), vec2(.92, .86), abs(uv));
     col = mix(HALL, col, mix(soft.x * soft.y, rim.x * rim.y, seen.a) * smoothstep(0., .02, eye.z));
+    vec3 seen2 = pow(max(col, 0.), vec3(1. / 2.2));
+    if (lamps > 0.) {
+        vec2 p = uv * vec2(size.x / size.y, 1.) * lens; vec4 glow = vec4(0.);
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) { vec4 one = spot[i * 4 + j]; float more = one.w * halo(length(p - one.xy) * one.z, .5); if (i < 2) glow.x += more * 2.7; else glow.y += more; }
+        }
+        vec3 light = vec3(.84, .93, 1.) * glow.x + vec3(1., .035, .025) * glow.y;
+        seen2 = 1. - (1. - seen2) * (1. - min(light * rim.x * rim.y, 1.));
+    }
     float grain = fract(sin(dot(at, vec2(12.9898, 78.233))) * 43758.5453) - .5;
-    gl_FragColor = vec4(pow(max(col, 0.), vec3(1. / 2.2)) + grain / 255., 1.);
+    gl_FragColor = vec4(seen2 + grain / 255., 1.);
 }`;
 
 // How many pixels of the screen to draw for each one of the page: all it has, up to a number that a phone or a laptop can keep turning.
@@ -114,38 +142,66 @@ function plinth(frame, model) {
     canvas.className = "turn__plinth";
     canvas.setAttribute("aria-hidden", "true");
     const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
-    if (!gl || !gl.getExtension("OES_standard_derivatives")) return { draw() {}, gone() {} };
-    const program = gl.createProgram();
-    [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, `#extension GL_OES_standard_derivatives : enable\n${FRAGMENT}`]].forEach(([kind, source]) => {
-        const shader = gl.createShader(kind);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        gl.attachShader(program, shader);
-    });
-    gl.linkProgram(program);
+    if (!gl || !gl.getExtension("OES_standard_derivatives")) return { draw() {}, gone() {}, light: () => 0 };
+    const build = (...sources) => {
+        const made = gl.createProgram();
+        sources.forEach((source, i) => {
+            const shader = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            gl.attachShader(made, shader);
+        });
+        gl.linkProgram(made);
+        return made;
+    };
+    const program = build(VERTEX, `#extension GL_OES_standard_derivatives : enable\n${FRAGMENT}`);
+    const lamps = model.lamps ? ends(model.lamps) : null;
+    const lit = lamps && build(LAMP_VERTEX, LAMP_FRAGMENT);
+    let shape = null; // the picture of the lamps, when it arrives
+    let woken = null;
     // Asking for the result now would hold the whole page for a quarter of a second. The graphics card compiles while the car downloads, and the first drawing picks it up.
     let at = null;
     let works = true;
+    const places = (made, names) => Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(made, name)]));
+    const store = (data) => { const made = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, made); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return made; };
+    let whole = null;
+    let glass = null; // the surface of the lamps
     const prepare = () => {
         works = gl.getProgramParameter(program, gl.LINK_STATUS);
         if (!works) return;
         gl.useProgram(program);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(0);
-        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-        at = Object.fromEntries(["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "R"].map((name) => [name, gl.getUniformLocation(program, name)]));
+        whole = { buffer: store(new Float32Array([-1, -1, 3, -1, -1, 3])), at: gl.getAttribLocation(program, "at") };
+        at = places(program, ["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "R", "spot", "nose", "tail", "lamps"]);
         gl.uniform1f(at.wide, model.wide);
         gl.uniform1f(at.high, model.high);
+        if (!lamps || !gl.getProgramParameter(lit, gl.LINK_STATUS)) return;
+        lamps.forEach((end, i) => { const [x, y, z] = end ? end.spots[0][2].at : [0, 0, -1]; gl.uniform3f(i ? at.tail : at.nose, x, Math.abs(y), end ? z + model.high / 2 : 0); });
+        const { points, front, all } = surface(lamps);
+        glass = { front, all, buffer: store(points), to: places(lit, ["eye", "right", "up", "ahead", "lens", "stand", "scale", "shape", "power", "open", "rear"]), at: ["at", "facing", "uv"].map((name) => gl.getAttribLocation(lit, name)) };
+        picture(fileOf(model.id)).then((image) => {
+            if (gl.isContextLost()) return;
+            const made = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, made);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, image);
+            gl.generateMipmap(gl.TEXTURE_2D);
+            [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([what, how]) => gl.texParameteri(gl.TEXTURE_2D, what, how));
+            shape = made;
+            woken = wakes();
+        }).catch(() => { /* without its picture the car stays with its lamps off */ });
     };
+    const bind = (buffer, list, stride) => { gl.bindBuffer(gl.ARRAY_BUFFER, buffer); let from = 0; list.forEach(([where, many]) => { if (where >= 0) { gl.enableVertexAttribArray(where); gl.vertexAttribPointer(where, many, gl.FLOAT, false, stride, from); } from += many * 4; }); };
     frame.prepend(canvas);
     let drawn = "";
+    const shining = () => (shape ? power() * woken() : 0);
     return {
+        // How much of the light of its lamps is on, from 0 to 1.
+        light: shining,
         // The eye and the point it looks at, from the middle of the car, in its own axes.
         draw(eye, target, lens) {
             const thick = grain(frame, 1.6e6);
             const [w, h] = [Math.round(frame.clientWidth * thick), Math.round(frame.clientHeight * thick)];
-            const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + model.size + w + "x" + h;
+            const light = shining();
+            const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + model.size + w + "x" + h + light.toFixed(3);
             if (now === drawn || !w || !h || !works) return;
             if (!at) prepare();
             if (!at) return;
@@ -157,6 +213,8 @@ function plinth(frame, model) {
             const flat = Math.hypot(ahead[0], ahead[1]) || 1e-6;
             const right = [ahead[1] / flat, -ahead[0] / flat, 0];
             const up = [right[1] * ahead[2], -right[0] * ahead[2], right[0] * ahead[1] - right[1] * ahead[0]];
+            gl.useProgram(program);
+            bind(whole.buffer, [[whole.at, 2]], 0);
             gl.uniform2f(at.size, w, h);
             gl.uniform3f(at.eye, eye[0], eye[1], eye[2] + model.high / 2);
             gl.uniform3f(at.right, ...right);
@@ -165,7 +223,38 @@ function plinth(frame, model) {
             gl.uniform1f(at.lens, lens);
             gl.uniform1f(at.R, RADIUS / model.size); // the same platform for both cars, so their sizes can be compared
             gl.uniform1f(at.azimuth, Math.atan2(-ahead[1], -ahead[0]));
+            gl.uniform1f(at.lamps, light);
+            if (light) {
+                const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+                gl.uniform4fv(at.spot, lamps.flatMap((end) => [0, 1].flatMap((side) => {
+                    if (!end) return new Array(16).fill(0);
+                    const bright = light * seenFrom(end, side, eye);
+                    return end.spots[side].flatMap((one) => { const to = one.at.map((value, axis) => value - eye[axis]); const deep = dot(to, ahead); return [dot(to, right) / deep, dot(to, up) / deep, deep, bright * one.light]; });
+                })));
+            }
             gl.drawArrays(gl.TRIANGLES, 0, 3);
+            if (!light) return;
+            // The lamps themselves, over everything else as light.
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR);
+            gl.useProgram(lit);
+            const { to } = glass;
+            bind(glass.buffer, [[glass.at[0], 3], [glass.at[1], 3], [glass.at[2], 2]], 32);
+            gl.uniform3f(to.eye, ...eye);
+            gl.uniform3f(to.right, ...right);
+            gl.uniform3f(to.up, ...up);
+            gl.uniform3f(to.ahead, ...ahead);
+            gl.uniform2f(to.lens, (lens * w) / h, lens);
+            gl.uniform4f(to.stand, 0, 0, 1, 0);
+            gl.uniform3f(to.scale, 1, 0, 1);
+            gl.uniform1f(to.power, Math.min(1, light * 1.6) * 1.5);
+            gl.uniform1f(to.open, light);
+            gl.uniform1f(to.rear, 0);
+            gl.drawArrays(gl.TRIANGLES, 0, glass.front);
+            gl.uniform1f(to.power, Math.min(1, light * 1.6));
+            gl.uniform1f(to.rear, 1);
+            gl.drawArrays(gl.TRIANGLES, glass.front, glass.all - glass.front);
+            gl.disable(gl.BLEND);
         },
         gone() { gl.getExtension("WEBGL_lose_context")?.loseContext(); }
     };

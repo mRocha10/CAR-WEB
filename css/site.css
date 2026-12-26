@@ -809,10 +809,12 @@ button.duel .photo { width: 100%; margin: 0; }
     .turn__notes { justify-self: start; font-size: .8125rem; text-align: left; }
     .turn__angles { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
     .turn__angles .chip { flex: 1 0 auto; justify-content: center; padding-inline: .75rem; }
-    .turn__angles [data-spin] { flex: 0 0 44px; padding: 0; }
-    .turn__angles [data-spin] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .turn__angles :is([data-spin], [data-lights]) { flex: 0 0 44px; padding: 0; }
+    .turn__angles :is([data-spin], [data-lights]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 440px) { .turn__angles { gap: .375rem; } .turn__angles .chip { padding-inline: .5rem; font-size: .875rem; } }
+@media (max-width: 410px) { .turn__angles { gap: .25rem; } .turn__angles .chip { padding-inline: .25rem; } }
+@media (max-width: 345px) { .turn__angles { flex-wrap: wrap; } }
 @media (max-width: 599px) {
     .bay__does { gap: .625rem; width: 100%; }
     .bay__does .btn { flex: 1 0 auto; width: auto; padding-inline: .75rem; font-size: .9375rem; }
@@ -871,7 +873,17 @@ button.duel .photo { width: 100%; margin: 0; }
 .rig__stop { display: grid; grid-auto-flow: column; place-items: center; gap: .5rem; flex: none; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: #fff; font-weight: 560; font-size: .9375rem; transition: background-color .2s; }
 .rig__stop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @container (min-width: 34rem) { .paints p { display: block; } .rig__stop { padding-inline: .75rem; } .rig__stop span { position: static; width: auto; height: auto; clip-path: none; } }
+/* Without colors there is room for the words, on a phone too. */
+.rig:not(:has(.paints)) .rig__stop { padding-inline: .75rem; }
+.rig:not(:has(.paints)) .rig__stop span { position: static; width: auto; height: auto; clip-path: none; }
 :is(.live, .rig) :focus-visible { outline-color: var(--yellow); }
+/* The switch of the headlights: a lamp full of light with its rays, or an empty one. */
+[data-lights] path { transition: fill-opacity .35s var(--ease), opacity .35s var(--ease), transform .45s var(--ease); }
+[data-lights] path:first-child { fill: currentColor; fill-opacity: 0; }
+[data-lights] path:last-child { opacity: .4; transform: translateX(1.5px); }
+[data-lights][aria-pressed="true"] path:first-child { fill-opacity: 1; }
+[data-lights][aria-pressed="true"] path:last-child { opacity: 1; transform: none; }
+.turn .chip[data-lights][aria-pressed] { background: none; border-color: #4a555c; color: #fff; }
 .live__by { color: #c3ccd1; font-size: .875rem; line-height: 1.45; text-wrap: pretty; min-height: 1.45em; }
 .live__by a { color: inherit; }
 /* Its lines have their place from the start, so nothing moves when they arrive. */

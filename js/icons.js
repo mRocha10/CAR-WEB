@@ -13,6 +13,7 @@ const icon = {
     pause: stroke('<path d="M9 6v12M15 6v12"/>', 18),
     play: stroke('<path d="M8.500 6v12l9.500-6z"/>', 18),
     spin: stroke('<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L20 9M20 4v5h-5"/>', 18),
+    lamp: stroke('<path d="M11.500 5.500H14a6.500 6.500 0 0 1 0 13h-2.500c-1.200-4-1.200-9 0-13z"/><path d="M7.500 8L3 6.800M7 12H2.500M7.500 16L3 17.200"/>', 18),
     yes: stroke('<path d="M4.500 12.500l5 5L20 7"/>', 24),
     no: stroke('<path d="M12 4.500v9.500M12 19v.2"/>', 24)
 };

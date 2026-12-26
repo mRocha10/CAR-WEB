@@ -9,6 +9,7 @@ import { t } from "./lang.js";
 const API = "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
 const LENS = 24; // degrees. The same lens for every car, long enough not to bend its lines.
 const PATIENCE = 60000;
+const DUSK = 0.08; // how much the studio goes down when the lamps of the car come on
 const DRESSING = 25000; // the longest a car keeps its photo while the viewer puts its finish on
 const touch = window.matchMedia("(pointer: coarse)");
 // Where to look from: the angle around the car, 0 at its nose, and the height above the ground, in radians.
@@ -83,7 +84,15 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
     };
     // The light stays where it is while the car turns under it, as in a showroom.
     let facing = ANGLES[0][1];
-    const shine = (angle) => { facing = angle; if (light) api.setEnvironment({ rotation: light.rotation - angle }); };
+    // With its lamps on, the studio goes down a little: they are what has to be seen.
+    let shone = [9, 0];
+    const shine = (angle, hold) => {
+        if (!light) return;
+        const now = [hold ? facing : angle, floor.light()];
+        if (Math.abs(now[0] - shone[0]) < 0.0015 && Math.abs(now[1] - shone[1]) < 0.008) return;
+        [facing] = shone = now;
+        api.setEnvironment({ rotation: light.rotation - facing, ...(light.exposure ? { exposure: light.exposure * (1 - DUSK * now[1]) } : {}) });
+    };
     const start = () => new Promise((resolve, reject) => {
         box = document.createElement("iframe");
         box.title = t(`${model.name} in 3D`, `${model.name} en 3D`);
@@ -120,7 +129,7 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
                         if (!own) finish(api, materials, model);
                         if (model.body) { coat = tools.coat(api, materials, model.body.is, !own); if (color) coat(color, true); }
                     }
-                    light = own ? await sure("getEnvironment") : { enabled: true, rotation: STUDIO.turn - model.nose };
+                    light = own ? await sure("getEnvironment") : { enabled: true, rotation: STUDIO.turn - model.nose, exposure: STUDIO.exposure };
                     if (!light?.enabled) light = null;
                     // The glow, the darkened border and the blur go too: they would show where the page ends and the viewer starts.
                     const small = window.innerWidth < 760;
@@ -175,7 +184,6 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
     let since = 0; // the last time someone did something
     let before = 0;
     let slow = 0;
-    let lit = null;
     let guest = null; // while someone uses the viewer itself: its menus, or the car without our hand in between
     let tabbed = 0;
     let poked = 0;
@@ -278,7 +286,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
             if (document.fullscreenElement === guest.view.box) guest.since = now;
             if (!spins || now - guest.since < guest.wait) {
                 follow();
-                if (slow < 40 && (lit === null || Math.abs(pose.turn - lit) > 0.0015)) { lit = pose.turn; shown().forEach((view) => view.shine(lit - across)); }
+                shown().forEach((view) => view.shine(pose.turn - across, slow >= 40));
                 shown().forEach((view) => { if (view !== guest?.view) view.read(); });
                 requestAnimationFrame(step);
                 return;
@@ -317,7 +325,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
             slow = past > 45 ? slow + 1 : Math.max(0, slow - 0.25);
         }
         // On a slow machine the light stays on the car, which is less work.
-        if (slow < 40 && (lit === null || Math.abs(pose.turn - lit) > 0.0015)) { lit = pose.turn; shown().forEach((view) => view.shine(lit - across)); }
+        shown().forEach((view) => view.shine(pose.turn - across, slow >= 40));
         shown().forEach((view) => { view.read(); });
         requestAnimationFrame(step);
     }
@@ -404,7 +412,6 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
         if (!views.length) { near = null; held = false; return; }
         level();
         measure();
-        lit = null;
         put();
     }
     seat(list);

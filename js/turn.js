@@ -5,6 +5,7 @@ import { icon } from "./icons.js";
 import { credit } from "./credit.js";
 import { paints, connect, shade, wornBy } from "./colors.js";
 import { onMesh } from "./live.js";
+import { switcher } from "./lamps.js";
 import { calm } from "./flow.js";
 import { viewer, motion, getModels, getScript, spinner, touch, ANGLES } from "./turntable.js";
 import { t, or, number } from "./lang.js";
@@ -56,7 +57,7 @@ async function openTurn(ids) {
     panel.innerHTML = `<div class="turn__top"><p class="turn__title">${list.length > 1 ? or(...names) : names[0]}</p><button class="turn__shut" type="button" data-shut autofocus>${icon.close}<span>${t("Close", "Cerrar")}</span></button></div>
 <div class="turn__cars" style="--n:${list.length}">${list.map((model) => `<div class="turn__car"><div class="turn__frame"><img src="${photoOf(model, window.innerWidth < 600 ? "tall" : "wide")}" alt=""></div>${model.body ? `<div class="rig">${paints(model)}</div>` : ""}</div>`).join("")}</div>
 <p class="turn__wait" role="status">${t(`Bringing in the 3D ${list.length > 1 ? "cars" : "car"}, about ${weight(list)} MB`, `Trayendo ${list.length > 1 ? "los coches" : "el coche"} en 3D, unos ${weight(list)} MB`)}<i></i></p>
-<div class="turn__foot"><div class="turn__angles" role="group" aria-label="${t("Look from", "Mirar desde")}">${ANGLES.map(([label], index) => `<button class="chip" type="button" data-angle="${index}">${label}</button>`).join("")}<button class="chip" type="button" data-spin>${spinner(!calm.matches)}</button></div><div class="turn__notes">${list.map((model) => `<p>${list.length > 1 ? `<b>${model.name}</b>. ` : ""}${credit(model)}${window.location.pathname === carUrl(model) ? "" : ` <a href="${carUrl(model)}">${t(`Figures of the ${model.name}`, `Ficha del ${model.name}`)}</a>.`}</p>`).join("")}${longest ? `<p>${t("Both at the same scale. Turn one and the other follows.", "Los dos a la misma escala. Gira uno y el otro le sigue.")}</p>` : `<p>${touch.matches ? t("Drag to turn it, pinch to get closer, tap to stop it.", "Arrastra para girarlo, pellizca para acercarte, toca para pararlo.") : t("Drag to turn it, scroll to get closer.", "Arrastra para girarlo, usa la rueda para acercarte.")}</p>`}</div></div>`;
+<div class="turn__foot"><div class="turn__angles" role="group" aria-label="${t("Look from", "Mirar desde")}">${ANGLES.map(([label], index) => `<button class="chip" type="button" data-angle="${index}">${label}</button>`).join("")}${list.some((model) => model.lamps) ? switcher("chip") : ""}<button class="chip" type="button" data-spin>${spinner(!calm.matches)}</button></div><div class="turn__notes">${list.map((model) => `<p>${list.length > 1 ? `<b>${model.name}</b>. ` : ""}${credit(model)}${window.location.pathname === carUrl(model) ? "" : ` <a href="${carUrl(model)}">${t(`Figures of the ${model.name}`, `Ficha del ${model.name}`)}</a>.`}</p>`).join("")}${longest ? `<p>${t("Both at the same scale. Turn one and the other follows.", "Los dos a la misma escala. Gira uno y el otro le sigue.")}</p>` : `<p>${touch.matches ? t("Drag to turn it, pinch to get closer, tap to stop it.", "Arrastra para girarlo, pellizca para acercarte, toca para pararlo.") : t("Drag to turn it, scroll to get closer.", "Arrastra para girarlo, usa la rueda para acercarte.")}</p>`}</div></div>`;
     hold(true);
     panel.showModal();
 

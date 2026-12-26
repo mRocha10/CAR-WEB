@@ -5,6 +5,7 @@ import { t } from "./lang.js";
 const ours = (model, painted) => {
     if (painted) return t(". The color it wears here, the finish and the light are ours, not the maker's", ". El color que lleva aquí, el acabado y la luz son nuestros, no de la marca");
     if (model.paint) return t(". It came in white: the colors, the finish and the light are ours", ". Venía en blanco: los colores, el acabado y la luz son nuestros");
+    if (model.look === "own" && model.lamps) return model.body ? t(". The colors to try and the lit headlights are ours, not the maker's", ". Los colores para probar y los faros encendidos son nuestros, no de la marca") : t(". The lit headlights are ours", ". Los faros encendidos son nuestros");
     if (model.look === "own") return model.body ? t(". The colors to try are ours, not the maker's", ". Los colores para probar son nuestros, no de la marca") : "";
     return model.body ? t(". The finish, the light and the colors to try are ours, not the maker's", ". El acabado, la luz y los colores para probar son nuestros, no de la marca") : t(". The finish and the light are ours", ". El acabado y la luz son nuestros");
 };

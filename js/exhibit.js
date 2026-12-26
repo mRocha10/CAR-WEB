@@ -8,6 +8,8 @@ import { calm } from "./flow.js";
 import { whenIdle, sparing } from "./live.js";
 import { icon } from "./icons.js";
 import { worn } from "./colors.js";
+import { getModels } from "./turntable.js";
+import { power, fileOf } from "./lamps.js";
 import { t } from "./lang.js";
 
 const hall = $("[data-room]");
@@ -126,6 +128,8 @@ async function fill(own) {
             wake();
         }
     };
+    // The headlights come with them. Without theirs, a car stays with its lights off.
+    getModels().then((all) => Promise.all(cars.map((car, i) => all[car.id]?.lamps && own.dress(i, all[car.id].lamps, fileOf(car.id)).then(wake)))).catch(() => {});
     await Promise.all([work(), work()]);
     if (made === own && absent.size === cars.length) fail();
 }
@@ -163,6 +167,8 @@ function step(time) {
 
     base = Math.min(1, base + dt / 1.1);
     if (base < 1) moves = true;
+    const beam = power();
+    if (beam > 0 && beam < 1) moves = true;
     // Each light waits for its car and for the one before it.
     cars.forEach((_, i) => {
         const here = made.has(i) || absent.has(i);
@@ -173,6 +179,10 @@ function step(time) {
         const far = smooth(clamp(Math.abs(i - at) - 0.15, 0, 1)) * smooth(clamp(at + 1, 0, 1));
         lights[i] = on * (1 - 0.4 * far);
         made.lights[i] = lights[i];
+        // Its headlights come on after the ring over it.
+        const ahead = !since[i] ? 0 : calm.matches ? 1 : smooth(clamp((time - since[i] - 650) / 800, 0, 1));
+        if (since[i] && ahead < 1) moves = true;
+        made.lamps[i] = ahead * beam;
     });
     const lit = since.filter(Boolean).length === cars.length;
 
@@ -370,6 +380,7 @@ else {
     });
     window.addEventListener("scroll", () => { if (window.scrollY > 40) come(); }, { passive: true });
     document.addEventListener("close", wake, true);
+    document.addEventListener("lights", wake);
     document.addEventListener("visibilitychange", wake);
     let fits = 0;
     window.addEventListener("resize", () => { clearTimeout(fits); fits = setTimeout(() => { measure(); wake(); }, 120); });

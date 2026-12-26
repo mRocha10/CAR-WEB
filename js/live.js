@@ -4,6 +4,7 @@ import { $, $$ } from "./site.js";
 import { viewer, motion, getModels, getScript, spinner, touch } from "./turntable.js";
 import { paints, connect, shade, nearest, wornBy } from "./colors.js";
 import { credit } from "./credit.js";
+import { switcher } from "./lamps.js";
 import { t } from "./lang.js";
 
 // With little data, a very slow line or little memory the photo stays, and the 3D view is one tap away.
@@ -43,7 +44,7 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {} }) {
                 it.stage.className = "live";
                 it.stage.tabIndex = -1;
                 it.stage.inert = true; // until it can be seen
-                it.stage.innerHTML = `<div class="turn__frame"></div><div class="rig">${it.model.body ? paints(it.model) : ""}<button class="rig__stop" type="button" data-stop>${spinner(!calm.matches)}</button></div>`;
+                it.stage.innerHTML = `<div class="turn__frame"></div><div class="rig">${it.model.body ? paints(it.model) : ""}${it.model.lamps ? switcher() : ""}<button class="rig__stop" type="button" data-stop>${spinner(!calm.matches)}</button></div>`;
                 photo.after(it.stage);
                 it.view = viewer(it.model, it.stage.firstChild, { inline: true, color: shade(wornBy(it.model), it.model), onLoad(part) { if (!gone()) onLoad(part * 0.96); } });
                 it.view.seat = it;
