@@ -9,10 +9,11 @@ import { results } from "../js/verdict.js";
 import { credit } from "../js/credit.js";
 import { rivals } from "../js/rivals.js";
 import { DEFAULTS, fields, monthly, money } from "../js/cost.js";
+import { matcher } from "../js/match.js";
 import { es, t, number, dollars, and, or, list, metric as units } from "../js/lang.js";
 import { finder, finderCard, BODIES, FUELS, WANTS, PRICES, START } from "../js/finder.js";
-import { page, crumbs, faqData, faq, more, button, turner, ad, photo, photoOf, card, thumb, slot, size, icon, esc, scene, SITE, HOME, PLACE, MAIL } from "./parts.mjs";
-import { root, read, json, write, slugify, content, credits, models, picture, pictures, signed, brands, cars, byId, car, LICENCE, pictured, source, pick, modelOf, starters, pairs, pairUrl, compareUrl, carUrl, spanish } from "./data.mjs";
+import { page, crumbs, faqData, faq, more, button, turner, local, ad, photo, photoOf, card, thumb, slot, size, icon, esc, scene, SITE, HOME, PLACE, MAIL } from "./parts.mjs";
+import { root, read, json, write, slugify, content, credits, models, picture, pictures, signed, brands, cars, byId, car, LICENCE, pictured, source, pick, modelOf, starters, pairs, pairUrl, compareUrl, carUrl, spanish, LANDS } from "./data.mjs";
 import { fill } from "./fill.mjs";
 import { carPage } from "./car-page.mjs";
 
@@ -34,9 +35,11 @@ function modelTable(list, { withBrand = false, sortable = false } = {}) {
     const columns = [["price", t("Price", "Precio")], ["hp", t("Power", "Potencia")], ["sec", SPRINT], ["economy", list.every((car) => car.range !== null) ? t("Range", "Autonomía") : t("Economy", "Consumo")], ["cargo", t("Cargo", "Maletero")]];
     const head = columns.map(([key, label]) => `<th scope="col"${sortable && key === "price" ? ' aria-sort="ascending"' : ""}>${sortable && key !== "economy" ? `<button type="button" data-sort="${key}">${label}</button>` : label}</th>`).join("");
     const long = sortable && list.length > 15;
-    return `<div class="table-box${long ? " is-short" : ""}"><table class="table models"${sortable ? " data-sortable" : ""}><thead><tr><th scope="col">${t("Model", "Modelo")}</th>${head}<th scope="col"><span class="sr">${t("Shortlist", "Lista corta")}</span></th></tr></thead><tbody>${list.map((car) => {
+    // On a phone each car takes one line, with the figure these buttons choose. They are out of sight on a wide screen, where the whole table fits.
+    const picks = list.length > 1 ? `<div class="chips picks" data-picks role="group" aria-label="${t("Figure to show", "Cifra que se ve")}">${columns.map(([key, label]) => `<button class="chip" type="button" data-pick-figure="${key}" aria-pressed="${key === "price"}">${label}</button>`).join("")}</div>` : "";
+    return `${picks}<div class="table-box${long ? " is-short" : ""}" data-figure="price"><table class="table models"${sortable ? " data-sortable" : ""}><thead><tr><th scope="col">${t("Model", "Modelo")}</th>${head}<th scope="col"><span class="sr">${t("Shortlist", "Lista corta")}</span></th></tr></thead><tbody>${list.map((car) => {
         const name = withBrand ? car.name : car.model;
-        return `<tr><th scope="row"><div class="cell-car"><div class="cell-car__photo">${thumb(car)}</div><div><a href="${carUrl(car)}">${esc(name)}</a><small>${esc(car.engine)}</small></div></div></th>${columns.map(([key, label]) => `<td data-label="${key === "economy" ? economyLabel(car) : label}"${key !== "economy" ? ` data-value="${car[key] ?? ""}"` : ""}>${key === "economy" ? economy(car) : show(key, car)}</td>`).join("")}<td><button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${esc(car.name)} to comparison`, `Añadir ${esc(car.name)} a la comparación`)}">${t("Compare", "Comparar")}</button></td></tr>`;
+        return `<tr><th scope="row"><div class="cell-car"><div class="cell-car__photo">${thumb(car)}</div><div><a href="${carUrl(car)}">${esc(name)}</a><small>${esc(car.engine)}</small></div></div></th>${columns.map(([key, label]) => `<td data-key="${key}" data-label="${key === "economy" ? economyLabel(car) : label}"${key !== "economy" ? ` data-value="${car[key] ?? ""}"` : ""}>${key === "economy" ? economy(car) : show(key, car)}</td>`).join("")}<td><button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${esc(car.name)} to comparison`, `Añadir ${esc(car.name)} a la comparación`)}">${icon.plus}${icon.yes}<span>${t("Compare", "Comparar")}</span></button></td></tr>`;
     }).join("")}</tbody></table></div>${long ? `<button class="btn btn--ink all" type="button" data-all>${t(`Show all ${list.length} models`, `Ver los ${list.length} modelos`)}</button>` : ""}`;
 }
 const GUIDE_NOTE = `<p class="note" style="margin-top:1.25rem">${t("Figures are a guide and include past models. They change with year, market and trim, so confirm them with the manufacturer. Cargo is with the rear seats up and any third row folded. Electric ranges name their test. The year or trim in a photo may differ from the one measured.", "Las cifras son orientativas e incluyen modelos de otros años. Cambian con el año, el país y el acabado: confírmalas con la marca. Los precios son de lista, en dólares. El maletero se mide con los asientos traseros puestos y la tercera fila plegada. Cada autonomía dice con qué prueba se midió. El año o el acabado de la foto puede no ser el de las cifras.")}</p>`;
@@ -68,8 +71,9 @@ const linkCards = (list, from) => `<div class="links">${list.map((item) => `<a h
 const verdicts = (yes, yesTitle, no, noTitle) => `<div class="verdicts"><div class="verdict"><h3>${esc(yesTitle)}</h3><ul class="ticks">${yes.map((item) => `<li>${icon.yes}<span>${esc(item.text)}</span></li>`).join("")}</ul></div><div class="verdict verdict--no"><h3>${esc(noTitle)}</h3><ul class="ticks">${no.map((item) => `<li>${icon.no}<span>${esc(item.text)}</span></li>`).join("")}</ul></div></div>`;
 const find = (text, pattern) => text.blocks.find((block) => pattern.test(block.h));
 const section = (title, body, { cls = "", lead = "", id = "" } = {}) => `<section class="section ${cls}"${id ? ` id="${id}"` : ""}><div class="wrap">${title ? `<div class="section__head${lead ? " section__head--split" : ""}"><h2>${title}</h2>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}</div>` : ""}${body}</div></section>`;
-const questions = (entries, title = t("Common questions", "Preguntas frecuentes"), cls = "") => section("", `<div class="split"><h2>${title}</h2>${faq(entries)}</div>`, { cls });
-const CLOSE = `<section class="close"><div class="wrap close__in"><h2>${t("Two cars in mind? Put them side by side.", "¿Dudas entre dos coches? Ponlos cara a cara.")}</h2>${button("/subPages/car-comparison.html", t("Compare cars", "Comparar coches"), " btn--ink")}</div></section>`;
+const questions = (entries, title = t("Common questions", "Preguntas frecuentes"), cls = "", id = "") => section("", `<div class="split"><h2>${title}</h2>${faq(entries)}</div>`, { cls, id });
+// The end of most pages: two places for two cars, the first one already taken by the car the page is about.
+const close = (entry = null) => `<section class="close"><div class="wrap close__in"><div><h2>${t("Torn between two? Put them side by side.", "¿Dudas entre dos? Ponlos cara a cara.")}</h2><p class="lead">${t(`Any two of the ${cars.length} cars, figure by figure.`, `Dos de los ${cars.length} coches, cifra a cifra.`)}</p></div>${matcher([entry, null])}</div></section>`;
 const title = (...options) => options.find((text) => text.length <= 62) || options[options.length - 1];
 const trimmed = (text, limit = 158) => (text.length <= limit ? text : `${text.slice(0, limit).replace(/[\s,.;:]+\S*$/, "")}.`);
 
@@ -91,7 +95,7 @@ const TYPES = [
 // The body styles the finder can filter by.
 const finderLink = (type) => (["compact", "luxury", "electric"].includes(type.slug) ? (type.slug === "electric" ? `<p class="to-finder">${more("/subPages/find-your-car.html?fuel=electric", t("Filter these by budget and what matters to you", "Fíltralos por presupuesto y por lo que te importa"))}</p>` : "") : `<p class="to-finder">${more(`/subPages/find-your-car.html?body=${type.slug}`, t("Filter these by budget and what matters to you", "Fíltralos por presupuesto y por lo que te importa"))}</p>`);
 const styleGrid = `<div class="styles">${TYPES.map((type) => `<a class="style" href="/subPages/types/${type.slug}.html"><div class="photo">${card(type.face, { alt: pictured(type.face), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${type.name}</b><span>${type.list.length} ${type.list.length === 1 ? t("model", "modelo") : t("models", "modelos")} ${t("to compare", "para comparar")}</span></a>`).join("")}</div>`;
-const logoGrid = `<div class="logos">${brands.map((brand) => `<a class="logo" href="/subPages/brands/${brand.slug}.html"><img src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><span>${esc(brand.name)}</span></a>`).join("")}</div>`;
+const logoGrid = `<div class="logos logos--all">${brands.map((brand) => `<a class="logo" href="/subPages/brands/${brand.slug}.html"><img src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><span>${esc(brand.name)}</span></a>`).join("")}</div>`;
 // The cars with a 3D model, and the one that stands for all of them.
 const turned = cars.filter((entry) => models[entry.id]);
 const TURNED = turned.find((entry) => entry.id === "chevrolet.corvette") || turned[0];
@@ -103,9 +107,13 @@ const walkOrder = (brand) => {
     const opener = order.find((car) => models[car.id]); // the garage opens with a car that has a 3D model, if there is one
     return opener ? [opener, ...order.filter((car) => car !== opener)] : order;
 };
-const makerGrid = () => `<div class="makers" data-logos>${brands.map((brand) => {
+const cheapestOf = (list) => list.reduce((a, b) => (b.price < a.price ? b : a));
+const landsHere = () => { const count = {}; brands.forEach(({ land }) => { count[land] = (count[land] || 0) + 1; }); return Object.entries(LANDS).sort((a, b) => count[b[0]] - count[a[0]]); };
+const makerTools = () => `<div class="finder" data-makers-tools><div class="field"><label class="sr" for="brand-filter">${t("Filter by name", "Filtrar por nombre")}</label><input id="brand-filter" type="search" placeholder="${t("Filter by name", "Filtrar por nombre")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-filter></div><div class="field"><label class="sr" for="brand-order">${t("Order", "Orden")}</label><select id="brand-order" data-order-by><option value="name">${t("A to Z", "De la A a la Z")}</option><option value="price">${t("Cheapest first", "Primero la más barata")}</option><option value="count">${t("Most cars first", "Primero la que más coches tiene")}</option></select></div>
+<div class="chips" role="group" aria-label="${t("Country", "País")}"><button class="chip" type="button" data-land="" aria-pressed="true">${t("All", "Todas")}</button>${landsHere().map(([key, name]) => `<button class="chip" type="button" data-land="${key}" aria-pressed="false">${name}</button>`).join("")}</div><p class="finder__left" role="status" data-left>${t(`${brands.length} brands`, `${brands.length} marcas`)}</p></div>`;
+const makerGrid = () => `<div class="makers" data-makers>${brands.map((brand) => {
     const list = walkOrder(brand);
-    return `<a class="maker" href="/subPages/brands/${brand.slug}.html" data-name="${esc(brand.name.toLowerCase())}"><div class="photo">${card(list[0], { alt: pictured(list[0]), sizes: "(max-width: 760px) 46vw, 410px" })}</div><img class="maker__logo" src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><b>${esc(brand.name)}</b><span>${t("From", "Desde")} ${show("price", list.reduce((a, b) => (b.price < a.price ? b : a)))}</span></a>`;
+    return `<a class="maker" href="/subPages/brands/${brand.slug}.html" data-name="${esc(brand.name)}" data-of="${brand.land}" data-price="${cheapestOf(list).price}" data-count="${list.length}"><div class="photo">${card(list[0], { alt: pictured(list[0]), sizes: "(max-width: 760px) 46vw, 410px" })}</div><img class="maker__logo" src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><b>${esc(brand.name)}</b><span><i>${list.length === 1 ? t("1 car", "1 coche") : t(`${list.length} cars`, `${list.length} coches`)},</i> <i>${t("from", "desde")} ${show("price", cheapestOf(list))}</i></span></a>`;
 }).join("")}</div>`;
 
 const guides = fs.readdirSync(path.join(root, "content/guides")).filter((file) => file.endsWith(".json")).map((file) => ({ slug: file.replace(".json", ""), ...json(`content/guides/${file}`), ...spanish(`guides/${file}`) }));
@@ -133,6 +141,8 @@ const keep = (text) => esc(text).replace(/\d+W-\d+|Pre-Purchase/g, '<span class=
 const still = (name, options) => photo(name, picture(name).alt, options);
 const sceneIn = (name) => ({ wide: `/images/photos/${name}-wide.webp`, tall: `/images/photos/${name}-tall.webp` });
 const guideCard = (guide, tag = "h3") => `<a class="guide" href="/subPages/blog/${guide.slug}.html">${still(guide.image)}<div><${tag}>${keep(guide.h1)}</${tag}><p>${esc(GUIDE_LINE[guide.slug] || guide.lead)}</p></div></a>`;
+
+const partCards = (tag) => `<div class="guides guides--three">${PARTS.map(([slug, name, image, line]) => `<a class="guide" href="/subPages/components/${slug}.html">${still(image)}<div><${tag}>${name}</${tag}><p>${line}</p></div></a>`).join("")}</div>`;
 
 const heroCars = [byId["ford.mustang"], byId["chevrolet.camaro"]];
 const hero = headline(heroCars);
@@ -168,9 +178,14 @@ publish({
 <div class="hero__foot"><a class="btn" data-stage-link href="${compareUrl(heroCars)}">${t("See the full comparison", "Ver la comparación completa")}${icon.arrow}</a><p class="note" data-stage-note>${t("Yellow marks the better figure.", "El amarillo marca la mejor cifra.")} ${heroSays}</p></div>
 </div></section>
 
-${section(t("Start with the shape.", "Empieza por la forma."), styleGrid, { lead: t("Twelve body styles, each with the models that fit it. The shape decides more than the badge.", "Doce carrocerías, cada una con sus modelos. La forma decide más que la marca.") })}
+${section(t(`${brands.length} brands, ${cars.length} cars.`, `${brands.length} marcas, ${cars.length} coches.`), `${logoGrid}<p class="mores">${more("/subPages/brands.html", t("Brands by country and price", "Marcas por país y por precio"))}</p>`, { lead: t("Step into the garage of each brand to see its cars, most of them in 3D. Then see what the badge does well and where to be careful.", "Entra en el garaje de cada marca para ver sus coches, casi todos en 3D, y mira qué hace bien y dónde conviene ir con cuidado.") })}
 
-${section(t("Or start with what you can spend.", "O empieza por lo que puedes gastar."), `<div class="duels">${asks.map(([label, href, found]) => `<a class="duel" href="${href}"><div class="photo photo--one">${card(found[0].car, { alt: pictured(found[0].car), sizes: "(max-width: 760px) 92vw, 410px" })}</div><b>${label}</b><span>${t(`${found.length} cars, starting with the ${esc(found[0].car.name)}`, `${found.length} coches, empezando por el ${esc(found[0].car.name)}`)}</span></a>`).join("")}</div><p style="margin-top:2rem">${button("/subPages/find-your-car.html", t("Set your own budget", "Pon tu presupuesto"), " btn--ink")}</p>`, { cls: "surface", lead: t("Give a price or a sum a month, say what matters, and the list puts itself in order.", "Da un precio o una cantidad al mes, di qué te importa y la lista se ordena sola.") })}
+${section(t("Start with the shape.", "Empieza por la forma."), styleGrid.replace('"styles"', '"styles rail"'), { cls: "surface", lead: t("Twelve body styles, each with the models that fit it. The shape decides more than the badge.", "Doce carrocerías, cada una con sus modelos. La forma decide más que la marca.") })}
+
+<section class="band" data-live="${TURNED.id}" data-called="${esc(TURNED.name)}"><picture class="band__photo"><source media="(max-width: 599px)" srcset="${photoOf(TURNED, "tall")}" width="900" height="1080"><img src="${photoOf(TURNED, "wide")}" width="1920" height="1104" alt="${pictured(TURNED)}" loading="lazy" decoding="async"></picture>
+<div class="wrap band__in"><h2>${t("Walk around it.", "Dale la vuelta.")}</h2><p class="lead">${t(`${turned.length} cars in 3D. Turn one with your finger, get close, or put two next to each other at the same scale.`, `${turned.length} coches en 3D. Gira uno con el dedo, acércate o pon dos juntos a la misma escala.`)}</p><div class="bay__does">${turner([TURNED.id], models[TURNED.id].uid, t(`Turn the ${TURNED.model}`, `Girar el ${TURNED.model}`), "")}${`<a class="btn btn--line" href="/subPages/cars-in-3d.html">${t("All the cars in 3D", "Todos los coches en 3D")}</a>`}</div><p class="live__by" data-said></p></div></section>
+
+${section(t("Or start with what you can spend.", "O empieza por lo que puedes gastar."), `<div class="duels rail">${asks.map(([label, href, found]) => `<a class="duel" href="${href}"><div class="photo photo--one">${card(found[0].car, { alt: pictured(found[0].car), sizes: "(max-width: 760px) 92vw, 410px" })}</div><b>${label}</b><span>${t(`${found.length} cars, starting with the ${esc(found[0].car.name)}`, `${found.length} coches, empezando por el ${esc(found[0].car.name)}`)}</span></a>`).join("")}</div><p style="margin-top:2rem">${button("/subPages/find-your-car.html", t("Set your own budget", "Pon tu presupuesto"), " btn--ink")}</p>`, { lead: t("Give a price or a sum a month, say what matters, and the list puts itself in order.", "Da un precio o una cantidad al mes, di qué te importa y la lista se ordena sola.") })}
 
 <section class="section dark" id="market"><div class="wrap">
 <div class="section__head section__head--split"><h2>${t(`All ${cars.length} models on one chart.`, `Los ${cars.length} modelos en un gráfico.`)}</h2><p class="lead">${t("Each dot is a car. Choose what to measure, tap a dot, and see what your money gets you nearby.", "Cada punto es un coche. Elige qué medir, toca un punto y mira qué más te llevas por un precio parecido.")}</p></div>
@@ -181,17 +196,11 @@ ${section(t("Or start with what you can spend.", "O empieza por lo que puedes ga
 <p class="map__note" data-map-note></p>
 </div></div></section>
 
-${section(t(`${brands.length} brands, ${cars.length} cars.`, `${brands.length} marcas, ${cars.length} coches.`), logoGrid, { lead: t("Step into the garage of each brand to see its cars, most of them in 3D. Then see what the badge does well and where to be careful.", "Entra en el garaje de cada marca para ver sus coches, casi todos en 3D, y mira qué hace bien y dónde conviene ir con cuidado.") })}
-
-<section class="band" data-live="${TURNED.id}" data-called="${esc(TURNED.name)}"><picture class="band__photo"><source media="(max-width: 599px)" srcset="${photoOf(TURNED, "tall")}" width="900" height="1080"><img src="${photoOf(TURNED, "wide")}" width="1920" height="1104" alt="${pictured(TURNED)}" loading="lazy" decoding="async"></picture>
-<div class="wrap band__in"><h2>${t("Walk around it.", "Dale la vuelta.")}</h2><p class="lead">${t(`${turned.length} cars in 3D. Turn one with your finger, get close, or put two next to each other at the same scale.`, `${turned.length} coches en 3D. Gira uno con el dedo, acércate o pon dos juntos a la misma escala.`)}</p><div class="bay__does">${turner([TURNED.id], models[TURNED.id].uid, t(`Turn the ${TURNED.model}`, `Girar el ${TURNED.model}`), "")}${`<a class="btn btn--line" href="/subPages/cars-in-3d.html">${t("All the cars in 3D", "Todos los coches en 3D")}</a>`}</div><p class="live__by" data-said></p></div></section>
-
 ${ad("home_primary")}
 
 <section class="section surface"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Know what you are looking at.", "Aprende a mirar un coche.")}</h2><p class="lead">${t("Short guides for the checks that save the most money.", "Guías cortas con las comprobaciones que más dinero ahorran.")}</p></div><div class="guides guides--lead">${guideCard(guides[0])}<div class="guides__list">${guides.slice(1, 5).map((guide) => guideCard(guide)).join("")}</div></div><p class="mores">${more("/subPages/blog.html", t(`All ${guides.length} guides`, `Las ${guides.length} guías`))}${more("/subPages/components.html", t("Engine, exterior and interior explained", "Motor, exterior e interior, explicados"))}</p></div></section>
 
-${questions(homeFaq)}
-${CLOSE}`
+${questions(homeFaq)}`
 });
 
 /* ---------- Listings ---------- */
@@ -202,14 +211,14 @@ publish({
     trail: [[t("Home", "Inicio"), "/"], [t("Brands", "Marcas"), ""]], dark: true,
     main: `<div class="hall">${crumbs([[t("Home", "Inicio"), "/"], [t("Brands", "Marcas")]])}
 <section class="wrap open"><div class="open__in"><h1>${t("Car brands", "Marcas de coches")}</h1><p class="lead">${t("Pick a brand to step into its garage, see what its cars cost, and find which rivals to check before you decide.", "Elige una marca para entrar en su garaje, ver lo que cuestan sus coches y saber qué rivales mirar antes de decidir.")}</p></div></section>
-<section class="section section--flush"><div class="wrap"><div class="finder"><div class="field"><label for="brand-filter">${t("Filter by name", "Filtrar por nombre")}</label><input id="brand-filter" type="search" autocomplete="off" data-filter></div></div>${makerGrid()}<p class="note" data-none hidden style="margin-top:1.25rem">${t("No brand matches that name.", "No hay ninguna marca con ese nombre.")}</p></div></section></div>
+<section class="section section--flush"><div class="wrap">${makerTools()}${makerGrid()}<p class="note" data-none hidden style="margin-top:1.25rem">${t("No brand matches that. Try another name or country.", "Ninguna marca coincide. Prueba con otro nombre u otro país.")}</p></div></section></div>
 ${ad("brands_directory")}
 ${section(t("The badge is a starting point.", "La marca es solo el principio."), steps([
         { label: t("Choose the shape first", "Elige antes la forma"), text: t("A brand can be excellent at SUVs and ordinary at sedans. Settle the body style before the badge.", "Una marca puede ser excelente en SUV y del montón en sedanes. Decide la carrocería antes que la marca.") },
         { label: t("Look at one model, not the logo", "Mira el modelo, no el logo"), text: t("Quality, space and running costs vary more inside a brand than between two good brands.", "La calidad, el espacio y los gastos cambian más dentro de una marca que entre dos marcas buenas.") },
         { label: t("Check a rival you had not considered", "Prueba un rival que no tenías en mente"), text: t("Every brand page links the closest alternatives, so the choice is tested before you visit a dealer.", "Cada página de marca enlaza las alternativas más cercanas, para que pongas a prueba tu idea antes de ir al concesionario.") }
     ]), { cls: "surface" })}
-${CLOSE}`
+${close()}`
 });
 
 publish({
@@ -225,7 +234,7 @@ ${section(t("Three questions that settle it.", "Tres preguntas que lo aclaran.")
         { label: t("What goes in the back?", "¿Qué va en el maletero?"), text: t("Shape matters as much as volume. A square opening swallows a stroller that a longer trunk refuses.", "La forma importa tanto como los litros. Una boca cuadrada se traga un carrito que no entra en un maletero más largo.") },
         { label: t("Where does it park?", "¿Dónde aparca?"), text: t("Measure the garage and the street. Length and turning circle are felt every day; top speed is not.", "Mide el garaje y la calle. El largo y el radio de giro se notan cada día; la velocidad máxima, no.") }
     ]), { cls: "surface" })}
-${CLOSE}`
+${close()}`
 });
 
 /* ---------- Brand pages ---------- */
@@ -277,6 +286,9 @@ function roomScene(brand, stand) {
 </section>`;
 }
 
+// The other brands, one click away from any of them.
+const plate = (slug) => `<img class="plate" src="/images/logos/${slug}.webp" alt="" loading="lazy" decoding="async">`;
+const brandHop = (own) => ({ label: t("Go to another brand", "Ir a otra marca"), wide: true, list: brands.map((brand) => [brand.name, brand === own ? "" : `/subPages/brands/${brand.slug}.html`, "", plate(brand.slug)]) });
 for (const brand of brands) {
     const { text } = brand;
     const from = `/subPages/brands/${brand.slug}.html`;
@@ -319,17 +331,18 @@ for (const brand of brands) {
         path: from, ads: true, trail, dark: true, data: [faqData(asked)], scripts: ["/js/showroom.js", ...(stand ? ["/js/exhibit.js"] : [])], image: photoOf(parade[0], "wide"),
         title: es ? title(`Coches ${brand.name}: precio, potencia y consumo | Engine Starters`, `Coches ${brand.name}: precio, potencia y consumo`, `Coches ${brand.name} | Engine Starters`) : only ? title(`${brand.name}: Price, Power, MPG and Who It Suits | Engine Starters`, `${brand.name} | Engine Starters`) : title(`${brand.name} Models Compared: Price, Power, MPG | Engine Starters`, `${brand.name} Models Compared | Engine Starters`),
         description: only ? trimmed(t(`The ${brand.name} ${only.model} from ${show("price", only)}: power, economy and size, what to know before you buy and who should look at something else.`, `El ${brand.name} ${only.model} desde ${show("price", only)}: potencia, consumo y tamaño, qué hay que saber antes de comprarlo y a quién no le va.`)) : trimmed(t(`${brand.name} models side by side: ${list.map((car) => car.model).join(", ")}. Prices from ${show("price", cheapest)}, power, economy and size, plus who should buy one.`, `Modelos de ${brand.name} cara a cara: ${list.map((car) => car.model).join(", ")}. Precios desde ${show("price", cheapest)}, potencia, consumo, tamaño y a quién le van.`)),
-        main: `${walk(brand, parade, crumbTrail, stand)}${stand ? `\n${roomScene(brand, stand)}` : ""}
+        main: `${walk(brand, parade, crumbTrail, stand)}
+${local({ name: brand.name, hop: brandHop(brand), links: [...(stand ? [["room", t("The room", "La sala")]] : []), ["models", only ? t("Figures", "Cifras") : t("Models", "Modelos")], ["fit", t("Is it for you?", "¿Te va?")], ["know", t("Good to know", "Conviene saber")], ["faq", t("Questions", "Preguntas")]] })}${stand ? `\n${roomScene(brand, stand)}` : ""}
 <section class="section walk__say"><div class="wrap"><p class="say">${lead}</p>${action}</div></section>
-<section class="section"><div class="wrap"><div class="section__head"><h2>${only ? t(`The ${esc(brand.name)} we compare`, `El ${esc(brand.name)} que comparamos`) : t(`The ${esc(brand.name)} models we compare`, `Los ${esc(brand.name)} que comparamos`)}</h2></div>
+<section class="section" id="models"><div class="wrap"><div class="section__head"><h2>${only ? t(`The ${esc(brand.name)} we compare`, `El ${esc(brand.name)} que comparamos`) : t(`The ${esc(brand.name)} models we compare`, `Los ${esc(brand.name)} que comparamos`)}</h2></div>
 <dl class="glance">${glance.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-${modelTable(priced)}${GUIDE_NOTE}
-<p class="note walk__credit">${t("Photos", "Fotos")}: ${parade.map((car) => `${esc(car.model)} ${t("by", "de")} ${source(car)}`).join(", ")}. ${t("Cropped and relit, with plates hidden.", "Recortadas, con la luz ajustada y la matrícula tapada.")} ${other}${stand ? t(" In the room, each car is a set of pictures we took of its 3D model, under the license of the model.", " En la sala, cada coche es una serie de fotos que hemos hecho a su modelo 3D, con la licencia del modelo.") : ""} <a href="/subPages/photo-credits.html#${brand.slug}">${t("All photo credits", "Todos los autores")}</a></p></div></section>
-${section(es ? `¿Te va un ${esc(brand.name)}?` : `Is ${/^[AEIOU]/.test(brand.name) && !/^(SEAT)/.test(brand.name) ? "an" : "a"} ${esc(brand.name)} right for you?`, verdicts(bullets(text.yes), t("Yes, if", "Sí, si…"), bullets(text.no), t("Look again, if", "Piénsalo, si…")), { cls: "surface" })}
-${section(t(`What to know about ${esc(brand.name)}`, `Lo que hay que saber de ${esc(brand.name)}`), rows(know, from))}
-${questions(asked, t(`Questions about ${esc(brand.name)}`, `Preguntas sobre ${esc(brand.name)}`), "surface")}
+${modelTable(priced, { sortable: priced.length > 2 })}${GUIDE_NOTE}
+<details class="small-print"><summary>${t("Who took the photos", "De quién son las fotos")}${icon.plus}</summary><p class="note">${parade.map((car) => `${esc(car.model)} ${t("by", "de")} ${source(car)}`).join(", ")}. ${t("Cropped and relit, with plates hidden.", "Recortadas, con la luz ajustada y la matrícula tapada.")} ${other}${stand ? t(" In the room, each car is a set of pictures we took of its 3D model, under the license of the model.", " En la sala, cada coche es una serie de fotos que hemos hecho a su modelo 3D, con la licencia del modelo.") : ""} <a href="/subPages/photo-credits.html#${brand.slug}">${t("All photo credits", "Todos los autores")}</a></p></details></div></section>
+${section(es ? `¿Te va un ${esc(brand.name)}?` : `Is ${/^[AEIOU]/.test(brand.name) && !/^(SEAT)/.test(brand.name) ? "an" : "a"} ${esc(brand.name)} right for you?`, verdicts(bullets(text.yes), t("Yes, if", "Sí, si…"), bullets(text.no), t("Look again, if", "Piénsalo, si…")), { cls: "surface", id: "fit" })}
+${section(t(`What to know about ${esc(brand.name)}`, `Lo que hay que saber de ${esc(brand.name)}`), rows(know, from), { id: "know" })}
+${questions(asked, t(`Questions about ${esc(brand.name)}`, `Preguntas sobre ${esc(brand.name)}`), "surface", "faq")}
 ${section(t("What to check next", "Qué mirar ahora"), linkCards(links, from))}
-${CLOSE}`
+${close(own)}`
     });
 }
 
@@ -358,12 +371,13 @@ for (const type of TYPES) {
         title: es ? title(`${type.name}: ${type.list.length} modelos comparados | Engine Starters`, `${type.name} comparados | Engine Starters`) : title(`${type.name}: ${type.list.length} Models Compared | Engine Starters`, `${type.name} Compared | Engine Starters`),
         description: trimmed(es ? `${type.name}: precio, potencia, consumo y tamaño, a quién le van, qué cuesta vivir con uno y ${type.list.length > 1 ? `${type.list.length} modelos` : "los modelos"} para comparar cara a cara.` : `${type.name} compared on price, power, economy and size. Who they suit, what they cost to live with, and ${type.list.length > 1 ? `${type.list.length} models` : "the models"} to check side by side.`),
         main: `${scene({ trail: crumbs([trail[0], trail[1], [type.name]]), name: type.name, ...sceneOf(type.face), foot: `<p class="bay__lead">${esc(lead)}</p>${priced.length > 1 ? button("#models", t(`See ${priced.length} models`, `Ver ${priced.length} modelos`)) : button("/subPages/car-comparison.html", t("Compare cars", "Comparar coches"))}` })}
-${section(t("Who they suit", "A quién le van"), verdicts(suits, t("A good fit for", "Van bien para"), limits, t("Watch out for", "Ten en cuenta")), { cls: "surface" })}
-${section(t(`${type.name} to compare`, `${type.name} para comparar`), `${finderLink(type)}${modelTable(priced, { withBrand: true, sortable: priced.length > 4 })}${GUIDE_NOTE}`, { id: "models", lead: priced.length > 4 ? t("Sort by the figure that matters to you, then add up to three cars to compare.", "Ordena por la cifra que te importe y añade hasta tres coches para comparar.") : "" })}
-${section(t("Living with one", "El día a día con uno"), rows(text.live, from), { cls: "surface" })}
-${section("", `<div class="split"><h2>${t("Common questions", "Preguntas frecuentes")}</h2><div>${faq(text.faq)}${deeper.length ? folds(deeper, from) : ""}</div></div>`)}
-${section(t("Nearby alternatives", "Alternativas cercanas"), linkCards(related(near, from), from), { cls: "surface" })}
-${CLOSE}`
+${local({ name: type.name, hop: { label: t("Go to another body style", "Ir a otra carrocería"), list: TYPES.map((other) => [other.name, other === type ? "" : `/subPages/types/${other.slug}.html`, `${other.list.length}`, thumb(other.face)]) }, links: [["models", t("Models", "Modelos")], ["fit", t("Who they suit", "A quién le van")], ["living", t("Living with one", "El día a día")], ["faq", t("Questions", "Preguntas")]] })}
+${section(t(`${type.name} to compare`, `${type.name} para comparar`), `${finderLink(type)}${modelTable(priced, { withBrand: true, sortable: priced.length > 2 })}${GUIDE_NOTE}`, { id: "models", lead: priced.length > 4 ? t("Sort by the figure that matters to you, then add up to three cars to compare.", "Ordena por la cifra que te importe y añade hasta tres coches para comparar.") : "" })}
+${section(t("Who they suit", "A quién le van"), verdicts(suits, t("A good fit for", "Van bien para"), limits, t("Watch out for", "Ten en cuenta")), { cls: "surface", id: "fit" })}
+${section(t("Living with one", "El día a día con uno"), rows(text.live, from), { id: "living" })}
+${section("", `<div class="split"><h2>${t("Common questions", "Preguntas frecuentes")}</h2><div>${faq(text.faq)}${deeper.length ? folds(deeper, from) : ""}</div></div>`, { cls: "surface", id: "faq" })}
+${section(t("Nearby alternatives", "Alternativas cercanas"), linkCards(related(near, from), from))}
+${close(type.face)}`
     });
 }
 
@@ -375,10 +389,10 @@ publish({
     trail: [[t("Home", "Inicio"), "/"], [t("Components", "Componentes"), ""]],
     dark: true, main: `<div class="hall">${crumbs([[t("Home", "Inicio"), "/"], [t("Components", "Componentes")]])}
 <section class="wrap open"><div class="open__in"><h1>${t("Car components", "Las partes del coche")}</h1><p class="lead">${t("You do not need to be a mechanic. You need to know what to look at, what to ask and when to walk away.", "No hace falta ser mecánico. Hace falta saber dónde mirar, qué preguntar y cuándo marcharse.")}</p></div></section>
-<section class="section section--flush"><div class="wrap"><div class="guides guides--three">${PARTS.map(([slug, name, image, line]) => `<a class="guide" href="/subPages/components/${slug}.html">${still(image)}<div><h2>${name}</h2><p>${line}</p></div></a>`).join("")}</div></div></section></div>
+<section class="section section--flush"><div class="wrap">${partCards("h2")}</div></section></div>
 ${ad("components_directory")}
 <section class="section surface"><div class="wrap"><div class="section__head"><h2>${t("Guides that go further", "Guías para saber más")}</h2></div><div class="guides">${guides.map((guide) => guideCard(guide)).join("")}</div></div></section>
-${CLOSE}`
+${close()}`
 });
 for (const [slug, name, image] of PARTS) {
     const text = content.components[slug];
@@ -393,7 +407,7 @@ ${section(t("Check it in this order", "Revísalo en este orden"), steps(text.ord
 ${section(t("What to know", "Lo que hay que saber"), rows(text.rows, from), { cls: "surface" })}
 ${questions(text.faq)}
 ${section(t("What to check next", "Qué mirar ahora"), linkCards(text.links, from), { cls: "surface" })}
-${CLOSE}`
+${close()}`
     });
 }
 
@@ -407,7 +421,8 @@ publish({
 <section class="wrap open"><div class="open__in"><h1>${t("Car guides", "Guías")}</h1><p class="lead">${t("Each one opens with the short answer. Read on only if you need the reasons.", "Todas empiezan por la respuesta corta. Sigue leyendo solo si quieres los motivos.")}</p></div></section>
 <section class="section section--flush"><div class="wrap"><div class="guides">${guides.map((guide) => guideCard(guide, "h2")).join("")}</div></div></section></div>
 ${ad("blog_directory")}
-${CLOSE}`
+${section(t("The parts of a car", "Las partes del coche"), partCards("h3"), { lead: t("What each one changes, what to look at and which faults cost the most.", "Qué cambia cada una, dónde mirar y qué averías cuestan más.") })}
+${close()}`
 });
 // Who took the photos of a guide.
 const photosIn = (guide) => {
@@ -438,6 +453,7 @@ for (const guide of guides) {
         title: guide.title.length <= 62 ? guide.title : title(`${guide.h1} | Engine Starters`, guide.h1), description: trimmed(guide.description),
         data: [{ "@type": "Article", headline: guide.h1, description: guide.description, image: `${SITE}/images/photos/${guide.image}-1216.webp`, dateModified: guide.updated, mainEntityOfPage: HOME + from, author: { "@type": "Organization", name: "Engine Starters", url: `${HOME}/subPages/about.html` }, publisher: { "@type": "Organization", name: "Engine Starters", logo: { "@type": "ImageObject", url: `${SITE}/images/logo/touch.png` } } }, ...(guide.faq.length ? [faqData(guide.faq)] : [])],
         main: `${scene({ trail: crumbs([trail[0], trail[1], [GUIDE_NAME[guide.slug]]]), name: guide.h1, wrap: true, shade: true, photo: sceneIn(guide.image), alt: esc(picture(guide.image).alt), foot: `<p class="bay__lead">${esc(guide.lead)}</p>` })}
+${local({ name: GUIDE_NAME[guide.slug], hop: { label: t("Read another guide", "Leer otra guía"), wide: false, list: guides.map((other) => [GUIDE_NAME[other.slug], other === guide ? "" : `/subPages/blog/${other.slug}.html`]) }, links: contents })}
 <section class="section"><div class="wrap read"><article class="prose">
 <div class="answer"><h2>${esc(guide.quick.h)}</h2>${guide.quick.p.map((text) => `<p>${esc(text)}</p>`).join("")}<dl>${guide.quick.items.map((item) => `<div><dt>${esc(item.label)}</dt><dd>${esc(item.text)}</dd></div>`).join("")}</dl></div>
 ${prose}
@@ -446,7 +462,7 @@ ${prose}
 </article><aside class="aside"><nav class="toc" aria-label="${t("In this guide", "En esta guía")}" data-toc><h2>${t("In this guide", "En esta guía")}</h2>${contents.map(([id, text]) => `<a href="#${id}">${text}</a>`).join("")}</nav>${box ? `<div><h2>${esc(box.h)}</h2>${box.items.map((item) => `<p style="margin-bottom:.75rem"><strong>${esc(item.label)}</strong> <span class="muted">${esc(item.text || "")}</span></p>`).join("")}</div>` : ""}</aside></div></section>
 ${guide.faq.length ? questions(guide.faq, t("Common questions", "Preguntas frecuentes"), "surface") : ""}
 ${read_ ? section(t("What to read next", "Qué leer ahora"), linkCards(related(read_.items, from), from), { cls: guide.faq.length ? "" : "surface" }) : ""}
-${CLOSE}`
+${close()}`
     });
 }
 
@@ -468,6 +484,8 @@ function compareStage(pair) {
 // Runs before anything is drawn: when the address or the shortlist asks for other cars, the finished pair stays hidden until they are ready.
 const HOLD = (always) => `<script>(function(){var s=false;try{s=(sessionStorage.getItem("shortlist")||"[]").length>4}catch(e){}if(/[?&]c1b=/.test(location.search)${always ? "" : "||s"})document.documentElement.classList.add("is-swapping");setTimeout(function(){document.documentElement.classList.remove("is-swapping")},4000)})()</script>`;
 const usual = [car("toyota.rav4"), car("honda.crv")];
+// js/compare.js changes its name when someone changes a car.
+const compareBar = (pair) => local({ name: pair.map((entry) => entry.model).join(" vs "), links: [["which", t("Which one", "Cuál elegir")], ["figures", t("Figures", "Cifras")], ["fits", t("In your garage", "En tu garaje")], ["details", t("Details", "Detalles")]] });
 publish({
     path: "/subPages/car-comparison.html", ads: true, dark: true, scripts: ["/js/compare.js"], title: t("Compare Cars Side by Side | Engine Starters", "Comparador de coches | Engine Starters"),
     description: t(`Compare up to three cars on price, power, 0-60, economy, cargo and size, with real photos. ${cars.length} models, free, with a link you can share.`, `Compara hasta tres coches: precio, potencia, aceleración, consumo, maletero y tamaño, con fotos reales. ${cars.length} modelos, gratis y con enlace para compartir.`),
@@ -475,9 +493,10 @@ publish({
     main: `${HOLD(false)}<section class="garage">${crumbs([[t("Home", "Inicio"), "/"], [t("Compare", "Comparar")]])}
 <div class="wrap open"><div class="open__in"><h1>${t("Compare cars", "Comparar coches")}</h1><p class="lead">${t("Choose two or three. The better figure is marked in yellow, and only when the two can be ranked.", "Elige dos o tres. La mejor cifra va en amarillo, y solo cuando se pueden comparar.")}</p></div></div>
 <div class="wrap">${compareStage(usual)}</div></section>
+${compareBar(usual)}
 <div data-results>${results(usual)}</div>
 ${ad("compare_results")}
-${section(t("Comparisons to start from", "Comparaciones para empezar"), `<div class="duels">${starters.map(duel).join("")}</div>`, { cls: "surface" })}
+${section(t("Comparisons to start from", "Comparaciones para empezar"), `<div class="duels rail">${starters.map(duel).join("")}</div>`, { cls: "surface" })}
 ${questions(compareFaq, t("How this works", "Cómo funciona"))}`
 });
 
@@ -496,9 +515,10 @@ for (const pair of pairs) {
         main: `${HOLD(true)}<section class="garage">${crumbs([trail[0], trail[1], [label]])}
 <div class="wrap open"><div class="open__in"><h1 data-pair-title>${or(esc(one.model), esc(two.model))}</h1><p class="lead">${esc(one.brand === two.brand ? t(`Two from ${one.brand}`, `Dos ${one.brand}`) : `${one.brand} ${t("against", "contra")} ${two.brand}`)}. ${t("The better figure is in yellow. Change either car, or add a third.", "La mejor cifra va en amarillo. Cambia cualquiera de los dos o añade un tercero.")}</p></div></div>
 <div class="wrap">${compareStage(pair)}</div></section>
+${compareBar(pair)}
 <div data-results>${results(pair)}</div>
 ${section(t("Read more about each", "Más sobre cada uno"), `<div class="duels duels--two">${pair.map((entry) => `<a class="duel" href="${carUrl(entry)}"><div class="photo photo--one">${card(entry, { alt: pictured(entry), sizes: "(max-width: 760px) 92vw, 620px" })}</div><b>${esc(entry.name)}</b><span>${t("Ranking, monthly cost, all figures and sources", "Posición, coste al mes, todas las cifras y fuentes")}</span></a>`).join("")}</div>`, { cls: "surface" })}
-${section(t("Other comparisons", "Otras comparaciones"), `<div class="duels">${others.map(duel).join("")}</div>`)}`
+${section(t("Other comparisons", "Otras comparaciones"), `<div class="duels rail">${others.map(duel).join("")}</div>`)}`
     });
 }
 
@@ -531,7 +551,7 @@ publish({
 <noscript><p class="note">${t("The filters need JavaScript. You can also browse by", "Los filtros necesitan JavaScript. También puedes mirar por")} <a href="/subPages/car-types.html">${t("body style", "carrocería")}</a> ${t("or", "o")} <a href="/subPages/brands.html">${t("brand", "marca")}</a>.</p></noscript>
 <p class="note founds__note">${t("Prices are the list prices of the version each page names, some of them for past models. For each thing you mark as important, a car scores by how many of the others it beats.", "Los precios son de lista, en dólares, de la versión que nombra cada página, y algunos son de modelos de otros años. Por cada cosa que marcas como importante, un coche puntúa según a cuántos de los demás gana.")}</p></div></div>
 <a class="btn found-bar" href="#results" data-found-bar>${t("See", "Ver")} <span data-found-count>${first.found.length} ${t("cars", "coches")}</span></a></section>
-${CLOSE}`
+${close()}`
 });
 
 /* ---------- About, contact, legal, 404 ---------- */
@@ -550,7 +570,7 @@ ${section(t("What is here", "Qué hay aquí"), linkCards([
         { href: "car-types.html", label: t("Body styles", "Carrocerías"), note: t("Twelve shapes, with what each one is good at and what it gives up.", "Doce formas, con lo que hace bien cada una y a qué renuncia.") }, { href: "brands.html", label: t("Brands", "Marcas"), note: t(`${brands.length} brands with their models, strengths and usual weak points.`, `${brands.length} marcas con sus modelos, sus puntos fuertes y sus fallos habituales.`) }, { href: "car-comparison.html", label: t("Comparison tool", "Comparador"), note: t(`${cars.length} models on price, power, economy, cargo and size.`, `${cars.length} modelos en precio, potencia, consumo, maletero y tamaño.`) },
         { href: "blog.html", label: t("Guides", "Guías"), note: t("Used-car checks, brakes, oil and timing systems.", "Revisar un usado, frenos, aceite y distribución.") }, { href: "components.html", label: t("Components", "Componentes"), note: t("Engine, exterior and interior, explained for buyers.", "Motor, exterior e interior, explicados para quien compra.") }, { href: "editorial-policy.html", label: t("Editorial policy", "Política editorial"), note: t("How we handle accuracy, photos, corrections and advertising.", "Cómo tratamos los datos, las fotos, las correcciones y la publicidad.") }
     ], "/subPages/about.html"))}
-${CLOSE}`
+${close()}`
 });
 publish({
     path: "/subPages/contact.html", title: t("Contact Engine Starters", "Contacto | Engine Starters"), description: t("Send Engine Starters a correction, a question or a partnership inquiry by email.", "Escribe a Engine Starters para corregir un dato, preguntar algo o proponer una colaboración."),
@@ -592,8 +612,8 @@ publish({
     description: t(`Turn ${turned.length} cars around in 3D: from the front, the side, the back or above. Put two next to each other at the same scale to see which is bigger.`, `Gira ${turned.length} coches en 3D: por delante, de lado, por detrás o desde arriba. Pon dos juntos a la misma escala y mira cuál es más grande.`),
     trail: [[t("Home", "Inicio"), "/"], [t("Cars in 3D", "Coches en 3D"), ""]],
     main: `${scene({ trail: crumbs([[t("Home", "Inicio"), "/"], [t("Cars in 3D", "Coches en 3D")]]), name: t("Cars in 3D", "Coches en 3D"), ...sceneOf(TURNED), foot: `<p class="bay__lead">${t(`${turned.length} cars on a turning platform. Take hold of one with your finger or the mouse and turn it yourself, with its lights on or off.`, `${turned.length} coches sobre una plataforma que gira. Coge uno con el dedo o con el ratón y gíralo tú, con las luces encendidas o apagadas.`)}</p>${turner([TURNED.id], models[TURNED.id].uid, t(`Start with the ${TURNED.model}`, `Empieza por el ${TURNED.model}`), "")}` })}
-${section(t("Two at the same scale.", "Dos a la misma escala."), `<div class="duels">${duels3d.map((pair) => `<a class="duel" href="https://sketchfab.com/3d-models/${models[pair[0].id].uid}" data-turn="${pair.map((entry) => entry.id)}"><div class="photo">${pair.map(thumb).join("")}</div><b>${or(esc(pair[0].name), esc(pair[1].name))}</b><span>${pair.map(size).join(t(" and ", " y "))}</span></a>`).join("")}</div>`, { cls: "dark", lead: t("Side by side, each at its real length. Turn one and the other turns with it.", "Uno junto al otro, cada uno con su longitud real. Gira uno y el otro gira con él.") })}
-${roomed.length ? section(t("A whole brand in one room.", "Una marca entera en una sala."), `<div class="logos">${roomed.map(({ brand, stand }) => `<a class="logo" href="/subPages/brands/${brand.slug}.html#room"><img src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><span>${esc(brand.name)} <small>${t(`${stand.length} cars`, `${stand.length} coches`)}</small></span></a>`).join("")}</div>`, { lead: t(`We have every car of ${roomed.length} brands in 3D. They stand together in a gallery, each one under its own light, and you walk between them.`, `De ${roomed.length} marcas tenemos todos los coches en 3D. Están juntos en una galería, cada uno bajo su luz, y paseas entre ellos.`) }) : ""}
+${section(t("Two at the same scale.", "Dos a la misma escala."), `<div class="duels rail">${duels3d.map((pair) => `<a class="duel" href="https://sketchfab.com/3d-models/${models[pair[0].id].uid}" data-turn="${pair.map((entry) => entry.id)}"><div class="photo">${pair.map(thumb).join("")}</div><b>${or(esc(pair[0].name), esc(pair[1].name))}</b><span>${pair.map(size).join(t(" and ", " y "))}</span></a>`).join("")}</div>`, { cls: "dark", lead: t("Side by side, each at its real length. Turn one and the other turns with it.", "Uno junto al otro, cada uno con su longitud real. Gira uno y el otro gira con él."), id: "scale" })}
+${roomed.length ? section(t("A whole brand in one room.", "Una marca entera en una sala."), `<div class="logos logos--all">${roomed.map(({ brand, stand }) => `<a class="logo" href="/subPages/brands/${brand.slug}.html#room"><img src="/images/logos/${brand.slug}.webp" alt="" loading="lazy" decoding="async"><span>${esc(brand.name)} <small>${t(`${stand.length} cars`, `${stand.length} coches`)}</small></span></a>`).join("")}</div>`, { lead: t(`We have every car of ${roomed.length} brands in 3D. They stand together in a gallery, each one under its own light, and you walk between them.`, `De ${roomed.length} marcas tenemos todos los coches en 3D. Están juntos en una galería, cada uno bajo su luz, y paseas entre ellos.`), id: "rooms" }) : ""}
 <section class="section" id="cars"><div class="wrap"><div class="section__head"><h2>${t("Choose a car.", "Elige un coche.")}</h2></div>
 <div class="finder" data-gallery-tools hidden><div class="field"><label for="turn-filter">${t("Brand or model", "Marca o modelo")}</label><input id="turn-filter" type="search" autocomplete="off"></div><div class="chips" role="group" aria-label="${t("Body style", "Carrocería")}"><button class="chip" type="button" data-shape="" aria-pressed="true">${t("All", "Todos")}</button>${["hatchback", "sedan", "crossover", "suv", "pickup", "sports", "convertible", "electric"].map((slug) => TYPES.find((type) => type.slug === slug)).filter((type) => type.list.some((entry) => models[entry.id])).map((type) => `<button class="chip" type="button" data-shape="${type.slug}" aria-pressed="false">${type.name}</button>`).join("")}</div></div>
 <div class="styles" data-gallery data-first="${FIRST}">${turned.map((entry) => `<a class="style" href="https://sketchfab.com/3d-models/${models[entry.id].uid}" data-turn="${entry.id}" data-shapes="${entry.styles.join(" ")}"><div class="photo">${card(entry, { alt: pictured(entry), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${esc(entry.name)}</b>${models[entry.id].shows ? `<span>${esc(models[entry.id].shows)}</span>` : ""}</a>`).join("")}</div>
@@ -645,13 +665,26 @@ if (!es) for (const [from, to, label] of json("content/redirects.json")) {
 </html>
 `);
 }
+// What the search box finds besides the cars: [kind, name, address, other words, pictures].
+const shot = (entry) => photoOf(entry, "thumb");
 write(t("data/pages.json", "data/pages-es.json"), JSON.stringify([
-    ["Page", t("Find your car", "Busca tu coche"), `${PLACE}/subPages/find-your-car.html`, t("cheap budget price monthly payment loan finder help choose family", "barato presupuesto precio cuota mensual prestamo financiar buscador ayuda elegir familia")], ["Page", t("Compare cars", "Comparar coches"), `${PLACE}/subPages/car-comparison.html`, t("comparison versus vs tool", "comparador comparacion comparativa versus vs")],
-    ["Page", t("Cars in 3D", "Coches en 3D"), `${PLACE}/subPages/cars-in-3d.html`, t("3d view turn around rotate model 360", "3d vista girar rotar modelo 360 tres dimensiones")],
-    ...brands.map((brand) => ["Brand", brand.name, `${PLACE}/subPages/brands/${brand.slug}.html`]), ...TYPES.map((type) => ["Body style", type.name, `${PLACE}/subPages/types/${type.slug}.html`]),
-    ...guides.map((guide) => ["Guide", guide.h1, `${PLACE}/subPages/blog/${guide.slug}.html`]), ...PARTS.map(([slug, name]) => ["Component", name, `${PLACE}/subPages/components/${slug}.html`]),
+    ["Page", t("Find your car", "Busca tu coche"), `${PLACE}/subPages/find-your-car.html`, t("cheap budget price monthly payment loan finder help choose family", "barato presupuesto precio cuota mensual prestamo financiar buscador ayuda elegir familia"), shot(first.found[0].car)], ["Page", t("Compare cars", "Comparar coches"), `${PLACE}/subPages/car-comparison.html`, t("comparison versus vs tool", "comparador comparacion comparativa versus vs"), usual.map(shot).join()],
+    ["Page", t("Cars in 3D", "Coches en 3D"), `${PLACE}/subPages/cars-in-3d.html`, t("3d view turn around rotate model 360", "3d vista girar rotar modelo 360 tres dimensiones"), shot(TURNED)],
+    ...brands.map((brand) => ["Brand", brand.name, `${PLACE}/subPages/brands/${brand.slug}.html`, "", `/images/logos/${brand.slug}.webp`]), ...TYPES.map((type) => ["Body style", type.name, `${PLACE}/subPages/types/${type.slug}.html`, "", shot(type.face)]),
+    ...guides.map((guide) => ["Guide", guide.h1, `${PLACE}/subPages/blog/${guide.slug}.html`, "", `/images/photos/${guide.image}-640.webp`]), ...PARTS.map(([slug, name, image]) => ["Component", name, `${PLACE}/subPages/components/${slug}.html`, "", `/images/photos/${image}-640.webp`]),
+    ...pairs.map((pair) => ["Comparison", `${pair[0].name} vs ${pair[1].name}`, `${PLACE}${pairUrl(pair)}`, "", pair.map(shot).join()]),
     ["Page", t("About", "Quiénes somos"), `${PLACE}/subPages/about.html`], ["Page", t("Contact", "Contacto"), `${PLACE}/subPages/contact.html`], ["Page", t("Editorial policy", "Política editorial"), `${PLACE}/subPages/editorial-policy.html`], ["Page", t("Photo credits", "Autores de las fotos"), `${PLACE}/subPages/photo-credits.html`]
 ]));
+
+// What the menu shows (js/menu.js). It is asked for when someone opens it.
+write(t("data/menu.json", "data/menu-es.json"), JSON.stringify({
+    cars: cars.length, turned: turned.length, rooms: roomed.length, star: TURNED.id, hall: "porsche", scale: duels3d[0][0].id, lands: landsHere(),
+    brands: brands.map((brand) => { const list = walkOrder(brand); return { slug: brand.slug, name: brand.name, land: brand.land, count: list.length, from: show("price", cheapestOf(list)), turned: list.filter((entry) => models[entry.id]).length, room: roomed.some((entry) => entry.brand === brand), face: list[0].id }; }),
+    types: TYPES.map((type) => ({ slug: type.slug, name: type.name, face: type.face.id, count: type.list.length })),
+    pairs: starters.slice(0, 6).map((pair) => ({ url: pairUrl(pair), name: or(pair[0].name, pair[1].name), ids: pair.map((entry) => entry.id) })),
+    guides: guides.map((guide) => ({ url: `/subPages/blog/${guide.slug}.html`, name: GUIDE_NAME[guide.slug], image: guide.image })),
+    parts: PARTS.map(([slug, name, image]) => ({ url: `/subPages/components/${slug}.html`, name, image }))
+}));
 const today = new Date().toISOString().slice(0, 10);
 if (!es) write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -61,6 +61,9 @@ function draw(next, { replace = false } = {}) {
     if (!replace && next.length > 1) appear(box);
     const pair = next.map((car) => car.name).join(" vs ");
     if (heading) heading.textContent = isOwn(next) ? firstHeading : next.length > 1 ? (next.length === 2 ? or(next[0].model, next[1].model) : next.map((car) => car.model).join(t(" or ", ", "))) : t("Compare cars", "Comparar coches");
+    // The bar with the parts of the page says which cars these are, and has nothing to link to until there are two.
+    $("[data-local-name]").textContent = next.map((car) => car.model).join(" vs ");
+    $(".local").hidden = next.length < 2;
     document.title = isOwn(next) ? firstTitle : next.length > 1 ? `${pair} | Engine Starters` : t("Compare Cars Side by Side | Engine Starters", "Comparador de coches | Engine Starters");
     const url = isOwn(next) && heading ? home : compareUrl(next);
     if (window.location.pathname + window.location.search !== url) window.history[replace ? "replaceState" : "pushState"](null, "", url);

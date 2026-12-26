@@ -2,6 +2,7 @@
 import { show, economy, economyLabel, SPRINT } from "./specs.js";
 import { monthly, money, DEFAULTS } from "./cost.js";
 import { carUrl, card } from "./photo.js";
+import { icon } from "./icons.js";
 import { es, t, list } from "./lang.js";
 
 const BODIES = [["hatchback", "Hatchback"], ["sedan", t("Sedan", "Sedán")], ["crossover", "Crossover"], ["suv", "SUV"], ["pickup", "Pickup"], ["minivan", t("Minivan", "Monovolumen")], ["sports", t("Sports", "Deportivo")], ["muscle", t("Muscle", "Muscle car")], ["convertible", t("Convertible", "Descapotable")]];
@@ -54,6 +55,6 @@ function finder(cars, state = START, values = DEFAULTS) {
     };
 }
 
-const finderCard = ({ car, cost, why }, index = 9) => `<li class="found" data-found="${car.id}"><a href="${carUrl(car)}"><div class="photo">${card(car, { eager: index < 2, sizes: "(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 300px" })}</div><b>${car.name}</b><span>${car.version && !car.version.includes(car.model) ? car.version : car.engine}</span></a><p class="found__cost"><b>${show("price", car)}</b><span data-month>${money(cost.total)}${t(" a month", " al mes")}</span></p><dl><div><dt>${economyLabel(car)}</dt><dd>${economy(car)}</dd></div><div><dt>${SPRINT}</dt><dd>${show("sec", car)}</dd></div><div><dt>${t("Cargo", "Maletero")}</dt><dd>${show("cargo", car)}</dd></div></dl>${why ? `<p class="found__why">${why}</p>` : ""}<button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${car.name} to comparison`, `Añadir ${car.name} a la comparación`)}">${t("Compare", "Comparar")}</button></li>`;
+const finderCard = ({ car, cost, why }, index = 9) => `<li class="found" data-found="${car.id}"><a href="${carUrl(car)}"><div class="photo">${card(car, { eager: index < 2, sizes: "(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 300px" })}</div><b>${car.name}</b><span>${car.version && !car.version.includes(car.model) ? car.version : car.engine}</span></a><p class="found__cost"><b>${show("price", car)}</b><span data-month>${money(cost.total)}${t(" a month", " al mes")}</span></p><dl><div><dt>${economyLabel(car)}</dt><dd>${economy(car)}</dd></div><div><dt>${SPRINT}</dt><dd>${show("sec", car)}</dd></div><div><dt>${t("Cargo", "Maletero")}</dt><dd>${show("cargo", car)}</dd></div></dl>${why ? `<p class="found__why">${why}</p>` : ""}<button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${car.name} to comparison`, `Añadir ${car.name} a la comparación`)}">${icon.plus}${icon.yes}<span>${t("Compare", "Comparar")}</span></button></li>`;
 
 export { finder, finderCard, BODIES, FUELS, WANTS, PRICES, MONTHS, START };

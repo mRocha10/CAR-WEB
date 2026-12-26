@@ -1,10 +1,10 @@
-// Behaviour shared by every page: menu, search, car picker, shortlist and small page helpers.
+// Behaviour shared by every page: search, car picker, shortlist and small page helpers. The menu is in js/menu.js.
 import { thumb, carUrl } from "./photo.js";
 import { icon } from "./icons.js";
 import { show } from "./specs.js";
 import { search, plain, STYLE } from "./search.js";
 import { es, t, base } from "./lang.js";
-import { flow, calm } from "./flow.js";
+import { flow, appear, calm } from "./flow.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -23,28 +23,51 @@ const compareUrl = (cars) => `${base}/subPages/car-comparison.html?${cars.map((c
 // While a panel is open the page behind stays still, and it does not get wider when the scrollbar goes.
 function hold(on) {
     const root = document.documentElement;
+    if (!on && $("dialog[open]")) return; // one closed over another that is still open
     root.style.paddingRight = on ? `${window.innerWidth - root.clientWidth}px` : "";
     root.style.overflow = on ? "hidden" : "";
 }
 
-/* Mobile menu */
+/* The menu: the panels of the header and the sheet of the phones are in js/menu.js, which comes when someone reaches for them */
+const wideMenu = window.matchMedia("(min-width: 1000px)");
+const menus = () => import("./menu.js");
 const nav = $("#nav");
-const menuButton = $("[data-menu]");
-function setMenu(open) {
-    if (open === nav.classList.contains("is-open")) return;
-    nav.classList.toggle("is-open", open);
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.innerHTML = open ? `${icon.close}<span class="tool__label">${t("Close", "Cerrar")}</span>` : `${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span>`;
-    hold(open);
-}
-menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-window.matchMedia("(min-width: 1101px)").addEventListener("change", (event) => event.matches && setMenu(false));
+nav.addEventListener("pointerover", (event) => { if (event.pointerType !== "touch") { const item = event.target.closest("[data-menu-item]"); menus().then(({ enter }) => enter(item && item.matches(":hover") ? item : null)); } }, { once: true });
+nav.addEventListener("focusin", () => menus(), { once: true });
+// With the mouse at hand it is ready before the first visit to the menu, so it opens at once.
+window.addEventListener("load", () => { if (wideMenu.matches) (window.requestIdleCallback || setTimeout)(() => menus(), { timeout: 4000 }); });
+$$("[data-menu]").forEach((button) => button.addEventListener("click", async () => (await menus()).openDrawer()));
+$$('[data-dock="brands"]').forEach((link) => link.addEventListener("click", async (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    try { (await menus()).openDrawer("brands"); } catch { window.location.href = link.href; }
+}));
+
+// On the way down the page has the screen for itself: the header and the bar at the foot of a phone go away. They come back as soon as you go up.
+const local = $(".local");
+let lastY = window.scrollY;
+// A link to another part of the page lands with the header away, going up too: it would cover the heading you asked for.
+let jump = 0;
+document.addEventListener("click", (event) => { if (event.target.closest('a[href^="#"]')) jump = Date.now() + 1200; });
+window.addEventListener("scroll", () => {
+    const y = Math.max(0, window.scrollY);
+    if (Math.abs(y - lastY) < 8) return;
+    const down = (y > lastY || Date.now() < jump) && y > 160 && y + window.innerHeight < document.documentElement.scrollHeight - 80;
+    lastY = y;
+    if (down === document.body.classList.contains("is-down")) return;
+    const before = local?.getBoundingClientRect().top;
+    document.body.classList.toggle("is-down", down);
+    // The bar with the parts of the page follows the header, up or down.
+    const gap = local ? before - local.getBoundingClientRect().top : 0;
+    if (gap && !calm.matches) local.animate([{ transform: `translateY(${gap}px)` }, { transform: "none" }], { duration: 360, easing: "cubic-bezier(.23, 1, .32, 1)" });
+}, { passive: true });
 
 /* Search sheet: finds pages and cars, or picks a car for the comparison */
 let sheet;
 let onPick;
 let taken = [];
 const closeSheet = () => { sheet.close(); hold(false); };
+const KIND_WORD = { Page: t("Page", "Página"), Brand: t("Brand", "Marca"), "Body style": t("Body style", "Carrocería"), Guide: t("Guide", "Guía"), Component: t("Guide", "Guía"), Comparison: t("Comparison", "Comparación") };
 function buildSheet() {
     sheet = document.createElement("dialog");
     sheet.className = "sheet";
@@ -83,7 +106,6 @@ function buildSheet() {
     sheet.addEventListener("close", () => hold(false));
 }
 
-const KIND = { Page: "Página", Brand: "Marca", "Body style": "Carrocería", Guide: "Guía", Component: "Componente" };
 async function fill(text) {
     const list = $(".sheet__list", sheet);
     const query = plain(text);
@@ -94,17 +116,22 @@ async function fill(text) {
             const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${STYLE[car.shape]}, ${show("price", car)}</small></span>`;
             return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${carUrl(car)}">${inner}${icon.arrow}</a>`;
         };
-        const pageHit = ([kind, name, href]) => `<a class="hit" role="option" href="${href}"><span>${name}<small>${es ? KIND[kind] : kind}</small></span>${icon.arrow}</a>`;
+        // Every result has its picture: the logo of a brand, the car of a body style, the two cars of a comparison.
+        const pageHit = ([kind, name, href, , image]) => `<a class="hit" role="option" href="${href}">${image ? `<div class="hit__photo${kind === "Brand" ? " hit__photo--logo" : ""}">${image.split(",").map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async">`).join("")}</div>` : `<div class="hit__photo hit__photo--icon">${icon.arrow}</div>`}<span>${name}<small>${KIND_WORD[kind]}</small></span>${icon.arrow}</a>`;
+        const chips = (list, kind) => `<div class="sheet__chips sheet__chips--${kind}">${list.map(([, name, href, , image]) => `<a class="hit" role="option" href="${href}">${kind === "logos" ? `<img src="${image}" alt="" loading="lazy" decoding="async">` : ""}<span>${name}</span></a>`).join("")}</div>`;
+        const of = (kind) => pages.filter((entry) => entry[0] === kind);
         let html;
         if (query) {
             const items = [...pages.map((entry) => [entry[0], entry[1], entry[3] || "", pageHit(entry)]), ...free.map((car) => ["Car", car.name, `${car.engine} ${STYLE[car.shape]} ${car.styles.join(" ")} ${car.fuel}`, carHit(car)])];
             html = search(text, items).slice(0, 40).join("");
-        } else if (onPick) {
-            const groups = {};
-            free.forEach((car) => (groups[car.brand] ||= []).push(car));
-            html = Object.entries(groups).map(([brand, group]) => `<h3>${brand}</h3>${group.map(carHit).join("")}`).join("");
         } else {
-            html = pages.filter((entry) => ["Page", "Body style", "Guide"].includes(entry[0])).map(pageHit).join("");
+            const lately = readSeen().map((id) => free.find((car) => car.id === id)).filter(Boolean);
+            const again = lately.length ? `<h3>${t("Seen lately", "Vistos hace poco")}</h3>${lately.slice(0, onPick ? 4 : 3).map(carHit).join("")}` : "";
+            if (onPick) {
+                const groups = {};
+                free.forEach((car) => (groups[car.brand] ||= []).push(car));
+                html = `${again}${Object.entries(groups).map(([brand, group]) => `<h3>${brand}</h3>${group.map(carHit).join("")}`).join("")}`;
+            } else html = `${again}<h3>${t("Brands", "Marcas")}</h3>${chips(of("Brand"), "logos")}<h3>${t("Body styles", "Carrocerías")}</h3>${chips(of("Body style"), "words")}<h3>${t("Go to", "Ir a")}</h3>${of("Page").slice(0, 3).map(pageHit).join("")}<h3>${t("Guides", "Guías")}</h3>${of("Guide").map(pageHit).join("")}`;
         }
         // The visitor may have typed more while the data was loading.
         if (query !== plain($("input", sheet).value)) return;
@@ -131,9 +158,8 @@ function openSheet({ pick = null, exclude = [] } = {}) {
     input.focus();
     fill("");
 }
-$$("[data-search]").forEach((button) => button.addEventListener("click", () => { setMenu(false); openSheet(); }));
+$$("[data-search]").forEach((button) => button.addEventListener("click", () => openSheet()));
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
     if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.target.closest("input, textarea, select, dialog")) {
         event.preventDefault();
         openSheet();
@@ -153,9 +179,12 @@ async function drawTray(message = "") {
     $$("[data-add]").forEach((button) => {
         const on = ids.includes(button.dataset.add);
         button.setAttribute("aria-pressed", String(on));
-        if (button.classList.contains("add")) button.textContent = on ? t("Added", "Añadido") : t("Compare", "Comparar");
+        if (button.classList.contains("add")) (button.querySelector("span") || button).textContent = on ? t("Added", "Añadido") : t("Compare", "Comparar");
     });
     document.dispatchEvent(new CustomEvent("shortlist", { detail: ids }));
+    const door = $('[data-dock="compare"]');
+    if (ids.length) door.dataset.count = ids.length;
+    else delete door.dataset.count;
     if (onComparePage) return;
     document.body.classList.toggle("has-tray", ids.length > 0);
     if (!ids.length) {
@@ -175,7 +204,7 @@ async function drawTray(message = "") {
         tray.setAttribute("aria-label", t("Your shortlist", "Tu lista corta"));
         document.body.append(tray);
     }
-    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li><span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="${t("Remove", "Quitar")} ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? t("Add one more to compare.", "Añade otro para comparar.") : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareUrl(cars)}">${t(`Compare ${cars.length} cars`, `Comparar ${cars.length} coches`)}${icon.arrow}</a>` : ""}</div>`;
+    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li>${thumb(car)}<span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="${t("Remove", "Quitar")} ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? t("Add one more to compare.", "Añade otro para comparar.") : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareUrl(cars)}">${t(`Compare<span> ${cars.length} cars</span>`, `Comparar<span> ${cars.length} coches</span>`)}${icon.arrow}</a>` : ""}</div>`;
 }
 function toggle(id) {
     const ids = readList();
@@ -192,11 +221,43 @@ document.addEventListener("click", (event) => {
 });
 window.addEventListener("pageshow", () => drawTray());
 
+/* The cars someone has looked at, the last one first. They stay in the browser and only help to find them again. */
+const SEEN = "seen";
+const readSeen = () => { try { return JSON.parse(localStorage.getItem(SEEN)) || []; } catch { return []; } };
+const lookedAt = $(".car-page .local [data-add]")?.dataset.add;
+if (lookedAt) try { localStorage.setItem(SEEN, JSON.stringify([lookedAt, ...readSeen().filter((id) => id !== lookedAt)].slice(0, 8))); } catch { /* Private mode: nothing is kept. */ }
+
+/* Two places for two cars (js/match.js): each one opens the list of cars, and the button goes to the comparison */
+document.addEventListener("click", (event) => {
+    const spot = event.target.closest("[data-match-slot]");
+    if (!spot || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const box = spot.closest("[data-match]");
+    const index = Number(spot.dataset.matchSlot);
+    const chosen = $$("[data-match-slot]", box).map((node) => node.dataset.matchCar || null);
+    openSheet({
+        exclude: chosen.filter(Boolean),
+        pick: async (id) => {
+            const [{ place, matchUrl }, cars] = await Promise.all([import("./match.js"), getCars()]);
+            chosen[index] = id;
+            const pair = chosen.map((entry) => cars.find((car) => car.id === entry) || null);
+            const holder = document.createElement("template");
+            holder.innerHTML = place(pair[index], index);
+            const node = holder.content.firstElementChild;
+            spot.replaceWith(node);
+            appear(node.querySelector("img"));
+            const go = $("[data-match-go]", box);
+            go.setAttribute("href", matchUrl(pair).replaceAll("&amp;", "&"));
+            (pair.every(Boolean) ? go : $("[data-match-slot]:not([data-match-car])", box)).focus({ preventScroll: true });
+        }
+    });
+});
+
 /* Page helpers */
 // The link to the other language keeps the cars or the filters in the address.
 const ASKED = "language-asked";
 const asked = () => { try { localStorage.setItem(ASKED, "1"); } catch { /* Private mode: the note may show again. */ } };
-$$("[data-language]").forEach((link) => link.addEventListener("click", () => { asked(); link.href = link.href.split(/[?#]/)[0] + window.location.search + (/#(rank|cost|specs|rivals|sources|models|results)$/.exec(window.location.hash)?.[0] || ""); }));
+$$("[data-language]").forEach((link) => link.addEventListener("click", () => { asked(); link.href = link.href.split(/[?#]/)[0] + window.location.search + (/#(rank|cost|specs|rivals|sources|models|results|room|fit|know|faq|living|figures|which|fits|details)$/.exec(window.location.hash)?.[0] || ""); }));
 
 // An English page read in a browser set to Spanish says once that it is also in Spanish. It never changes the page by itself.
 function speaksSpanish() {
@@ -220,24 +281,34 @@ speaksSpanish();
 
 $$("[data-year]").forEach((node) => { node.textContent = new Date().getFullYear(); });
 
-const filter = $("[data-filter]");
-filter?.addEventListener("input", () => {
-    const query = plain(filter.value).replace(/ /g, "");
-    let left = 0;
-    const logos = $$("[data-logos] > a");
-    flow(() => logos, () => logos.forEach((logo) => {
-        const match = plain(logo.dataset.name).replace(/ /g, "").includes(query);
-        logo.hidden = !match;
-        left += match;
-    }));
-    $("[data-none]").hidden = left > 0;
-});
+// The list of brands: by name, by country and in the order you want.
+const makers = $("[data-makers]");
+if (makers) {
+    const cards = $$(":scope > a", makers);
+    const input = $("[data-filter]");
+    const lands = $$("[data-land]");
+    const order = $("[data-order-by]");
+    const by = { name: () => 0, price: (a, b) => a.dataset.price - b.dataset.price, count: (a, b) => b.dataset.count - a.dataset.count };
+    const draw = () => flow(() => cards, () => {
+        const query = plain(input.value).replace(/ /g, "");
+        const land = lands.find((chip) => chip.getAttribute("aria-pressed") === "true").dataset.land;
+        let left = 0;
+        cards.forEach((card) => {
+            card.hidden = !(plain(card.dataset.name).replace(/ /g, "").includes(query) && (!land || card.dataset.of === land));
+            left += !card.hidden;
+        });
+        makers.append(...[...cards].sort((a, b) => by[order.value](a, b) || cards.indexOf(a) - cards.indexOf(b)));
+        $("[data-none]").hidden = left > 0;
+        $("[data-left]").textContent = left === 1 ? t("1 brand", "1 marca") : t(`${left} brands`, `${left} marcas`);
+    });
+    input.addEventListener("input", draw);
+    order.addEventListener("change", draw);
+    lands.forEach((chip) => chip.addEventListener("click", () => { lands.forEach((other) => other.setAttribute("aria-pressed", String(other === chip))); draw(); }));
+}
 
-$$("[data-sortable]").forEach((table) => table.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-sort]");
-    if (!button) return;
+const sortBy = (table, button, down) => {
     const cell = button.closest("th");
-    const up = cell.getAttribute("aria-sort") ? cell.getAttribute("aria-sort") !== "ascending" : ["price", "sec"].includes(button.dataset.sort);
+    const up = down !== undefined ? !down : cell.getAttribute("aria-sort") ? cell.getAttribute("aria-sort") !== "ascending" : ["price", "sec"].includes(button.dataset.sort);
     $$("[aria-sort]", table).forEach((node) => node.removeAttribute("aria-sort"));
     cell.setAttribute("aria-sort", up ? "ascending" : "descending");
     const column = cell.cellIndex;
@@ -249,6 +320,21 @@ $$("[data-sortable]").forEach((table) => table.addEventListener("click", (event)
         if (x === null || y === null) return (x === null) - (y === null);
         return up ? x - y : y - x;
     }).forEach((row) => table.tBodies[0].append(row)));
+};
+$$("[data-sortable]").forEach((table) => table.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-sort]");
+    if (button) sortBy(table, button);
+}));
+// On a phone each car shows one figure beside its name. The chips over the list choose which one, and put the best first.
+$$("[data-picks]").forEach((group) => group.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-pick-figure]");
+    if (!chip) return;
+    const box = group.nextElementSibling;
+    const key = chip.dataset.pickFigure;
+    $$("[data-pick-figure]", group).forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
+    box.dataset.figure = key;
+    const button = $(`[data-sort="${key}"]`, box);
+    if (button) sortBy($("table", box), button, !["price", "sec"].includes(key));
 }));
 
 $$("[data-all]").forEach((button) => button.addEventListener("click", () => {
@@ -302,13 +388,39 @@ document.addEventListener("click", (event) => {
 const own = window.location.hash === "#3d" && $("[data-turn]");
 if (own) openTurn(own.dataset.turn.split(","));
 
-const toc = $("[data-toc]");
-if (toc) {
-    const links = $$("a", toc);
-    const seen = new IntersectionObserver((entries) => entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
-        links.forEach((link) => (link.hash === `#${entry.target.id}` ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
-    }), { rootMargin: "-15% 0px -70% 0px" });
-    links.forEach((link) => seen.observe(document.getElementById(link.hash.slice(1))));
+/* Which part of the page you are reading, for the bar at the top of the long ones and the index of the guides */
+const lists = $$("[data-local], [data-toc]");
+if (lists.length) {
+    let waiting = false;
+    let last = "";
+    const read = () => {
+        waiting = false;
+        const line = window.innerHeight * .36;
+        const links = $$("a", lists[0]).filter((link) => document.getElementById(link.hash.slice(1)));
+        let on = "";
+        links.forEach((link) => { if (document.getElementById(link.hash.slice(1)).getBoundingClientRect().top < line) on = link.hash; });
+        if (on === last) return;
+        last = on;
+        lists.forEach((list) => {
+            $$("[aria-current]", list).forEach((link) => link.removeAttribute("aria-current"));
+            const link = on && $(`a[href="${on}"]`, list);
+            if (link) link.setAttribute("aria-current", "true");
+            // Only the row of links moves, never the page.
+            if (list.matches("[data-local]")) list.scrollTo({ left: link ? link.offsetLeft - list.offsetLeft - 24 : 0, behavior: calm.matches ? "auto" : "smooth" });
+        });
+    };
+    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(read); } };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    read();
+}
+
+// The list that jumps to another car or brand closes like any menu.
+const hop = $("[data-hop]");
+if (hop) {
+    document.addEventListener("click", (event) => { if (hop.open && !event.target.closest("[data-hop]")) hop.open = false; });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && hop.open) { hop.open = false; $("summary", hop).focus(); } });
+    hop.addEventListener("focusout", (event) => { if (hop.open && event.relatedTarget && !hop.contains(event.relatedTarget)) hop.open = false; });
 }
 
 const form = $("[data-contact]");
@@ -320,4 +432,4 @@ form?.addEventListener("submit", (event) => {
     $("[data-contact-status]").textContent = t("Your email app should now show the draft. If nothing opened, write to contact@enginestarters.org.", "Tu programa de correo debería mostrar ya el borrador. Si no se ha abierto nada, escribe a contact@enginestarters.org.");
 });
 
-export { $, $$, load, hold, getCars, openSheet, compareUrl, readList, toggle };
+export { $, $$, load, hold, getCars, openSheet, compareUrl, readList, readSeen, toggle };

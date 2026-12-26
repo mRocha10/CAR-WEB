@@ -66,7 +66,7 @@ function score(text, name, extra, loose) {
     return total / query.split(" ").length + (joinedTitle.startsWith(joined) ? 20 : 0);
 }
 
-const ORDER = { "Body style": 6, Brand: 6, Car: 4, Page: 1, Guide: 0, Component: 0 };
+const ORDER = { "Body style": 6, Brand: 6, Car: 4, Page: 1, Guide: 0, Component: 0, Comparison: -6 };
 // items: [kind, name, extra words, whatever the caller wants back]
 function search(text, items) {
     if (!plain(text)) return [];

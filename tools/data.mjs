@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { readSpecs, metric } from "../js/specs.js";
 import { SHAPE, FROM_IMAGE, styles } from "./shapes.mjs";
 import { photoOf, carUrl, esc } from "./parts.mjs";
-import { es } from "../js/lang.js";
+import { es, t } from "../js/lang.js";
 import { inSpanish } from "./spec-es.mjs";
 import { SHADES } from "../js/colors.js";
 import { SURFACES } from "../js/finish.js";
@@ -54,7 +54,14 @@ if (es) {
 }
 // Brands with no dealers in the United States. Their dollar prices are conversions. A car of another brand that is not sold there says it itself, with "abroad" in its data.
 const ABROAD = new Set(["alpine", "byd", "citroen", "cupra", "geely", "great-wall", "nio", "peugeot", "renault", "saic", "seat", "skoda", "suzuki", "xpeng"]);
-export const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slug.replace(/-/g, ""), name: text.name, text }));
+// Where each brand was founded, for the list of brands and its menu.
+export const LANDS = { japan: t("Japan", "Japón"), germany: t("Germany", "Alemania"), usa: t("United States", "Estados Unidos"), italy: t("Italy", "Italia"), uk: t("United Kingdom", "Reino Unido"), france: t("France", "Francia"), spain: t("Spain", "España"), korea: t("South Korea", "Corea del Sur"), sweden: t("Sweden", "Suecia"), china: "China", czechia: t("Czechia", "Chequia") };
+const LAND = Object.fromEntries(Object.entries({
+    japan: "acura honda lexus mazda mitsubishi nissan subaru suzuki toyota", germany: "audi bmw mercedes porsche volkswagen", usa: "cadillac chevrolet dodge ford jeep tesla", italy: "alfa-romeo ferrari fiat lamborghini maserati pagani",
+    uk: "aston-martin bentley jaguar land-rover lotus mclaren mini rolls-royce", france: "alpine bugatti citroen peugeot renault", spain: "cupra seat", korea: "genesis hyundai kia", sweden: "koenigsegg polestar volvo", china: "byd geely great-wall nio saic xpeng", czechia: "skoda"
+}).flatMap(([land, slugs]) => slugs.split(" ").map((slug) => [slug, land])));
+export const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slug.replace(/-/g, ""), name: text.name, land: LAND[slug], text }));
+brands.forEach((brand) => { if (!brand.land) throw new Error(`${brand.slug}: no country in LAND`); });
 
 export const cars = brands.flatMap((brand) => {
     const entry = raw[brand.key];
