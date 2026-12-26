@@ -2,6 +2,7 @@
 import { $, $$ } from "./site.js";
 import { motion, touch } from "./turntable.js";
 import { seat, onMesh, whenIdle, calm } from "./live.js";
+import { icon } from "./icons.js";
 import { t } from "./lang.js";
 
 const garage = $("[data-garage]");
@@ -91,6 +92,25 @@ function pick(to, wait = 700) { // the 3D starts to load once the photo has fade
     follow(wait);
 }
 
+/* A long row slides. Someone with a mouse gets a button at each end; fingers and the keyboard already move it. */
+const ends = [["back", -1], ["next", 1]].map(([name, way]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `walk__more walk__more--${name} is-off`;
+    button.tabIndex = -1;
+    button.setAttribute("aria-hidden", "true");
+    button.innerHTML = icon.arrow;
+    button.addEventListener("click", () => index.scrollBy({ left: way * index.clientWidth * 0.6, behavior: calm.matches ? "auto" : "smooth" }));
+    index.after(button);
+    return button;
+});
+function reach() {
+    const rest = index.scrollWidth - index.clientWidth;
+    ends[0].classList.toggle("is-off", index.scrollLeft < 8);
+    ends[1].classList.toggle("is-off", index.scrollLeft > rest - 8);
+}
+index.addEventListener("scroll", reach, { passive: true });
+
 /* Picking a car: the row, the arrow keys, or a swipe anywhere but on a car that is already in 3D */
 links.forEach((link, i) => {
     link.addEventListener("click", (event) => {
@@ -137,11 +157,12 @@ document.addEventListener("close", () => { if (!cars[now].state) follow(0); resu
 // On a phone two viewers of the same car are too much: this one makes room for the full screen one.
 if (KEEP === 1) garage.addEventListener("click", (event) => { if (event.target.closest("[data-turn]") && cars[now].state === "ready") drop(cars[now]); });
 let fits = 0;
-window.addEventListener("resize", () => { clearTimeout(fits); fits = setTimeout(() => order.forEach((car) => car.engine.fit()), 200); });
+window.addEventListener("resize", () => { clearTimeout(fits); fits = setTimeout(() => { reach(); order.forEach((car) => car.engine.fit()); }, 200); });
 
 /* The start. The first photo comes before anything else; the 3D waits until the page has loaded. */
 cars.forEach((car, i) => { car.bay.classList.toggle("is-on", i === 0); car.bay.inert = i !== 0; });
 garage.classList.add("is-live");
+reach();
 if (window.location.hash) pick(cars.findIndex((car) => `#${car.bay.id}` === window.location.hash));
 requestAnimationFrame(() => requestAnimationFrame(() => garage.classList.add("is-set")));
 whenIdle(() => { begun = true; follow(0); });

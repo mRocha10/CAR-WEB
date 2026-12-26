@@ -138,6 +138,8 @@ function row(find) {
     let engine = null;
     const ready = () => own.seats.filter((it) => it.state === "ready");
     const isOpen = () => ready().some((it) => it.seen) && !open();
+    // Two cars turning leave the next one so little of the computer that it takes four times as long. They stop for it, and all set off together.
+    const waits = () => Boolean(busy?.seen) && ready().filter((it) => it.seen).length > 1;
     const near = new IntersectionObserver((entries) => { entries.forEach((entry) => { entry.target.seat.near = entry.isIntersecting; }); settle(); }, { rootMargin: "70% 0px" });
     const seen = new IntersectionObserver((entries) => {
         entries.forEach((entry) => { const it = entry.target.seat; it.seen = entry.isIntersecting; if (it.view) it.view.away = !it.seen; if (it.seen) it.late?.(); });
@@ -156,7 +158,7 @@ function row(find) {
         say(it, text) { if (it.note) it.note.innerHTML = text; },
         join(it) {
             const first = !engine;
-            engine ||= motion([], { isOpen, inline: true, onMesh, onSpin: (on) => ready().forEach((other) => other.spinning(on)) });
+            engine ||= motion([], { isOpen, waits, inline: true, onMesh, onSpin: (on) => ready().forEach((other) => other.spinning(on)) });
             const alone = ready().length === 1;
             it.view.away = !it.seen;
             scale();

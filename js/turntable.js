@@ -3,7 +3,7 @@
 import { load } from "./site.js";
 import { icon } from "./icons.js";
 import { calm } from "./flow.js";
-import { plinth, RADIUS, DEEP } from "./plinth.js";
+import { plinth, grain, RADIUS, DEEP } from "./plinth.js";
 import { t } from "./lang.js";
 
 const API = "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
@@ -93,7 +93,12 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
         // Off the screen, browsers hold the viewer back, so that time does not count.
         const wait = () => { clearTimeout(late); late = setTimeout(() => { if (it.away) wait(); else reject(new Error("too slow")); }, PATIENCE); };
         wait();
+        // Left alone, the viewer draws at most one and a half pixels for each one of the page, and a phone has three. And after any hiccup it drops to a third
+        // of them and takes three seconds to come back. That was the car going soft. Now it has all of them, and never goes under a million of them in the picture.
+        const fine = grain(frame, window.innerWidth < 760 ? 2.6e6 : 4e6);
+        const least = Math.min(1, Math.max(1 / fine, Math.sqrt(1.1e6 / Math.max(1, frame.clientWidth * frame.clientHeight)) / fine));
         new window.Sketchfab(box).init(model.uid, {
+            max_device_pixel_ratio: fine, drs_min: least,
             autostart: 1, preload: 1, camera: 0, dnt: 1, scrollwheel: inline ? 0 : 1, ui_stop: 0, ui_theme: "dark", annotations_visible: 0, max_texture_size: window.innerWidth < 760 ? 1024 : 2048,
             success(ready) {
                 api = ready;
@@ -121,7 +126,7 @@ function viewer(model, frame, { inline = false, color = null, onLoad = () => {} 
                     const small = window.innerWidth < 760;
                     await Promise.all([
                         sure("setFov", LENS), sure("setWireframe", false),
-                        sure("setPostProcessing", { ...(own ? {} : FILM), ...(small ? { ssaoEnable: false } : {}), bloomEnable: false, vignetteEnable: false, grainEnable: false, chromaticAberrationEnable: false, dofEnable: false }),
+                        sure("setPostProcessing", { ...(own ? {} : FILM), sharpenEnable: true, sharpenFactor: window.devicePixelRatio > 1.6 ? 0.1 : 0.15, ...(small ? { ssaoEnable: false } : {}), bloomEnable: false, vignetteEnable: false, grainEnable: false, chromaticAberrationEnable: false, dofEnable: false }),
                         !own && sure("setEnvironment", { uid: STUDIO.uid, exposure: STUDIO.exposure, lightIntensity: 1, shadowEnabled: true, blur: 0, rotation: light.rotation - facing }),
                         // The lamps of its author go dark. Taking them away would make the viewer build the whole picture again, some seconds in a big model.
                         ...(own ? [] : [0, 1, 2].map((lamp) => ask("setLight", lamp, { intensity: 0 })))
@@ -156,8 +161,8 @@ const mix = (from, to, part) => from + (to - from) * part;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const soften = (part) => 1 - (1 - part) ** 4;
 
-// home: what takes the focus back from the viewer. onMesh: someone picked a color in the viewer's own menu. inline: up and down, and the wheel, belong to the page.
-function motion(list, { home, isOpen, onSpin, onMesh = () => {}, inline = false }) {
+// home: what takes the focus back from the viewer. waits: says when they stand still for a while. onMesh: someone picked a color in the viewer's own menu. inline: up and down, and the wheel, belong to the page.
+function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => false, inline = false }) {
     let views = [];
     const [, across, rise] = ANGLES[0];
     const pose = { turn: across + 0.9, rise: rise + 0.07, zoom: 1.12, aside: [0, 0, 0] };
@@ -290,9 +295,10 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, inline = false 
         } else if (held) {
             speed = 0;
         } else {
-            const idle = spins && now - since > (pose.zoom < 0.8 ? STUDY : REST);
+            const waiting = waits();
+            const idle = spins && !waiting && now - since > (pose.zoom < 0.8 ? STUDY : REST);
             // What is left of your push dies down; its own turn comes up slowly.
-            speed = mix(speed, idle ? sense * SPEED : 0, 1 - Math.exp(-past / (idle ? 700 : 260)));
+            speed = mix(speed, idle ? sense * SPEED : 0, 1 - Math.exp(-past / (idle || waiting ? 700 : 260)));
             if (Math.abs(speed) < 0.0004) speed = 0;
             pose.turn += (speed * past) / 1000;
             if (idle) {

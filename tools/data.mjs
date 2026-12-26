@@ -52,8 +52,8 @@ if (es) {
     Object.entries(models).filter(([, model]) => model.shows).forEach(([id, model]) => { if (!said[id]) throw new Error(`${id}: no Spanish note for its 3D model`); model.shows = said[id]; });
     Object.entries(pictures).forEach(([name, credit]) => { if (!alt[name]) throw new Error(`${name}: no Spanish alt text`); credit.alt = alt[name]; });
 }
-// Brands with no dealers in the United States. Their dollar prices are conversions.
-const ABROAD = new Set(["byd", "geely", "great-wall", "nio", "peugeot", "renault", "saic", "seat", "skoda", "xpeng"]);
+// Brands with no dealers in the United States. Their dollar prices are conversions. A car of another brand that is not sold there says it itself, with "abroad" in its data.
+const ABROAD = new Set(["alpine", "byd", "citroen", "cupra", "geely", "great-wall", "nio", "peugeot", "renault", "saic", "seat", "skoda", "suzuki", "xpeng"]);
 export const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slug.replace(/-/g, ""), name: text.name, text }));
 
 export const cars = brands.flatMap((brand) => {
@@ -67,7 +67,7 @@ export const cars = brands.flatMap((brand) => {
             id: `${brand.key}.${id}`, b: brand.key, m: id, slug: brand.slug, page: `${brand.slug}-${slugify(name)}`, brand: brand.name, model: name, name: name.startsWith(brand.name) ? name : `${brand.name} ${name}`,
             engine, gearbox: spec.transmission, assist: spec.driverAssist, warranty: spec.warranty, version: spec.version, tank: /([\d.]+) kWh/.test(spec.fuelTank) ? spec.fuelTank.replace(/.*?([\d.]+) kWh.*/, "$1 kWh battery") : /gal/i.test(spec.fuelTank) ? spec.fuelTank : null, economy: spec.mpg,
             ev, fuel: ev ? "electric" : /(?<!mild-)hybrid|electric motor/i.test(engine) ? "hybrid" : /diesel/i.test(engine) ? "diesel" : "gas",
-            abroad: ABROAD.has(brand.slug), shape: SHAPE[id] || FROM_IMAGE[spec.image.split("/").pop()], ...readSpecs(spec)
+            abroad: Boolean(spec.abroad) || ABROAD.has(brand.slug), shape: SHAPE[id] || FROM_IMAGE[spec.image.split("/").pop()], ...readSpecs(spec)
         };
         if (car.range !== null && !car.test) throw new Error(`${car.id}: the range does not say its test (EPA, WLTP or CLTC)`);
         car.styles = styles(car);

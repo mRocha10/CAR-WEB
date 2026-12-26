@@ -106,6 +106,9 @@ void main() {
     gl_FragColor = vec4(pow(max(col, 0.), vec3(1. / 2.2)) + grain / 255., 1.);
 }`;
 
+// How many pixels of the screen to draw for each one of the page: all it has, up to a number that a phone or a laptop can keep turning.
+const grain = (frame, most) => Math.min(3, window.devicePixelRatio || 1, Math.max(1.5, Math.sqrt(most / Math.max(1, frame.clientWidth * frame.clientHeight))));
+
 function plinth(frame, model) {
     const canvas = document.createElement("canvas");
     canvas.className = "turn__plinth";
@@ -140,7 +143,7 @@ function plinth(frame, model) {
     return {
         // The eye and the point it looks at, from the middle of the car, in its own axes.
         draw(eye, target, lens) {
-            const thick = Math.min(window.devicePixelRatio || 1, 1.5);
+            const thick = grain(frame, 1.6e6);
             const [w, h] = [Math.round(frame.clientWidth * thick), Math.round(frame.clientHeight * thick)];
             const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + model.size + w + "x" + h;
             if (now === drawn || !w || !h || !works) return;
@@ -168,4 +171,4 @@ function plinth(frame, model) {
     };
 }
 
-export { plinth, RADIUS, DEEP };
+export { plinth, grain, RADIUS, DEEP };

@@ -79,7 +79,10 @@ function bars(group) {
         const low = (seenBetter || metric(key).better) === "low";
         return `<div class="bar"><h3>${metric(key).label}<small>${low ? t("Less is better", "Menos es mejor") : t("More is better", "Más es mejor")}</small></h3><ul>${group.map((car, index) => `<li${best.includes(index) ? ' class="is-best"' : ""}><span>${car.name}</span>${car[key] === null ? `<span class="bar__none">${t("Not listed", "Sin dato")}</span>` : `<div class="bar__track"><div class="bar__fill" style="--v:${(seen(car[key]) / top).toFixed(4)}"></div><b>${show(key, car)}</b></div>`}</li>`).join("")}</ul></div>`;
     };
-    const mixed = `<div class="bar"><h3>${tests(group) ? t("Electric range<small>Different tests", "Autonomía eléctrica<small>Pruebas distintas") : t("Economy<small>Different units", "Consumo<small>Unidades distintas")}</small></h3><ul>${group.map((car) => `<li><span>${car.name}</span><div class="bar__track"><b>${economy(car)}</b></div></li>`).join("")}</ul></div>`;
+    // Some cars have no economy figure at all: say so, and only speak of different units when there are two of them.
+    const known = group.filter((car) => economy(car) !== NONE);
+    const why = tests(group) ? t("Electric range<small>Different tests", "Autonomía eléctrica<small>Pruebas distintas") : economyKey(known) ? `${metric(economyKey(known)).label}<small>` : t("Economy<small>Different units", "Consumo<small>Unidades distintas");
+    const mixed = known.length ? `<div class="bar"><h3>${why}</small></h3><ul>${group.map((car) => `<li><span>${car.name}</span>${known.includes(car) ? `<div class="bar__track"><b>${economy(car)}</b></div>` : `<span class="bar__none">${t("Not listed", "Sin dato")}</span>`}</li>`).join("")}</ul></div>` : "";
     // A figure nobody in the group has says nothing.
     const html = keys.filter((key) => group.some((car) => car[key] !== null)).map(row);
     if (!fuel) html.splice(5, 0, mixed);

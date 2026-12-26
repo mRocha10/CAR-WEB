@@ -143,6 +143,18 @@
       {
         "id": "vulcan",
         "name": "Vulcan"
+      },
+      {
+        "id": "dbx",
+        "name": "DBX"
+      },
+      {
+        "id": "db12",
+        "name": "DB12"
+      },
+      {
+        "id": "valkyrie",
+        "name": "Valkyrie"
       }
     ],
     "specs": {
@@ -239,6 +251,65 @@
         "driverAssist": "Track Mode, Advanced Suspension System",
         "warranty": "Custom Aston Martin Limited Warranty",
         "source": "https://en.wikipedia.org/wiki/Aston_Martin_Vulcan"
+      },
+      "dbx": {
+        "image": "../images/types/suv.png",
+        "engine": "4.0L Twin-Turbo V8",
+        "horsepower": "542 hp",
+        "torque": "516 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "14 city / 18 highway",
+        "price": "$176,900",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "181 mph",
+        "dimensions": "198.4\" L x 78.7\" W x 66.1\" H",
+        "weight": "4,949 lbs",
+        "cargoCapacity": "22.3 cu ft",
+        "fuelTank": "22.4 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mileage limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2021 DBX",
+        "source": "https://www.cars.com/research/aston_martin-dbx-2021/ https://www.motor1.com/news/383278/2021-aston-martin-dbx-debuts/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/aston-martin-dbx-4.0-v8-550hp-awd-automatic-38073"
+      },
+      "db12": {
+        "image": "../images/types/sports-car.png",
+        "engine": "4.0L Twin-Turbo V8",
+        "horsepower": "671 hp",
+        "torque": "590 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "15 city / 22 highway",
+        "price": "$245,000",
+        "acceleration": "0-60 mph in 3.6 seconds",
+        "topSpeed": "202 mph",
+        "dimensions": "186.0\" L x 78.0\" W x 51.0\" H",
+        "weight": "3,715 lbs",
+        "cargoCapacity": "9.3 cu ft",
+        "fuelTank": "20.6 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mileage limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2024 DB12 Coupe",
+        "source": "https://www.edmunds.com/aston-martin/db12/2024/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/aston-martin-db12-4.0-v8-680hp-automatic-48721"
+      },
+      "valkyrie": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.5L V12 Hybrid",
+        "horsepower": "1,139 hp",
+        "torque": "664 lb-ft",
+        "transmission": "7-speed Automated Manual",
+        "mpg": "N/A",
+        "price": "$3,500,000",
+        "acceleration": "0-60 mph in 2.5 seconds",
+        "topSpeed": "215 mph",
+        "dimensions": "177.2\" L x 77.4\" W x 42.1\" H",
+        "weight": "2,954 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mileage limited warranty",
+        "version": "2022 Valkyrie",
+        "source": "https://en.wikipedia.org/wiki/Aston_Martin_Valkyrie https://carmagazine.co.uk/car-reviews/aston-martin/valkyrie-hypercar https://news.dupontregistry.com/aston-martin/aston-martin-valkyrie-price-specs-pics/"
       }
     }
   },
@@ -263,6 +334,42 @@
       {
         "id": "eTron",
         "name": "e-Tron"
+      },
+      {
+        "id": "s5",
+        "name": "S5"
+      },
+      {
+        "id": "rsq8",
+        "name": "RS Q8"
+      },
+      {
+        "id": "rs3",
+        "name": "RS 3"
+      },
+      {
+        "id": "rs7",
+        "name": "RS 7"
+      },
+      {
+        "id": "rs6",
+        "name": "RS 6"
+      },
+      {
+        "id": "etrongt",
+        "name": "RS e-tron GT"
+      },
+      {
+        "id": "ttrs",
+        "name": "TT RS"
+      },
+      {
+        "id": "q4",
+        "name": "Q4 e-tron"
+      },
+      {
+        "id": "a1",
+        "name": "A1"
       }
     ],
     "specs": {
@@ -361,6 +468,189 @@
         "version": "2022 e-tron Premium quattro, power with boost",
         "source": "https://www.edmunds.com/audi/e-tron/2022/st-401913376/features-specs https://www.kbb.com/audi/e-tron/2022/specs/ https://www.cargurus.com/Cars/2022-Audi-e-tron-Reviews-c31347 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/",
         "kwh": 43.4
+      },
+      "s5": {
+        "image": "../images/types/sedan.png",
+        "engine": "3.0L Twin-Turbo V6",
+        "horsepower": "349 hp",
+        "torque": "369 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "21 city / 30 highway",
+        "price": "$53,900",
+        "acceleration": "0-60 mph in 4.8 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "187.6\" L x 72.6\" W x 54.5\" H",
+        "weight": "3,693 lbs",
+        "cargoCapacity": "16.4 cu ft",
+        "fuelTank": "15.3 gallons",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 S5 Sportback",
+        "source": "https://media.audiusa.com/assets/documents/original/8519-2022MYCOfullmodelpressreleaseFINAL.pdf https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-s5-sportback-f5-facelift-2019-3.0-tfsi-v6-354hp-quattro-tiptronic-52219"
+      },
+      "rsq8": {
+        "image": "../images/types/suv.png",
+        "engine": "4.0L Twin-Turbo V8 Mild-Hybrid",
+        "horsepower": "591 hp",
+        "torque": "590 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "13 city / 19 highway",
+        "price": "$114,500",
+        "acceleration": "0-60 mph in 3.8 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "197.3\" L x 78.7\" W x 66.7\" H",
+        "weight": "5,104 lbs",
+        "cargoCapacity": "21.4 cu ft",
+        "fuelTank": "22.4 gallons",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2021 RS Q8",
+        "source": "https://media.audiusa.com/releases/434 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-rsq8-4m-4.0-tfsi-v8-600hp-mild-hybrid-quattro-tiptronic-cod-38134"
+      },
+      "rs3": {
+        "image": "../images/types/sedan.png",
+        "engine": "2.5L Turbo 5-Cylinder",
+        "horsepower": "401 hp",
+        "torque": "369 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "20 city / 29 highway",
+        "price": "$58,900",
+        "acceleration": "0-60 mph in 3.8 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "178.8\" L x 72.9\" W x 55.6\" H",
+        "weight": "3,472 lbs",
+        "cargoCapacity": "11.3 cu ft",
+        "fuelTank": "14.5 gallons",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 RS 3 Sedan",
+        "source": "https://media.audiusa.com/releases/522 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-rs3-sedan-8y-2.5-tfsi-400hp-quattro-s-tronic-44004"
+      },
+      "rs7": {
+        "image": "../images/types/sedan.png",
+        "engine": "4.0L Twin-Turbo V8 Mild-Hybrid",
+        "horsepower": "591 hp",
+        "torque": "590 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "15 city / 22 highway",
+        "price": "$114,000",
+        "acceleration": "0-60 mph in 3.6 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "197.2\" L x 76.8\" W x 56.1\" H",
+        "weight": "4,553 lbs",
+        "cargoCapacity": "18.9 cu ft",
+        "fuelTank": "19.3 gallons",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2021 RS 7",
+        "source": "https://media.audiusa.com/releases/393 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-rs7-sportback-c8-4.0-tfsi-v8-600hp-quattro-tiptronic-mild-hybrid-37649"
+      },
+      "rs6": {
+        "image": "../images/types/hatchback.png",
+        "engine": "4.0L Twin-Turbo V8 Mild-Hybrid",
+        "horsepower": "591 hp",
+        "torque": "590 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "15 city / 22 highway",
+        "price": "$109,000",
+        "acceleration": "0-60 mph in 3.6 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "194.4\" L x 74.3\" W x 57.8\" H",
+        "weight": "4,575 lbs",
+        "cargoCapacity": "20.0 cu ft",
+        "fuelTank": "19.3 gallons",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2021 RS 6 Avant",
+        "source": "https://media.audiusa.com/releases/434 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-rs6-avant-c8-4.0-tfsi-v8-600hp-mild-hybrid-quattro-tiptronic-cod-37659"
+      },
+      "etrongt": {
+        "image": "../images/types/sedan.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "637 hp",
+        "torque": "612 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 232 miles (EPA)",
+        "price": "$139,900",
+        "acceleration": "0-60 mph in 3.3 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "196.4\" L x 77.3\" W x 55.7\" H",
+        "weight": "5,174 lbs",
+        "cargoCapacity": "12.4 cu ft",
+        "fuelTank": "N/A (Battery: 93.4 kWh)",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "kwh": 41.8,
+        "version": "2022 RS e-tron GT",
+        "source": "https://media.audiusa.com/releases/484 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-rs-e-tron-gt-93.4-kwh-646hp-quattro-42205"
+      },
+      "ttrs": {
+        "image": "../images/types/sports-car.png",
+        "engine": "2.5L Turbo 5-Cylinder",
+        "horsepower": "394 hp",
+        "torque": "354 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "20 city / 29 highway",
+        "price": "$73,200",
+        "acceleration": "0-60 mph in 3.7 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "165.4\" L x 72.1\" W x 52.9\" H",
+        "weight": "3,252 lbs",
+        "cargoCapacity": "10.8 cu ft",
+        "fuelTank": "14.5 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 TT RS Coupe",
+        "source": "https://media.audiusa.com/releases/502 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-tt-rs-coupe-8s-facelift-2019-2.5-tfsi-400hp-quattro-s-tronic-51337"
+      },
+      "q4": {
+        "image": "../images/types/suv.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "295 hp",
+        "torque": "339 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 241 miles (EPA)",
+        "price": "$49,900",
+        "acceleration": "0-60 mph in 5.8 seconds",
+        "topSpeed": "112 mph",
+        "dimensions": "180.6\" L x 73.4\" W x 63.7\" H",
+        "weight": "4,861 lbs",
+        "cargoCapacity": "18.4 cu ft",
+        "fuelTank": "N/A (Battery: 82 kWh)",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "kwh": 35.6,
+        "version": "2022 Q4 50 e-tron quattro",
+        "source": "https://www.edmunds.com/audi/q4-e-tron/2022/ https://media.audiusa.com/assets/documents/original/10038-MY2022Q4etronTechnicalSpecifications.pdf https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/audi-q4-e-tron-50-82-kwh-299hp-quattro-42801"
+      },
+      "a1": {
+        "image": "../images/types/hatchback.png",
+        "engine": "1.5L Turbo 4-Cylinder",
+        "horsepower": "148 hp",
+        "torque": "184 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "41 combined",
+        "price": "$30,500",
+        "acceleration": "0-60 mph in 8.1 seconds",
+        "topSpeed": "139 mph",
+        "dimensions": "158.6\" L x 68.5\" W x 55.5\" H",
+        "weight": "2,601 lbs",
+        "cargoCapacity": "11.8 cu ft",
+        "fuelTank": "10.6 gallons",
+        "driverAssist": "Audi Pre Sense",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£28,810",
+        "sprint": "0-62 mph",
+        "version": "A1 Sportback 35 TFSI S line, automatic, British version",
+        "source": "https://www.autoexpress.co.uk/audi/a1/prices-specs/86537/35-tfsi-s-line-5dr-s-tronic https://www.auto-data.net/en/audi-a1-sportback-gb-35-tfsi-150hp-s-tronic-35811",
+        "abroad": true
       }
     }
   },
@@ -506,6 +796,54 @@
       {
         "id": "7series",
         "name": "7 Series"
+      },
+      {
+        "id": "x6",
+        "name": "X6 M"
+      },
+      {
+        "id": "xm",
+        "name": "XM"
+      },
+      {
+        "id": "m2",
+        "name": "M2"
+      },
+      {
+        "id": "m4",
+        "name": "M4"
+      },
+      {
+        "id": "m5",
+        "name": "M5"
+      },
+      {
+        "id": "m8",
+        "name": "M8"
+      },
+      {
+        "id": "x1",
+        "name": "X1"
+      },
+      {
+        "id": "x7",
+        "name": "X7"
+      },
+      {
+        "id": "ix",
+        "name": "iX"
+      },
+      {
+        "id": "i5",
+        "name": "i5"
+      },
+      {
+        "id": "i8",
+        "name": "i8"
+      },
+      {
+        "id": "m240i",
+        "name": "M240i"
       }
     ],
     "specs": {
@@ -603,6 +941,238 @@
         "warranty": "4-year/50,000-mile limited warranty",
         "version": "2021 740i Sedan",
         "source": "https://www.edmunds.com/bmw/7-series/2021/trims https://www.cargurus.com/research/2021-BMW-7-Series-c30414 https://www.kbb.com/bmw/7-series/2022/specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "x6": {
+        "image": "../images/types/suv.png",
+        "engine": "4.4L Twin-Turbo V8",
+        "horsepower": "617 hp",
+        "torque": "553 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "13 city / 18 highway",
+        "price": "$117,600",
+        "acceleration": "0-60 mph in 3.7 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "194.3\" L x 78.9\" W x 66.8\" H",
+        "weight": "5,375 lbs",
+        "cargoCapacity": "27.4 cu ft",
+        "fuelTank": "21.9 gallons",
+        "driverAssist": "Lane Departure Warning, Blind Spot Detection",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2020 X6 M Competition",
+        "source": "https://newsroom.bmwgroup.com/americas/the-new-2020-bmw-x5-m-and-x6-m https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-x6-g06-m50i-530hp-xdrive-steptronic-37403"
+      },
+      "xm": {
+        "image": "../images/types/suv.png",
+        "engine": "4.4L Twin-Turbo V8 Plug-In Hybrid",
+        "horsepower": "644 hp",
+        "torque": "590 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "12 city / 17 highway",
+        "price": "$159,000",
+        "acceleration": "0-60 mph in 4.1 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "201.2\" L x 78.9\" W x 69.1\" H",
+        "weight": "6,062 lbs",
+        "cargoCapacity": "18.6 cu ft",
+        "fuelTank": "18.2 gallons",
+        "driverAssist": "Lane Departure Warning, Blind Spot Detection",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2023 XM",
+        "source": "https://www.press.bmwgroup.com/usa/article/detail/T0404063EN_US https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-xm-g09-4.4-v8-653hp-plug-in-hybrid-xdrive-steptronic-46570"
+      },
+      "m2": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.0L Twin-Turbo Inline-6",
+        "horsepower": "453 hp",
+        "torque": "406 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "16 city / 24 highway",
+        "price": "$62,200",
+        "acceleration": "0-60 mph in 4.1 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "180.3\" L x 74.3\" W x 55.2\" H",
+        "weight": "3,814 lbs",
+        "cargoCapacity": "13.8 cu ft",
+        "fuelTank": "13.7 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2023 M2, manual",
+        "source": "https://www.press.bmwgroup.com/usa/article/detail/T0404581EN_US https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-m2-g87-3.0-460hp-46670"
+      },
+      "m4": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.0L Twin-Turbo Inline-6",
+        "horsepower": "503 hp",
+        "torque": "479 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "16 city / 23 highway",
+        "price": "$74,700",
+        "acceleration": "0-60 mph in 3.8 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "188.7\" L x 74.3\" W x 54.8\" H",
+        "weight": "3,880 lbs",
+        "cargoCapacity": "12 cu ft",
+        "fuelTank": "15.6 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2021 M4 Competition Coupe",
+        "source": "https://newsroom.bmwgroup.com/americas/the-new-2021-bmw-m3-sedan-and-m4-coupe https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-m4-g82-competition-3.0-510hp-steptronic-41300"
+      },
+      "m5": {
+        "image": "../images/types/sedan.png",
+        "engine": "4.4L Twin-Turbo V8 Plug-In Hybrid",
+        "horsepower": "717 hp",
+        "torque": "738 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "12 city / 17 highway",
+        "price": "$119,500",
+        "acceleration": "0-60 mph in 3.4 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "200.6\" L x 77.6\" W x 59.4\" H",
+        "weight": "5,390 lbs",
+        "cargoCapacity": "16.5 cu ft",
+        "fuelTank": "15.9 gallons",
+        "driverAssist": "Lane Departure Warning, Blind Spot Detection",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2025 M5",
+        "source": "https://www.press.bmwgroup.com/usa/article/detail/T0443395EN_US https://www.edmunds.com/bmw/m5/2025/features-specs https://www.auto-data.net/en/bmw-m5-g90-4.4-v8-727hp-plug-in-hybrid-m-xdrive-m-steptronic-52105"
+      },
+      "m8": {
+        "image": "../images/types/convertible.png",
+        "engine": "4.4L Twin-Turbo V8",
+        "horsepower": "617 hp",
+        "torque": "553 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "15 city / 21 highway",
+        "price": "$155,500",
+        "acceleration": "0-60 mph in 3.1 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "191.6\" L x 75.1\" W x 53.3\" H",
+        "weight": "4,560 lbs",
+        "cargoCapacity": "12.4 cu ft",
+        "fuelTank": "20.1 gallons",
+        "driverAssist": "Lane Departure Warning, Blind Spot Detection",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2020 M8 Competition Convertible",
+        "source": "https://www.press.bmwgroup.com/usa/article/detail/T0296777EN_US https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-m8-convertible-f91-competition-4.4-v8-625hp-xdrive-steptronic-37534"
+      },
+      "x1": {
+        "image": "../images/types/suv.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "241 hp",
+        "torque": "295 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "25 city / 34 highway",
+        "price": "$38,600",
+        "acceleration": "0-60 mph in 6.2 seconds",
+        "topSpeed": "130 mph",
+        "dimensions": "177.2\" L x 72.6\" W x 64.6\" H",
+        "weight": "3,750 lbs",
+        "cargoCapacity": "25.7 cu ft",
+        "fuelTank": "14.3 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2023 X1 xDrive28i",
+        "source": "https://www.press.bmwgroup.com/usa/article/detail/T0394853EN_US https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-x1-u11-28i-241hp-xdrive-steptronic-52148"
+      },
+      "x7": {
+        "image": "../images/types/suv.png",
+        "engine": "3.0L Turbo Inline-6 Mild-Hybrid",
+        "horsepower": "375 hp",
+        "torque": "383 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "21 city / 25 highway",
+        "price": "$77,850",
+        "acceleration": "0-60 mph in 5.8 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "204.0\" L x 78.7\" W x 72.2\" H",
+        "weight": "5,324 lbs",
+        "cargoCapacity": "48.6 cu ft (third row folded) / 12.8 cu ft (all seats up)",
+        "fuelTank": "21.9 gallons",
+        "driverAssist": "Lane Departure Warning, Blind Spot Detection",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2023 X7 xDrive40i",
+        "source": "https://www.press.bmwgroup.com/usa/article/attachment/T0380774EN_US/536637 https://www.edmunds.com/bmw/x7/2023/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-x7-g07-facelift-2022-40i-380hp-mild-hybrid-xdrive-steptronic-45764"
+      },
+      "ix": {
+        "image": "../images/types/suv.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "516 hp",
+        "torque": "564 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 324 miles (EPA)",
+        "price": "$83,200",
+        "acceleration": "0-60 mph in 4.4 seconds",
+        "topSpeed": "124 mph",
+        "dimensions": "195.0\" L x 77.4\" W x 66.8\" H",
+        "weight": "5,659 lbs",
+        "cargoCapacity": "35.5 cu ft",
+        "fuelTank": "N/A (Battery: 111.5 kWh)",
+        "driverAssist": "Lane Departure Warning, Blind Spot Detection",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "kwh": 39.0,
+        "version": "2022 iX xDrive50",
+        "source": "https://www.press.bmwgroup.com/usa/article/detail/T0334227EN_US https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-ix-i20-111.5-kwh-523hp-xdrive50-43229"
+      },
+      "i5": {
+        "image": "../images/types/sedan.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "593 hp",
+        "torque": "605 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 256 miles (EPA)",
+        "price": "$84,100",
+        "acceleration": "0-60 mph in 3.7 seconds",
+        "topSpeed": "143 mph",
+        "dimensions": "199.2\" L x 74.8\" W x 59.3\" H",
+        "weight": "5,247 lbs",
+        "cargoCapacity": "17.3 cu ft",
+        "fuelTank": "N/A (Battery: 81.2 kWh)",
+        "driverAssist": "Lane Departure Warning, Blind Spot Detection",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "kwh": 37.0,
+        "version": "2024 i5 M60 xDrive",
+        "source": "https://newsroom.bmwgroup.com/americas/the-all-new-2024-bmw-5-series https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-i5-sedan-g60-m60-81.2-kwh-601hp-xdrive-48720"
+      },
+      "i8": {
+        "image": "../images/types/sports-car.png",
+        "engine": "1.5L Turbo 3-Cylinder Plug-In Hybrid",
+        "horsepower": "357 hp",
+        "torque": "420 lb-ft",
+        "transmission": "6-speed Automatic",
+        "mpg": "28 city / 29 highway",
+        "price": "$143,400",
+        "acceleration": "0-60 mph in 4.2 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "184.6\" L x 76.5\" W x 51.1\" H",
+        "weight": "3,274 lbs",
+        "cargoCapacity": "5.4 cu ft",
+        "fuelTank": "7.9 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2017 i8",
+        "source": "https://www.press.bmwgroup.com/usa/article/detail/T0261023EN_US/model-year-2017-update-information https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-i8-coupe-i12-1.5-7.1-kwh-362hp-xdrive-automatic-19684"
+      },
+      "m240i": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.0L Turbo Inline-6 Mild-Hybrid",
+        "horsepower": "382 hp",
+        "torque": "369 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "23 city / 32 highway",
+        "price": "$48,550",
+        "acceleration": "0-60 mph in 4.3 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "179.1\" L x 72.4\" W x 55.3\" H",
+        "weight": "3,726 lbs",
+        "cargoCapacity": "13.8 cu ft",
+        "fuelTank": "13.7 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 M240i xDrive Coupe",
+        "source": "https://www.cars.com/research/bmw-m240-2022/specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bmw-2-series-coupe-g42-m240i-374hp-xdrive-steptronic-sport-43835"
       }
     }
   },
@@ -627,6 +1197,22 @@
       {
         "id": "songplus",
         "name": "Song Plus"
+      },
+      {
+        "id": "dolphin",
+        "name": "Dolphin"
+      },
+      {
+        "id": "sealu",
+        "name": "Seal U"
+      },
+      {
+        "id": "sealion7",
+        "name": "Sealion 7"
+      },
+      {
+        "id": "seagull",
+        "name": "Seagull"
       }
     ],
     "specs": {
@@ -724,6 +1310,90 @@
         "warranty": "6-year/90,000-mile limited warranty",
         "version": "Seal U Comfort",
         "source": "https://ev-database.org/car/2094/BYD-SEAL-U-718-kWh-Comfort"
+      },
+      "dolphin": {
+        "image": "../images/types/hatchback.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "201 hp",
+        "torque": "229 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 265 miles (WLTP)",
+        "price": "$32,000",
+        "acceleration": "0-60 mph in 7 seconds",
+        "topSpeed": "99 mph",
+        "dimensions": "168.9\" L x 69.7\" W x 61.8\" H",
+        "weight": "3,655 lbs",
+        "cargoCapacity": "12.9 cu ft",
+        "fuelTank": "N/A (Battery: 60 kWh)",
+        "driverAssist": "BYD DiPilot, Adaptive Cruise Control, Lane Keeping Assist",
+        "warranty": "6-year/93,750-mile limited warranty",
+        "converted": "£30,220",
+        "sprint": "0-62 mph",
+        "version": "Dolphin Comfort 60.4 kWh, British version",
+        "source": "https://www.autoexpress.co.uk/byd/dolphin/prices-specs/103786/150kw-comfort-60.4kwh-auto https://www.auto-data.net/en/byd-dolphin-60-kwh-204hp-bev-48450"
+      },
+      "sealu": {
+        "image": "../images/types/suv.png",
+        "engine": "1.5L Turbo 4-Cylinder Plug-In Hybrid",
+        "horsepower": "320 hp",
+        "torque": "406 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "N/A",
+        "price": "$42,200",
+        "acceleration": "0-60 mph in 5.9 seconds",
+        "topSpeed": "112 mph",
+        "dimensions": "188.0\" L x 74.4\" W x 65.7\" H",
+        "weight": "4,630 lbs",
+        "cargoCapacity": "15.0 cu ft",
+        "fuelTank": "15.8 gallons",
+        "driverAssist": "BYD DiPilot, Adaptive Cruise Control, Lane Keeping Assist",
+        "warranty": "6-year/93,750-mile limited warranty",
+        "converted": "£39,880",
+        "sprint": "0-62 mph",
+        "version": "Seal U DM-i AWD Design, British version",
+        "source": "https://www.autoexpress.co.uk/byd/seal-u/prices-specs/105490/1.5t-dm-i-awd-design-5dr-auto https://www.auto-data.net/en/byd-seal-u-dm-i-1.5l-18.3-kwh-324hp-plug-in-hybrid-awd-e-cvt-52764"
+      },
+      "sealion7": {
+        "image": "../images/types/suv.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "309 hp",
+        "torque": "280 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 300 miles (WLTP)",
+        "price": "$49,800",
+        "acceleration": "0-60 mph in 6.7 seconds",
+        "topSpeed": "134 mph",
+        "dimensions": "190.2\" L x 75.8\" W x 63.8\" H",
+        "weight": "4,905 lbs",
+        "cargoCapacity": "18.4 cu ft",
+        "fuelTank": "N/A (Battery: 82.5 kWh)",
+        "driverAssist": "BYD DiPilot, Adaptive Cruise Control, Lane Keeping Assist",
+        "warranty": "6-year/93,750-mile limited warranty",
+        "converted": "£47,015",
+        "sprint": "0-62 mph",
+        "version": "Sealion 7 Comfort, British version",
+        "source": "https://www.autoexpress.co.uk/byd/sealion-7/prices-specs/107106/230kw-comfort-83kwh-5dr-auto https://www.auto-data.net/en/byd-sealion-7-82.5-kwh-313hp-electric-53443"
+      },
+      "seagull": {
+        "image": "../images/types/hatchback.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "87 hp",
+        "torque": "129 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 200 miles (WLTP)",
+        "price": "$23,200",
+        "acceleration": "0-60 mph in 12.1 seconds",
+        "topSpeed": "93 mph",
+        "dimensions": "157.1\" L x 67.7\" W x 62.6\" H",
+        "weight": "3,020 lbs",
+        "cargoCapacity": "10.9 cu ft",
+        "fuelTank": "N/A (Battery: 43.2 kWh)",
+        "driverAssist": "BYD DiPilot, Adaptive Cruise Control, Lane Keeping Assist",
+        "warranty": "6-year/93,750-mile limited warranty",
+        "converted": "£21,965",
+        "sprint": "0-62 mph",
+        "version": "Dolphin Surf Boost 43.2 kWh, British version",
+        "source": "https://www.autoexpress.co.uk/byd/dolphin-surf/prices-specs/108110/65kw-boost-43kwh-5dr-auto https://www.auto-data.net/en/byd-dolphin-surf-43.2-kwh-88hp-electric-54371"
       }
     }
   },
@@ -868,6 +1538,30 @@
       {
         "id": "bolt",
         "name": "Bolt EV"
+      },
+      {
+        "id": "equinox",
+        "name": "Equinox"
+      },
+      {
+        "id": "malibu",
+        "name": "Malibu"
+      },
+      {
+        "id": "blazer",
+        "name": "Blazer"
+      },
+      {
+        "id": "zr1",
+        "name": "Corvette ZR1"
+      },
+      {
+        "id": "silveradoEV",
+        "name": "Silverado EV"
+      },
+      {
+        "id": "traverse",
+        "name": "Traverse"
       }
     ],
     "specs": {
@@ -966,6 +1660,121 @@
         "version": "2021 Bolt EV LT",
         "source": "https://www.edmunds.com/chevrolet/bolt-ev/2021/st-401880751/features-specs https://www.truecar.com/chevrolet/bolt-ev/2021 https://www.cars.com/research/chevrolet-bolt_ev-2021/specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/",
         "kwh": 28.7
+      },
+      "equinox": {
+        "image": "../images/types/suv.png",
+        "engine": "1.5L Turbo 4-Cylinder",
+        "horsepower": "170 hp",
+        "torque": "203 lb-ft",
+        "transmission": "6-speed Automatic",
+        "mpg": "26 city / 31 highway",
+        "price": "$30,600",
+        "acceleration": "0-60 mph in 8.9 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "183.1\" L x 72.6\" W x 65.4\" H",
+        "weight": "3,325 lbs",
+        "cargoCapacity": "29.9 cu ft",
+        "fuelTank": "14.8 gallons",
+        "driverAssist": "Forward Collision Alert, Lane Keep Assist",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2022 Equinox RS, front-wheel drive",
+        "source": "https://www.cars.com/research/chevrolet-equinox-2022/specs/420765 https://www.zeroto60times.com/vehicle-make/chevrolet-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/chevrolet-equinox-iii-facelift-2021-1.5i-turbo-173hp-hydra-matic-45290"
+      },
+      "malibu": {
+        "image": "../images/types/sedan.png",
+        "engine": "1.5L Turbo 4-Cylinder",
+        "horsepower": "160 hp",
+        "torque": "184 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "29 city / 36 highway",
+        "price": "$26,800",
+        "acceleration": "0-60 mph in 7.8 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "193.8\" L x 73.0\" W x 57.6\" H",
+        "weight": "3,159 lbs",
+        "cargoCapacity": "15.7 cu ft",
+        "fuelTank": "15.8 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2021 Malibu LT",
+        "source": "https://www.cars.com/research/chevrolet-malibu-2021/specs https://www.jdpower.com/cars/2021/chevrolet/malibu/sedan-4d-lt/specs https://www.zeroto60times.com/vehicle-make/chevrolet-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/chevrolet-malibu-ix-facelift-2019-1.5-165hp-cvt-34796"
+      },
+      "blazer": {
+        "image": "../images/types/suv.png",
+        "engine": "3.6L V6",
+        "horsepower": "308 hp",
+        "torque": "270 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "19 city / 26 highway",
+        "price": "$44,000",
+        "acceleration": "0-60 mph in 6.2 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "191.9\" L x 76.7\" W x 67.0\" H",
+        "weight": "4,253 lbs",
+        "cargoCapacity": "30.5 cu ft",
+        "fuelTank": "19.3 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2021 Blazer RS, all-wheel drive",
+        "source": "https://www.cars.com/research/chevrolet-blazer-2021/specs/413886 https://www.zeroto60times.com/vehicle-make/chevrolet-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/chevrolet-blazer-2019-facelift-2022-3.6-v6-311hp-hydra-matic-45436"
+      },
+      "zr1": {
+        "image": "../images/types/sports-car.png",
+        "engine": "5.5L Twin-Turbo V8",
+        "horsepower": "1,064 hp",
+        "torque": "828 lb-ft",
+        "transmission": "8-speed Dual-Clutch",
+        "mpg": "12 city / 18 highway",
+        "price": "$173,300",
+        "acceleration": "0-60 mph in 2.3 seconds",
+        "topSpeed": "233 mph",
+        "dimensions": "185.9\" L x 79.7\" W x 48.6\" H",
+        "weight": "3,670 lbs",
+        "cargoCapacity": "9.1 cu ft",
+        "fuelTank": "18.5 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2025 Corvette ZR1",
+        "source": "https://news.gm.com/home.detail.html/Pages/news/us/en/2025/jan/0109-zr1.html https://fueleconomy.gov/feg/byMake/Chevrolet2025.shtml https://www.auto-data.net/en/chevrolet-corvette-coupe-c8-zr1-5.5-v8-1064hp-m1k-52319"
+      },
+      "silveradoEV": {
+        "image": "../images/types/pickup.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "754 hp",
+        "torque": "785 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 393 miles (EPA)",
+        "price": "$94,500",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "233.1\" L x 83.8\" W x 78.7\" H",
+        "weight": "N/A",
+        "cargoCapacity": "57.7 cu ft (bed)",
+        "fuelTank": "N/A (Battery: 200 kWh)",
+        "driverAssist": "Forward Collision Alert, Lane Keep Assist",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "kwh": 50.5,
+        "version": "2024 Silverado EV RST",
+        "source": "https://news.chevrolet.com/newsroom.detail.html/Pages/news/us/en/2024/may/0513-silveradoev.html https://www.evspecifications.com/en/model/c60b205 https://www.kbb.com/chevrolet/silverado-ev/2024/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/chevrolet-silverado-ev-crew-cab-rst-200-kwh-754hp-dual-motor-e4wd-53157"
+      },
+      "traverse": {
+        "image": "../images/types/suv.png",
+        "engine": "2.5L Turbo 4-Cylinder",
+        "horsepower": "328 hp",
+        "torque": "326 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "19 city / 24 highway",
+        "price": "$55,595",
+        "acceleration": "0-60 mph in 7.3 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "204.5\" L x 79.6\" W x 70.9\" H",
+        "weight": "4,793 lbs",
+        "cargoCapacity": "56.6 cu ft (third row folded) / 22.9 cu ft (all seats up)",
+        "fuelTank": "21.7 gallons",
+        "driverAssist": "Forward Collision Alert, Lane Keep Assist",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2024 Traverse RS, all-wheel drive",
+        "source": "https://www.cars.com/articles/redesigned-2024-chevrolet-traverse-hits-dealers-starts-at-38995-479979/ https://www.edmunds.com/chevrolet/traverse/2024/ https://www.zeroto60times.com/vehicle-make/chevrolet-0-60-mph-times/ https://gmauthority.com/blog/2024/04/here-are-the-2024-chevy-traverse-epa-fuel-economy-ratings https://www.auto-data.net/en/chevrolet-traverse-iii-2.5-turbo-328hp-awd-automatic-52036"
       }
     }
   },
@@ -990,6 +1799,10 @@
       {
         "id": "ram",
         "name": "Ram 1500"
+      },
+      {
+        "id": "trx",
+        "name": "Ram 1500 TRX"
       }
     ],
     "specs": {
@@ -1086,6 +1899,25 @@
         "warranty": "3-year/36,000-mile limited warranty",
         "version": "2019 Ram 1500 Big Horn Quad Cab 4x2, 5.7L V8",
         "source": "https://www.cars.com/research/ram-1500-2019/specs/ https://www.jdpower.com/cars/2019/ram/ram-1500-pickup/quad-cab-bighorn-lone-star-2wd/specs https://www.zeroto60times.com/vehicle-make/ram-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "trx": {
+        "image": "../images/types/pickup.png",
+        "engine": "6.2L Supercharged V8",
+        "horsepower": "702 hp",
+        "torque": "650 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "10 city / 14 highway",
+        "price": "$70,325",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "118 mph",
+        "dimensions": "232.9\" L x 88.0\" W x 80.9\" H",
+        "weight": "6,396 lbs",
+        "cargoCapacity": "53.9 cu ft (bed)",
+        "fuelTank": "33.0 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2021 Ram 1500 TRX",
+        "source": "https://www.cars.com/research/ram-1500-2021/specs/415667/ https://www.motor1.com/reviews/517324/2021-ram-trx-review/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/ram-1500-crew-cab-dt-trx-6.2-hemi-supercharged-v8-702hp-4wd-automatic-42563"
       }
     }
   },
@@ -1110,6 +1942,18 @@
       {
         "id": "machE",
         "name": "Mustang Mach-E"
+      },
+      {
+        "id": "gt",
+        "name": "GT"
+      },
+      {
+        "id": "expedition",
+        "name": "Expedition"
+      },
+      {
+        "id": "puma",
+        "name": "Puma"
       }
     ],
     "specs": {
@@ -1207,6 +2051,66 @@
         "version": "2022 Mach-E Select RWD",
         "source": "https://www.truecar.com/ford/mustang-mach-e/2022/ https://insideevs.com/news/567953/2022-ford-mache-ra https://motor1.com/news/555491/2022-mache-more-range/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/",
         "kwh": 32.6
+      },
+      "gt": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.5L Twin-Turbo V6",
+        "horsepower": "647 hp",
+        "torque": "550 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "11 city / 18 highway",
+        "price": "$447,000",
+        "acceleration": "0-60 mph in 3 seconds",
+        "topSpeed": "216 mph",
+        "dimensions": "187.5\" L x 78.9\" W x 43.7\" H",
+        "weight": "3,053 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "15.1 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2017 GT",
+        "source": "https://media.ford.com/content/dam/fordmedia/Europe/en/2017/05/gt_technical_specs_EU.PDF https://www.cargurus.com/research/2017-Ford-GT-c25779 https://www.zeroto60times.com/vehicle-make/ford-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/ford-gt-ii-3.5-v6-656hp-automatic-31871"
+      },
+      "expedition": {
+        "image": "../images/types/suv.png",
+        "engine": "3.5L Twin-Turbo V6",
+        "horsepower": "375 hp",
+        "torque": "470 lb-ft",
+        "transmission": "10-speed Automatic",
+        "mpg": "17 city / 22 highway",
+        "price": "$66,470",
+        "acceleration": "0-60 mph in 6.2 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "210.0\" L x 79.9\" W x 76.4\" H",
+        "weight": "5,623 lbs",
+        "cargoCapacity": "57.5 cu ft (third row folded) / 20.9 cu ft (all seats up)",
+        "fuelTank": "23.2 gallons",
+        "driverAssist": "Ford Co-Pilot360, Blind Spot Information System",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2020 Expedition Limited, four-wheel drive",
+        "source": "https://www.cars.com/research/ford-expedition-2020/trims/ https://www.edmunds.com/ford/expedition/2020/st-401821121/features-specs/ https://www.zeroto60times.com/vehicle-make/ford-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/ford-expedition-iv-u553-3.5-ecoboost-v6-375hp-4x4-automatic-32323"
+      },
+      "puma": {
+        "image": "../images/types/suv.png",
+        "engine": "1.0L Turbo 3-Cylinder Mild-Hybrid",
+        "horsepower": "153 hp",
+        "torque": "177 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "42 combined",
+        "price": "$28,900",
+        "acceleration": "0-60 mph in 8.9 seconds",
+        "topSpeed": "124 mph",
+        "dimensions": "164.8\" L x 71.1\" W x 60.5\" H",
+        "weight": "2,822 lbs",
+        "cargoCapacity": "16.1 cu ft",
+        "fuelTank": "11.1 gallons",
+        "driverAssist": "Pre-Collision Assist, Lane Keeping Assist",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£27,350",
+        "sprint": "0-62 mph",
+        "version": "Puma 1.0 EcoBoost Hybrid 155 ST-Line, manual, British version",
+        "source": "https://www.autoexpress.co.uk/ford/puma/prices-specs/90766/1.0-ecoboost-hybrid-mhev-155-st-line-5dr https://www.auto-data.net/en/ford-puma-1.0-ecoboost-155hp-mild-hybrid-41461",
+        "abroad": true
       }
     }
   },
@@ -1472,6 +2376,14 @@
       {
         "id": "hrv",
         "name": "HR-V"
+      },
+      {
+        "id": "typer",
+        "name": "Civic Type R"
+      },
+      {
+        "id": "zrv",
+        "name": "ZR-V"
       }
     ],
     "specs": {
@@ -1567,6 +2479,47 @@
         "driverAssist": "Honda Sensing Suite, Lane Keeping Assist, Adaptive Cruise Control",
         "warranty": "3-year/36,000-mile limited warranty",
         "source": "https://www.fisherhonda.com/2021-honda-hr-v-cargo-space/"
+      },
+      "typer": {
+        "image": "../images/types/hatchback.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "315 hp",
+        "torque": "310 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "22 city / 28 highway",
+        "price": "$42,895",
+        "acceleration": "0-60 mph in 5.1 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "180.9\" L x 74.4\" W x 55.4\" H",
+        "weight": "3,188 lbs",
+        "cargoCapacity": "24.5 cu ft",
+        "fuelTank": "12.4 gallons",
+        "driverAssist": "Honda Sensing Suite, Adaptive Cruise Control",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2023 Civic Type R, manual",
+        "source": "https://hondanews.com/en-US/releases/release-7c032cd2a849db373139b4ca4a014daa-2023-honda-civic-type-r-pricing-and-epa-ratings https://www.edmunds.com/honda/civic/2023/type-r/st-401932490/features-specs/ https://www.zeroto60times.com/vehicle-make/honda-0-60-mph-times/ https://www.auto-data.net/en/honda-civic-type-r-fl5-2.0-315hp-46466"
+      },
+      "zrv": {
+        "image": "../images/types/suv.png",
+        "engine": "2.0L 4-Cylinder Hybrid",
+        "horsepower": "181 hp",
+        "torque": "232 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "41 combined",
+        "price": "$37,000",
+        "acceleration": "0-60 mph in 7.8 seconds",
+        "topSpeed": "108 mph",
+        "dimensions": "179.8\" L x 72.4\" W x 63.8\" H",
+        "weight": "3,503 lbs",
+        "cargoCapacity": "13.4 cu ft",
+        "fuelTank": "15.1 gallons",
+        "driverAssist": "Honda Sensing Suite, Adaptive Cruise Control",
+        "warranty": "3-year/90,000-mile limited warranty",
+        "converted": "£34,970",
+        "sprint": "0-62 mph",
+        "version": "ZR-V 2.0 e:HEV Elegance, British version",
+        "source": "https://www.autoexpress.co.uk/honda/zr-v/prices-specs/103188/2.0-ehev-elegance-5dr-cvt https://www.auto-data.net/en/honda-zr-v-2.0-184hp-ehev-e-cvt-47471",
+        "abroad": true
       }
     }
   },
@@ -1591,6 +2544,10 @@
       {
         "id": "ipace",
         "name": "I-PACE"
+      },
+      {
+        "id": "xe",
+        "name": "XE"
       }
     ],
     "specs": {
@@ -1687,6 +2644,26 @@
         "warranty": "8-year/100,000-mile limited warranty",
         "source": "https://en.wikipedia.org/wiki/Jaguar_I-Pace https://public.opendatasoft.com/explore/dataset/all-vehicles-model/",
         "kwh": 39.5
+      },
+      "xe": {
+        "image": "../images/types/sedan.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "296 hp",
+        "torque": "295 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "22 city / 30 highway",
+        "price": "$46,295",
+        "acceleration": "0-60 mph in 5.9 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "184.2\" L x 72.8\" W x 55.7\" H",
+        "weight": "3,560 lbs",
+        "cargoCapacity": "12 cu ft",
+        "fuelTank": "16.6 gallons",
+        "driverAssist": "N/A",
+        "warranty": "5-year/60,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2020 XE P300 R-Dynamic S, all-wheel drive",
+        "source": "https://media.jaguar.com/en-us/news/2019/02/technical-press-kit-2020my-jaguar-xe https://www.edmunds.com/jaguar/xe/2020/st-401798403/features-specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/jaguar-xe-x760-facelift-2019-p300-300hp-automatic-36199"
       }
     }
   },
@@ -1711,6 +2688,10 @@
       {
         "id": "gladiator",
         "name": "Gladiator"
+      },
+      {
+        "id": "renegade",
+        "name": "Renegade"
       }
     ],
     "specs": {
@@ -1808,6 +2789,25 @@
         "warranty": "3-year/36,000-mile limited warranty",
         "version": "2021 Gladiator Sport, manual",
         "source": "https://www.edmunds.com/jeep/gladiator/2021/st-401844795/features-specs https://www.cargurus.com/Cars/2021-Jeep-Gladiator-Reviews-c30873 https://www.zeroto60times.com/vehicle-make/jeep-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "renegade": {
+        "image": "../images/types/suv.png",
+        "engine": "1.3L Turbo 4-Cylinder",
+        "horsepower": "177 hp",
+        "torque": "210 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "22 city / 27 highway",
+        "price": "$28,145",
+        "acceleration": "0-60 mph in 9.3 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "166.6\" L x 71.1\" W x 66.5\" H",
+        "weight": "3,335 lbs",
+        "cargoCapacity": "18.5 cu ft",
+        "fuelTank": "12.7 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2019 Renegade Limited 1.3 turbo, four-wheel drive",
+        "source": "https://www.cars.com/research/jeep-renegade-2019/trims/ https://www.edmunds.com/jeep/renegade/2019/st-401767537/features-specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/jeep-renegade-facelift-2018-2.4-multiair2-tigershark-182hp-4x4-automatic-35851"
       }
     }
   },
@@ -1832,6 +2832,10 @@
       {
         "id": "velar",
         "name": "Range Rover Velar"
+      },
+      {
+        "id": "sport",
+        "name": "Range Rover Sport"
       }
     ],
     "specs": {
@@ -1928,6 +2932,26 @@
         "warranty": "4-year/50,000-mile limited warranty",
         "version": "2021 Range Rover Velar P250 S",
         "source": "https://www.cars.com/research/land_rover-range_rover_velar-2021/specs https://edmunds.com/land-rover/range-rover-velar/2021/st-401875810/features-specs https://www.kbb.com/land-rover/range-rover-velar/2021/specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "sport": {
+        "image": "../images/types/suv.png",
+        "engine": "3.0L Turbo Inline-6 Mild-Hybrid",
+        "horsepower": "395 hp",
+        "torque": "406 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "18 city / 26 highway",
+        "price": "$90,000",
+        "acceleration": "0-60 mph in 5.7 seconds",
+        "topSpeed": "150 mph",
+        "dimensions": "194.7\" L x 80.4\" W x 71.7\" H",
+        "weight": "5,090 lbs",
+        "cargoCapacity": "31.9 cu ft",
+        "fuelTank": "23.8 gallons",
+        "driverAssist": "Lane Keep Assist, Traffic Sign Recognition",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2023 Range Rover Sport P400 SE Dynamic",
+        "source": "https://www.cars.com/research/land_rover-range_rover_sport-2023/trims/ https://www.edmunds.com/land-rover/range-rover-sport/2023/st-401982064/features-specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/land-rover-range-rover-sport-iii-3.0-p400-400hp-mild-hybrid-iawd-automatic-45785"
       }
     }
   },
@@ -1952,6 +2976,18 @@
       {
         "id": "ux",
         "name": "UX"
+      },
+      {
+        "id": "lc",
+        "name": "LC"
+      },
+      {
+        "id": "rcf",
+        "name": "RC F"
+      },
+      {
+        "id": "gx",
+        "name": "GX"
       }
     ],
     "specs": {
@@ -2048,6 +3084,63 @@
         "warranty": "4-year/50,000-mile limited warranty",
         "version": "2021 UX 200",
         "source": "https://carbuzz.com/cars/lexus/ux/2021/specs-and-trims https://www.kbb.com/lexus/ux/2021/specs/ https://www.cargurus.com/research/2021-Lexus-UX-c30976 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "lc": {
+        "image": "../images/types/sports-car.png",
+        "engine": "5.0L V8",
+        "horsepower": "471 hp",
+        "torque": "398 lb-ft",
+        "transmission": "10-speed Automatic",
+        "mpg": "16 city / 25 highway",
+        "price": "$93,050",
+        "acceleration": "0-60 mph in 4.4 seconds",
+        "topSpeed": "168 mph",
+        "dimensions": "187.4\" L x 75.6\" W x 53.0\" H",
+        "weight": "4,340 lbs",
+        "cargoCapacity": "5.3 cu ft",
+        "fuelTank": "21.7 gallons",
+        "driverAssist": "Lexus Safety System+, Pre-Collision System",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2021 LC 500 Coupe",
+        "source": "https://www.cars.com/research/lexus-lc_500-2021/specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/lexus-lc-500-v8-477hp-automatic-29883"
+      },
+      "rcf": {
+        "image": "../images/types/sports-car.png",
+        "engine": "5.0L V8",
+        "horsepower": "472 hp",
+        "torque": "395 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "16 city / 24 highway",
+        "price": "$65,975",
+        "acceleration": "0-60 mph in 4.2 seconds",
+        "topSpeed": "168 mph",
+        "dimensions": "185.4\" L x 72.6\" W x 54.7\" H",
+        "weight": "3,902 lbs",
+        "cargoCapacity": "10.1 cu ft",
+        "fuelTank": "17.4 gallons",
+        "driverAssist": "Lexus Safety System+, Pre-Collision System",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2021 RC F",
+        "source": "https://www.cars.com/research/lexus-rc_f-2021/specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/lexus-rc-facelift-2018-f-track-edition-5.0-v8-472hp-automatic-36643"
+      },
+      "gx": {
+        "image": "../images/types/suv.png",
+        "engine": "3.4L Twin-Turbo V6",
+        "horsepower": "349 hp",
+        "torque": "479 lb-ft",
+        "transmission": "10-speed Automatic",
+        "mpg": "15 city / 21 highway",
+        "price": "$62,900",
+        "acceleration": "0-60 mph in 6.5 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "197.0\" L x 78.0\" W x 75.4\" H",
+        "weight": "5,564 lbs",
+        "cargoCapacity": "40.2 cu ft (third row folded) / 10.3 cu ft (all seats up)",
+        "fuelTank": "21.1 gallons",
+        "driverAssist": "Lexus Safety System+, Pre-Collision System",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2024 GX 550 Premium",
+        "source": "https://pressroom.lexus.com/a-new-legend-is-born-the-all-new-2024-lexus-gx/ https://www.edmunds.com/lexus/gx/2024/st-401991077/features-specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/lexus-gx-j250-550-v6-349hp-4wd-direct-shift-50781"
       }
     }
   },
@@ -2191,6 +3284,10 @@
       {
         "id": "mx5",
         "name": "MX-5 Miata"
+      },
+      {
+        "id": "cx30",
+        "name": "CX-30"
       }
     ],
     "specs": {
@@ -2287,6 +3384,25 @@
         "warranty": "3-year/36,000-mile limited warranty",
         "version": "2021 MX-5 Miata Sport, manual",
         "source": "https://news.mazdausa.com/2020-12-10-2021-Mazda-MX-5-Miata-Pricing-and-Packaging https://www.edmunds.com/mazda/mx-5-miata/2021/st-401884473/features-specs https://www.zeroto60times.com/vehicle-make/mazda-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "cx30": {
+        "image": "../images/types/suv.png",
+        "engine": "2.5L 4-Cylinder",
+        "horsepower": "186 hp",
+        "torque": "186 lb-ft",
+        "transmission": "6-speed Automatic",
+        "mpg": "24 city / 31 highway",
+        "price": "$25,300",
+        "acceleration": "0-60 mph in 7.6 seconds",
+        "topSpeed": "124 mph",
+        "dimensions": "173.0\" L x 70.7\" W x 61.7\" H",
+        "weight": "3,389 lbs",
+        "cargoCapacity": "14.9 cu ft",
+        "fuelTank": "12.7 gallons",
+        "driverAssist": "Adaptive Cruise Control, Lane Keep Assist",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2020 CX-30 Select, all-wheel drive",
+        "source": "https://news.mazdausa.com/2019-11-20-2020-Mazda-CX-30-Inspiring-The-Road-Ahead https://news.mazdausa.com/download/2020-CX-30-Pricing-and-Packaging.pdf https://www.zeroto60times.com/vehicle-make/mazda-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mazda-cx-30-2.5-skyactiv-g-186hp-awd-skyactiv-drive-52337"
       }
     }
   },
@@ -2311,6 +3427,18 @@
       {
         "id": "senna",
         "name": "Senna"
+      },
+      {
+        "id": "p1",
+        "name": "P1"
+      },
+      {
+        "id": "speedtail",
+        "name": "Speedtail"
+      },
+      {
+        "id": "600lt",
+        "name": "600LT Spider"
       }
     ],
     "specs": {
@@ -2407,6 +3535,66 @@
         "driverAssist": "Front & Rear Parking Sensors, Lane Departure Warning",
         "warranty": "3-year/unlimited-mile warranty",
         "source": "https://en.wikipedia.org/wiki/McLaren_Senna"
+      },
+      "p1": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.8L Twin-Turbo V8 Plug-In Hybrid",
+        "horsepower": "903 hp",
+        "torque": "664 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "16 city / 20 highway",
+        "price": "$1,150,000",
+        "acceleration": "0-60 mph in 2.8 seconds",
+        "topSpeed": "217 mph",
+        "dimensions": "180.6\" L x 76.6\" W x 46.8\" H",
+        "weight": "3,280 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile warranty",
+        "sprint": "0-62 mph",
+        "version": "2014 P1",
+        "source": "https://en.wikipedia.org/wiki/McLaren_P1 https://news.dupontregistry.com/mclaren/mclaren-p1-specs-price-photos-review/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mclaren-p1-p1-v8-916hp-ssg-hybrid-23553"
+      },
+      "speedtail": {
+        "image": "../images/types/sports-car.png",
+        "engine": "4.0L Twin-Turbo V8 Hybrid",
+        "horsepower": "1,036 hp",
+        "torque": "848 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "12 city / 20 highway",
+        "price": "$2,250,000",
+        "acceleration": "0-60 mph in 3.0 seconds",
+        "topSpeed": "250 mph",
+        "dimensions": "202.2\" L x 78.7\" W x 44.1\" H",
+        "weight": "3,521 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile warranty",
+        "sprint": "0-62 mph",
+        "version": "2020 Speedtail",
+        "source": "https://fortune.com/2018/10/26/mclarens-new-2-25-million-hypercar-sold-out-before-it-was-even-announced/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mclaren-speedtail-4.0-v8-1070hp-plug-in-hybrid-48991"
+      },
+      "600lt": {
+        "image": "../images/types/convertible.png",
+        "engine": "3.8L Twin-Turbo V8",
+        "horsepower": "592 hp",
+        "torque": "457 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "15 city / 22 highway",
+        "price": "$256,500",
+        "acceleration": "0-60 mph in 2.9 seconds",
+        "topSpeed": "201 mph",
+        "dimensions": "181.3\" L x 76.0\" W x 47.1\" H",
+        "weight": "3,095 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "19.0 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile warranty",
+        "sprint": "0-62 mph",
+        "version": "2020 600LT Spider",
+        "source": "https://www.carscoops.com/2019/01/mclaren-600lt-spider-unveiled-201-mph-top-speed-priced-256500/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mclaren-600lt-spider-3.8-v8-600hp-ssg-35657"
       }
     }
   },
@@ -2431,6 +3619,34 @@
       {
         "id": "gle",
         "name": "GLE"
+      },
+      {
+        "id": "gls",
+        "name": "AMG GLS 63"
+      },
+      {
+        "id": "eqs",
+        "name": "EQS"
+      },
+      {
+        "id": "g550",
+        "name": "G-Class"
+      },
+      {
+        "id": "sl",
+        "name": "AMG SL 63"
+      },
+      {
+        "id": "amggt",
+        "name": "AMG GT Black Series"
+      },
+      {
+        "id": "one",
+        "name": "AMG One"
+      },
+      {
+        "id": "maybach",
+        "name": "Maybach S-Class"
       }
     ],
     "specs": {
@@ -2528,6 +3744,145 @@
         "warranty": "4-year/50,000-mile limited warranty",
         "version": "2021 GLE 450 4MATIC",
         "source": "https://www.cars.com/research/mercedes_benz-gle_450-2021/specs https://www.motormatchup.com/catalog/Mercedes_Benz/GLE-450/2021/Base-GLE-450-4DR-AWD-4Matic https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "gls": {
+        "image": "../images/types/suv.png",
+        "engine": "4.0L Twin-Turbo V8 Mild-Hybrid",
+        "horsepower": "603 hp",
+        "torque": "627 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "14 city / 19 highway",
+        "price": "$139,000",
+        "acceleration": "0-60 mph in 4.2 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "206.4\" L x 79.9\" W x 70.2\" H",
+        "weight": "6,019 lbs",
+        "cargoCapacity": "42.7 cu ft (third row folded) / 17.4 cu ft (all seats up)",
+        "fuelTank": "23.8 gallons",
+        "driverAssist": "Active Brake Assist, Blind Spot Assist",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2023 AMG GLS 63 4MATIC+",
+        "source": "https://media.mbusa.com/news/2023-mercedes-benz-model-line-updates https://www.cars.com/research/mercedes_benz-amg_gls_63-2023/specs/ https://media.mbusa.com/download-media/36711 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mercedes-benz-gls-x167-amg-gls-63-v8-612hp-eq-boost-4matic-tct-38081"
+      },
+      "eqs": {
+        "image": "../images/types/sedan.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "536 hp",
+        "torque": "633 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 340 miles (EPA)",
+        "price": "$119,110",
+        "acceleration": "0-60 mph in 4.3 seconds",
+        "topSpeed": "130 mph",
+        "dimensions": "205.4\" L x 75.8\" W x 59.5\" H",
+        "weight": "5,611 lbs",
+        "cargoCapacity": "21.9 cu ft",
+        "fuelTank": "N/A (Battery: 120 kWh)",
+        "driverAssist": "Active Brake Assist, Blind Spot Assist",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "kwh": 35.5,
+        "version": "2022 EQS 580 4MATIC Sedan",
+        "source": "https://media.mbusa.com/news/2023-mercedes-benz-model-line-updates https://insideevs.com/news/534417/mercedes-eqs-us-prices/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mercedes-benz-eqs-v297-eqs-580-120-kwh-544hp-4matic-51689"
+      },
+      "g550": {
+        "image": "../images/types/suv.png",
+        "engine": "4.0L Twin-Turbo V8",
+        "horsepower": "416 hp",
+        "torque": "450 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "13 city / 16 highway",
+        "price": "$139,900",
+        "acceleration": "0-60 mph in 5.6 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "189.7\" L x 74.5\" W x 77.5\" H",
+        "weight": "5,723 lbs",
+        "cargoCapacity": "38.1 cu ft",
+        "fuelTank": "26.4 gallons",
+        "driverAssist": "Active Brake Assist, Blind Spot Assist",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2023 G 550",
+        "source": "https://media.mbusa.com/news/2023-mercedes-benz-model-line-updates https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mercedes-benz-g-class-long-w463-facelift-2018-g-550-v8-416hp-4matic-9g-tronic-32562"
+      },
+      "sl": {
+        "image": "../images/types/convertible.png",
+        "engine": "4.0L Twin-Turbo V8",
+        "horsepower": "577 hp",
+        "torque": "590 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "14 city / 21 highway",
+        "price": "$178,100",
+        "acceleration": "0-60 mph in 3.6 seconds",
+        "topSpeed": "196 mph",
+        "dimensions": "185.2\" L x 75.4\" W x 53.3\" H",
+        "weight": "4,178 lbs",
+        "cargoCapacity": "7.5 cu ft",
+        "fuelTank": "18.5 gallons",
+        "driverAssist": "Active Brake Assist, Blind Spot Assist",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 AMG SL 63 4MATIC+",
+        "source": "https://media.mbusa.com/releases/release-810cca7f8b39ed386268171d7e1eba4d-mercedes-benz-usa-announces-pricing-and-curated-trims-for-all-new-mercedes-amg-sl https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mercedes-benz-sl-r232-amg-sl-63-v8-585hp-4matic-amg-speedshift-mct-9g-44922"
+      },
+      "amggt": {
+        "image": "../images/types/sports-car.png",
+        "engine": "4.0L Twin-Turbo V8",
+        "horsepower": "720 hp",
+        "torque": "590 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "15 city / 20 highway",
+        "price": "$325,000",
+        "acceleration": "0-60 mph in 3.1 seconds",
+        "topSpeed": "202 mph",
+        "dimensions": "181.3\" L x 79.7\" W x 50.4\" H",
+        "weight": "3,616 lbs",
+        "cargoCapacity": "10.1 cu ft",
+        "fuelTank": "19.8 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2021 AMG GT Black Series",
+        "source": "https://media.mbusa.com/releases/release-9e110a76b364c518148b9c1ade260f59-2021-mercedes-amg-gt-black-series-quick-reference-guide https://media.mbusa.com/releases/release-35650297d856e41f18a057160c0993ce-2021-mercedes-amg-gt-black-series-specifications https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mercedes-benz-amg-gt-c190-facelift-2017-black-series-4.0-v8-730hp-40807"
+      },
+      "one": {
+        "image": "../images/types/sports-car.png",
+        "engine": "1.6L Turbo V6 Plug-In Hybrid",
+        "horsepower": "1,048 hp",
+        "torque": "N/A",
+        "transmission": "7-speed Automated Manual",
+        "mpg": "N/A",
+        "price": "$2,720,000",
+        "acceleration": "0-60 mph in 2.9 seconds",
+        "topSpeed": "219 mph",
+        "dimensions": "187.2\" L x 79.1\" W x 49.6\" H",
+        "weight": "3,737 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "14.5 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2023 AMG One",
+        "source": "https://en.wikipedia.org/wiki/Mercedes-AMG_One https://www.auto-data.net/en/mercedes-benz-amg-one-1.6-v6-e-performance-1063hp-plug-in-hybrid-4matic-45906"
+      },
+      "maybach": {
+        "image": "../images/types/sedan.png",
+        "engine": "6.0L Twin-Turbo V12",
+        "horsepower": "621 hp",
+        "torque": "664 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "12 city / 20 highway",
+        "price": "$229,000",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "215.3\" L x 75.6\" W x 59.4\" H",
+        "weight": "5,346 lbs",
+        "cargoCapacity": "12.3 cu ft",
+        "fuelTank": "20.1 gallons",
+        "driverAssist": "Active Brake Assist, Blind Spot Assist",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2023 Maybach S 680 4MATIC",
+        "source": "https://media.mbusa.com/news/2023-mercedes-benz-model-line-updates https://www.cars.com/research/mercedes_benz-maybach_s_680-2023/specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/mercedes-benz-maybach-s-class-z223-s-680-v12-612hp-4matic-9g-tronic-43449"
       }
     }
   },
@@ -2917,6 +4272,22 @@
       {
         "id": "gt_r",
         "name": "GT-R"
+      },
+      {
+        "id": "z",
+        "name": "Z"
+      },
+      {
+        "id": "ariya",
+        "name": "Ariya"
+      },
+      {
+        "id": "frontier",
+        "name": "Frontier"
+      },
+      {
+        "id": "qashqai",
+        "name": "Qashqai"
       }
     ],
     "specs": {
@@ -3012,6 +4383,86 @@
         "driverAssist": "Rear Cross Traffic Alert, Blind Spot Monitoring",
         "warranty": "3-year/36,000-mile limited warranty",
         "source": "https://en.wikipedia.org/wiki/Nissan_GT-R"
+      },
+      "z": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.0L Twin-Turbo V6",
+        "horsepower": "400 hp",
+        "torque": "350 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "18 city / 24 highway",
+        "price": "$40,990",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "172.4\" L x 72.6\" W x 51.8\" H",
+        "weight": "3,486 lbs",
+        "cargoCapacity": "6.9 cu ft",
+        "fuelTank": "16.4 gallons",
+        "driverAssist": "Automatic Emergency Braking",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2023 Z Sport, manual",
+        "source": "https://usa.nissannews.com/en-US/releases/release-7dcb44fcefada040b89c715f0f496003 https://www.cars.com/research/nissan-z-2023/specs https://www.motor1.com/reviews/585866/2023-nissan-z-first-drive/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/nissan-z-rz34-3.0-v6-400hp-44334"
+      },
+      "ariya": {
+        "image": "../images/types/suv.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "238 hp",
+        "torque": "221 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 304 miles (EPA)",
+        "price": "$47,190",
+        "acceleration": "0-60 mph in 7.2 seconds",
+        "topSpeed": "99 mph",
+        "dimensions": "180.9\" L x 72.8\" W x 65.4\" H",
+        "weight": "4,528 lbs",
+        "cargoCapacity": "16.5 cu ft",
+        "fuelTank": "N/A (Battery: 90 kWh)",
+        "driverAssist": "ProPILOT Assist, Automatic Emergency Braking",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "kwh": 32.7,
+        "version": "2023 Ariya Venture+, front-wheel drive",
+        "source": "https://usa.nissannews.com/en-US/releases/2023-Ariya-Overview-and-Specs https://insideevs.com/news/664811/2023-nissan-ariya-epa-range-price/ https://www.cars.com/research/nissan-ariya-2023/specs/431702/ https://www.edmunds.com/nissan/ariya/2023/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/nissan-ariya-90-kwh-242hp-40706"
+      },
+      "frontier": {
+        "image": "../images/types/pickup.png",
+        "engine": "3.8L V6",
+        "horsepower": "310 hp",
+        "torque": "281 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "17 city / 22 highway",
+        "price": "$35,790",
+        "acceleration": "0-60 mph in 7.3 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "210.2\" L x 73.0\" W x 72.4\" H",
+        "weight": "4,654 lbs",
+        "cargoCapacity": "40.1 cu ft (bed)",
+        "fuelTank": "21 gallons",
+        "driverAssist": "Automatic Emergency Braking",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2022 Frontier Crew Cab SV, four-wheel drive",
+        "source": "https://www.cars.com/research/nissan-frontier-2022/specs/422956 https://www.zeroto60times.com/vehicle-make/nissan-0-60-mph-times/ https://usa.nissannews.com/en-US/releases/2022-frontier-press-kit https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/nissan-frontier-iii-crew-cab-3.8-v6-310hp-4x4-automatic-45005"
+      },
+      "qashqai": {
+        "image": "../images/types/suv.png",
+        "engine": "1.3L Turbo 4-Cylinder Mild-Hybrid",
+        "horsepower": "156 hp",
+        "torque": "199 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "38 combined",
+        "price": "$34,600",
+        "acceleration": "0-60 mph in 9.2 seconds",
+        "topSpeed": "124 mph",
+        "dimensions": "174.2\" L x 72.2\" W x 64.0\" H",
+        "weight": "3,064 lbs",
+        "cargoCapacity": "17.8 cu ft",
+        "fuelTank": "14.5 gallons",
+        "driverAssist": "Automatic Emergency Braking",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£32,665",
+        "sprint": "0-62 mph",
+        "version": "Qashqai 1.3 DIG-T MH 158 Acenta Premium, automatic, British version",
+        "source": "https://www.autoexpress.co.uk/nissan/qashqai/prices-specs/105630/1.3-dig-t-mh-158-acenta-premium-5dr-xtronic https://www.auto-data.net/en/nissan-qashqai-iii-j12-1.3-dig-t-158hp-mild-hybrid-xtronic-43429",
+        "abroad": true
       }
     }
   },
@@ -3167,6 +4618,14 @@
       {
         "id": "talisman",
         "name": "Talisman"
+      },
+      {
+        "id": "arkana",
+        "name": "Arkana"
+      },
+      {
+        "id": "austral",
+        "name": "Austral"
       }
     ],
     "specs": {
@@ -3270,6 +4729,48 @@
         "driverAssist": "Traffic Sign Recognition, Blind Spot Monitoring",
         "warranty": "3-year/36,000-mile limited warranty",
         "source": "https://en.wikipedia.org/wiki/Renault_Talisman"
+      },
+      "arkana": {
+        "image": "../images/types/suv.png",
+        "engine": "1.6L 4-Cylinder Hybrid",
+        "horsepower": "141 hp",
+        "torque": "109 lb-ft",
+        "transmission": "6-speed Automatic",
+        "mpg": "50 combined",
+        "price": "$31,100",
+        "acceleration": "0-60 mph in 10.8 seconds",
+        "topSpeed": "107 mph",
+        "dimensions": "179.8\" L x 71.7\" W x 62.0\" H",
+        "weight": "3,164 lbs",
+        "cargoCapacity": "17.0 cu ft",
+        "fuelTank": "13.2 gallons",
+        "driverAssist": "Lane Departure Warning, Automatic Emergency Braking",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£29,395",
+        "sprint": "0-62 mph",
+        "version": "Arkana E-Tech 145 Techno, British version",
+        "source": "https://www.autoexpress.co.uk/renault/arkana/prices-specs/103177/1.6-e-tech-fhev-145-techno-5dr-auto https://www.auto-data.net/en/renault-arkana-1.6-143hp-e-tech-hybrid-multimode-42468"
+      },
+      "austral": {
+        "image": "../images/types/suv.png",
+        "engine": "1.2L Turbo 3-Cylinder Hybrid",
+        "horsepower": "196 hp",
+        "torque": "151 lb-ft",
+        "transmission": "7-speed Automatic",
+        "mpg": "51 combined",
+        "price": "$36,500",
+        "acceleration": "0-60 mph in 8.4 seconds",
+        "topSpeed": "108 mph",
+        "dimensions": "177.6\" L x 72.6\" W x 63.8\" H",
+        "weight": "3,739 lbs",
+        "cargoCapacity": "17.2 cu ft",
+        "fuelTank": "14.5 gallons",
+        "driverAssist": "Lane Departure Warning, Automatic Emergency Braking",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£34,490",
+        "sprint": "0-62 mph",
+        "version": "Austral E-Tech 200 Techno, British version",
+        "source": "https://www.autoexpress.co.uk/renault/austral/prices-specs/102934/e-tech-full-hybrid-techno-5dr-auto https://www.auto-data.net/en/renault-austral-1.2-199hp-e-tech-full-hybrid-multimode-46669"
       }
     }
   },
@@ -3294,6 +4795,10 @@
       {
         "id": "cullinan",
         "name": "Cullinan"
+      },
+      {
+        "id": "spectre",
+        "name": "Spectre"
       }
     ],
     "specs": {
@@ -3387,6 +4892,27 @@
         "driverAssist": "Night Vision, Lane Keep Assist, Adaptive Cruise Control",
         "warranty": "4-year/unlimited-mile limited warranty",
         "source": "https://en.wikipedia.org/wiki/Rolls-Royce_Cullinan"
+      },
+      "spectre": {
+        "image": "../images/types/sports-car.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "577 hp",
+        "torque": "664 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 291 miles (EPA)",
+        "price": "$420,000",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "215.6\" L x 79.4\" W x 61.9\" H",
+        "weight": "6,371 lbs",
+        "cargoCapacity": "13.4 cu ft",
+        "fuelTank": "N/A (Battery: 102 kWh)",
+        "driverAssist": "N/A",
+        "warranty": "4-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "kwh": 41.5,
+        "version": "2024 Spectre",
+        "source": "https://carbuzz.com/cars/rolls-royce/spectre https://www.topgear.com/car-reviews/rolls-royce/spectre https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/rolls-royce-spectre-102-kwh-584hp-awd-49729"
       }
     }
   },
@@ -3661,6 +5187,10 @@
       {
         "id": "kodiaq",
         "name": "Kodiaq"
+      },
+      {
+        "id": "karoq",
+        "name": "Karoq"
       }
     ],
     "specs": {
@@ -3762,6 +5292,27 @@
         "warranty": "3-year/36,000-mile limited warranty",
         "version": "Five seats",
         "source": "https://skoda.co.uk/discover/boot-storage"
+      },
+      "karoq": {
+        "image": "../images/types/suv.png",
+        "engine": "1.5L Turbo 4-Cylinder",
+        "horsepower": "148 hp",
+        "torque": "184 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "39 combined",
+        "price": "$37,300",
+        "acceleration": "0-60 mph in 9 seconds",
+        "topSpeed": "130 mph",
+        "dimensions": "172.8\" L x 72.5\" W x 63.1\" H",
+        "weight": "2,956 lbs",
+        "cargoCapacity": "18.4 cu ft",
+        "fuelTank": "13.2 gallons",
+        "driverAssist": "Front Assist",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£35,270",
+        "sprint": "0-62 mph",
+        "version": "Karoq 1.5 TSI SE L, automatic, British version",
+        "source": "https://www.autoexpress.co.uk/skoda/karoq/prices-specs/99844/1.5-tsi-se-l-5dr-dsg https://www.auto-data.net/en/skoda-karoq-facelift-2021-1.5-tsi-150hp-dsg-45204"
       }
     }
   },
@@ -3786,6 +5337,10 @@
       {
         "id": "wrx",
         "name": "WRX"
+      },
+      {
+        "id": "brz",
+        "name": "BRZ"
       }
     ],
     "specs": {
@@ -3882,6 +5437,25 @@
         "warranty": "3-year/36,000-mile limited warranty",
         "version": "2021 WRX, manual",
         "source": "https://www.subaru.com/services/vehicles/pdf/trimComparison/2021/WRX https://www.autoblog.com/buy/2021-Subaru-WRX/review/ https://www.zeroto60times.com/vehicle-make/subaru-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "brz": {
+        "image": "../images/types/sports-car.png",
+        "engine": "2.4L Boxer 4-Cylinder",
+        "horsepower": "228 hp",
+        "torque": "184 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "20 city / 27 highway",
+        "price": "$27,995",
+        "acceleration": "0-60 mph in 6.3 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "167.9\" L x 69.9\" W x 51.6\" H",
+        "weight": "2,815 lbs",
+        "cargoCapacity": "6.3 cu ft",
+        "fuelTank": "13.2 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2022 BRZ Premium, manual",
+        "source": "https://media.subaru.com/pressrelease/1753/1/subaru-announces-pricing-all-new-2022-brz https://www.cars.com/research/subaru-brz-2022/specs/ https://www.zeroto60times.com/vehicle-make/subaru-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/subaru-brz-ii-2.4-d-4s-228hp-42130"
       }
     }
   },
@@ -4030,6 +5604,34 @@
       {
         "id": "tacoma",
         "name": "Tacoma"
+      },
+      {
+        "id": "gr86",
+        "name": "GR86"
+      },
+      {
+        "id": "supra",
+        "name": "GR Supra"
+      },
+      {
+        "id": "prius",
+        "name": "Prius"
+      },
+      {
+        "id": "sienna",
+        "name": "Sienna"
+      },
+      {
+        "id": "chr",
+        "name": "C-HR"
+      },
+      {
+        "id": "gryaris",
+        "name": "GR Yaris"
+      },
+      {
+        "id": "hilux",
+        "name": "Hilux"
       }
     ],
     "specs": {
@@ -4126,6 +5728,148 @@
         "warranty": "3-year/36,000-mile limited warranty",
         "version": "2021 Tacoma SR5 V6 Double Cab 2WD",
         "source": "https://edmunds.com/toyota/tacoma/2021/st-401870068/features-specs https://www.iseecars.com/car/2021-toyota-tacoma-specs https://www.zeroto60times.com/vehicle-make/toyota-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "gr86": {
+        "image": "../images/types/sports-car.png",
+        "engine": "2.4L Boxer 4-Cylinder",
+        "horsepower": "228 hp",
+        "torque": "184 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "20 city / 27 highway",
+        "price": "$27,700",
+        "acceleration": "0-60 mph in 6.1 seconds",
+        "topSpeed": "140 mph",
+        "dimensions": "167.9\" L x 69.9\" W x 51.6\" H",
+        "weight": "2,811 lbs",
+        "cargoCapacity": "6.3 cu ft",
+        "fuelTank": "13.2 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2022 GR86, manual",
+        "source": "https://pressroom.toyota.com/toyota-announces-pricing-on-all-new-2022-gr86/ https://www.toyota.com/gr86/compare/summary/70930362022/82767932022/73102082022 https://www.motor1.com/reviews/597481/2022-toyota-gr86-review/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/"
+      },
+      "supra": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.0L Turbo Inline-6",
+        "horsepower": "382 hp",
+        "torque": "368 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "22 city / 30 highway",
+        "price": "$51,090",
+        "acceleration": "0-60 mph in 3.9 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "172.5\" L x 73.0\" W x 51.0\" H",
+        "weight": "3,400 lbs",
+        "cargoCapacity": "10.2 cu ft",
+        "fuelTank": "13.7 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2021 GR Supra 3.0",
+        "source": "https://www.cars.com/research/toyota-gr_supra-2021/specs/415275/ https://edmunds.com/toyota/gr-supra/2021/st-401854740/features-specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/toyota-supra-v-a90-gr-3.0-382hp-automatic-46688"
+      },
+      "prius": {
+        "image": "../images/types/hatchback.png",
+        "engine": "2.0L 4-Cylinder Hybrid",
+        "horsepower": "194 hp",
+        "torque": "139 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "57 city / 56 highway",
+        "price": "$27,450",
+        "acceleration": "0-60 mph in 7.2 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "181.1\" L x 70.2\" W x 56.3\" H",
+        "weight": "3,097 lbs",
+        "cargoCapacity": "23.8 cu ft",
+        "fuelTank": "11.3 gallons",
+        "driverAssist": "Toyota Safety Sense, Adaptive Cruise Control",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2023 Prius LE",
+        "source": "https://pressroom.toyota.com/the-time-is-now-for-toyotas-all-new-2023-prius-and-prius-prime/ https://www.cars.com/research/toyota-prius-2023/specs/433308/ https://edmunds.com/toyota/prius/2023/st-401933708/features-specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/toyota-prius-v-xw60-2.0-197hp-hybrid-e-cvt-48350"
+      },
+      "sienna": {
+        "image": "../images/types/suv.png",
+        "engine": "2.5L 4-Cylinder Hybrid",
+        "horsepower": "245 hp",
+        "torque": "176 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "36 city / 36 highway",
+        "price": "$39,750",
+        "acceleration": "0-60 mph in 7.6 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "203.5\" L x 78.5\" W x 68.5\" H",
+        "weight": "4,610 lbs",
+        "cargoCapacity": "75.2 cu ft (third row folded) / 33.5 cu ft (all seats up)",
+        "fuelTank": "18.0 gallons",
+        "driverAssist": "Toyota Safety Sense, Adaptive Cruise Control",
+        "warranty": "3-year/36,000-mile limited warranty",
+        "version": "2021 Sienna XLE, front-wheel drive",
+        "source": "https://www.cars.com/research/toyota-sienna-2021/specs/ https://www.edmunds.com/toyota/sienna/2021/st-401876196/features-specs/ https://www.zeroto60times.com/vehicle-make/toyota-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/toyota-sienna-iv-2.5-245hp-hybrid-e-cvt-41724 https://www.cargurus.com/Cars/2021-Toyota-Sienna-Reviews-c30610"
+      },
+      "chr": {
+        "image": "../images/types/suv.png",
+        "engine": "2.0L 4-Cylinder Hybrid",
+        "horsepower": "181 hp",
+        "torque": "140 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "44 combined",
+        "price": "$36,500",
+        "acceleration": "0-60 mph in 8.2 seconds",
+        "topSpeed": "111 mph",
+        "dimensions": "173.0\" L x 70.7\" W x 61.2\" H",
+        "weight": "3,285 lbs",
+        "cargoCapacity": "15.0 cu ft",
+        "fuelTank": "11.4 gallons",
+        "driverAssist": "Toyota Safety Sense, Adaptive Cruise Control",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£34,525",
+        "sprint": "0-62 mph",
+        "version": "C-HR 2.0 Hybrid Design, British version",
+        "source": "https://www.autoexpress.co.uk/toyota/c-hr/prices-specs/91218/2.0-hybrid-design-5dr-cvt https://www.auto-data.net/en/toyota-c-hr-i-facelift-2020-2.0-184hp-hybrid-e-cvt-38112",
+        "abroad": true
+      },
+      "gryaris": {
+        "image": "../images/types/hatchback.png",
+        "engine": "1.6L Turbo 3-Cylinder",
+        "horsepower": "257 hp",
+        "torque": "266 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "29 combined",
+        "price": "$34,100",
+        "acceleration": "0-60 mph in 5.5 seconds",
+        "topSpeed": "143 mph",
+        "dimensions": "157.3\" L x 71.1\" W x 57.3\" H",
+        "weight": "2,822 lbs",
+        "cargoCapacity": "5.0 cu ft",
+        "fuelTank": "13.2 gallons",
+        "driverAssist": "Toyota Safety Sense, Adaptive Cruise Control",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£32,260",
+        "sprint": "0-62 mph",
+        "version": "2021 GR Yaris, manual, British version",
+        "source": "https://www.autoexpress.co.uk/toyota/yaris/gr-yaris/prices-specs/93927/1.6-3dr-awd https://www.auto-data.net/en/toyota-yaris-xp210-gr-1.6-261hp-gr-four-38960",
+        "abroad": true
+      },
+      "hilux": {
+        "image": "../images/types/pickup.png",
+        "engine": "2.8L Turbo Diesel 4-Cylinder",
+        "horsepower": "201 hp",
+        "torque": "310 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "27 combined",
+        "price": "$36,000",
+        "acceleration": "0-60 mph in 10.1 seconds",
+        "topSpeed": "109 mph",
+        "dimensions": "209.6\" L x 73.0\" W x 71.5\" H",
+        "weight": "4,630 lbs",
+        "cargoCapacity": "Bed volume not published",
+        "fuelTank": "21.1 gallons",
+        "driverAssist": "Toyota Safety Sense, Adaptive Cruise Control",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£34,037",
+        "sprint": "0-62 mph",
+        "version": "2024 Hilux Invincible 2.8 D-4D double cab, manual, British version",
+        "source": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/240612M-Hilux-Tech-Spec.pdf https://www.auto-data.net/en/toyota-hilux-double-cab-viii-facelift-2024-2.8d-204hp-4x4-53909",
+        "abroad": true
       }
     }
   },
@@ -4150,6 +5894,26 @@
       {
         "id": "id4",
         "name": "ID.4"
+      },
+      {
+        "id": "golfr",
+        "name": "Golf R"
+      },
+      {
+        "id": "jetta",
+        "name": "Jetta"
+      },
+      {
+        "id": "polo",
+        "name": "Polo"
+      },
+      {
+        "id": "id3",
+        "name": "ID.3"
+      },
+      {
+        "id": "arteon",
+        "name": "Arteon Shooting Brake"
       }
     ],
     "specs": {
@@ -4247,6 +6011,110 @@
         "version": "2022 ID.4 Pro RWD",
         "source": "https://insideevs.com/news/569208/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/",
         "kwh": 32.0
+      },
+      "golfr": {
+        "image": "../images/types/hatchback.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "328 hp",
+        "torque": "295 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "22 city / 31 highway",
+        "price": "$47,100",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "169.1\" L x 70.4\" W x 57.2\" H",
+        "weight": "3,450 lbs",
+        "cargoCapacity": "12.0 cu ft",
+        "fuelTank": "14.5 gallons",
+        "driverAssist": "Blind Spot Monitor, Front Assist",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2025 Golf R",
+        "source": "https://media.vw.com/releases/1852 https://media.vw.com/press-kits/2025-golf-r-press-kit https://www.cars.com/research/volkswagen-golf_r-2025/specs/ https://www.edmunds.com/car-news/2025-volkswagen-golf-r-track-tested.html https://www.auto-data.net/en/volkswagen-golf-viii-facelift-2024-r-2.0-tsi-333hp-4motion-dsg-52149"
+      },
+      "jetta": {
+        "image": "../images/types/sedan.png",
+        "engine": "1.5L Turbo 4-Cylinder",
+        "horsepower": "158 hp",
+        "torque": "184 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "31 city / 41 highway",
+        "price": "$24,095",
+        "acceleration": "0-60 mph in 7.1 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "185.1\" L x 70.8\" W x 57.4\" H",
+        "weight": "3,060 lbs",
+        "cargoCapacity": "14.1 cu ft",
+        "fuelTank": "13.2 gallons",
+        "driverAssist": "Front Assist",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2022 Jetta SE",
+        "source": "https://www.cars.com/research/volkswagen-jetta-2022/specs/ https://media.vw.com/assets/documents/original/15238-2022JettaTechnicalSpecsFINAL.pdf https://www.zeroto60times.com/vehicle-make/volkswagen-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/volkswagen-jetta-vii-1.4-tsi-147hp-automatic-34641"
+      },
+      "polo": {
+        "image": "../images/types/hatchback.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "204 hp",
+        "torque": "236 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "35 combined",
+        "price": "$33,000",
+        "acceleration": "0-60 mph in 6.5 seconds",
+        "topSpeed": "150 mph",
+        "dimensions": "160.4\" L x 68.9\" W x 56.3\" H",
+        "weight": "2,857 lbs",
+        "cargoCapacity": "10.8 cu ft",
+        "fuelTank": "10.6 gallons",
+        "driverAssist": "Front Assist",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£31,145",
+        "sprint": "0-62 mph",
+        "version": "Polo GTI 2.0 TSI, British version",
+        "source": "https://www.autoexpress.co.uk/volkswagen/polo/prices-specs/98777/2.0-tsi-gti-5dr-dsg https://www.auto-data.net/en/volkswagen-polo-vi-facelift-2021-gti-2.0-tsi-207hp-dsg-44419",
+        "abroad": true
+      },
+      "id3": {
+        "image": "../images/types/hatchback.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "201 hp",
+        "torque": "229 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 266 miles (WLTP)",
+        "price": "$39,600",
+        "acceleration": "0-60 mph in 7.4 seconds",
+        "topSpeed": "99 mph",
+        "dimensions": "167.9\" L x 71.2\" W x 61.6\" H",
+        "weight": "3,836 lbs",
+        "cargoCapacity": "13.6 cu ft",
+        "fuelTank": "N/A (Battery: 62 kWh)",
+        "driverAssist": "Front Assist",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£37,430",
+        "sprint": "0-62 mph",
+        "version": "ID.3 Pro 58 kWh, British version",
+        "source": "https://www.autoexpress.co.uk/volkswagen/id3/prices-specs/103024/150kw-pro-58kwh-5dr-auto https://www.auto-data.net/en/volkswagen-id.3-facelift-2023-pro-62-kwh-204hp-47970",
+        "abroad": true
+      },
+      "arteon": {
+        "image": "../images/types/hatchback.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "187 hp",
+        "torque": "236 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "32 combined",
+        "price": "$48,400",
+        "acceleration": "0-60 mph in 8 seconds",
+        "topSpeed": "145 mph",
+        "dimensions": "191.6\" L x 73.7\" W x 57.1\" H",
+        "weight": "3,212 lbs",
+        "cargoCapacity": "20.8 cu ft",
+        "fuelTank": "17.4 gallons",
+        "driverAssist": "Front Assist",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£45,720",
+        "sprint": "0-62 mph",
+        "version": "Arteon Shooting Brake 2.0 TSI 190 R-Line, automatic, British version",
+        "source": "https://www.autoexpress.co.uk/volkswagen/arteon/prices-specs/94872/2.0-tsi-r-line-5dr-dsg https://www.auto-data.net/en/volkswagen-arteon-shooting-brake-facelift-2020-2.0-tsi-190hp-dsg-52094",
+        "abroad": true
       }
     }
   },
@@ -4392,6 +6260,22 @@
       {
         "id": "ioniq5",
         "name": "Ioniq 5"
+      },
+      {
+        "id": "ioniq6",
+        "name": "Ioniq 6"
+      },
+      {
+        "id": "elantran",
+        "name": "Elantra N"
+      },
+      {
+        "id": "kona",
+        "name": "Kona"
+      },
+      {
+        "id": "i20n",
+        "name": "i20 N Line"
       }
     ],
     "specs": {
@@ -4490,6 +6374,87 @@
         "version": "2024 Ioniq 5 SEL Long Range, rear-wheel drive",
         "source": "https://www.cars.com/research/hyundai-ioniq_5-2024/specs https://www.motormatchup.com/catalog/Hyundai/IONIQ-5/2024/SEL-RWD https://www.edmunds.com/hyundai/ioniq-5/2024/st-402008402/features-specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://en.wikipedia.org/wiki/Hyundai_Ioniq_5",
         "kwh": 29.2
+      },
+      "ioniq6": {
+        "image": "../images/types/sedan.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "225 hp",
+        "torque": "258 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 361 miles (EPA)",
+        "price": "$45,500",
+        "acceleration": "0-60 mph in 7.4 seconds",
+        "topSpeed": "115 mph",
+        "dimensions": "191.1\" L x 74.0\" W x 58.9\" H",
+        "weight": "4,255 lbs",
+        "cargoCapacity": "11.2 cu ft",
+        "fuelTank": "N/A (Battery: 77.4 kWh)",
+        "driverAssist": "Forward Collision-Avoidance Assist, Lane Keeping Assist, Driver Attention Warning",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "sprint": "0-62 mph",
+        "kwh": 23.6,
+        "version": "2023 Ioniq 6 SE Long Range, rear-wheel drive",
+        "source": "https://prnewswire.com/news-releases/hyundai-motor-america-announces-pricing-for-highly-anticipated-2023-ioniq-6-ev-301751499.html https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-2023-ioniq-6-se-long-range-rwd-achieves-epa-estimated-driving-range-of-361-miles-0000000182 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/hyundai-ioniq-6-longrange-77.4-kwh-229hp-bev-46599"
+      },
+      "elantran": {
+        "image": "../images/types/sedan.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "276 hp",
+        "torque": "289 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "22 city / 31 highway",
+        "price": "$32,150",
+        "acceleration": "0-60 mph in 5.2 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "184.1\" L x 71.9\" W x 55.7\" H",
+        "weight": "3,186 lbs",
+        "cargoCapacity": "14.2 cu ft",
+        "fuelTank": "12.4 gallons",
+        "driverAssist": "Forward Collision-Avoidance Assist, Lane Keeping Assist, Driver Attention Warning",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "version": "2022 Elantra N, manual",
+        "source": "https://www.cars.com/research/hyundai-elantra_n-2022/specs https://www.motor1.com/reviews/596311/hyundai-elantra-n-review/ https://www.zeroto60times.com/vehicle-make/hyundai-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/hyundai-elantra-vii-cn7-n-2.0-turbo-gdi-276hp-45586"
+      },
+      "kona": {
+        "image": "../images/types/suv.png",
+        "engine": "2.0L 4-Cylinder",
+        "horsepower": "147 hp",
+        "torque": "132 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "28 city / 35 highway",
+        "price": "$25,600",
+        "acceleration": "0-60 mph in 9.8 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "171.3\" L x 71.9\" W x 62.4\" H",
+        "weight": "3,005 lbs",
+        "cargoCapacity": "25.5 cu ft",
+        "fuelTank": "12.4 gallons",
+        "driverAssist": "Forward Collision-Avoidance Assist, Lane Keeping Assist, Driver Attention Warning",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "version": "2024 Kona SEL, front-wheel drive",
+        "source": "https://www.cars.com/research/hyundai-kona-2024/specs/443864/ https://www.edmunds.com/hyundai/kona/2024/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/hyundai-kona-ii-2.0-mpi-147hp-ivt-49196"
+      },
+      "i20n": {
+        "image": "../images/types/hatchback.png",
+        "engine": "1.0L Turbo 3-Cylinder Mild-Hybrid",
+        "horsepower": "118 hp",
+        "torque": "148 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "44 combined",
+        "price": "$26,300",
+        "acceleration": "0-60 mph in 10.3 seconds",
+        "topSpeed": "118 mph",
+        "dimensions": "159.1\" L x 69.9\" W x 57.1\" H",
+        "weight": "2,458 lbs",
+        "cargoCapacity": "9.3 cu ft",
+        "fuelTank": "N/A",
+        "driverAssist": "Forward Collision-Avoidance Assist, Lane Keeping Assist, Driver Attention Warning",
+        "warranty": "5-year/unlimited-mile limited warranty",
+        "converted": "£24,880",
+        "sprint": "0-62 mph",
+        "version": "i20 1.0 T-GDi 120 N Line, automatic, British version",
+        "source": "https://www.autoexpress.co.uk/hyundai/i20/prices-specs/97425/1.0t-gdi-48v-mhd-120-n-line-5dr-dct https://www.auto-data.net/en/hyundai-i20-iii-1.0-t-gdi-48v-120hp-mild-hybrid-dct-39284",
+        "abroad": true
       }
     }
   },
@@ -4514,6 +6479,18 @@
       {
         "id": "carnival",
         "name": "Carnival"
+      },
+      {
+        "id": "ev9",
+        "name": "EV9"
+      },
+      {
+        "id": "sorento",
+        "name": "Sorento"
+      },
+      {
+        "id": "soul",
+        "name": "Soul"
       }
     ],
     "specs": {
@@ -4612,6 +6589,64 @@
         "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
         "version": "2023 Carnival LX",
         "source": "https://www.cars.com/research/kia-carnival-2023/specs https://carmax.com/research/kia/carnival/2023 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.zeroto60times.com/vehicle-make/kia-0-60-mph-times/ https://en.wikipedia.org/wiki/Kia_Carnival"
+      },
+      "ev9": {
+        "image": "../images/types/suv.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "379 hp",
+        "torque": "443 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 280 miles (EPA)",
+        "price": "$63,900",
+        "acceleration": "0-60 mph in 5.7 seconds",
+        "topSpeed": "124 mph",
+        "dimensions": "197.2\" L x 77.9\" W x 69.1\" H",
+        "weight": "5,688 lbs",
+        "cargoCapacity": "43.5 cu ft (third row folded) / 20.2 cu ft (all seats up)",
+        "fuelTank": "N/A (Battery: 99.8 kWh)",
+        "driverAssist": "Forward Collision-Avoidance Assist, Lane Keeping Assist, Driver Attention Warning",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "kwh": 41.0,
+        "version": "2024 EV9 Wind, all-wheel drive",
+        "source": "https://www.kbb.com/camp/2024-kia-ev9/ https://insideevs.com/news/697983/2024-kia-ev9-epa-range-efficiency/ https://www.edmunds.com/kia/ev9/2024/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/kia-ev9-99.8-kwh-380hp-awd-electric-50465"
+      },
+      "sorento": {
+        "image": "../images/types/suv.png",
+        "engine": "2.5L Turbo 4-Cylinder",
+        "horsepower": "281 hp",
+        "torque": "311 lb-ft",
+        "transmission": "8-speed Dual-Clutch",
+        "mpg": "23 city / 25 highway",
+        "price": "$40,090",
+        "acceleration": "0-60 mph in 6 seconds",
+        "topSpeed": "130 mph",
+        "dimensions": "188.9\" L x 74.8\" W x 66.9\" H",
+        "weight": "4,120 lbs",
+        "cargoCapacity": "38.5 cu ft (third row folded) / 12.6 cu ft (all seats up)",
+        "fuelTank": "17.7 gallons",
+        "driverAssist": "Forward Collision-Avoidance Assist, Lane Keeping Assist, Driver Attention Warning",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "version": "2022 Sorento SX, all-wheel drive",
+        "source": "https://www.cars.com/research/kia-sorento-2022/specs/424767/ https://www.zeroto60times.com/vehicle-make/kia-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/kia-sorento-iv-2.5-t-gdi-281hp-awd-dct-41588"
+      },
+      "soul": {
+        "image": "../images/types/suv.png",
+        "engine": "2.0L 4-Cylinder",
+        "horsepower": "147 hp",
+        "torque": "132 lb-ft",
+        "transmission": "CVT Automatic",
+        "mpg": "27 city / 32 highway",
+        "price": "$21,790",
+        "acceleration": "0-60 mph in 8.2 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "165.2\" L x 70.9\" W x 63.0\" H",
+        "weight": "2,844 lbs",
+        "cargoCapacity": "24.2 cu ft",
+        "fuelTank": "14.3 gallons",
+        "driverAssist": "Forward Collision-Avoidance Assist, Lane Keeping Assist, Driver Attention Warning",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "version": "2021 Soul GT-Line",
+        "source": "https://www.cars.com/research/kia-soul-2021/specs/413832/ https://www.edmunds.com/kia/soul/2021/st-401862353/features-specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/kia-soul-iii-2.0-mpi-147hp-i-cvt-36281"
       }
     }
   },
@@ -4636,6 +6671,18 @@
       {
         "id": "macan",
         "name": "Macan"
+      },
+      {
+        "id": "panamera",
+        "name": "Panamera Turbo S"
+      },
+      {
+        "id": "918",
+        "name": "918 Spyder"
+      },
+      {
+        "id": "cayman",
+        "name": "718 Cayman GT4 RS"
       }
     ],
     "specs": {
@@ -4734,6 +6781,65 @@
         "warranty": "4-year/50,000-mile limited warranty",
         "version": "2022 Macan",
         "source": "https://www.truecar.com/overview/porsche/macan/2022/ https://www.kbb.com/porsche/macan/2022/specs/ https://download.newsroom.porsche.com/dam/jcr:a0f28ba8-66cf-45c5-9b60-93d162ddeffb/59%20-%20The%20new%202022%20Porsche%20Macan.pdf https://download.newsroom.porsche.com/dam/jcr:b47ff7c0-5982-4f32-8831-b3eda1ad486e/PAG_Macan_TD_EN.pdf https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://en.wikipedia.org/wiki/Porsche_Macan"
+      },
+      "panamera": {
+        "image": "../images/types/sedan.png",
+        "engine": "4.0L Twin-Turbo V8",
+        "horsepower": "620 hp",
+        "torque": "604 lb-ft",
+        "transmission": "8-speed Dual-Clutch",
+        "mpg": "15 city / 21 highway",
+        "price": "$190,400",
+        "acceleration": "0-60 mph in 3.1 seconds",
+        "topSpeed": "196 mph",
+        "dimensions": "198.8\" L x 76.3\" W x 56.4\" H",
+        "weight": "4,707 lbs",
+        "cargoCapacity": "17.2 cu ft",
+        "fuelTank": "23.8 gallons",
+        "driverAssist": "Forward Collision Warning, Automatic Emergency Braking",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "Panamera Turbo S Sport Turismo",
+        "source": "https://www.porsche.com/usa/models/?compare=982330 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/porsche-panamera-g2-ii-sport-turismo-turbo-s-4.0-v8-630hp-pdk-41048"
+      },
+      "918": {
+        "image": "../images/types/sports-car.png",
+        "engine": "4.6L V8 Plug-In Hybrid",
+        "horsepower": "887 hp",
+        "torque": "944 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "20 city / 24 highway",
+        "price": "$845,000",
+        "acceleration": "0-60 mph in 2.6 seconds",
+        "topSpeed": "214 mph",
+        "dimensions": "182.8\" L x 76.4\" W x 45.9\" H",
+        "weight": "3,691 lbs",
+        "cargoCapacity": "3.9 cu ft",
+        "fuelTank": "18.5 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2015 918 Spyder",
+        "source": "https://en.wikipedia.org/wiki/Porsche_918_Spyder https://www.edmunds.com/car-reviews/features/2015-porsche-918-spyder-first-drive.html https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/porsche-918-spyder-4.6-v8-887hp-hybrid-pdk-21380"
+      },
+      "cayman": {
+        "image": "../images/types/sports-car.png",
+        "engine": "4.0L Boxer 6-Cylinder",
+        "horsepower": "493 hp",
+        "torque": "331 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "N/A",
+        "price": "$141,700",
+        "acceleration": "0-60 mph in 3.2 seconds",
+        "topSpeed": "196 mph",
+        "dimensions": "175.4\" L x 71.7\" W x 49.9\" H",
+        "weight": "3,227 lbs",
+        "cargoCapacity": "4.8 cu ft",
+        "fuelTank": "16.9 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2022 718 Cayman GT4 RS",
+        "source": "https://www.motor1.com/news/548122/2022-porsche-cayman-gt4rs-debut/ https://www.edmunds.com/porsche/718-cayman/2025/gt4-rs/st-402043151/features-specs/ https://www.auto-data.net/en/porsche-718-cayman-982-gt4-rs-4.0-493hp-pdk-45089"
       }
     }
   },
@@ -4758,6 +6864,10 @@
       {
         "id": "ex30",
         "name": "EX30"
+      },
+      {
+        "id": "c40",
+        "name": "C40 Recharge"
       }
     ],
     "specs": {
@@ -4855,6 +6965,27 @@
         "warranty": "4-year/50,000-mile limited warranty",
         "version": "2025 EX30 Twin Motor Performance",
         "source": "https://www.volvocars.com/us/cars/ex30-electric/specifications/ https://www.kbb.com/volvo/ex30/2025/specs https://insideevs.com/news/702527/2025-volvo-ex30-range-specs-pricing/ https://en.wikipedia.org/wiki/Volvo_EX30"
+      },
+      "c40": {
+        "image": "../images/types/suv.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "402 hp",
+        "torque": "487 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 226 miles (EPA)",
+        "price": "$58,750",
+        "acceleration": "0-60 mph in 4.9 seconds",
+        "topSpeed": "112 mph",
+        "dimensions": "174.4\" L x 72.8\" W x 62.3\" H",
+        "weight": "4,817 lbs",
+        "cargoCapacity": "14.6 cu ft",
+        "fuelTank": "N/A (Battery: 78 kWh)",
+        "driverAssist": "Forward Collision Warning, Automatic Emergency Braking, Lane Keeping Aid",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "kwh": 38.5,
+        "version": "2022 C40 Recharge Twin",
+        "source": "https://www.edmunds.com/volvo/c40-recharge/2022/ https://www.cars.com/articles/2022-volvo-c40-recharge-review-trading-practicality-for-style-450212/ https://www.volvocars.com/us/media/press-releases/373766A29BD83AFF/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/volvo-c40-recharge-78-kwh-408hp-awd-twin-motor-42724"
       }
     }
   },
@@ -4879,6 +7010,26 @@
       {
         "id": "812",
         "name": "812 Superfast"
+      },
+      {
+        "id": "12cilindri",
+        "name": "12Cilindri"
+      },
+      {
+        "id": "f8",
+        "name": "F8 Tributo"
+      },
+      {
+        "id": "sp3",
+        "name": "Daytona SP3"
+      },
+      {
+        "id": "laferrari",
+        "name": "LaFerrari"
+      },
+      {
+        "id": "849",
+        "name": "849 Testarossa"
       }
     ],
     "specs": {
@@ -4980,6 +7131,106 @@
         "warranty": "3-year/unlimited-mile limited warranty",
         "version": "2020 812 Superfast",
         "source": "https://www.thedrive.com/new-cars/33779/ferrari-812-superfast-review-one-of-the-best-engines-of-all-time https://www.kbb.com/ferrari/812-superfast/2020/specs https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://en.wikipedia.org/wiki/Ferrari_812"
+      },
+      "12cilindri": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.5L V12",
+        "horsepower": "819 hp",
+        "torque": "500 lb-ft",
+        "transmission": "8-speed Dual-Clutch",
+        "mpg": "N/A",
+        "price": "$423,000",
+        "acceleration": "0-60 mph in 2.9 seconds",
+        "topSpeed": "211 mph",
+        "dimensions": "186.3\" L x 85.7\" W x 50.9\" H",
+        "weight": "3,439 lbs",
+        "cargoCapacity": "9.5 cu ft",
+        "fuelTank": "24.3 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2025 12Cilindri",
+        "source": "https://www.motor1.com/news/718292/ferrari-12cilindri-supercar-horsepower/ https://www.auto-data.net/en/ferrari-12cilindri-6.5-v12-830hp-dct-51666"
+      },
+      "f8": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.9L Twin-Turbo V8",
+        "horsepower": "710 hp",
+        "torque": "568 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "15 city / 19 highway",
+        "price": "$276,550",
+        "acceleration": "0-60 mph in 2.9 seconds",
+        "topSpeed": "211 mph",
+        "dimensions": "181.5\" L x 77.9\" W x 47.5\" H",
+        "weight": "2,932 lbs",
+        "cargoCapacity": "7.1 cu ft",
+        "fuelTank": "20.6 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2020 F8 Tributo",
+        "source": "https://www.cars.com/research/ferrari-f8_tributo-2020/specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/ferrari-f8-tributo-3.9-v8-720hp-f1-dct-36260"
+      },
+      "sp3": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.5L V12",
+        "horsepower": "829 hp",
+        "torque": "514 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "12 city / 16 highway",
+        "price": "$2,223,935",
+        "acceleration": "0-60 mph in 2.85 seconds",
+        "topSpeed": "211 mph",
+        "dimensions": "184.5\" L x 80.7\" W x 45.0\" H",
+        "weight": "3,274 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "22.7 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 Daytona SP3",
+        "source": "https://www.supercars.net/blog/all-brands/ferrari/current-ferrari-models/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/ferrari-daytona-sp3-6.5-v12-840hp-f1-dct-45102"
+      },
+      "laferrari": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.3L V12 Hybrid",
+        "horsepower": "950 hp",
+        "torque": "664 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "12 city / 16 highway",
+        "price": "$1,400,000",
+        "acceleration": "0-60 mph in 3.0 seconds",
+        "topSpeed": "217 mph",
+        "dimensions": "185.1\" L x 78.4\" W x 43.9\" H",
+        "weight": "3,495 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2015 LaFerrari",
+        "source": "https://news.dupontregistry.com/blogs/ferrari-news/tagged/pebble%20beach?page=6 https://en.wikipedia.org/wiki/LaFerrari https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/ferrari-laferrari-6.3-v12-963hp-hybrid-dct-22008"
+      },
+      "849": {
+        "image": "../images/types/sports-car.png",
+        "engine": "4.0L Twin-Turbo V8 Plug-In Hybrid",
+        "horsepower": "1,036 hp",
+        "torque": "621 lb-ft",
+        "transmission": "8-speed Dual-Clutch",
+        "mpg": "N/A",
+        "price": "$565,685",
+        "acceleration": "0-60 mph in 2.3 seconds",
+        "topSpeed": "205 mph",
+        "dimensions": "185.7\" L x 90.7\" W x 48.2\" H",
+        "weight": "3,461 lbs",
+        "cargoCapacity": "2.6 cu ft",
+        "fuelTank": "18.0 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2026 849 Testarossa",
+        "source": "https://luxe.digital/garage/ferrari-price-list/ https://www.auto-data.net/en/ferrari-849-testarossa-4.0-v8-1050hp-plug-in-hybrid-awd-f1-55313"
       }
     }
   },
@@ -5004,6 +7255,22 @@
       {
         "id": "temerario",
         "name": "Temerario"
+      },
+      {
+        "id": "sian",
+        "name": "Sián FKP 37"
+      },
+      {
+        "id": "countach",
+        "name": "Countach LPI 800-4"
+      },
+      {
+        "id": "svj",
+        "name": "Aventador SVJ"
+      },
+      {
+        "id": "sto",
+        "name": "Huracán STO"
       }
     ],
     "specs": {
@@ -5103,6 +7370,912 @@
         "warranty": "3-year/unlimited-mile limited warranty",
         "version": "2026 Temerario",
         "source": "https://www.kbb.com/lamborghini/temerario/2026/specs/ https://lamborghini.com/en-en/models/temerario https://www.topgear.com/car-reviews/106832/LAMBORGHINI/TEMERARIO%20COUPE/4.0T%20V8%20PHEV%202dr%20Auto/spec https://www.zeroto60times.com/vehicle-make/lamborghini-0-60-mph-times/ https://en.wikipedia.org/wiki/Lamborghini_Temerario"
+      },
+      "sian": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.5L V12 Mild-Hybrid",
+        "horsepower": "808 hp",
+        "torque": "531 lb-ft",
+        "transmission": "7-speed Automated Manual",
+        "mpg": "8 city / 14 highway",
+        "price": "$3,600,000",
+        "acceleration": "0-60 mph in 2.8 seconds",
+        "topSpeed": "217 mph",
+        "dimensions": "196.1\" L x 82.7\" W x 44.6\" H",
+        "weight": "N/A",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2020 Sián FKP 37",
+        "source": "https://www.hotcars.com/rarest-lamborghini-models-ever/ https://en.wikipedia.org/wiki/Lamborghini_Si%C3%A1n_FKP_37 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/lamborghini-sian-fkp-37-6.5-v12-819hp-hybrid-awd-automatic-37680"
+      },
+      "countach": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.5L V12 Mild-Hybrid",
+        "horsepower": "803 hp",
+        "torque": "531 lb-ft",
+        "transmission": "7-speed Automated Manual",
+        "mpg": "9 city / 16 highway",
+        "price": "$2,640,000",
+        "acceleration": "0-60 mph in 2.8 seconds",
+        "topSpeed": "221 mph",
+        "dimensions": "191.7\" L x 82.6\" W x 44.8\" H",
+        "weight": "3,516 lbs",
+        "cargoCapacity": "2.2 cu ft",
+        "fuelTank": "18.5 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 Countach LPI 800-4",
+        "source": "https://hypebeast.com/2021/8/2022-lamborghini-countach-lpi-800-4-sold-out-112-units https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/lamborghini-countach-lpi-800-4-6.5-v12-819hp-mild-hybrid-4wd-isr-44290"
+      },
+      "svj": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.5L V12",
+        "horsepower": "759 hp",
+        "torque": "531 lb-ft",
+        "transmission": "7-speed Automated Manual",
+        "mpg": "9 city / 15 highway",
+        "price": "$517,770",
+        "acceleration": "0-60 mph in 2.8 seconds",
+        "topSpeed": "217 mph",
+        "dimensions": "194.6\" L x 82.6\" W x 44.7\" H",
+        "weight": "3,362 lbs",
+        "cargoCapacity": "4.9 cu ft",
+        "fuelTank": "22.4 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2019 Aventador SVJ",
+        "source": "https://mobile.www.cars.com/research/lamborghini-aventador_svj-2019/?chrome_id=404668 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/lamborghini-aventador-svj-6.5-v12-770hp-4wd-isr-34013"
+      },
+      "sto": {
+        "image": "../images/types/sports-car.png",
+        "engine": "5.2L V10",
+        "horsepower": "631 hp",
+        "torque": "417 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "13 city / 18 highway",
+        "price": "$327,838",
+        "acceleration": "0-60 mph in 3.0 seconds",
+        "topSpeed": "193 mph",
+        "dimensions": "179.1\" L x 76.6\" W x 48.0\" H",
+        "weight": "2,952 lbs",
+        "cargoCapacity": "1.3 cu ft",
+        "fuelTank": "21.1 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2021 Huracán STO",
+        "source": "https://www.cars.com/research/lamborghini-huracan_sto-2021/specs/ https://www.motor1.com/news/455113/2021-lamborghini-huracan-sto-reveal/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/lamborghini-huracan-sto-facelift-2020-5.2-v10-640hp-ldf-41726"
+      }
+    }
+  },
+  "maserati": {
+    "models": [
+      {
+        "id": "mc20",
+        "name": "MC20"
+      },
+      {
+        "id": "quattroporte",
+        "name": "Quattroporte"
+      },
+      {
+        "id": "granturismo",
+        "name": "GranTurismo"
+      }
+    ],
+    "specs": {
+      "mc20": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.0L Twin-Turbo V6",
+        "horsepower": "621 hp",
+        "torque": "538 lb-ft",
+        "transmission": "8-speed Dual-Clutch",
+        "mpg": "15 city / 25 highway",
+        "price": "$212,000",
+        "acceleration": "0-60 mph in 2.9 seconds",
+        "topSpeed": "202 mph",
+        "dimensions": "183.8\" L x 77.4\" W x 48.1\" H",
+        "weight": "3,252 lbs",
+        "cargoCapacity": "5.3 cu ft",
+        "fuelTank": "15.8 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 MC20",
+        "source": "https://www.cars.com/research/maserati-mc20-2022/specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/maserati-mc20-3.0-v6-630hp-dct-41203"
+      },
+      "quattroporte": {
+        "image": "../images/types/sedan.png",
+        "engine": "3.0L Twin-Turbo V6",
+        "horsepower": "424 hp",
+        "torque": "428 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "16 city / 24 highway",
+        "price": "$113,690",
+        "acceleration": "0-60 mph in 4.8 seconds",
+        "topSpeed": "179 mph",
+        "dimensions": "207.2\" L x 76.7\" W x 58.3\" H",
+        "weight": "4,233 lbs",
+        "cargoCapacity": "18.7 cu ft",
+        "fuelTank": "21.1 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2021 Quattroporte S Q4 GranSport",
+        "source": "https://www.cars.com/research/maserati-quattroporte-2021/trims/ https://www.edmunds.com/maserati/quattroporte/2021/st-401889868/features-specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/maserati-quattroporte-vi-m156-facelift-2016-s-q4-3.0-gdi-430hp-awd-automatic-32650"
+      },
+      "granturismo": {
+        "image": "../images/types/sports-car.png",
+        "engine": "4.7L V8",
+        "horsepower": "454 hp",
+        "torque": "384 lb-ft",
+        "transmission": "6-speed Automatic",
+        "mpg": "13 city / 21 highway",
+        "price": "$150,220",
+        "acceleration": "0-60 mph in 4.7 seconds",
+        "topSpeed": "187 mph",
+        "dimensions": "193.7\" L x 75.4\" W x 53.3\" H",
+        "weight": "3,909 lbs",
+        "cargoCapacity": "9.2 cu ft",
+        "fuelTank": "22.7 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2018 GranTurismo MC",
+        "source": "https://www.cars.com/research/maserati-granturismo-2018/specs/397021/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/maserati-granturismo-i-facelift-2017-mc-4.7-v8-460hp-automatic-30491"
+      }
+    }
+  },
+  "bugatti": {
+    "models": [
+      {
+        "id": "chiron",
+        "name": "Chiron"
+      },
+      {
+        "id": "tourbillon",
+        "name": "Tourbillon"
+      },
+      {
+        "id": "divo",
+        "name": "Divo"
+      },
+      {
+        "id": "mistral",
+        "name": "W16 Mistral"
+      },
+      {
+        "id": "bolide",
+        "name": "Bolide"
+      },
+      {
+        "id": "veyron",
+        "name": "Veyron"
+      }
+    ],
+    "specs": {
+      "chiron": {
+        "image": "../images/types/sports-car.png",
+        "engine": "8.0L Quad-Turbo W16",
+        "horsepower": "1,479 hp",
+        "torque": "1,180 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "9 city / 14 highway",
+        "price": "$2,990,000",
+        "acceleration": "0-60 mph in 2.5 seconds",
+        "topSpeed": "261 mph",
+        "dimensions": "178.9\" L x 80.2\" W x 47.7\" H",
+        "weight": "4,398 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "26.4 gallons",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "2018 Chiron",
+        "source": "https://luxe.digital/lifestyle/garage/bugatti-price-list/ https://en.wikipedia.org/wiki/Bugatti_Chiron https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bugatti-chiron-8.0-w16-1500hp-awd-dsg-23587"
+      },
+      "tourbillon": {
+        "image": "../images/types/sports-car.png",
+        "engine": "8.3L V16 Plug-In Hybrid",
+        "horsepower": "1,775 hp",
+        "torque": "664 lb-ft",
+        "transmission": "8-speed Dual-Clutch",
+        "mpg": "N/A",
+        "price": "$4,100,000",
+        "acceleration": "0-60 mph in 2.0 seconds",
+        "topSpeed": "277 mph",
+        "dimensions": "183.9\" L x 80.7\" W x 46.8\" H",
+        "weight": "4,398 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "2026 Tourbillon",
+        "source": "https://luxe.digital/lifestyle/garage/bugatti-price-list/ https://en.wikipedia.org/wiki/Bugatti_Tourbillon https://www.auto-data.net/en/bugatti-tourbillon-8.3-v16-1800hp-plug-in-hybrid-awd-dct-52069"
+      },
+      "divo": {
+        "image": "../images/types/sports-car.png",
+        "engine": "8.0L Quad-Turbo W16",
+        "horsepower": "1,479 hp",
+        "torque": "1,180 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "9 city / 13 highway",
+        "price": "$5,800,000",
+        "acceleration": "0-60 mph in 2.4 seconds",
+        "topSpeed": "236 mph",
+        "dimensions": "182.7\" L x 79.4\" W x 47.7\" H",
+        "weight": "4,323 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "26.4 gallons",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "2020 Divo",
+        "source": "https://en.wikipedia.org/wiki/Bugatti_Divo https://www.carscoops.com/2021/07/bugatti-sends-off-divo-with-final-customer-delivery/ https://www.thedrive.com/news/23123/the-1478-horsepower-bugatti-divo-costs-5-8-million https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bugatti-divo-8.0-w16-1500hp-awd-dsg-34033"
+      },
+      "mistral": {
+        "image": "../images/types/convertible.png",
+        "engine": "8.0L Quad-Turbo W16",
+        "horsepower": "1,578 hp",
+        "torque": "1,180 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "N/A",
+        "price": "$5,000,000",
+        "acceleration": "0-60 mph in 2.4 seconds",
+        "topSpeed": "261 mph",
+        "dimensions": "184.8\" L x 80.1\" W x 47.6\" H",
+        "weight": "4,497 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "25.6 gallons",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "2024 W16 Mistral",
+        "source": "https://en.wikipedia.org/wiki/Bugatti_W16_Mistral https://newatlas.com/automotive/bugattis-new-5-million-w16-mistral-roadster-is-already-sold-out/ https://www.auto-data.net/en/bugatti-w16-mistral-8.0-1600hp-awd-dsg-55048"
+      },
+      "bolide": {
+        "image": "../images/types/sports-car.png",
+        "engine": "8.0L Quad-Turbo W16",
+        "horsepower": "1,578 hp",
+        "torque": "1,180 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "N/A",
+        "price": "$4,700,000",
+        "acceleration": "0-60 mph in 2.2 seconds",
+        "topSpeed": "236 mph",
+        "dimensions": "190.4\" L x 82.7\" W x 41.2\" H",
+        "weight": "3,197 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "2024 Bolide",
+        "source": "https://www.motor1.com/news/526408/bugatti-bolide-production-version-images/ https://en.wikipedia.org/wiki/Bugatti_Bolide https://www.auto-data.net/en/bugatti-bolide-8.0-w16-1850hp-awd-dsg-43845"
+      },
+      "veyron": {
+        "image": "../images/types/sports-car.png",
+        "engine": "8.0L Quad-Turbo W16",
+        "horsepower": "987 hp",
+        "torque": "922 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "8 city / 14 highway",
+        "price": "$1,250,000",
+        "acceleration": "0-60 mph in 2.5 seconds",
+        "topSpeed": "253 mph",
+        "dimensions": "175.7\" L x 78.7\" W x 47.4\" H",
+        "weight": "4,162 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "26.4 gallons",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "2006 Veyron 16.4",
+        "source": "https://en.wikipedia.org/wiki/Bugatti_Veyron https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/bugatti-veyron-coupe-8.0-w16-1001hp-awd-dsg-10860"
+      }
+    }
+  },
+  "acura": {
+    "models": [
+      {
+        "id": "nsx",
+        "name": "NSX"
+      },
+      {
+        "id": "mdx",
+        "name": "MDX"
+      }
+    ],
+    "specs": {
+      "nsx": {
+        "image": "../images/types/sports-car.png",
+        "engine": "3.5L Twin-Turbo V6 Hybrid",
+        "horsepower": "600 hp",
+        "torque": "492 lb-ft",
+        "transmission": "9-speed Dual-Clutch",
+        "mpg": "21 city / 22 highway",
+        "price": "$169,500",
+        "acceleration": "0-60 mph in 3.0 seconds",
+        "topSpeed": "191 mph",
+        "dimensions": "178.4\" L x 76.3\" W x 47.8\" H",
+        "weight": "3,878 lbs",
+        "cargoCapacity": "4.4 cu ft",
+        "fuelTank": "15.6 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2022 NSX Type S",
+        "source": "https://acuranews.com/en-US/releases/release-f8bfb43dd94cc82c09a8314c0b1a1794-2022-nsx-specifications https://www.motor1.com/news/526345/acura-nsx-type-s-debut/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/acura-nsx-ii-coupe-type-s-3.5-v6-600hp-hybrid-sh-awd-dct-44286"
+      },
+      "mdx": {
+        "image": "../images/types/suv.png",
+        "engine": "3.5L V6",
+        "horsepower": "290 hp",
+        "torque": "267 lb-ft",
+        "transmission": "10-speed Automatic",
+        "mpg": "19 city / 25 highway",
+        "price": "$48,900",
+        "acceleration": "0-60 mph in 6 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "198.4\" L x 78.7\" W x 67.1\" H",
+        "weight": "4,503 lbs",
+        "cargoCapacity": "39.1 cu ft (third row folded) / 16.3 cu ft (all seats up)",
+        "fuelTank": "18.5 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "version": "2022 MDX, all-wheel drive",
+        "source": "https://acuranews.com/en-US/releases/release-06084e8576c5c1f596d075dacd031de7-2022-acura-mdx-debuts-as-new-brand-flagship https://www.edmunds.com/acura/mdx/2022/st-401885635/features-specs/ https://www.zeroto60times.com/vehicle-make/acura-0-60-mph-times/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/acura-mdx-iv-3.5-v6-290hp-sh-awd-automatic-41875"
+      }
+    }
+  },
+  "polestar": {
+    "models": [
+      {
+        "id": "1",
+        "name": "Polestar 1"
+      },
+      {
+        "id": "2",
+        "name": "Polestar 2"
+      }
+    ],
+    "specs": {
+      "1": {
+        "image": "../images/types/sports-car.png",
+        "engine": "2.0L 4-Cylinder Plug-In Hybrid",
+        "horsepower": "600 hp",
+        "torque": "738 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "22 city / 31 highway",
+        "price": "$155,000",
+        "acceleration": "0-60 mph in 4.2 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "180.5\" L x 76.2\" W x 53.2\" H",
+        "weight": "5,170 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "15.8 gallons",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "sprint": "0-62 mph",
+        "version": "2020 Polestar 1",
+        "source": "https://insideevs.com/news/414319/us-pricing-polestar-2-officially-announced/ https://en.wikipedia.org/wiki/Polestar_1 https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/polestar-1-2.0-600hp-plug-in-hybrid-awd-34509"
+      },
+      "2": {
+        "image": "../images/types/sedan.png",
+        "engine": "Dual-Motor Electric",
+        "horsepower": "408 hp",
+        "torque": "487 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 233 miles (EPA)",
+        "price": "$59,900",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "127 mph",
+        "dimensions": "181.3\" L x 70.9\" W x 58.2\" H",
+        "weight": "4,658 lbs",
+        "cargoCapacity": "15.5 cu ft",
+        "fuelTank": "N/A (Battery: 78 kWh)",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "kwh": 36.7,
+        "version": "2021 Polestar 2 Launch Edition",
+        "source": "https://insideevs.com/news/414319/us-pricing-polestar-2-officially-announced/ https://www.truecar.com/overview/polestar/2/2021/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/polestar-2-78-kwh-408hp-long-range-dual-motor-awd-36263"
+      }
+    }
+  },
+  "genesis": {
+    "models": [
+      {
+        "id": "g80",
+        "name": "G80"
+      },
+      {
+        "id": "g70",
+        "name": "G70"
+      }
+    ],
+    "specs": {
+      "g80": {
+        "image": "../images/types/sedan.png",
+        "engine": "2.5L Turbo 4-Cylinder",
+        "horsepower": "300 hp",
+        "torque": "311 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "22 city / 30 highway",
+        "price": "$50,850",
+        "acceleration": "0-60 mph in 6.3 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "196.7\" L x 75.8\" W x 57.7\" H",
+        "weight": "4,112 lbs",
+        "cargoCapacity": "13.1 cu ft",
+        "fuelTank": "17.2 gallons",
+        "driverAssist": "N/A",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "sprint": "0-62 mph",
+        "version": "2021 G80 2.5T, all-wheel drive",
+        "source": "https://www.genesisnewsusa.com/models/2021-genesis-g80/overview https://www.edmunds.com/genesis/g80/2021/features-specs/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/genesis-g80-ii-2.5-t-gdi-304hp-awd-automatic-41427"
+      },
+      "g70": {
+        "image": "../images/types/sedan.png",
+        "engine": "3.3L Twin-Turbo V6",
+        "horsepower": "365 hp",
+        "torque": "376 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "17 city / 25 highway",
+        "price": "$44,200",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "184.4\" L x 72.8\" W x 55.1\" H",
+        "weight": "3,946 lbs",
+        "cargoCapacity": "10.5 cu ft",
+        "fuelTank": "15.8 gallons",
+        "driverAssist": "N/A",
+        "warranty": "5-year/60,000-mile limited warranty, 10-year/100,000-mile powertrain",
+        "version": "2022 G70 3.3T, all-wheel drive",
+        "source": "https://www.genesisnewsusa.com/assets/documents/original/2278-2022GenesisG70PricingAnnouncementFORRELEASE.pdf https://autobytel.com/2022-genesis-g70-road-test-and-review https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/genesis-g70-facelift-2020-3.3-t-gdi-v6-370hp-awd-automatic-41699"
+      }
+    }
+  },
+  "fiat": {
+    "models": [
+      {
+        "id": "500e",
+        "name": "500e"
+      },
+      {
+        "id": "tipo",
+        "name": "Tipo"
+      }
+    ],
+    "specs": {
+      "500e": {
+        "image": "../images/types/hatchback.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "117 hp",
+        "torque": "162 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 149 miles (EPA)",
+        "price": "$32,500",
+        "acceleration": "0-60 mph in 8.5 seconds",
+        "topSpeed": "93 mph",
+        "dimensions": "143.0\" L x 66.3\" W x 60.1\" H",
+        "weight": "2,952 lbs",
+        "cargoCapacity": "7.5 cu ft",
+        "fuelTank": "N/A (Battery: 42 kWh)",
+        "driverAssist": "N/A",
+        "warranty": "4-year/50,000-mile limited warranty",
+        "kwh": 29.2,
+        "version": "2024 500e",
+        "source": "https://insideevs.com/news/702452/2024-fiat-500e-range-specs-pricing-overview/ https://www.motor1.com/reviews/715537/2024-fiat-500e-review/ https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/fiat-500-332-e-42-kwh-118hp-42059"
+      },
+      "tipo": {
+        "image": "../images/types/hatchback.png",
+        "engine": "1.0L Turbo 3-Cylinder",
+        "horsepower": "99 hp",
+        "torque": "140 lb-ft",
+        "transmission": "5-speed Manual",
+        "mpg": "41 combined",
+        "price": "$22,400",
+        "acceleration": "0-60 mph in 11.8 seconds",
+        "topSpeed": "119 mph",
+        "dimensions": "172.0\" L x 70.6\" W x 58.9\" H",
+        "weight": "2,899 lbs",
+        "cargoCapacity": "15.5 cu ft",
+        "fuelTank": "13.2 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/unlimited-mile limited warranty",
+        "converted": "£21,205",
+        "sprint": "0-62 mph",
+        "version": "Tipo 1.0 Life, manual, British version",
+        "source": "https://www.autoexpress.co.uk/fiat/tipo/prices-specs/96158/1.0-life-5dr https://www.auto-data.net/en/fiat-tipo-357-facelift-2020-hatchback-1.0-100hp-42068",
+        "abroad": true
+      }
+    }
+  },
+  "koenigsegg": {
+    "models": [
+      {
+        "id": "jesko",
+        "name": "Jesko"
+      },
+      {
+        "id": "cc850",
+        "name": "CC850"
+      },
+      {
+        "id": "regera",
+        "name": "Regera"
+      },
+      {
+        "id": "gemera",
+        "name": "Gemera"
+      }
+    ],
+    "specs": {
+      "jesko": {
+        "image": "../images/types/sports-car.png",
+        "engine": "5.0L Twin-Turbo V8",
+        "horsepower": "1,262 hp",
+        "torque": "1,106 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "N/A",
+        "price": "$2,800,000",
+        "acceleration": "0-60 mph in 3.0 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "181.5\" L x 79.9\" W x 47.6\" H",
+        "weight": "3,131 lbs",
+        "cargoCapacity": "5.3 cu ft",
+        "fuelTank": "19.0 gallons",
+        "driverAssist": "N/A",
+        "version": "Jesko Attack",
+        "source": "https://www.supercars.net/blog/all-brands/koenigsegg/current-koenigsegg-models/ https://en.wikipedia.org/wiki/Koenigsegg_Jesko https://www.auto-data.net/en/koenigsegg-jesko-5.0-v8-1280-1600hp-lst-36261"
+      },
+      "cc850": {
+        "image": "../images/types/sports-car.png",
+        "engine": "5.0L Twin-Turbo V8",
+        "horsepower": "1,169 hp",
+        "torque": "1,022 lb-ft",
+        "transmission": "9-speed Automatic",
+        "mpg": "N/A",
+        "price": "$3,650,000",
+        "acceleration": "N/A",
+        "topSpeed": "N/A",
+        "dimensions": "171.8\" L x 79.7\" W x 44.4\" H",
+        "weight": "3,053 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "19.0 gallons",
+        "driverAssist": "N/A",
+        "version": "CC850",
+        "source": "https://www.supercars.net/blog/all-brands/koenigsegg/current-koenigsegg-models/ https://en.wikipedia.org/wiki/Koenigsegg_CC850 https://www.auto-data.net/en/koenigsegg-cc850-5.0-v8-1185-1385hp-lst-46432"
+      },
+      "regera": {
+        "image": "../images/types/sports-car.png",
+        "engine": "5.0L Twin-Turbo V8 Plug-In Hybrid",
+        "horsepower": "1,500 hp",
+        "torque": "1,475 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "11 city / 11 highway",
+        "price": "$1,890,000",
+        "acceleration": "0-60 mph in 2.8 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "179.5\" L x 80.7\" W x 43.7\" H",
+        "weight": "3,505 lbs",
+        "cargoCapacity": "5.3 cu ft",
+        "fuelTank": "21.7 gallons",
+        "driverAssist": "N/A",
+        "version": "Regera",
+        "source": "https://www.topgear.com/car-news/geneva-motor-show/koenigsegg-regera-1800bhp-mad https://www.koenigsegg.com/technical-specifications-regera https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/koenigsegg-regera-5.0-v8-1500hp-plug-in-hybrid-kdd-25185"
+      },
+      "gemera": {
+        "image": "../images/types/sports-car.png",
+        "engine": "2.0L Twin-Turbo 3-Cylinder Plug-In Hybrid",
+        "horsepower": "1,677 hp",
+        "torque": "2,581 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "N/A",
+        "price": "$1,700,000",
+        "acceleration": "0-60 mph in 1.9 seconds",
+        "topSpeed": "249 mph",
+        "dimensions": "195.9\" L x 78.3\" W x 51.0\" H",
+        "weight": "4,079 lbs",
+        "cargoCapacity": "7.1 cu ft",
+        "fuelTank": "19.8 gallons",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "Gemera",
+        "source": "https://www.autoexpress.co.uk/geneva-motor-show/351797/new-1700bhp-koenigsegg-gemera-launched https://en.wikipedia.org/wiki/Koenigsegg_Gemera https://www.auto-data.net/en/koenigsegg-gemera-2.0-1700hp-hybrid-awd-kdd-39255"
+      }
+    }
+  },
+  "pagani": {
+    "models": [
+      {
+        "id": "huayrabc",
+        "name": "Huayra BC"
+      },
+      {
+        "id": "huayra",
+        "name": "Huayra"
+      },
+      {
+        "id": "utopia",
+        "name": "Utopia"
+      },
+      {
+        "id": "zonda",
+        "name": "Zonda Cinque Roadster"
+      }
+    ],
+    "specs": {
+      "huayrabc": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.0L Twin-Turbo V12",
+        "horsepower": "740 hp",
+        "torque": "738 lb-ft",
+        "transmission": "7-speed Automated Manual",
+        "mpg": "N/A",
+        "price": "$2,500,000",
+        "acceleration": "0-60 mph in 2.7 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "186.0\" L x 76.1\" W x 46.2\" H",
+        "weight": "2,685 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "version": "Huayra BC",
+        "source": "https://luxe.digital/brands/pagani/ https://en.wikipedia.org/wiki/Pagani_Huayra https://www.zeroto60times.com/vehicle-make/pagani-0-60-mph-times/ https://www.auto-data.net/en/pagani-huayra-bc-6.0-v12-36v-750hp-automatic-23772"
+      },
+      "huayra": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.0L Twin-Turbo V12",
+        "horsepower": "720 hp",
+        "torque": "738 lb-ft",
+        "transmission": "7-speed Automated Manual",
+        "mpg": "11 city / 17 highway",
+        "price": "$1,400,000",
+        "acceleration": "0-60 mph in 2.8 seconds",
+        "topSpeed": "238 mph",
+        "dimensions": "181.3\" L x 80.2\" W x 46.0\" H",
+        "weight": "2,976 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "version": "2014 Huayra",
+        "source": "https://www.slashgear.com/831399/the-stunning-amount-of-money-the-pagani-huayra-costs https://en.wikipedia.org/wiki/Pagani_Huayra https://public.opendatasoft.com/explore/dataset/all-vehicles-model/ https://www.auto-data.net/en/pagani-huayra-6.0-v12-730hp-automatic-23800"
+      },
+      "utopia": {
+        "image": "../images/types/sports-car.png",
+        "engine": "6.0L Twin-Turbo V12",
+        "horsepower": "852 hp",
+        "torque": "811 lb-ft",
+        "transmission": "7-speed Manual",
+        "mpg": "N/A",
+        "price": "$2,500,000",
+        "acceleration": "N/A",
+        "topSpeed": "217 mph",
+        "dimensions": "181.0\" L x 80.2\" W x 46.0\" H",
+        "weight": "2,822 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "version": "Utopia, manual",
+        "source": "https://www.supercars.net/blog/all-brands/pagani/pagani-current-models/ https://en.wikipedia.org/wiki/Pagani_Utopia https://pagani.com/app/uploads/2024/07/Pagani-Utopia-Roadster-Technical-Specifications-ENG.pdf https://www.auto-data.net/en/pagani-utopia-6.0-v12-864hp-xtrac-48360"
+      },
+      "zonda": {
+        "image": "../images/types/convertible.png",
+        "engine": "7.3L V12",
+        "horsepower": "669 hp",
+        "torque": "575 lb-ft",
+        "transmission": "6-speed Sequential",
+        "mpg": "N/A",
+        "price": "$1,800,000",
+        "acceleration": "0-60 mph in 3.4 seconds",
+        "topSpeed": "N/A",
+        "dimensions": "174.6\" L x 80.9\" W x 44.9\" H",
+        "weight": "2,668 lbs",
+        "cargoCapacity": "N/A",
+        "fuelTank": "N/A",
+        "driverAssist": "N/A",
+        "sprint": "0-62 mph",
+        "version": "2009 Zonda Cinque Roadster",
+        "source": "https://jalopnik.com/1-8-million-limited-edition-pagani-zonda-cinque-roads-5308020 https://en.wikipedia.org/wiki/Pagani_Zonda https://www.auto-data.net/en/pagani-zonda-cinque-7.3-v12-678hp-automatic-24109"
+      }
+    }
+  },
+  "cupra": {
+    "models": [
+      {
+        "id": "formentor",
+        "name": "Formentor"
+      },
+      {
+        "id": "born",
+        "name": "Born"
+      }
+    ],
+    "specs": {
+      "formentor": {
+        "image": "../images/types/suv.png",
+        "engine": "2.0L Turbo 4-Cylinder",
+        "horsepower": "306 hp",
+        "torque": "295 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "28 combined",
+        "price": "$48,400",
+        "acceleration": "0-60 mph in 4.9 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "175.2\" L x 72.4\" W x 59.5\" H",
+        "weight": "3,397 lbs",
+        "cargoCapacity": "14.8 cu ft",
+        "fuelTank": "14.5 gallons",
+        "driverAssist": "N/A",
+        "warranty": "5-year/90,000-mile limited warranty",
+        "converted": "£45,690",
+        "sprint": "0-62 mph",
+        "version": "Formentor 2.0 TSI 310 VZ2, automatic, British version",
+        "source": "https://www.autoexpress.co.uk/cupra/formentor/prices-specs/95307/2.0-tsi-310-vz2-5dr-dsg-4drive https://www.auto-data.net/en/cupra-formentor-vz-2.0-tsi-310hp-4drive-dsg-41174"
+      },
+      "born": {
+        "image": "../images/types/hatchback.png",
+        "engine": "Single-Motor Electric",
+        "horsepower": "201 hp",
+        "torque": "229 lb-ft",
+        "transmission": "Single-speed Automatic",
+        "mpg": "Electric Range: 262 miles (WLTP)",
+        "price": "$37,600",
+        "acceleration": "0-60 mph in 6.6 seconds",
+        "topSpeed": "99 mph",
+        "dimensions": "170.2\" L x 71.2\" W x 60.6\" H",
+        "weight": "3,891 lbs",
+        "cargoCapacity": "13.6 cu ft",
+        "fuelTank": "N/A (Battery: 62 kWh)",
+        "driverAssist": "N/A",
+        "warranty": "5-year/90,000-mile limited warranty",
+        "converted": "£35,495",
+        "sprint": "0-62 mph",
+        "version": "Born 58 kWh e-Boost V1, British version",
+        "source": "https://www.autoexpress.co.uk/cupra/born/prices-specs/104382/169kw-e-boost-v1-58kwh-5dr-auto https://www.auto-data.net/en/cupra-born-62-kwh-204hp-electric-43458"
+      }
+    }
+  },
+  "citroen": {
+    "models": [
+      {
+        "id": "c3",
+        "name": "C3"
+      },
+      {
+        "id": "c5x",
+        "name": "C5 X"
+      }
+    ],
+    "specs": {
+      "c3": {
+        "image": "../images/types/hatchback.png",
+        "engine": "1.2L Turbo 3-Cylinder",
+        "horsepower": "100 hp",
+        "torque": "151 lb-ft",
+        "transmission": "6-speed Manual",
+        "mpg": "38 combined",
+        "price": "$19,900",
+        "acceleration": "0-60 mph in 10.6 seconds",
+        "topSpeed": "99 mph",
+        "dimensions": "158.1\" L x 71.4\" W x 62.1\" H",
+        "weight": "2,538 lbs",
+        "cargoCapacity": "10.9 cu ft",
+        "fuelTank": "11.6 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£18,815",
+        "sprint": "0-62 mph",
+        "version": "C3 1.2 Turbo 100 Plus, manual, British version",
+        "source": "https://www.autoexpress.co.uk/citroen/c3/prices-specs/106078/1.2-turbo-plus-5dr https://www.auto-data.net/en/citroen-c3-iv-phase-i-2024-1.2-puretech-101hp-51586"
+      },
+      "c5x": {
+        "image": "../images/types/hatchback.png",
+        "engine": "1.2L Turbo 3-Cylinder",
+        "horsepower": "129 hp",
+        "torque": "170 lb-ft",
+        "transmission": "8-speed Automatic",
+        "mpg": "39 combined",
+        "price": "$32,900",
+        "acceleration": "0-60 mph in 10.4 seconds",
+        "topSpeed": "132 mph",
+        "dimensions": "189.2\" L x 73.4\" W x 58.5\" H",
+        "weight": "3,126 lbs",
+        "cargoCapacity": "19.2 cu ft",
+        "fuelTank": "14.0 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£31,085",
+        "sprint": "0-62 mph",
+        "version": "C5 X 1.2 PureTech 130 Plus, automatic, British version",
+        "source": "https://www.autoexpress.co.uk/citroen/c5-x/prices-specs/103743/1.2-puretech-130-plus-5dr-eat8 https://www.auto-data.net/en/citroen-c5-x-1.2-puretech-131hp-automatic-44586"
+      }
+    }
+  },
+  "suzuki": {
+    "models": [
+      {
+        "id": "swift",
+        "name": "Swift"
+      },
+      {
+        "id": "jimny",
+        "name": "Jimny"
+      }
+    ],
+    "specs": {
+      "swift": {
+        "image": "../images/types/hatchback.png",
+        "engine": "1.2L 3-Cylinder Mild-Hybrid",
+        "horsepower": "81 hp",
+        "torque": "83 lb-ft",
+        "transmission": "5-speed Manual",
+        "mpg": "53 combined",
+        "price": "$22,100",
+        "acceleration": "0-60 mph in 12.5 seconds",
+        "topSpeed": "103 mph",
+        "dimensions": "152.0\" L x 68.3\" W x 58.9\" H",
+        "weight": "2,092 lbs",
+        "cargoCapacity": "9.4 cu ft",
+        "fuelTank": "9.8 gallons",
+        "driverAssist": "Adaptive Cruise Control, Lane Keep Assist",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£20,899",
+        "sprint": "0-62 mph",
+        "version": "2024 Swift 1.2 Mild Hybrid Ultra, manual, British version",
+        "source": "https://www.autoexpress.co.uk/suzuki/swift/prices-specs/104556/1.2-mild-hybrid-ultra-5dr https://www.auto-data.net/en/suzuki-swift-vii-1.2-82hp-mild-hybrid-50687"
+      },
+      "jimny": {
+        "image": "../images/types/suv.png",
+        "engine": "1.5L 4-Cylinder",
+        "horsepower": "101 hp",
+        "torque": "96 lb-ft",
+        "transmission": "5-speed Manual",
+        "mpg": "N/A",
+        "price": "$15,900",
+        "acceleration": "N/A",
+        "topSpeed": "90 mph",
+        "dimensions": "143.5\" L x 64.8\" W x 67.9\" H",
+        "weight": "2,403 lbs",
+        "cargoCapacity": "3.0 cu ft",
+        "fuelTank": "10.6 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£14,999",
+        "version": "2019 Jimny SZ5, manual, British version",
+        "source": "https://www.autoexpress.co.uk/suzuki/jimny/100543/new-2019-suzuki-jimny-suv-uk-prices-revealed https://www.auto-data.net/en/suzuki-jimny-iv-3-door-1.5-102hp-allgrip-pro-33609"
+      }
+    }
+  },
+  "alpine": {
+    "models": [
+      {
+        "id": "a110",
+        "name": "A110"
+      }
+    ],
+    "specs": {
+      "a110": {
+        "image": "../images/types/sports-car.png",
+        "engine": "1.8L Turbo 4-Cylinder",
+        "horsepower": "249 hp",
+        "torque": "236 lb-ft",
+        "transmission": "7-speed Dual-Clutch",
+        "mpg": "35 combined",
+        "price": "$60,000",
+        "acceleration": "0-60 mph in 4.5 seconds",
+        "topSpeed": "155 mph",
+        "dimensions": "164.6\" L x 70.8\" W x 49.3\" H",
+        "weight": "2,429 lbs",
+        "cargoCapacity": "6.9 cu ft",
+        "fuelTank": "11.9 gallons",
+        "driverAssist": "N/A",
+        "warranty": "3-year/60,000-mile limited warranty",
+        "converted": "£56,680",
+        "sprint": "0-62 mph",
+        "version": "2022 A110, British version",
+        "source": "https://www.autoexpress.co.uk/alpine/a110/prices-specs/99616/1.8l-turbo-2dr-dct https://www.auto-data.net/en/alpine-a110-2017-1.8-252hp-dct-45123"
       }
     }
   }

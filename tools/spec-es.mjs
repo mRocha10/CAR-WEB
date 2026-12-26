@@ -12,7 +12,7 @@ function engine(text) {
     const block = rest.match(/\b[VW]\d+\b/)?.[0];
     const straight = rest.match(/(?:Inline-|\bI|Flat-)?(\d)(?:-Cylinder)?(?!\d)/)?.[1];
     return [
-        size, has(/EcoBoost/) && "EcoBoost", block, has(/Boxer|Flat/) && "bóxer", has(/Twin-Turbo/) ? "biturbo" : has(/Turbo and Supercharged/) ? "con turbo y compresor," : has(/Turbo/) && "turbo", has(/Supercharged/) && !has(/Turbo and/) && "con compresor", has(/Naturally/) && "atmosférico", has(/Diesel/) && "diésel",
+        size, has(/EcoBoost/) && "EcoBoost", block, has(/Boxer|Flat/) && "bóxer", has(/Quad-Turbo/) ? "con cuatro turbos" : has(/Twin-Turbo/) ? "biturbo" : has(/Turbo and Supercharged/) ? "con turbo y compresor," : has(/Turbo/) && "turbo", has(/Supercharged/) && !has(/Turbo and/) && "con compresor", has(/Naturally/) && "atmosférico", has(/Diesel/) && "diésel",
         !block && `de ${straight} cilindros`, has(/Inline-6/) && "en línea",
         has(/Mild-Hybrid/) ? "microhíbrido" : has(/Plug-In Hybrid/) ? "híbrido enchufable" : has(/Hybrid/) && "híbrido", has(/\+ Electric Motor/) && "con motor eléctrico"
     ].filter(Boolean).join(" ");
@@ -63,7 +63,7 @@ const VERSION = {
     "Elise S (Series 2)": "Elise S (Serie 2)", "Shogun 3.2 DI-DC SG4 five-door automatic, British version": "Shogun 3.2 DI-DC SG4 de cinco puertas, automático, versión británica"
 };
 const TAIL = {
-    manual: "manual", automatic: "automático", "British version": "versión británica", "Chinese version": "versión china", "European version": "versión europea", "Russian version": "versión rusa", "rear-wheel drive": "tracción trasera", "front-wheel drive": "tracción delantera", "all-wheel drive": "tracción total",
+    "four-wheel drive": "tracción total", manual: "manual", automatic: "automático", "British version": "versión británica", "Chinese version": "versión china", "European version": "versión europea", "Russian version": "versión rusa", "rear-wheel drive": "tracción trasera", "front-wheel drive": "tracción delantera", "all-wheel drive": "tracción total",
     "5.7L V8": "5.7 V8", "6.5-ft bed": "caja de 2 metros", "2WD": "2WD", "seven seats": "siete plazas", "power with boost": "potencia con boost"
 };
 function version(text) {
@@ -72,13 +72,13 @@ function version(text) {
     // The Peugeot 2008 is a car, not a year.
     const [, year, name] = head.match(/^(20\d\d) (?!1\.2)(.+)$/) || [null, null, head];
     const ends = tail.map((part) => { const said = TAIL[part] || (/^\d+ kWh$/.test(part) ? part : null); if (!said) throw new Error(`Version without translation: ${text}`); return said; });
-    return [`${name.replace("petrol", "gasolina").replace("Mazda3 2.5 S Sedan", "Mazda3 2.5 S sedán")}${year ? ` de ${year}` : ""}`, ...ends].join(", ");
+    return [`${name.replace("petrol", "gasolina").replace("Mazda3 2.5 S Sedan", "Mazda3 2.5 S sedán").replace(/ Sedan$/, " sedán").replace(/ Coupe$/, " cupé").replace(/ Convertible$/, " descapotable").replace("double cab", "doble cabina")}${year ? ` de ${year}` : ""}`, ...ends].join(", ");
 }
 
 // Models that go by another name in Spanish. The page address stays the same.
 function model(text) {
     const [, letter] = text.match(/^([A-Z])-Class$/) || [];
-    return letter ? `Clase ${letter}` : text.replace(/^(\d) Series$/, "Serie $1");
+    return letter ? `Clase ${letter}` : text === "Maybach S-Class" ? "Maybach Clase S" : text.replace(/^(\d) Series$/, "Serie $1");
 }
 
 export function inSpanish(car) {

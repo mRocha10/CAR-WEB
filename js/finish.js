@@ -26,7 +26,7 @@ const KINDS = [
     ["cabin", /inter|seat|leather|dash|steer|carpet|cabin|int_/i]
 ];
 // Every kind there is.
-export const SURFACES = ["paint", "shell", "smooth", "pane", "glass", "tyre", "rim", "dark", "chrome", "cabin", "lamp", "line", "blank"];
+export const SURFACES = ["paint", "shell", "smooth", "pane", "clear", "glass", "tyre", "rim", "dark", "chrome", "cabin", "lamp", "line", "blank", "matt"];
 const GLOSSY = /gloss|shin|brilho|piano|glass|chrome/i;
 
 export function kind(material, model) {
@@ -103,10 +103,14 @@ export function finish(api, materials, model) {
                 shine(sort === "shell" && metal ? 0.5 : 0.1);
                 lacquer(0.5, 0.04);
                 break;
+            // Glass that came with a cloudy lacquer, or with dents drawn on it: under the lamps it went white.
+            case "clear":
+                ["ClearCoat", "NormalMap", "BumpMap"].forEach((name) => { if (channels[name]) channels[name].enable = false; }); // falls through
             case "pane":
                 plain([0.012, 0.014, 0.016]);
                 surface(0.02, 0);
                 shine(1);
+                if (channels.Opacity.type === "dithering") channels.Opacity.type = "alphaBlend"; // a mesh of dots, which shows
                 if (channels.Opacity.enable) channels.Opacity.factor = Math.min(0.9, Math.max(channels.Opacity.factor, 0.5));
                 else Object.assign(channels.Opacity, { enable: true, type: "alphaBlend", factor: 0.6 });
                 break;
@@ -146,6 +150,13 @@ export function finish(api, materials, model) {
             case "blank":
                 plain([0.03, 0.03, 0.032]);
                 surface(0.5, 0);
+                shine(0.5);
+                break;
+            // Tyres built inside out: any shine on them came out gray.
+            case "matt":
+                plain([0.02, 0.02, 0.021]);
+                surface(1, 0);
+                shine(0);
                 break;
             // A deep red under a clear cover. As bright as they came, they looked like toys, and on a red car they could not be seen.
             case "tail":
