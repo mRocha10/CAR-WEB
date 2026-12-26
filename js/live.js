@@ -218,4 +218,4 @@ whenIdle(() => { begun = true; settle(); });
 // The openings with one car: the page of a car, of a body style and others. The build marks them with data-live.
 $$("[data-live]").forEach((host) => row(() => [{ id: host.dataset.live, host, photo: $(".bay__photo, .band__photo", host), note: $("[data-said]", host) }]));
 
-export { seat, row, onMesh, whenIdle, calm };
+export { seat, row, onMesh, whenIdle, sparing, calm };

@@ -26,7 +26,7 @@ const KINDS = [
     ["cabin", /inter|seat|leather|dash|steer|carpet|cabin|int_/i]
 ];
 // Every kind there is.
-export const SURFACES = ["paint", "shell", "smooth", "pane", "clear", "glass", "tyre", "rim", "dark", "chrome", "cabin", "lamp", "line", "blank", "matt"];
+export const SURFACES = ["paint", "shell", "smooth", "pane", "clear", "glass", "tyre", "rim", "dark", "chrome", "cabin", "lamp", "line", "blank", "matt", "alloy"];
 const GLOSSY = /gloss|shin|brilho|piano|glass|chrome/i;
 
 export function kind(material, model) {
@@ -157,6 +157,11 @@ export function finish(api, materials, model) {
                 plain([0.02, 0.02, 0.021]);
                 surface(1, 0);
                 shine(0);
+                break;
+            // Rims that came pure black: in a dark hall there was nothing to see but the brakes.
+            case "alloy":
+                plain([0.13, 0.135, 0.145]);
+                surface(0.36, 0.9);
                 break;
             // A deep red under a clear cover. As bright as they came, they looked like toys, and on a red car they could not be seen.
             case "tail":

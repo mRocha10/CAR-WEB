@@ -25,9 +25,11 @@
         }
         return null;
     }
+    // The browser may drop the transition, for example when the window is hidden. The page has changed all the same.
+    function calmly(transition) {
+        ["ready", "finished", "updateCallbackDone"].forEach(function (name) { if (transition[name]) transition[name].catch(function () {}); });
+    }
     function lend(node, transition) {
-        // The browser may drop the transition, for example when the window is hidden. The page has changed all the same.
-        transition.ready.catch(function () {});
         if (!node) return;
         node.style.viewTransitionName = NAME;
         // The opening leaves a hole in its page while it travels. On these pages the hole is as dark as the showroom, so nothing flashes.
@@ -56,12 +58,14 @@
 
     addEventListener("click", function (event) { clicked = event.target.closest ? event.target.closest("a[href]") : null; }, true);
     addEventListener("pageswap", function (event) {
+        if (event.viewTransition) calmly(event.viewTransition);
         if (!event.viewTransition || !event.activation) return;
         lend(photoOf(path(event.activation.entry.url)) || opening(), event.viewTransition);
         clicked = null;
     });
     addEventListener("pagereveal", function (event) {
         if (!event.viewTransition) return;
+        calmly(event.viewTransition);
         // The lights of the showroom come up on a first visit, not under a photo that is already arriving.
         document.documentElement.classList.add("has-travelled");
         var before = window.navigation && navigation.activation && navigation.activation.from;

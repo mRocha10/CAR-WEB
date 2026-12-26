@@ -11,6 +11,7 @@ const icon = {
     link: stroke('<path d="M10 14l4-4M8.5 11.5l-2 2a3.5 3.5 0 0 0 5 5l2-2M15.500 12.500l2-2a3.500 3.500 0 0 0-5-5l-2 2"/>'),
     cube: stroke('<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>'),
     pause: stroke('<path d="M9 6v12M15 6v12"/>', 18),
+    play: stroke('<path d="M8.500 6v12l9.500-6z"/>', 18),
     spin: stroke('<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L20 9M20 4v5h-5"/>', 18),
     yes: stroke('<path d="M4.500 12.500l5 5L20 7"/>', 24),
     no: stroke('<path d="M12 4.500v9.500M12 19v.2"/>', 24)

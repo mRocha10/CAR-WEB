@@ -44,6 +44,8 @@ for (const file of pages) {
     for (const [, list] of text.matchAll(/srcset="([^"]*)"/g)) {
         list.split(",").map((entry) => entry.trim().split(" ")[0]).filter((url) => !fs.existsSync(path.join(root, url))).forEach((url) => say(`missing image ${url}`));
     }
+    // The pictures of a car in the room of its brand.
+    for (const [, car] of text.matchAll(/data-file="([^"]*)"/g)) ["", "-small", "-near"].filter((size) => !fs.existsSync(path.join(root, `${car}${size}.avif`))).forEach((size) => say(`missing image ${car}${size}.avif`));
     if ((text.match(/<h1[\s>]/g) || []).length !== 1) say("needs exactly one h1");
     for (const [tag] of text.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(tag)) say(`image without alt ${tag.slice(0, 80)}`);
     const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
