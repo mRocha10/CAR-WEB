@@ -1,0 +1,111 @@
+{
+ "title": "Cómo elegir tu primera moto | Engine Starters",
+ "description": "Altura del asiento, peso, potencia, ABS, carnet y equipación: qué importa en una primera moto, con cifras y modelos para comparar.",
+ "h1": "Cómo elegir tu primera moto",
+ "lead": "Elige una que puedas aguantar con los pies en el suelo y guarda dinero para la equipación. La potencia va lo último.",
+ "topic": "Motos",
+ "quick": {
+  "h": "¿Cómo tiene que ser la primera moto?",
+  "p": [
+   "Ligera, baja y tranquila. Busca una que puedas sujetar con los pies, con ABS y que no pase de 48 CV, que es el tope del carnet A2. Y aparta el dinero del casco, los guantes, la chaqueta y las botas antes de elegir la moto."
+  ],
+  "items": [
+   {
+    "label": "Llegas al suelo",
+    "text": "Siéntate con las botas puestas. Si solo tocas con la punta de los pies, prueba otra más baja."
+   },
+   {
+    "label": "Puedes con ella",
+    "text": "Empújala, gírala y levántala de la pata en la tienda. Una ligera perdona más."
+   },
+   {
+    "label": "Lleva ABS",
+    "text": "Los mismos modelos tienen un 22 % menos de accidentes mortales con ABS que sin él."
+   }
+  ]
+ },
+ "rule": {
+  "h": "Tres preguntas en la tienda",
+  "p": [
+   "¿La aguantas recta con los pies en el suelo y las botas puestas? ¿Puedes moverla marcha atrás sin ayuda? ¿Te queda dinero para la equipación?",
+   "Si alguna respuesta es no, sigue buscando."
+  ]
+ },
+ "side": [
+  {
+   "h": "Conviene saber",
+   "items": [
+    {
+     "label": "Peso en orden de marcha",
+     "text": "cuenta el aceite, la batería y el depósito lleno. El peso en seco no los cuenta: no compares uno con otro."
+    },
+    {
+     "label": "Cilindrada",
+     "text": "dice lo grande que es el motor, no lo que corre la moto. Fíjate en la potencia y en el peso."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "/motorcycles/licenses/",
+     "label": "Carnets de moto",
+     "note": "Qué puedes llevar con cada uno y desde qué edad."
+    },
+    {
+     "href": "/used/checklist/?for=motorcycle",
+     "label": "Revisar una moto usada",
+     "note": "Una lista para llevar contigo cuando vayas a verla."
+    },
+    {
+     "href": "/guides/motorcycle-chain-tires-battery-care/",
+     "label": "",
+     "note": "Lo que te pedirá cuando ya sea tuya."
+    },
+    {
+     "href": "/motorcycles/types/",
+     "label": "Tipos de moto",
+     "note": "Para qué sirve cada una, con ejemplos."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Basta una 125 para empezar?",
+   "a": "Para ciudad, sí. Pesa poco, gasta muy poco y perdona los fallos. En autovía va justa, así que si vas a usarla mucho, mira una de 300 a 500 con el A2."
+  },
+  {
+   "q": "¿Es más fácil un scooter que una moto?",
+   "a": "Sí. No tiene marchas, el motor va abajo y las piernas quedan más resguardadas de la lluvia. Una moto con marchas pide más práctica y, a cambio, el embrague te da más control a paso de persona."
+  },
+  {
+   "q": "¿Puedo empezar con una deportiva grande?",
+   "a": "Con el A2 no, salvo las que se limitan a 35 kW y de fábrica no pasan de 70 kW. Y aunque puedas, es el tipo con más muertes: en las superdeportivas, unas cuatro veces más que en las custom y las naked. Empieza con algo más tranquilo y cambia después."
+  }
+ ],
+ "prose": "<h2>Empieza por el carnet</h2>\n<p>Si tienes el carnet de coche desde hace más de tres años, ya puedes llevar una moto de hasta 125 cc y 15 CV, solo dentro de España. Con el A2, desde los 18 años, llegas a los 48 CV (35 kW). El A, sin límite, llega a partir de los 20 años y con dos de experiencia con el A2. Las excepciones están en nuestra página de <a href=\"/motorcycles/licenses/\">carnets de moto</a>.</p>\n<p>La DGT desaconseja empezar con una moto muy potente y avisa de que cuanto más pesa, más cuesta manejarla. Las prácticas de la autoescuela sirven también para esto: sales sabiendo qué te va bien antes de gastar nada en una moto.</p>\n<h2>La altura y el peso importan más que la cilindrada</h2>\n<p>Parado, la moto la sujetas tú. Con un asiento bajo apoyas los dos pies. Y una moto ligera es más fácil de aguantar si se vence, de meter en un hueco y de girar en una calle.</p>\n{photo:bike-feet}\n<p>Esto es lo que suele medir cada tipo, con las {n:all} motos de esta web. La mitad queda por encima de cada cifra y la otra mitad, por debajo.</p>\n{ridetypes}\n<p>Un asiento bajo no significa una moto ligera: las custom son las más bajas y están entre las más pesadas. Y el número no lo cuenta todo. Si el asiento es estrecho, las piernas caen rectas, así que una moto delgada puede sentirse más baja que otra ancha que mide menos. La única prueba buena es sentarse.</p>\n<h2>Cuánta potencia hace falta</h2>\n<p>Con 48 CV te sobra. En autovía vas al ritmo de los demás, y un golpe de gas torpe no te lanza hacia delante.</p>\n<p>El IIHS, el instituto de seguridad de las aseguradoras de Estados Unidos, comparó cuántos motoristas mueren según el tipo de moto. En las superdeportivas, las más rápidas de carretera, la cifra era unas cuatro veces la de las custom y las naked. Parte se explica por quién las compra y cómo las lleva. Pero una moto que corre tanto en un instante no le deja margen a quien empieza.</p>\n<h2>ABS, siempre</h2>\n<p>El ABS evita que se bloqueen las ruedas cuando frenas fuerte o con el suelo mojado, justo cuando una mano sin práctica aprieta de más. El IIHS siguió 65 modelos que se vendían con y sin él. Con ABS había un 22 % menos de accidentes mortales.</p>\n<p>En la Unión Europea, una moto nueva de carretera de más categoría que el A1 tiene que llevarlo. Una 125 puede llevar en su lugar frenada combinada, así que pregunta. Y si compras de segunda mano, es lo primero que hay que mirar, porque las antiguas pueden no tenerlo.</p>\n<h2>La equipación es parte del precio</h2>\n<p>El casco reduce el riesgo de morir en un accidente: casi un 30 % según la DGT y entre un 37 y un 42 % según el IIHS. Para carretera, uno integral, que protege también la barbilla y los ojos. Cómpralo nuevo, porque uno usado puede haber recibido un golpe que no se ve.</p>\n<p>Después van los guantes, la chaqueta y el pantalón con protecciones, y unas botas que tapen el tobillo. Súmalo todo antes de elegir la moto, junto con el seguro y el mantenimiento.</p>\n<h2>Ocho para empezar</h2>\n<p>Las dos primeras se pueden llevar con el carnet de coche. Las otras seis, con el A2.</p>\n{rides:honda.pcx125,yamaha.mt125,kawasaki.ninja500,honda.cb500hornet,triumph.speed400,royalenfield.classic350,ktm.390duke,royalenfield.himalayan}\n<p>Puedes ordenar las demás por altura, peso o precio en nuestro <a href=\"/motorcycles/#find\">buscador de motos</a>, o poner dos cara a cara en el <a href=\"/compare/\">comparador</a>.</p>\n<h2>Nueva o de segunda mano</h2>\n<p>Es fácil que se te caiga alguna vez mientras aprendes, y casi siempre parado. En una usada que ya trae algún rasguño duele menos, y si en un año se te queda corta pierdes menos dinero. A cambio hay que revisarla bien: frenos, neumáticos, cadena y papeles. Nuestra <a href=\"/used/checklist/?for=motorcycle\">lista de revisión</a> va punto por punto.</p>",
+ "sources": [
+  {
+   "label": "DGT: elegir moto, carnets, casco y equipación",
+   "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-moto/"
+  },
+  {
+   "label": "IIHS: motos, casco, tipos de moto y ABS (en inglés)",
+   "url": "https://www.iihs.org/research-topics/motorcycles"
+  },
+  {
+   "label": "IIHS: el mayor estudio sobre el ABS en motos (en inglés)",
+   "url": "https://www.iihs.org/news/detail/largest-study-of-its-kind-strengthens-argument-for-motorcycle-abs"
+  },
+  {
+   "label": "Reglamento (UE) 168/2013, anexo VIII: el ABS en motos nuevas (en inglés)",
+   "url": "https://legislation.gov.uk/eur/2013/168/annex/VIII/2016-01-01/data.htm"
+  },
+  {
+   "label": "BOE: Reglamento General de Conductores",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481"
+  }
+ ]
+}

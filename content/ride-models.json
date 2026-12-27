@@ -1,0 +1,10 @@
+{
+  "honda.xadv": {"uid": "9a00dc20523f440b85a8860e6e48b858", "by": "S.York-Designs", "licence": "by", "mb": 29, "at": [-0.00050419, 0.012299, 0.33055], "long": 1.1197, "wide": 0.403, "high": 0.59, "nose": 4.7124, "look": "own"},
+  "honda.cbr600rr": {"uid": "1a627f8453124793bd5c8f07eb252823", "by": "dragos12_", "licence": "by", "mb": 19, "at": [-0.053143, -0.0029855, 0.56511], "long": 2.0962, "wide": 0.384, "high": 0.539, "nose": 0.0, "shows": ["2021 CBR600RR, on its workshop stand", "CBR600RR de 2021, sobre su caballete de taller"], "look": "own"},
+  "kawasaki.zx6r": {"uid": "4af2b6840b8045a5af5e8df8a85f04fa", "by": "valvetin", "licence": "by", "mb": 8, "at": [0.00031787, -0.0026624, 0.003607], "long": 4.6003, "wide": 0.437, "high": 0.546, "nose": 4.7124, "look": "own"},
+  "suzuki.hayabusa": {"uid": "121f40c2c0974fb08823f3bd93c578fe", "by": "JUSTGAME", "licence": "by", "mb": 2, "at": [-0.001687, 0.038106, 0.58811], "long": 2.1566, "wide": 0.388, "high": 0.545, "nose": 4.7124, "shows": ["2008-2020 Hayabusa, the generation before", "Hayabusa de 2008 a 2020, la generación anterior"], "look": "own"},
+  "suzuki.sv650": {"uid": "f087d91981284d118e433aab36c6bccd", "by": "johnnokomis", "licence": "by", "mb": 14, "at": [-0.4478, -0.59989, 0.13231], "long": 2.1279, "wide": 0.4, "high": 0.657, "nose": 0, "look": "own"},
+  "ducati.panigalev4": {"uid": "47f87e3d70f644289e34cbff91255d0c", "by": "ROY", "licence": "by", "mb": 5, "at": [-0.0071028, 0.083594, -0.081383], "long": 3.9917, "wide": 0.367, "high": 0.54, "nose": 1.5708, "shows": ["2018-2024 Panigale V4", "Panigale V4 de 2018 a 2024"], "look": "own"},
+  "vespa.primavera": {"uid": "5b501ed444834140a6c335c7af17d6cc", "by": "ndnosleep", "licence": "by", "mb": 22, "at": [-0.020556, 0.0017832, 0.62476], "long": 1.9167, "wide": 0.317, "high": 0.651, "nose": 0, "look": "own"},
+  "segway.g2": {"uid": "27789a00a9d14d04844c6e78c5247aec", "by": "Photogrammetry_Guest0", "licence": "by", "mb": 3, "at": [9.1061e-07, -2.7662e-05, 0.00030118], "long": 0.97855, "wide": 0.506, "high": 1.018, "nose": 3.1416, "look": "own"}
+}

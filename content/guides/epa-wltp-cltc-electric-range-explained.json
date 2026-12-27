@@ -26,7 +26,7 @@
    }
   ]
  },
- "prose": "<h2>How the EPA test works</h2>\n<p>The car runs on rollers in a laboratory, repeating a city cycle and a highway cycle until the battery is empty. There is also a shorter version that mixes several cycles. City driving counts for 55% of the result and highway driving for 45%.</p>\n<p>Then comes the part that matters most. The laboratory result is cut, usually to 70%, to allow for speed, weather, heating and air conditioning. A car that covers 200 miles on the rollers is listed with 140.</p>\n<p>Manufacturers run most of these tests themselves. The EPA repeats about 15% of them to check.</p>\n<h2>Why WLTP numbers look better</h2>\n<p>WLTP is the European test. Its speeds are gentler and its result is not cut in the same way, so the same car scores higher. A common rule of thumb puts the gap at about 22%, but it changes with the car and the maker. Use it to get an idea, never to rank two cars.</p>\n<p>It is still optimistic. When the British consumer group Which? drove electric cars on its own test, they covered 18% less than their official range on average.</p>\n<h2>Why CLTC numbers look best of all</h2>\n<p>CLTC is the Chinese test. It is built from driving data collected in China, with low speeds and long stops, which is where an electric car uses least. It suits a Chinese city well. On an American highway it is of little use, and it runs about 35% above the EPA figure.</p>\n<h2>The longest ranges on this site</h2>\n<p>We list each car with the test it was measured in, and we never rank one test against another.</p>\n{ranges}\n<h2>From a listed range to your own miles</h2>\n<ul>\n<li><strong>Highway trips.</strong> Air resistance grows quickly with speed. At a steady 75 mph many electric cars fall short of their listed range.</li>\n<li><strong>Winter.</strong> A cold battery and the cabin heater both use energy. Expect the biggest drop on short trips from cold.</li>\n<li><strong>Daily charging.</strong> Many makers advise charging to about 80% for normal use, so plan with that part of the range and keep some in reserve.</li>\n<li><strong>Age.</strong> Batteries lose a little capacity over the years. On a used car, ask what range it shows at 100%.</li>\n</ul>\n<p>A simple way to choose: take your longest regular trip, double it, and look for an EPA range above that number. You can filter by range in our <a href=\"../find-your-car.html\">car finder</a>, or put two electric cars side by side in the <a href=\"../car-comparison.html\">comparison tool</a>.</p>",
+ "prose": "<h2>How the EPA test works</h2>\n<p>The car runs on rollers in a laboratory, repeating a city cycle and a highway cycle until the battery is empty. There is also a shorter version that mixes several cycles. City driving counts for 55% of the result and highway driving for 45%.</p>\n<p>Then comes the part that matters most. The laboratory result is cut, usually to 70%, to allow for speed, weather, heating and air conditioning. A car that covers 200 miles on the rollers is listed with 140.</p>\n<p>Manufacturers run most of these tests themselves. The EPA repeats about 15% of them to check.</p>\n<h2>Why WLTP numbers look better</h2>\n<p>WLTP is the European test. Its speeds are gentler and its result is not cut in the same way, so the same car scores higher. A common rule of thumb puts the gap at about 22%, but it changes with the car and the maker. Use it to get an idea, never to rank two cars.</p>\n<p>It is still optimistic. When the British consumer group Which? drove electric cars on its own test, they covered 18% less than their official range on average.</p>\n<h2>Why CLTC numbers look best of all</h2>\n<p>CLTC is the Chinese test. It is built from driving data collected in China, with low speeds and long stops, which is where an electric car uses least. It suits a Chinese city well. On an American highway it is of little use, and it runs about 35% above the EPA figure.</p>\n<h2>The longest ranges on this site</h2>\n<p>We list each car with the test it was measured in, and we never rank one test against another.</p>\n{ranges}\n<h2>From a listed range to your own miles</h2>\n<ul>\n<li><strong>Highway trips.</strong> Air resistance grows quickly with speed. At a steady 75 mph many electric cars fall short of their listed range.</li>\n<li><strong>Winter.</strong> A cold battery and the cabin heater both use energy. Expect the biggest drop on short trips from cold.</li>\n<li><strong>Daily charging.</strong> Many makers advise charging to about 80% for normal use, so plan with that part of the range and keep some in reserve.</li>\n<li><strong>Age.</strong> Batteries lose a little capacity over the years. On a used car, ask what range it shows at 100%.</li>\n</ul>\n<p>A simple way to choose: take your longest regular trip, double it, and look for an EPA range above that number. You can filter by range in our <a href=\"/cars/find/\">car finder</a>, or put two electric cars side by side in the <a href=\"/compare/\">comparison tool</a>.</p>",
  "rule": {
   "h": "One rule to remember",
   "p": [
@@ -51,17 +51,17 @@
    "h": "What to read next",
    "items": [
     {
-     "href": "what-a-car-really-costs-per-month.html",
+     "href": "/guides/what-a-car-really-costs-per-month/",
      "label": "",
      "note": "What charging adds to the loan, and what the loan leaves out."
     },
     {
-     "href": "../types/electric.html",
+     "href": "/cars/types/electric/",
      "label": "",
      "note": "Every electric car we list, with its range and its test."
     },
     {
-     "href": "used-car-prepurchase-inspection-checklist.html",
+     "href": "/guides/used-car-prepurchase-inspection-checklist/",
      "label": "",
      "note": "What to look at before you pay for a used one."
     }

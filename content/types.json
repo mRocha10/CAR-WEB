@@ -140,12 +140,12 @@
     "p": [],
     "items": [
      {
-      "href": "hatchback.html",
+      "href": "/cars/types/hatchback/",
       "label": "Check hatchbacks too",
       "note": "Useful if you want similar footprint with more cargo flexibility."
      },
      {
-      "href": "crossover.html",
+      "href": "/cars/types/crossover/",
       "label": "Compare compact vs crossover",
       "note": "Helpful when ride height is tempting but efficiency still matters."
      }
@@ -158,17 +158,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/mini.html",
+      "href": "/cars/mini/",
       "label": "See MINI compact options",
       "note": "Useful if you want more personality in a small footprint."
      },
      {
-      "href": "../brands/honda.html",
+      "href": "/cars/honda/",
       "label": "See Honda compact options",
       "note": "Helpful for efficient, sensible daily-use shortlists."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare compact cars",
       "note": "Use the tool once you have two or three realistic choices."
      }
@@ -361,12 +361,12 @@
     "p": [],
     "items": [
      {
-      "href": "sports.html",
+      "href": "/cars/types/sports/",
       "label": "Check sports cars too",
       "note": "Useful if driving feel matters more than open-top theatre."
      },
      {
-      "href": "luxury.html",
+      "href": "/cars/types/luxury/",
       "label": "Compare with luxury cars",
       "note": "Helpful when comfort and premium feel matter more than roof-down use."
      }
@@ -379,17 +379,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/bmw.html",
+      "href": "/cars/bmw/",
       "label": "See BMW options",
       "note": "Useful for premium convertibles with broader lineup support."
      },
      {
-      "href": "../brands/aston-martin.html",
+      "href": "/cars/aston-martin/",
       "label": "See Aston Martin options",
       "note": "Helpful when grand-touring luxury is part of the appeal."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare convertibles",
       "note": "Check real practicality before buying on emotion alone."
      }
@@ -595,12 +595,12 @@
     "p": [],
     "items": [
      {
-      "href": "hatchback.html",
+      "href": "/cars/types/hatchback/",
       "label": "Check hatchbacks too",
       "note": "Useful if you want easier parking and lower running costs."
      },
      {
-      "href": "suv.html",
+      "href": "/cars/types/suv/",
       "label": "Compare crossover vs SUV",
       "note": "Helpful when you are unsure whether you need the extra size."
      }
@@ -615,17 +615,17 @@
     ],
     "items": [
      {
-      "href": "../brands/subaru.html",
+      "href": "/cars/subaru/",
       "label": "See Subaru crossover-style options",
       "note": "Helpful if weather confidence and outdoor use matter."
      },
      {
-      "href": "../brands/toyota.html",
+      "href": "/cars/toyota/",
       "label": "See Toyota crossover options",
       "note": "Useful for hybrid-led mainstream crossovers."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare crossover shortlists",
       "note": "Check cargo, MPG, and size before choosing a badge."
      }
@@ -715,17 +715,17 @@
     "p": [],
     "items": [
      {
-      "href": "../components/interior.html",
+      "href": "/parts/interior/",
       "label": "Check cabin-use priorities",
       "note": "Useful when child seats, storage, and daily access matter more than exterior image."
      },
      {
-      "href": "suv.html",
+      "href": "/cars/types/suv/",
       "label": "Decide if you need a full SUV",
       "note": "Helpful if the crossover is drifting upward in size and cost."
      },
      {
-      "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+      "href": "/guides/used-car-prepurchase-inspection-checklist/",
       "label": "Read the used-family-car checklist",
       "note": "Use it to inspect cargo wear, seat condition, and daily-practicality compromises."
      }
@@ -912,12 +912,12 @@
     "p": [],
     "items": [
      {
-      "href": "sedan.html",
+      "href": "/cars/types/sedan/",
       "label": "Check EV sedans",
       "note": "Useful if efficiency and highway manners matter more than height."
      },
      {
-      "href": "crossover.html",
+      "href": "/cars/types/crossover/",
       "label": "Check EV crossovers",
       "note": "Helpful when family practicality matters as much as charging logic."
      }
@@ -932,17 +932,17 @@
     ],
     "items": [
      {
-      "href": "../brands/tesla.html",
+      "href": "/cars/tesla/",
       "label": "See Tesla EV angles",
       "note": "Useful if ecosystem and charging matter most."
      },
      {
-      "href": "../brands/byd.html",
+      "href": "/cars/byd/",
       "label": "See BYD EV angles",
       "note": "Helpful when value and battery story are central."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare EV specs",
       "note": "Check listed price, cargo space, and warranty; verify range separately with the manufacturer."
      }
@@ -1032,17 +1032,17 @@
     "p": [],
     "items": [
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare listed EV specifications",
       "note": "Line up price, cargo space, and warranty; this tool does not calculate charging costs or range."
      },
      {
-      "href": "../components/interior.html",
+      "href": "/parts/interior/",
       "label": "Check cabin and software usability",
       "note": "Useful when screen logic, storage, and seat comfort matter as much as the battery."
      },
      {
-      "href": "../brands/tesla.html",
+      "href": "/cars/tesla/",
       "label": "See software-led EV context",
       "note": "Helpful if charging ecosystem and interface quality are deciding the shortlist."
      }
@@ -1216,12 +1216,12 @@
     "p": [],
     "items": [
      {
-      "href": "compact.html",
+      "href": "/cars/types/compact/",
       "label": "Compare with compact cars",
       "note": "Useful if value and footprint are the first priorities."
      },
      {
-      "href": "crossover.html",
+      "href": "/cars/types/crossover/",
       "label": "Check crossover alternatives",
       "note": "Helpful if you want easier entry or a taller seating position."
      }
@@ -1234,17 +1234,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/mazda.html",
+      "href": "/cars/mazda/",
       "label": "See Mazda hatchback-style options",
       "note": "Useful for buyers wanting a more premium mainstream feel."
      },
      {
-      "href": "../brands/volkswagen.html",
+      "href": "/cars/volkswagen/",
       "label": "See Volkswagen hatchback options",
       "note": "Helpful for balanced European family hatchbacks."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare hatchbacks",
       "note": "Use the tool to check price, MPG, and cargo differences."
      }
@@ -1437,12 +1437,12 @@
     "p": [],
     "items": [
      {
-      "href": "sedan.html",
+      "href": "/cars/types/sedan/",
       "label": "Check luxury sedans",
       "note": "Useful when refinement matters more than SUV image."
      },
      {
-      "href": "suv.html",
+      "href": "/cars/types/suv/",
       "label": "Check luxury SUVs",
       "note": "Helpful if family height and access are part of the brief."
      }
@@ -1455,17 +1455,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/mercedes.html",
+      "href": "/cars/mercedes/",
       "label": "See Mercedes-Benz luxury fit",
       "note": "Helpful when comfort and premium image lead the shortlist."
      },
      {
-      "href": "../brands/lexus.html",
+      "href": "/cars/lexus/",
       "label": "See Lexus luxury fit",
       "note": "Useful when reliability matters as much as comfort."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare luxury cars",
       "note": "Check real size, features, and warranty before deciding."
      }
@@ -1658,12 +1658,12 @@
     "p": [],
     "items": [
      {
-      "href": "suv.html",
+      "href": "/cars/types/suv/",
       "label": "Compare with SUVs",
       "note": "Useful if image is pulling you away from the most practical answer."
      },
      {
-      "href": "crossover.html",
+      "href": "/cars/types/crossover/",
       "label": "Check large crossovers",
       "note": "Helpful when you want family usability with a smaller footprint."
      }
@@ -1676,17 +1676,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/honda.html",
+      "href": "/cars/honda/",
       "label": "See Honda family-focused options",
       "note": "Helpful when practicality and reliability matter most."
      },
      {
-      "href": "../brands/toyota.html",
+      "href": "/cars/toyota/",
       "label": "See Toyota family-focused options",
       "note": "Useful for efficient family-hauler shortlists."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare family vehicles",
       "note": "Use the tool to compare cargo and passenger trade-offs."
      }
@@ -1879,12 +1879,12 @@
     "p": [],
     "items": [
      {
-      "href": "sports.html",
+      "href": "/cars/types/sports/",
       "label": "Compare with sports cars",
       "note": "Useful if handling matters as much as engine drama."
      },
      {
-      "href": "sedan.html",
+      "href": "/cars/types/sedan/",
       "label": "Check performance sedans",
       "note": "Helpful when you still need four-door usability."
      }
@@ -1897,17 +1897,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/dodge.html",
+      "href": "/cars/dodge/",
       "label": "See Dodge muscle-car context",
       "note": "Helpful if drama and straight-line pace are the main draw."
      },
      {
-      "href": "../brands/ford.html",
+      "href": "/cars/ford/",
       "label": "See Ford performance context",
       "note": "Useful when comparing broader brand depth with muscle appeal."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare muscle-car options",
       "note": "Use real specs and costs instead of buying only on image."
      }
@@ -2100,12 +2100,12 @@
     "p": [],
     "items": [
      {
-      "href": "suv.html",
+      "href": "/cars/types/suv/",
       "label": "Check SUVs too",
       "note": "Useful if you want utility but may not truly need an open bed."
      },
      {
-      "href": "crossover.html",
+      "href": "/cars/types/crossover/",
       "label": "Compare with crossovers",
       "note": "Helpful when daily comfort may matter more than truck capability."
      }
@@ -2118,17 +2118,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/ford.html",
+      "href": "/cars/ford/",
       "label": "See Ford truck context",
       "note": "Helpful for mainstream pickup benchmarks."
      },
      {
-      "href": "../brands/great-wall.html",
+      "href": "/cars/great-wall/",
       "label": "See Great Wall utility context",
       "note": "Useful when value-led pickup shopping is the priority."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare pickups",
       "note": "Line up towing, bed, and efficiency figures directly."
      }
@@ -2373,12 +2373,12 @@
     "p": [],
     "items": [
      {
-      "href": "hatchback.html",
+      "href": "/cars/types/hatchback/",
       "label": "Check hatchbacks too",
       "note": "Useful if cargo opening flexibility matters more than trunk separation."
      },
      {
-      "href": "suv.html",
+      "href": "/cars/types/suv/",
       "label": "Compare with SUVs",
       "note": "Helpful when family practicality and easier access are the main question."
      }
@@ -2393,17 +2393,17 @@
     ],
     "items": [
      {
-      "href": "../brands/bmw.html",
+      "href": "/cars/bmw/",
       "label": "See BMW sedan context",
       "note": "Useful for driver-led premium sedan shortlists."
      },
      {
-      "href": "../brands/toyota.html",
+      "href": "/cars/toyota/",
       "label": "See Toyota sedan context",
       "note": "Helpful when practical daily ownership is the goal."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare sedans",
       "note": "Use the tool to judge price, MPG, and warranty differences."
      }
@@ -2493,17 +2493,17 @@
     "p": [],
     "items": [
      {
-      "href": "hatchback.html",
+      "href": "/cars/types/hatchback/",
       "label": "Check hatchbacks too",
       "note": "Useful if you want better cargo-opening flexibility without moving into SUV bulk."
      },
      {
-      "href": "../components/interior.html",
+      "href": "/parts/interior/",
       "label": "Check comfort and cabin logic",
       "note": "Helpful when rear-seat comfort, driving position, and infotainment will decide long-term satisfaction."
      },
      {
-      "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+      "href": "/guides/used-car-prepurchase-inspection-checklist/",
       "label": "Read the used-sedan checklist",
       "note": "Use it to inspect wear, suspension feel, and trunk practicality honestly."
      }
@@ -2677,12 +2677,12 @@
     "p": [],
     "items": [
      {
-      "href": "convertible.html",
+      "href": "/cars/types/convertible/",
       "label": "Check convertibles too",
       "note": "Useful if occasion value matters as much as handling purity."
      },
      {
-      "href": "muscle.html",
+      "href": "/cars/types/muscle/",
       "label": "Compare with muscle cars",
       "note": "Helpful when straight-line drama competes with lighter driver focus."
      }
@@ -2695,17 +2695,17 @@
     "p": [],
     "items": [
      {
-      "href": "../brands/lotus.html",
+      "href": "/cars/lotus/",
       "label": "See Lotus sports-car context",
       "note": "Helpful for lightweight purist sports-car thinking."
      },
      {
-      "href": "../brands/bmw.html",
+      "href": "/cars/bmw/",
       "label": "See BMW performance context",
       "note": "Useful when deciding between purist sports cars and more usable performance cars."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare sports cars",
       "note": "Check weight, price, and day-to-day practicality directly."
      }
@@ -2911,12 +2911,12 @@
     "p": [],
     "items": [
      {
-      "href": "crossover.html",
+      "href": "/cars/types/crossover/",
       "label": "Check crossovers too",
       "note": "Useful if you want SUV feel without full SUV bulk."
      },
      {
-      "href": "minivan.html",
+      "href": "/cars/types/minivan/",
       "label": "Compare with minivans",
       "note": "Helpful when family practicality matters more than image."
      }
@@ -2931,17 +2931,17 @@
     ],
     "items": [
      {
-      "href": "../brands/toyota.html",
+      "href": "/cars/toyota/",
       "label": "See Toyota SUV options",
       "note": "Useful for efficient family SUV shortlists."
      },
      {
-      "href": "../brands/land-rover.html",
+      "href": "/cars/land-rover/",
       "label": "See Land Rover SUV context",
       "note": "Helpful when premium SUV image and capability matter."
      },
      {
-      "href": "../car-comparison.html",
+      "href": "/compare/",
       "label": "Compare SUVs",
       "note": "Use the tool once two or three SUV candidates are realistic."
      }
@@ -3031,17 +3031,17 @@
     "p": [],
     "items": [
      {
-      "href": "crossover.html",
+      "href": "/cars/types/crossover/",
       "label": "Check crossovers before oversizing",
       "note": "Useful if easier access matters but full SUV bulk may be unnecessary."
      },
      {
-      "href": "../components/interior.html",
+      "href": "/parts/interior/",
       "label": "Check family-cabin priorities",
       "note": "Helpful when child seats, visibility, and second-row comfort will decide the winner."
      },
      {
-      "href": "../components/engine.html",
+      "href": "/parts/engine/",
       "label": "Understand powertrain trade-offs",
       "note": "Use engine context before paying more for torque, towing, or hybrid claims."
      }

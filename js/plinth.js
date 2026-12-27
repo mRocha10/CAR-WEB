@@ -10,6 +10,7 @@ const DEEP = 0.042; // how thick the platform is
 const VERTEX = "attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }";
 const FRAGMENT = `precision highp float;
 uniform vec2 size; uniform vec3 eye, right, up, ahead; uniform float lens, azimuth, wide, high, R;
+uniform float two; // 1 for what stands on two wheels: a motorcycle, or an e-scooter if it is as high as it is long
 uniform vec4 spot[16]; // the lamps as the eye sees them, four places along each: two in front, two behind
 uniform vec3 nose, tail; uniform float lamps; // where the lamps are, and how much of their light is on
 const float H = ${DEEP};
@@ -36,7 +37,7 @@ vec3 thrown(vec2 p) {
 vec3 mirror(vec3 p, vec3 ray) {
     vec2 to = turned(ray.xy, azimuth);
     float lamp = exp(-pow((ray.z - .34) / .2, 2.)) * exp(-pow(to.y / .75, 2.)) * smoothstep(.35, -.45, to.x);
-    vec3 half3 = vec3(.5, wide * .5, high * .62), mid = vec3(0., 0., high * .42);
+    vec3 half3 = vec3(.5, two > .5 ? .15 : wide * .5, high * .62), mid = vec3(0., 0., high * .42);
     vec3 a = (p - mid) / half3, b = ray / half3;
     float near = length(a + b * max(0., -dot(a, b) / dot(b, b)));
     return LED * lamp * .5 * smoothstep(.78, 1.35, near) + vec3(.004);
@@ -60,10 +61,10 @@ vec3 top(vec3 p, vec3 view) {
     float line = 1. - smoothstep(.0011, .0011 + max(fine * .5, .0012), wideOf);
     col += LED * line * inside * mix(.07, .3, big);
     // Under the car the light does not get in.
-    float gap = box(p.xy, vec2(.47, wide * .45), .08);
+    float gap = two > .5 ? box(p.xy, vec2(.45, .07), .06) : box(p.xy, vec2(.47, wide * .45), .08);
     col *= mix(.1, 1., smoothstep(-.06, .075, gap)) * mix(.5, 1., smoothstep(-.02, .26, gap));
     // And where the tires rest it is darkest: that is what makes it stand on the floor.
-    vec2 tire = vec2(p.x > 0. ? p.x - .315 : p.x + .29, abs(p.y) - wide * .4) / vec2(.075, .06);
+    vec2 tire = two > .5 ? vec2(abs(p.x) - .355, p.y) / vec2(.07, .045) : vec2(p.x > 0. ? p.x - .315 : p.x + .29, abs(p.y) - wide * .4) / vec2(.075, .06);
     col *= 1. - .9 * exp(-dot(tire, tire));
     // The edge catches the light.
     col += LED * smoothstep(R - .007, R - .0025, r) * (.05 + .2 * pow(.5 + .5 * dot(normalize(seen), normalize(vec2(-.7, .6))), 3.));
@@ -83,7 +84,14 @@ vec3 ground(vec3 p) {
 }
 // How far a point is from the car, taken as a body and a cabin with round corners. Less than nothing is inside.
 float solid(vec3 p, vec2 b, float low, float tall, float r) { float flat2 = box(p.xy, b, r), up2 = abs(p.z - (low + tall) * .5) - (tall - low) * .5; return length(max(vec2(flat2, up2) + .03, 0.)) + min(max(flat2, up2) + .03, 0.) - .03; }
+// Two wheels and what they carry between them. The handlebar is left out: it has the dark hall behind it, not the platform.
+float bike(vec3 p) {
+    float r = high > .8 ? .11 : .145, wheel = max(length(vec2(abs(p.x) - .5 + r, p.z - r)) - r, abs(p.y) - .035);
+    if (high > .8) return min(wheel, min(solid(p, vec2(.42, .07), .04, .15, .05), solid(vec3(p.x - .37 + p.z * .17, p.yz), vec2(.05, .045), 0., high, .04)));
+    return min(wheel, min(solid(p, vec2(.33, .11), high * .12, high * .72, .08), solid(p + vec3(.03, 0., 0.), vec2(.4, .1), high * .45, high * .84, .08)));
+}
 float car(vec3 p) {
+    if (two > .5) return bike(p);
     float belt = high * mix(.66, .46, smoothstep(.12, .5, p.x));
     return min(solid(p, vec2(.495, wide * .45), 0., belt, mix(.12, .17, step(0., p.x))), solid(p + vec3(.08, 0., 0.), vec2(.34, wide * .36), 0., high * .97, .12));
 }
@@ -137,12 +145,16 @@ void main() {
 // How many pixels of the screen to draw for each one of the page: all it has, up to a number that a phone or a laptop can keep turning.
 const grain = (frame, most) => Math.min(3, window.devicePixelRatio || 1, Math.max(1.5, Math.sqrt(most / Math.max(1, frame.clientWidth * frame.clientHeight))));
 
+// Platforms are built one after the other: the second one is the same program, and the browser has it from the first.
+let queue = Promise.resolve();
+const pause = (time) => new Promise((resolve) => { setTimeout(resolve, time); });
+
 function plinth(frame, model) {
     const canvas = document.createElement("canvas");
     canvas.className = "turn__plinth";
     canvas.setAttribute("aria-hidden", "true");
-    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
-    if (!gl || !gl.getExtension("OES_standard_derivatives")) return { draw() {}, gone() {}, light: () => 0 };
+    let gl = null;
+    let works = true;
     const build = (...sources) => {
         const made = gl.createProgram();
         sources.forEach((source, i) => {
@@ -154,26 +166,46 @@ function plinth(frame, model) {
         gl.linkProgram(made);
         return made;
     };
-    const program = build(VERTEX, `#extension GL_OES_standard_derivatives : enable\n${FRAGMENT}`);
     const lamps = model.lamps ? ends(model.lamps) : null;
-    const lit = lamps && build(LAMP_VERTEX, LAMP_FRAGMENT);
+    let program = null;
+    let lit = null;
+    // The first time, opening the graphics card takes a moment too: it waits until the picture of the car is on screen.
+    const make = () => {
+        if (gl || !works) return;
+        gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
+        works = Boolean(gl?.getExtension("OES_standard_derivatives"));
+        if (!works) return;
+        program = build(VERTEX, `#extension GL_OES_standard_derivatives : enable\n${FRAGMENT}`);
+        if (lamps) lit = build(LAMP_VERTEX, LAMP_FRAGMENT);
+    };
+    let left = false;
+    // Asking for the result at once would hold the whole page for a quarter of a second or more. The graphics card builds it meanwhile, and it is asked whether it has finished.
+    const finish = async () => {
+        if (left) return false;
+        make();
+        const tell = works && gl.getExtension("KHR_parallel_shader_compile");
+        const done = () => [program, lit].every((one) => !one || gl.getProgramParameter(one, tell.COMPLETION_STATUS_KHR));
+        for (let tries = 0; works && !left && tries < 100 && !(tell ? done() : tries > 11); tries += 1) await pause(25);
+        return works && !left;
+    };
+    let finished = null;
     let shape = null; // the picture of the lamps, when it arrives
     let woken = null;
-    // Asking for the result now would hold the whole page for a quarter of a second. The graphics card compiles while the car downloads, and the first drawing picks it up.
     let at = null;
-    let works = true;
     const places = (made, names) => Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(made, name)]));
     const store = (data) => { const made = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, made); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return made; };
     let whole = null;
     let glass = null; // the surface of the lamps
     const prepare = () => {
-        works = gl.getProgramParameter(program, gl.LINK_STATUS);
+        make();
+        works = works && gl.getProgramParameter(program, gl.LINK_STATUS);
         if (!works) return;
         gl.useProgram(program);
         whole = { buffer: store(new Float32Array([-1, -1, 3, -1, -1, 3])), at: gl.getAttribLocation(program, "at") };
-        at = places(program, ["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "R", "spot", "nose", "tail", "lamps"]);
+        at = places(program, ["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "two", "R", "spot", "nose", "tail", "lamps"]);
         gl.uniform1f(at.wide, model.wide);
         gl.uniform1f(at.high, model.high);
+        gl.uniform1f(at.two, model.kind ? 1 : 0);
         if (!lamps || !gl.getProgramParameter(lit, gl.LINK_STATUS)) return;
         lamps.forEach((end, i) => { const [x, y, z] = end ? end.spots[0][2].at : [0, 0, -1]; gl.uniform3f(i ? at.tail : at.nose, x, Math.abs(y), end ? z + model.high / 2 : 0); });
         const { points, front, all } = surface(lamps);
@@ -196,6 +228,8 @@ function plinth(frame, model) {
     return {
         // How much of the light of its lamps is on, from 0 to 1.
         light: shining,
+        // Says when the graphics card has it, so that the first drawing does not hold the page, and whether it can.
+        built: () => (finished ||= queue = queue.then(finish)),
         // The eye and the point it looks at, from the middle of the car, in its own axes.
         draw(eye, target, lens) {
             const thick = grain(frame, 1.6e6);
@@ -256,7 +290,7 @@ function plinth(frame, model) {
             gl.drawArrays(gl.TRIANGLES, glass.front, glass.all - glass.front);
             gl.disable(gl.BLEND);
         },
-        gone() { gl.getExtension("WEBGL_lose_context")?.loseContext(); }
+        gone() { left = true; gl?.getExtension("WEBGL_lose_context")?.loseContext(); }
     };
 }
 

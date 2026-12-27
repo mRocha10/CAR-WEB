@@ -53,19 +53,19 @@
     ],
     "links": [
       [
-        "brands/honda",
+        "/cars/honda/",
         "Where the parts come from, for less money."
       ],
       [
-        "brands/lexus",
+        "/cars/lexus/",
         "The same idea, from Toyota."
       ],
       [
-        "types/suv",
+        "/cars/types/suv/",
         "The MDX against the other family SUVs."
       ],
       [
-        "blog/timing-belt-vs-timing-chain-maintenance-guide",
+        "/guides/timing-belt-vs-timing-chain-maintenance-guide/",
         "Why the belt of a V6 matters so much."
       ]
     ]
@@ -121,19 +121,19 @@
     ],
     "links": [
       [
-        "brands/bmw",
+        "/cars/bmw/",
         "The usual rival for the Giulia, with more engines to choose from."
       ],
       [
-        "brands/jaguar",
+        "/cars/jaguar/",
         "The other premium brand bought with the heart."
       ],
       [
-        "types/sedan",
+        "/cars/types/sedan/",
         "Every sedan we compare, sorted by price."
       ],
       [
-        "blog/used-car-prepurchase-inspection-checklist",
+        "/guides/used-car-prepurchase-inspection-checklist/",
         "For a used 4C or Giulietta."
       ]
     ]
@@ -193,19 +193,19 @@
     ],
     "links": [
       [
-        "brands/porsche",
+        "/cars/porsche/",
         "The rival everybody compares it with."
       ],
       [
-        "brands/lotus",
+        "/cars/lotus/",
         "The other people who believe in light cars."
       ],
       [
-        "brands/renault",
+        "/cars/renault/",
         "Who owns the brand and makes the engine."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "The A110 against every sports car here."
       ]
     ]
@@ -268,19 +268,19 @@
     ],
     "links": [
       [
-        "brands/bentley",
+        "/cars/bentley/",
         "Heavier and quieter, with four proper seats."
       ],
       [
-        "brands/mclaren",
+        "/cars/mclaren/",
         "Engine behind you, and quicker for similar money."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "All the sports cars, side by side."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "If comfort matters more than pace."
       ]
     ]
@@ -347,19 +347,19 @@
     ],
     "links": [
       [
-        "brands/mercedes",
+        "/cars/mercedes/",
         "Softer on the road, at similar prices."
       ],
       [
-        "brands/bmw",
+        "/cars/bmw/",
         "Livelier to drive, sedan by sedan."
       ],
       [
-        "types/sedan",
+        "/cars/types/sedan/",
         "A4 and A6 against every other sedan."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "Where {e-Tron range} of range stands today."
       ]
     ]
@@ -415,19 +415,19 @@
     ],
     "links": [
       [
-        "brands/rolls-royce",
+        "/cars/rolls-royce/",
         "Slower, quieter and built for the back seat."
       ],
       [
-        "brands/aston-martin",
+        "/cars/aston-martin/",
         "Lighter and sportier, with less room."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "Every luxury car we compare."
       ],
       [
-        "blog/used-car-prepurchase-inspection-checklist",
+        "/guides/used-car-prepurchase-inspection-checklist/",
         "Before you look at a used Mulsanne or Azure."
       ]
     ]
@@ -487,19 +487,19 @@
     ],
     "links": [
       [
-        "brands/mercedes",
+        "/cars/mercedes/",
         "Softer, and just as broad a range."
       ],
       [
-        "brands/audi",
+        "/cars/audi/",
         "Quieter design and quattro."
       ],
       [
-        "brands/lexus",
+        "/cars/lexus/",
         "Fewer thrills and a calmer cabin."
       ],
       [
-        "types/sedan",
+        "/cars/types/sedan/",
         "M3, i4 and 7 Series against the rest."
       ]
     ]
@@ -559,19 +559,19 @@
     ],
     "links": [
       [
-        "brands/koenigsegg",
+        "/cars/koenigsegg/",
         "The Swedish answer, in even smaller numbers."
       ],
       [
-        "brands/pagani",
+        "/cars/pagani/",
         "Less power, and everything made by hand."
       ],
       [
-        "brands/ferrari",
+        "/cars/ferrari/",
         "If you want one you can still order."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Every sports car in our tables."
       ]
     ]
@@ -630,19 +630,19 @@
     ],
     "links": [
       [
-        "brands/tesla",
+        "/cars/tesla/",
         "The benchmark for charging and software."
       ],
       [
-        "brands/xpeng",
+        "/cars/xpeng/",
         "Another Chinese brand, with a minivan too."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "Every electric car, sorted by price."
       ],
       [
-        "types/suv",
+        "/cars/types/suv/",
         "If the shape matters more than the plug."
       ]
     ]
@@ -702,19 +702,19 @@
     ],
     "links": [
       [
-        "brands/chevrolet",
+        "/cars/chevrolet/",
         "Same group, same big SUV, lower price."
       ],
       [
-        "brands/lexus",
+        "/cars/lexus/",
         "Quiet luxury, from a small SUV to the big LX."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "The Escalade among its rivals."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "The Lyriq against the other electric cars."
       ]
     ]
@@ -785,19 +785,19 @@
     ],
     "links": [
       [
-        "brands/ford",
+        "/cars/ford/",
         "The other full-size truck, and the Mustang."
       ],
       [
-        "brands/cadillac",
+        "/cars/cadillac/",
         "The Tahoe in a better suit."
       ],
       [
-        "types/pickup",
+        "/cars/types/pickup/",
         "All the pickups, side by side."
       ],
       [
-        "types/muscle",
+        "/cars/types/muscle/",
         "Camaro, Challenger and Mustang."
       ]
     ]
@@ -853,19 +853,19 @@
     ],
     "links": [
       [
-        "brands/peugeot",
+        "/cars/peugeot/",
         "The same group, with a sharper look."
       ],
       [
-        "brands/renault",
+        "/cars/renault/",
         "The other French price fighter."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "The C3 against the other small cars."
       ],
       [
-        "blog/timing-belt-vs-timing-chain-maintenance-guide",
+        "/guides/timing-belt-vs-timing-chain-maintenance-guide/",
         "Read this before a used 1.2 PureTech."
       ]
     ]
@@ -924,19 +924,19 @@
     ],
     "links": [
       [
-        "brands/seat",
+        "/cars/seat/",
         "The same company, for less money."
       ],
       [
-        "brands/volkswagen",
+        "/cars/volkswagen/",
         "Where the platforms and engines come from."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "The Born against the other electric cars."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "The Formentor against its rivals."
       ]
     ]
@@ -996,19 +996,19 @@
     ],
     "links": [
       [
-        "types/muscle",
+        "/cars/types/muscle/",
         "All the muscle cars, sorted by price."
       ],
       [
-        "brands/ford",
+        "/cars/ford/",
         "The Mustang is still sold with a V8."
       ],
       [
-        "brands/chevrolet",
+        "/cars/chevrolet/",
         "The Camaro ended the same month."
       ],
       [
-        "blog/used-car-prepurchase-inspection-checklist",
+        "/guides/used-car-prepurchase-inspection-checklist/",
         "Do not buy a used V8 without it."
       ]
     ]
@@ -1071,19 +1071,19 @@
     ],
     "links": [
       [
-        "brands/lamborghini",
+        "/cars/lamborghini/",
         "The rival, louder in every sense."
       ],
       [
-        "brands/mclaren",
+        "/cars/mclaren/",
         "Two seats and carbon fiber."
       ],
       [
-        "brands/porsche",
+        "/cars/porsche/",
         "The 911: slower on paper, easier every day."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Every sports car, side by side."
       ]
     ]
@@ -1139,19 +1139,19 @@
     ],
     "links": [
       [
-        "brands/mini",
+        "/cars/mini/",
         "The other small car with a famous face."
       ],
       [
-        "brands/citroen",
+        "/cars/citroen/",
         "Cheap and comfortable, from the same group."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "The 500e against the other electric cars."
       ],
       [
-        "blog/epa-wltp-cltc-electric-range-explained",
+        "/guides/epa-wltp-cltc-electric-range-explained/",
         "What an electric range figure really means."
       ]
     ]
@@ -1211,19 +1211,19 @@
     ],
     "links": [
       [
-        "types/pickup",
+        "/cars/types/pickup/",
         "F-150, Ram, Silverado and the rest."
       ],
       [
-        "brands/chevrolet",
+        "/cars/chevrolet/",
         "The rival in trucks and in V8 coupes."
       ],
       [
-        "brands/toyota",
+        "/cars/toyota/",
         "For a smaller pickup or a calmer SUV."
       ],
       [
-        "types/muscle",
+        "/cars/types/muscle/",
         "The Mustang and its old rivals."
       ]
     ]
@@ -1282,19 +1282,19 @@
     ],
     "links": [
       [
-        "brands/great-wall",
+        "/cars/great-wall/",
         "The Haval H6 costs a little more than a Coolray."
       ],
       [
-        "brands/saic",
+        "/cars/saic/",
         "MG plays in the same price range."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "Every crossover, sorted by price."
       ],
       [
-        "types/compact",
+        "/cars/types/compact/",
         "Small cars for the same budget."
       ]
     ]
@@ -1350,19 +1350,19 @@
     ],
     "links": [
       [
-        "brands/hyundai",
+        "/cars/hyundai/",
         "The parent company, for less money."
       ],
       [
-        "brands/lexus",
+        "/cars/lexus/",
         "The other quiet alternative to the Germans."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "More premium cars to compare."
       ],
       [
-        "types/sedan",
+        "/cars/types/sedan/",
         "The G70 and the G80 against every sedan."
       ]
     ]
@@ -1421,19 +1421,19 @@
     ],
     "links": [
       [
-        "brands/geely",
+        "/cars/geely/",
         "Similar money, with smaller SUVs."
       ],
       [
-        "brands/saic",
+        "/cars/saic/",
         "The MG HS is the closest rival of the H6."
       ],
       [
-        "types/pickup",
+        "/cars/types/pickup/",
         "Pickups of every size."
       ],
       [
-        "types/suv",
+        "/cars/types/suv/",
         "The Tank 300 among the big off-roaders."
       ]
     ]
@@ -1493,19 +1493,19 @@
     ],
     "links": [
       [
-        "brands/toyota",
+        "/cars/toyota/",
         "The natural rival, model by model."
       ],
       [
-        "brands/mazda",
+        "/cars/mazda/",
         "A nicer cabin for similar money."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "CR-V and HR-V against the rest."
       ],
       [
-        "blog/used-car-prepurchase-inspection-checklist",
+        "/guides/used-car-prepurchase-inspection-checklist/",
         "A good name does not replace a check."
       ]
     ]
@@ -1568,19 +1568,19 @@
     ],
     "links": [
       [
-        "brands/kia",
+        "/cars/kia/",
         "The same engineering in other clothes."
       ],
       [
-        "brands/toyota",
+        "/cars/toyota/",
         "Stronger resale and simple hybrids."
       ],
       [
-        "brands/mazda",
+        "/cars/mazda/",
         "Less equipment and a better drive."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "The Ioniq 5 against the other EVs."
       ]
     ]
@@ -1647,19 +1647,19 @@
     ],
     "links": [
       [
-        "brands/land-rover",
+        "/cars/land-rover/",
         "Same company, and the twin of the F-PACE."
       ],
       [
-        "brands/bmw",
+        "/cars/bmw/",
         "If you want a range that still goes on."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "More premium cars to compare."
       ],
       [
-        "blog/used-car-prepurchase-inspection-checklist",
+        "/guides/used-car-prepurchase-inspection-checklist/",
         "The page to read before any used Jaguar."
       ]
     ]
@@ -1715,19 +1715,19 @@
     ],
     "links": [
       [
-        "types/suv",
+        "/cars/types/suv/",
         "Big SUVs and off-roaders together."
       ],
       [
-        "brands/land-rover",
+        "/cars/land-rover/",
         "Off-road skill with a finer cabin."
       ],
       [
-        "brands/ford",
+        "/cars/ford/",
         "The Bronco is the direct rival."
       ],
       [
-        "blog/used-car-prepurchase-inspection-checklist",
+        "/guides/used-car-prepurchase-inspection-checklist/",
         "For any Jeep that has seen mud."
       ]
     ]
@@ -1790,19 +1790,19 @@
     ],
     "links": [
       [
-        "brands/hyundai",
+        "/cars/hyundai/",
         "The sister brand, often a little calmer."
       ],
       [
-        "brands/honda",
+        "/cars/honda/",
         "The Pilot and the CR-V, with better resale."
       ],
       [
-        "types/minivan",
+        "/cars/types/minivan/",
         "The Carnival and the other minivan."
       ],
       [
-        "types/suv",
+        "/cars/types/suv/",
         "The Telluride among its rivals."
       ]
     ]
@@ -1865,19 +1865,19 @@
     ],
     "links": [
       [
-        "brands/bugatti",
+        "/cars/bugatti/",
         "The rival with sixteen cylinders."
       ],
       [
-        "brands/pagani",
+        "/cars/pagani/",
         "The other tiny maker with its own ideas."
       ],
       [
-        "brands/mclaren",
+        "/cars/mclaren/",
         "Carbon and speed in larger numbers."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Every sports car in our tables."
       ]
     ]
@@ -1940,19 +1940,19 @@
     ],
     "links": [
       [
-        "brands/ferrari",
+        "/cars/ferrari/",
         "The rival, less than an hour away."
       ],
       [
-        "brands/mclaren",
+        "/cars/mclaren/",
         "Lighter and less loud."
       ],
       [
-        "brands/porsche",
+        "/cars/porsche/",
         "The Cayenne and the 911, for less."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Every sports car, side by side."
       ]
     ]
@@ -2008,19 +2008,19 @@
     ],
     "links": [
       [
-        "brands/jeep",
+        "/cars/jeep/",
         "Tougher and simpler, for less."
       ],
       [
-        "brands/jaguar",
+        "/cars/jaguar/",
         "The F-PACE is the cheaper Velar."
       ],
       [
-        "brands/bmw",
+        "/cars/bmw/",
         "The X5, if the road is all you need."
       ],
       [
-        "types/suv",
+        "/cars/types/suv/",
         "Every big SUV, sorted by price."
       ]
     ]
@@ -2080,19 +2080,19 @@
     ],
     "links": [
       [
-        "brands/toyota",
+        "/cars/toyota/",
         "The same roots, for less."
       ],
       [
-        "brands/mercedes",
+        "/cars/mercedes/",
         "More show, with more engines."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "Lexus among its rivals."
       ],
       [
-        "types/sedan",
+        "/cars/types/sedan/",
         "IS and ES against the field."
       ]
     ]
@@ -2151,19 +2151,19 @@
     ],
     "links": [
       [
-        "brands/mclaren",
+        "/cars/mclaren/",
         "Light too, with far more power and a far higher price."
       ],
       [
-        "brands/mazda",
+        "/cars/mazda/",
         "The MX-5 gives you the same smile for far less."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Every sports car we compare."
       ],
       [
-        "types/convertible",
+        "/cars/types/convertible/",
         "If you want the sky as well."
       ]
     ]
@@ -2222,19 +2222,19 @@
     ],
     "links": [
       [
-        "brands/ferrari",
+        "/cars/ferrari/",
         "The neighbor that built its engines."
       ],
       [
-        "brands/alfa-romeo",
+        "/cars/alfa-romeo/",
         "Italian and fun, for much less money."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "The MC20 against its rivals."
       ],
       [
-        "blog/used-car-prepurchase-inspection-checklist",
+        "/guides/used-car-prepurchase-inspection-checklist/",
         "The page to read before any used Maserati."
       ]
     ]
@@ -2293,19 +2293,19 @@
     ],
     "links": [
       [
-        "brands/honda",
+        "/cars/honda/",
         "Roomier, and just as sensible."
       ],
       [
-        "brands/toyota",
+        "/cars/toyota/",
         "More hybrids to choose from."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "The CX-5 among its rivals."
       ],
       [
-        "types/convertible",
+        "/cars/types/convertible/",
         "The MX-5 and the other open cars."
       ]
     ]
@@ -2368,19 +2368,19 @@
     ],
     "links": [
       [
-        "brands/aston-martin",
+        "/cars/aston-martin/",
         "A front engine and more comfort."
       ],
       [
-        "brands/lotus",
+        "/cars/lotus/",
         "The same idea of lightness for much less."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Every sports car, side by side."
       ],
       [
-        "brands/chevrolet",
+        "/cars/chevrolet/",
         "The Corvette: engine behind you, normal price."
       ]
     ]
@@ -2447,19 +2447,19 @@
     ],
     "links": [
       [
-        "brands/bmw",
+        "/cars/bmw/",
         "Sharper to drive, at each size."
       ],
       [
-        "brands/audi",
+        "/cars/audi/",
         "Similar prices, with a cooler style."
       ],
       [
-        "brands/lexus",
+        "/cars/lexus/",
         "Quiet too, with a shorter list of versions."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "The S-Class among its rivals."
       ]
     ]
@@ -2519,19 +2519,19 @@
     ],
     "links": [
       [
-        "brands/mazda",
+        "/cars/mazda/",
         "More car for the same money."
       ],
       [
-        "brands/volkswagen",
+        "/cars/volkswagen/",
         "The Golf is the grown-up choice."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "All the hatchbacks, sorted by price."
       ],
       [
-        "types/compact",
+        "/cars/types/compact/",
         "Other small cars for the city."
       ]
     ]
@@ -2590,19 +2590,19 @@
     ],
     "links": [
       [
-        "brands/nissan",
+        "/cars/nissan/",
         "The Rogue is the Outlander's cousin."
       ],
       [
-        "brands/toyota",
+        "/cars/toyota/",
         "More expensive, and easier to sell later."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "The Outlander among its rivals."
       ],
       [
-        "types/compact",
+        "/cars/types/compact/",
         "Other cheap small cars."
       ]
     ]
@@ -2665,19 +2665,19 @@
     ],
     "links": [
       [
-        "brands/tesla",
+        "/cars/tesla/",
         "The rival with its own fast chargers."
       ],
       [
-        "brands/xpeng",
+        "/cars/xpeng/",
         "Chinese and electric, for less."
       ],
       [
-        "brands/byd",
+        "/cars/byd/",
         "The biggest of the Chinese brands."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "Every electric car, sorted by price."
       ]
     ]
@@ -2748,19 +2748,19 @@
     ],
     "links": [
       [
-        "brands/honda",
+        "/cars/honda/",
         "The CR-V is the rival to beat."
       ],
       [
-        "brands/mitsubishi",
+        "/cars/mitsubishi/",
         "The Outlander shares the Rogue's base."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "The Rogue against the others."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Where the GT-R stands."
       ]
     ]
@@ -2823,19 +2823,19 @@
     ],
     "links": [
       [
-        "brands/bugatti",
+        "/cars/bugatti/",
         "More power, from a much larger group."
       ],
       [
-        "brands/koenigsegg",
+        "/cars/koenigsegg/",
         "The Swedish way of doing it alone."
       ],
       [
-        "brands/lamborghini",
+        "/cars/lamborghini/",
         "Where Horacio Pagani learned about carbon."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "Every sports car in our tables."
       ]
     ]
@@ -2891,19 +2891,19 @@
     ],
     "links": [
       [
-        "brands/renault",
+        "/cars/renault/",
         "The other French choice, for less."
       ],
       [
-        "blog/timing-belt-vs-timing-chain-maintenance-guide",
+        "/guides/timing-belt-vs-timing-chain-maintenance-guide/",
         "Why a worn belt can end an engine."
       ],
       [
-        "brands/skoda",
+        "/cars/skoda/",
         "More space for the same money."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "The 208 and the 308 among the rest."
       ]
     ]
@@ -2959,19 +2959,19 @@
     ],
     "links": [
       [
-        "brands/volvo",
+        "/cars/volvo/",
         "The sister brand, with more family space."
       ],
       [
-        "brands/tesla",
+        "/cars/tesla/",
         "The one it is always compared with."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "The Polestar 2 against every electric car."
       ],
       [
-        "blog/epa-wltp-cltc-electric-range-explained",
+        "/guides/epa-wltp-cltc-electric-range-explained/",
         "What an electric range figure really means."
       ]
     ]
@@ -3034,19 +3034,19 @@
     ],
     "links": [
       [
-        "brands/audi",
+        "/cars/audi/",
         "The same group, with more room and less drama."
       ],
       [
-        "brands/bmw",
+        "/cars/bmw/",
         "The M cars, for less money."
       ],
       [
-        "brands/chevrolet",
+        "/cars/chevrolet/",
         "The Corvette, the rival on value."
       ],
       [
-        "types/sports",
+        "/cars/types/sports/",
         "The 911 and the Boxster among the rest."
       ]
     ]
@@ -3109,19 +3109,19 @@
     ],
     "links": [
       [
-        "brands/peugeot",
+        "/cars/peugeot/",
         "More style, for a little more money."
       ],
       [
-        "brands/skoda",
+        "/cars/skoda/",
         "Roomier for its price."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "Clio and Mégane against the rest."
       ],
       [
-        "types/compact",
+        "/cars/types/compact/",
         "Other small cars that sip fuel."
       ]
     ]
@@ -3177,19 +3177,19 @@
     ],
     "links": [
       [
-        "brands/bentley",
+        "/cars/bentley/",
         "As grand, and livelier to drive."
       ],
       [
-        "brands/mercedes",
+        "/cars/mercedes/",
         "The S-Class gives you the quiet for far less."
       ],
       [
-        "types/luxury",
+        "/cars/types/luxury/",
         "Every luxury car, side by side."
       ],
       [
-        "types/convertible",
+        "/cars/types/convertible/",
         "The Dawn among the open cars."
       ]
     ]
@@ -3245,19 +3245,19 @@
     ],
     "links": [
       [
-        "brands/geely",
+        "/cars/geely/",
         "The Coolray is the closest rival of the ZS."
       ],
       [
-        "brands/great-wall",
+        "/cars/great-wall/",
         "The Haval H6, a little bigger."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "Every crossover, sorted by price."
       ],
       [
-        "types/compact",
+        "/cars/types/compact/",
         "Small cars for the same money."
       ]
     ]
@@ -3313,19 +3313,19 @@
     ],
     "links": [
       [
-        "brands/skoda",
+        "/cars/skoda/",
         "The same parts with more space."
       ],
       [
-        "brands/volkswagen",
+        "/cars/volkswagen/",
         "The same parts with another badge."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "Ibiza and León against the rest."
       ],
       [
-        "blog/engine-oil-grades-explained-5w30-vs-0w20",
+        "/guides/engine-oil-grades-explained-5w30-vs-0w20/",
         "The right oil for a small turbo engine."
       ]
     ]
@@ -3388,19 +3388,19 @@
     ],
     "links": [
       [
-        "brands/seat",
+        "/cars/seat/",
         "The same cars, sportier and a little cheaper."
       ],
       [
-        "brands/volkswagen",
+        "/cars/volkswagen/",
         "What the better-known badge costs."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "Where the Fabia stands."
       ],
       [
-        "types/sedan",
+        "/cars/types/sedan/",
         "Octavia and Superb against the field."
       ]
     ]
@@ -3463,19 +3463,19 @@
     ],
     "links": [
       [
-        "brands/toyota",
+        "/cars/toyota/",
         "Hybrids, with all-wheel drive too."
       ],
       [
-        "brands/mazda",
+        "/cars/mazda/",
         "A nicer cabin, also with all-wheel drive."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "Forester and Crosstrek against the rest."
       ],
       [
-        "types/suv",
+        "/cars/types/suv/",
         "If you need a bigger car."
       ]
     ]
@@ -3534,19 +3534,19 @@
     ],
     "links": [
       [
-        "brands/jeep",
+        "/cars/jeep/",
         "Bigger off-roaders with the same idea."
       ],
       [
-        "brands/skoda",
+        "/cars/skoda/",
         "A small car with more room than the Swift."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "The Swift against the other small cars."
       ],
       [
-        "types/suv",
+        "/cars/types/suv/",
         "The Jimny next to much bigger SUVs."
       ]
     ]
@@ -3605,19 +3605,19 @@
     ],
     "links": [
       [
-        "types/electric",
+        "/cars/types/electric/",
         "Every electric car, sorted by price."
       ],
       [
-        "brands/byd",
+        "/cars/byd/",
         "The largest rival, outside the United States."
       ],
       [
-        "brands/ford",
+        "/cars/ford/",
         "The Mustang Mach-E, for less than a Model Y."
       ],
       [
-        "brands/bmw",
+        "/cars/bmw/",
         "The i4, if the cabin matters."
       ]
     ]
@@ -3684,19 +3684,19 @@
     ],
     "links": [
       [
-        "brands/honda",
+        "/cars/honda/",
         "The rival, model by model."
       ],
       [
-        "brands/mazda",
+        "/cars/mazda/",
         "A nicer cabin for the same money."
       ],
       [
-        "brands/lexus",
+        "/cars/lexus/",
         "Toyota with more silence."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "The RAV4 among its rivals."
       ]
     ]
@@ -3763,19 +3763,19 @@
     ],
     "links": [
       [
-        "brands/skoda",
+        "/cars/skoda/",
         "The same base with more space."
       ],
       [
-        "brands/seat",
+        "/cars/seat/",
         "The same base with a firmer ride."
       ],
       [
-        "brands/mazda",
+        "/cars/mazda/",
         "The CX-5 against the Tiguan."
       ],
       [
-        "types/hatchback",
+        "/cars/types/hatchback/",
         "The Golf and its rivals."
       ]
     ]
@@ -3838,19 +3838,19 @@
     ],
     "links": [
       [
-        "brands/audi",
+        "/cars/audi/",
         "Quattro and a sharper image."
       ],
       [
-        "brands/mercedes",
+        "/cars/mercedes/",
         "Softer, with a wider range."
       ],
       [
-        "brands/lexus",
+        "/cars/lexus/",
         "Just as calm, and simpler to own."
       ],
       [
-        "types/crossover",
+        "/cars/types/crossover/",
         "The XC60 among its rivals."
       ]
     ]
@@ -3913,19 +3913,19 @@
     ],
     "links": [
       [
-        "brands/byd",
+        "/cars/byd/",
         "The largest Chinese rival."
       ],
       [
-        "brands/nio",
+        "/cars/nio/",
         "More expensive, with battery swaps."
       ],
       [
-        "types/minivan",
+        "/cars/types/minivan/",
         "The X9 and its shape."
       ],
       [
-        "types/electric",
+        "/cars/types/electric/",
         "Every electric car, sorted by price."
       ]
     ]

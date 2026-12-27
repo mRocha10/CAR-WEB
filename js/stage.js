@@ -54,7 +54,7 @@ function createStage(root, { removable = false, sizes } = {}) {
         // The visitor may have picked another car while this photo was loading.
         if (node.dataset.slot !== car.id) return;
         const old = [...box.children];
-        const turning = node.classList.contains("is-ready"); // the last car was in 3D, so its photo is not on screen
+        const turning = node.matches(".is-ready, .is-posed"); // the last car was in 3D, so its photo is not on screen
         box.append(image);
         if (calm.matches || turning) old.forEach((entry) => entry.remove());
         else image.animate([{ opacity: 0, transform: "scale(1.03)" }, { opacity: 1, transform: "none" }], { duration: 620, easing: "cubic-bezier(.23, 1, .32, 1)" }).finished.finally(() => old.forEach((entry) => entry.remove()));

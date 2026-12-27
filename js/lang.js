@@ -7,6 +7,8 @@ const t = (english, spanish) => (es ? spanish : english);
 const base = page !== null && es ? "/es" : "";
 const number = (value, digits) => value.toLocaleString(es ? "es-ES" : "en-US", digits === undefined ? {} : { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const dollars = (value) => (es ? `${number(Math.round(value))}\u00a0$` : `$${number(Math.round(value))}`);
+// Motorcycles and scooters are sold in Spain, so there they have their own price in euros.
+const euros = (value) => (es ? `${number(Math.round(value))}\u00a0€` : `€${number(Math.round(value))}`);
 // Spanish changes "y" and "o" before a word that starts with the same sound: "Ferrari e Infiniti", "Toyota u Honda".
 const and = (before, after) => (es ? `${before} ${/^h?[ií](?![aeou])/i.test(after) ? "e" : "y"} ${after}` : `${before} and ${after}`);
 const or = (before, after) => (es ? `${before} ${/^h?[oó]/i.test(after) ? "u" : "o"} ${after}` : `${before} or ${after}`);
@@ -27,4 +29,4 @@ const metric = {
     cm: (inches) => round(inches * 2.54)
 };
 
-export { es, t, base, number, dollars, and, or, list, metric };
+export { es, t, base, number, dollars, euros, and, or, list, metric };

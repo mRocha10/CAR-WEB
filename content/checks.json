@@ -1,0 +1,114 @@
+{
+  "car": {
+    "name": ["Car", "Coche"],
+    "time": ["45 minutes", "45 minutos"],
+    "groups": [
+      { "name": ["Before you go", "Antes de ir"], "items": [
+        { "do": ["The seller's name matches the papers", "El nombre del vendedor es el de los papeles"], "why": ["If it does not, ask why. A signed authorization should be there before any deposit.", "Si no coincide, pregunta por qué. Antes de dar una señal tiene que haber una autorización firmada."], "stop": true },
+        { "do": ["The history report has no loans, liens or seizures", "El informe no tiene embargos, reservas ni cargas"], "why": ["A debt on the car can stop you from putting it in your name.", "Una carga puede impedir que lo pongas a tu nombre."], "stop": true },
+        { "do": ["The mileage goes up at every inspection and invoice", "Los kilómetros suben en cada ITV y en cada factura"], "why": ["A figure that goes down once is enough to leave.", "Con que bajen una sola vez, basta para irse."], "stop": true },
+        { "do": ["It has no open recalls, or they are already booked", "No tiene llamadas a revisión pendientes, o ya hay cita"], "why": ["The repair is free at the dealer. Search by VIN.", "El arreglo es gratis en el taller oficial. Se mira con el bastidor."] },
+        { "do": ["You asked for a cold engine", "Has pedido verlo con el motor frío"], "why": ["A warm engine hides hard starts, smoke and noises.", "Un motor caliente tapa arranques difíciles, humo y ruidos."] }
+      ] },
+      { "name": ["Outside", "Por fuera"], "items": [
+        { "do": ["The gaps between panels are even", "Las juntas entre chapas son iguales"], "why": ["Compare left and right. Uneven gaps mean a repaired crash.", "Compara izquierda y derecha. Si cambian, ha habido un golpe."] },
+        { "do": ["The paint has the same tone and no overspray", "La pintura tiene el mismo tono y no hay restos en las gomas"], "why": ["Look along the side against the light, and at the rubber around the windows.", "Míralo a contraluz, de lado, y fíjate en las gomas de las ventanillas."] },
+        { "do": ["No bubbles or rust on sills, arches and floor", "No hay burbujas ni óxido en estribos, aletas y bajos"], "why": ["On the surface it is a repair. If metal crumbles when you press it, it is the end of the car.", "En la superficie es un arreglo. Si la chapa cede al apretar, se acabó el coche."], "stop": true },
+        { "do": ["The four tires are a matching set with even wear", "Los cuatro neumáticos son iguales y se gastan parejo"], "why": ["Wear on one side points to the suspension or to a crash. Take four new ones off the price.", "El desgaste por un lado apunta a la suspensión o a un golpe. Descuenta cuatro nuevos del precio."] },
+        { "do": ["The VIN on the windshield, the body and the papers is the same", "El bastidor del parabrisas, del chasis y de los papeles coincide"], "why": ["If a digit changes or it looks tampered with, leave.", "Si cambia un número o parece tocado, vete."], "stop": true }
+      ] },
+      { "name": ["Under the hood", "Bajo el capó"], "items": [
+        { "do": ["Oil at its level, without milky foam under the cap", "Aceite en su nivel y sin espuma clara en el tapón"], "why": ["Foam like coffee with milk means coolant in the oil.", "Una espuma como café con leche es refrigerante en el aceite."], "stop": true },
+        { "do": ["Coolant at its level, clean and without oil", "Refrigerante en su nivel, limpio y sin aceite"], "why": ["Only open it cold.", "Ábrelo solo en frío."] },
+        { "do": ["No fresh leaks in the engine or on the ground", "No hay fugas recientes en el motor ni en el suelo"], "why": ["An engine washed this morning also tells you something.", "Un motor lavado esta mañana también dice algo."] },
+        { "do": ["There is an invoice for the timing belt, if it has one", "Hay factura de la correa de distribución, si lleva"], "why": ["If it breaks, the engine usually breaks with it. No invoice, take the job off the price.", "Si se rompe, suele romper el motor. Sin factura, descuéntala del precio."] },
+        { "do": ["It starts at once, cold, and idles steadily", "Arranca a la primera en frío y el ralentí es estable"], "why": ["Listen for the first ten seconds: that is when a tired chain rattles.", "Escucha los diez primeros segundos: ahí suena una cadena cansada."] },
+        { "do": ["No blue or white smoke that lasts", "No echa humo azul o blanco que no se va"], "why": ["Blue is oil. White that does not go away, coolant. A little vapor on a cold day is normal.", "El azul es aceite. El blanco que no se va, refrigerante. Un poco de vapor en un día frío es normal."], "stop": true }
+      ] },
+      { "name": ["Inside", "Por dentro"], "items": [
+        { "do": ["The wear matches the mileage", "El desgaste cuadra con los kilómetros"], "why": ["Look at the wheel, the pedals and the side of the driver's seat.", "Mira el volante, los pedales y el lateral del asiento."] },
+        { "do": ["Every warning light comes on with the ignition and goes off with the engine", "Todos los testigos se encienden con el contacto y se apagan al arrancar"], "why": ["One that never comes on may have been disconnected.", "Uno que no se enciende nunca puede estar desconectado."], "stop": true },
+        { "do": ["Air conditioning, windows, locks and screen work", "Funcionan el aire, las ventanillas, los cierres y la pantalla"], "why": ["Try them all. Air conditioning is the expensive one.", "Pruébalos todos. El caro es el aire."] },
+        { "do": ["No damp smell, and the carpets are dry", "No huele a humedad y la moqueta está seca"], "why": ["Lift the mats and the trunk floor. Water and electronics do not get along.", "Levanta las alfombrillas y el fondo del maletero. El agua y la electrónica no se llevan bien."] },
+        { "do": ["Both keys are there and open the car", "Están las dos llaves y las dos abren"], "why": ["A spare with its chip has to be coded at the dealer, and it is not cheap.", "Una copia con su chip se codifica en el taller oficial, y no es barata."] }
+      ] },
+      { "name": ["On the road", "En marcha"], "items": [
+        { "do": ["The steering is straight and it does not pull", "El volante va recto y no se va de lado"], "why": ["Let go for a second on a flat, empty road.", "Suéltalo un segundo en una recta llana y vacía."] },
+        { "do": ["It brakes straight, without vibration or noise", "Frena recto, sin vibrar ni hacer ruido"], "why": ["Vibration in the pedal: warped discs. In the wheel: often suspension too.", "Si vibra el pedal, son los discos. Si vibra el volante, a veces también la suspensión."] },
+        { "do": ["The gears go in without jerks or scraping", "Las marchas entran sin tirones ni rascar"], "why": ["In an automatic, go from D to R while stopped: it should take less than a second.", "En un automático, pasa de D a R parado: tiene que tardar menos de un segundo."] },
+        { "do": ["The clutch bites before the end of its travel", "El embrague coge antes del final del recorrido"], "why": ["In fourth at low speed, floor it: if the revs climb and the car does not, it is worn.", "En cuarta y despacio, pisa a fondo: si suben las vueltas y el coche no, está gastado."] },
+        { "do": ["No knocks over speed bumps", "No suena nada al pasar un badén"], "why": ["Go over one slowly with the windows down.", "Pásalo despacio con las ventanillas bajadas."] },
+        { "do": ["The temperature stays in the middle after 20 minutes", "La temperatura se queda en el centro tras 20 minutos"], "why": ["Include some fast road and some traffic.", "Que haya un tramo rápido y otro de atasco."], "stop": true }
+      ] },
+      { "name": ["If it is a hybrid or an electric car", "Si es híbrido o eléctrico"], "items": [
+        { "do": ["You know the health of the battery", "Sabes la salud de la batería"], "why": ["Many cars show it, and a dealer can print it. Under 80% ask for a serious discount.", "Muchos coches la enseñan y el taller oficial la imprime. Por debajo del 80 %, pide una buena rebaja."] },
+        { "do": ["The battery is still under warranty", "La batería sigue en garantía"], "why": ["Usually 8 years or 100,000 miles, and it passes to the new owner. Check it.", "Suele ser de 8 años o 160.000 km y pasa al nuevo dueño. Compruébalo."] },
+        { "do": ["It charges, slow and fast, and the cable is there", "Carga, en lento y en rápido, y está el cable"], "why": ["Meet at a charging station: it is the best test.", "Quedad en un cargador: es la mejor prueba."] }
+      ] }
+    ]
+  },
+  "motorcycle": {
+    "name": ["Motorcycle", "Moto"],
+    "time": ["30 minutes", "30 minutos"],
+    "groups": [
+      { "name": ["Papers", "Papeles"], "items": [
+        { "do": ["The seller's name and the frame number match the papers", "El nombre del vendedor y el número del chasis son los de los papeles"], "why": ["The number is stamped on the steering head. If it has been filed or painted over, leave.", "El número va grabado en la pipa de dirección. Si está limado o repintado, vete."], "stop": true },
+        { "do": ["No debts or seizures in its report", "El informe no tiene embargos ni reservas"], "why": ["The same report as for a car.", "Se pide igual que el de un coche."], "stop": true },
+        { "do": ["The modifications are in its papers", "Los cambios que lleva están en la ficha técnica"], "why": ["Exhaust, handlebar, license plate holder. Without papers it will not pass the inspection.", "Escape, manillar, portamatrículas. Sin homologar no pasa la ITV."] },
+        { "do": ["If it is restricted to 35 kW, the paper says so", "Si está limitada a 35 kW, consta en los papeles"], "why": ["You need it to ride it with an A2 license.", "Sin eso no puedes llevarla con el A2."] }
+      ] },
+      { "name": ["Has it been dropped?", "¿Se ha caído?"], "items": [
+        { "do": ["Lever tips, pegs and bar ends without scrapes", "Las puntas de las manetas, las estriberas y los contrapesos no están rozados"], "why": ["They touch the ground first. New parts on one side only also tell you.", "Es lo primero que toca el suelo. Si solo un lado lleva piezas nuevas, también."] },
+        { "do": ["The handlebar is straight when the wheel is", "El manillar está recto cuando la rueda va recta"], "why": ["Stand behind it and look along the bike.", "Ponte detrás y mírala a lo largo."] },
+        { "do": ["The steering turns from side to side without catching", "La dirección gira de tope a tope sin engancharse"], "why": ["Front wheel off the ground. A notch in the middle: worn bearings.", "Con la rueda delantera en el aire. Si se para en el centro, son los rodamientos."] },
+        { "do": ["No cracks or fresh paint on the frame", "El chasis no tiene fisuras ni pintura reciente"], "why": ["Look at the welds, above all near the steering head.", "Mira las soldaduras, sobre todo cerca de la dirección."], "stop": true }
+      ] },
+      { "name": ["Parts that wear", "Lo que se gasta"], "items": [
+        { "do": ["Tires with tread and under five years old", "Neumáticos con dibujo y menos de cinco años"], "why": ["The date is on the side: 2324 is week 23 of 2024. A flat middle means only highway.", "La fecha está en el lateral: 2324 es la semana 23 de 2024. Si están planos en el centro, solo ha hecho autovía."] },
+        { "do": ["Chain without stiff links and sprocket teeth not hooked", "Cadena sin eslabones duros y dientes que no hacen gancho"], "why": ["Pull it back at the rear sprocket: if you see half a tooth, the kit is finished.", "Tira de ella hacia atrás en la corona: si ves medio diente, el kit está acabado."] },
+        { "do": ["Pads with more than 2 mm and discs without a lip", "Pastillas con más de 2 mm y discos sin escalón"], "why": ["Run a nail over the edge of the disc.", "Pasa la uña por el borde del disco."] },
+        { "do": ["Fork legs dry, without oil", "Las barras de la horquilla están secas"], "why": ["Sit on it, brake and push down several times. Then look for a ring of oil.", "Súbete, frena y empuja varias veces. Luego busca un cerco de aceite."] },
+        { "do": ["The rear suspension has no play", "El tren trasero no tiene holgura"], "why": ["Lift it by the seat: a click is play in the links.", "Levántala por el asiento: si hace clic, hay holgura en las bieletas."] }
+      ] },
+      { "name": ["Engine", "Motor"], "items": [
+        { "do": ["It is cold when you arrive", "Está fría cuando llegas"], "why": ["Touch the engine. If it is warm, wait or come back.", "Toca el motor. Si está caliente, espera o vuelve otro día."] },
+        { "do": ["It starts well and idles without surging", "Arranca bien y el ralentí no sube y baja"], "why": ["Short stories about \"it only needs the carburetor cleaned\" are never short.", "Lo de «solo hay que limpiar el carburador» nunca es solo eso."] },
+        { "do": ["No blue smoke when you open and close the throttle", "No echa humo azul al dar y soltar gas"], "why": ["Blue smoke is oil: rings or valve seals.", "El humo azul es aceite: segmentos o retenes de válvula."], "stop": true },
+        { "do": ["Oil at its level and no leaks underneath", "Aceite en su nivel y sin fugas debajo"], "why": ["Look at it with the bike upright.", "Míralo con la moto recta."] },
+        { "do": ["There is proof of its services and valve check", "Hay prueba de las revisiones y del reglaje de válvulas"], "why": ["It is the expensive service. If nobody did it, it is yours.", "Es la revisión cara. Si nadie la ha hecho, te toca a ti."] }
+      ] },
+      { "name": ["Electrics and test ride", "Electricidad y prueba"], "items": [
+        { "do": ["Lights, turn signals, horn and both brake switches work", "Funcionan luces, intermitentes, claxon y los dos interruptores de freno"], "why": ["Brake with the hand and then with the foot, watching the rear light.", "Frena con la mano y luego con el pie, mirando el piloto."] },
+        { "do": ["The ABS and engine lights go off when you move", "Las luces de ABS y motor se apagan al andar"], "why": ["The ABS one goes off after a few yards.", "La del ABS se apaga a los pocos metros."] },
+        { "do": ["You let go of the bar at 30 mph and it does not shake", "A 50 km/h, con las manos flojas, no tiembla"], "why": ["On a straight, empty road, with your hands right above the grips.", "En una recta vacía y con las manos encima de los puños."] },
+        { "do": ["The gears do not jump out", "Las marchas no se salen"], "why": ["Second is the one that suffers. Give it full throttle in second.", "La que sufre es la segunda. Dale gas a fondo en segunda."], "stop": true },
+        { "do": ["The clutch does not slip or drag", "El embrague no patina ni arrastra"], "why": ["Stopped in first with the lever in, it should not creep.", "Parado en primera y con la maneta apretada, no tiene que avanzar."] }
+      ] }
+    ]
+  },
+  "scooter": {
+    "name": ["E-scooter", "Patinete"],
+    "time": ["15 minutes", "15 minutos"],
+    "groups": [
+      { "name": ["Is it legal and is it theirs?", "¿Es legal y es suyo?"], "items": [
+        { "do": ["There is an invoice, and the serial number matches", "Hay factura y el número de serie coincide"], "why": ["E-scooters are stolen a lot. No invoice, no deal.", "Se roban muchos. Sin factura, no hay trato."], "stop": true },
+        { "do": ["In Spain: it has its certificate and its registration", "Tiene certificado e inscripción en la DGT"], "why": ["Without a certificate it cannot ride on the street from January 22, 2027.", "Sin certificado no puede circular por la calle desde el 22 de enero de 2027."], "stop": true },
+        { "do": ["It has been unlinked from the seller's app", "Está desvinculado de la aplicación del vendedor"], "why": ["If it stays in their account they can lock it from a distance.", "Si sigue en su cuenta, lo pueden bloquear a distancia."] },
+        { "do": ["Nobody has removed its speed limit", "Nadie le ha quitado el límite de velocidad"], "why": ["Look at the top speed in the app. A modified one loses its certificate and its insurance.", "Mira la velocidad máxima en la aplicación. Uno trucado pierde el certificado y el seguro."], "stop": true }
+      ] },
+      { "name": ["Battery", "Batería"], "items": [
+        { "do": ["It arrives charged and does not fall at once", "Llega cargado y no baja de golpe"], "why": ["Ride for ten minutes at full speed. If the bars fall quickly, the battery is tired.", "Ve diez minutos a tope. Si las rayas caen rápido, la batería está cansada."] },
+        { "do": ["The app shows its charge cycles or its health", "La aplicación enseña los ciclos o la salud"], "why": ["The more cycles, the less range. Ask the brand what a new battery costs before you agree on a price.", "Cuantos más ciclos, menos autonomía. Pregunta a la marca cuánto cuesta una nueva antes de cerrar el precio."] },
+        { "do": ["The deck is not swollen and does not smell burnt", "La base no está hinchada ni huele a quemado"], "why": ["A damaged lithium battery can catch fire. Do not even take it home.", "Una batería de litio dañada puede arder. Ni te la lleves a casa."], "stop": true },
+        { "do": ["The charger is the original one and charges", "El cargador es el original y carga"], "why": ["Plug it in there and then.", "Enchúfalo allí mismo."] }
+      ] },
+      { "name": ["Mechanics", "Mecánica"], "items": [
+        { "do": ["The folding joint has no play", "El plegado no tiene holgura"], "why": ["Brake at the front and push. It is the part that breaks, and it throws you off.", "Frena delante y empuja. Es la pieza que se rompe, y te tira."], "stop": true },
+        { "do": ["Both brakes stop it, and they do not rub", "Los dos frenos paran y no rozan"], "why": ["Try each one on its own.", "Prueba cada uno por separado."] },
+        { "do": ["Tires with tread, air and no cuts", "Neumáticos con dibujo, con aire y sin cortes"], "why": ["Changing the one on the motor wheel is an hour in the shop.", "Cambiar el de la rueda del motor es una hora de taller."] },
+        { "do": ["The wheels turn free and do not move sideways", "Las ruedas giran libres y no bailan"], "why": ["Lift it and spin them. The motor one brakes a little: it is normal.", "Levántalo y hazlas girar. La del motor frena un poco: es normal."] },
+        { "do": ["Lights, bell and reflectors are there and work", "Funcionan las luces y el timbre, y están los reflectantes"], "why": ["They are part of what the law asks for.", "Son parte de lo que pide la ley."] }
+      ] }
+    ]
+  }
+}

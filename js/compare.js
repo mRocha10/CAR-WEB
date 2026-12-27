@@ -1,13 +1,15 @@
 // The comparison page. The address holds the cars, so every comparison can be shared.
 // The page arrives finished for its own pair of cars; this file takes over when someone changes one.
-import { $, getCars, openSheet, compareUrl, readList } from "./site.js";
+import { $, getAll, openSheet, compareUrl, readList } from "./site.js";
 import { createStage } from "./stage.js";
 import { rivals } from "./rivals.js";
 import { results, sizes, GARAGE, LIMITS, dollars } from "./verdict.js";
 import { cut } from "./photo.js";
 import { icon } from "./icons.js";
 import { appear, shift } from "./flow.js";
-import { t, or } from "./lang.js";
+import { watch } from "./draw.js";
+import { t, or, euros } from "./lang.js";
+import { figure, inEuros } from "./specs.js";
 
 const root = $('[data-stage="compare"]');
 const tools = $("[data-tools]");
@@ -21,10 +23,10 @@ const stage = createStage(root, { removable: true, sizes: "(max-width: 760px) 92
 
 let cars;
 try {
-    cars = await getCars();
+    cars = await getAll();
 } catch {
     document.documentElement.classList.remove("is-swapping");
-    tools.insertAdjacentHTML("beforeend", `<p class="note">${t("The car list did not load, so these two cannot be changed. Check your connection and reload the page.", "La lista de coches no se ha cargado, así que no puedes cambiar estos dos. Comprueba la conexión y recarga la página.")}</p>`);
+    tools.insertAdjacentHTML("beforeend", `<p class="note">${t("The list did not load, so these two cannot be changed. Check your connection and reload the page.", "La lista no se ha cargado, así que no puedes cambiar estos dos. Comprueba la conexión y recarga la página.")}</p>`);
     throw new Error("cars.json did not load");
 }
 const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
@@ -46,25 +48,30 @@ function fromAddress() {
 }
 const isOwn = (list) => list.map((car) => car.id).join() === own.join();
 
-const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Compare it with", "Compáralo con")}</h2><p class="lead">${t(`The closest to the ${car.name} in body, price and size. Or choose any other car above.`, `Los más parecidos al ${car.name} en forma, precio y tamaño. O elige cualquier otro arriba.`)}</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo">${cut(other, { pose: "r", sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${Math.abs(other.price - car.price) < 100 ? t("About the same price", "Casi el mismo precio") : `${dollars(Math.abs(other.price - car.price))} ${other.price > car.price ? t("more", "más") : t("less", "menos")}`}</span></button>`).join("")}</div></div></section>`;
+function dearer(car, other) {
+    const [own, its] = [car, other].map((entry) => figure("price", entry, [car, other]));
+    return Math.abs(its - own) < (car.kind ? 40 : 100) ? t("About the same price", "Casi el mismo precio") : `${(inEuros([car, other]) ? euros : dollars)(Math.abs(its - own))} ${its > own ? t("more", "más") : t("less", "menos")}`;
+}
+const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Compare it with", "Compáralo con")}</h2><p class="lead">${t(`The closest to the ${car.name} in body, price and size. Or choose any other car above.`, `Los más parecidos al ${car.name} en forma, precio y tamaño. O elige cualquier otro arriba.`).replace("al ", car.kind === "bike" ? "a la " : "al ")}</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo">${cut(other, { pose: "r", sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${dearer(car, other)}</span></button>`).join("")}</div></div></section>`;
 
 // Two cars can be turned side by side. With three, or with one that has no 3D model, there is no button.
-const both = () => (stage.cars.length === 2 && stage.cars.every((car) => car.turn) ? `<button class="btn btn--line" type="button" data-turn="${stage.cars.map((car) => car.id).join()}">${icon.cube}${t("Both in 3D", "Los dos en 3D")}</button>` : "");
-const toolbar = (count) => `${count === 2 ? `<button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third car", "Añadir un tercer coche")}</button>` : ""}${count > 1 ? `<button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button>` : ""}${both()}`;
+const both = () => (stage.cars.length === 2 && stage.cars.every((car) => car.turn) ? `<button class="btn btn--line" type="button" data-turn="${stage.cars.map((car) => car.id).join()}">${icon.cube}${t("Both in 3D", stage.cars.every((car) => car.kind === "bike") ? "Las dos en 3D" : "Los dos en 3D")}</button>` : "");
+const toolbar = (count) => `${count === 2 ? `<button class="btn btn--line" type="button" data-new>${icon.plus}${t("Add a third one", "Añadir otro más")}</button>` : ""}${count > 1 ? `<button class="btn btn--line" type="button" data-copy>${icon.link}<span>${t("Copy link", "Copiar enlace")}</span></button>` : ""}${both()}`;
 
 function draw(next, { replace = false } = {}) {
     if (next.length > 1 && next.length === stage.cars.length) stage.change(next);
     else stage.render(next);
-    if (next.length < 2) root.insertAdjacentHTML("beforeend", `<div class="slot"><button class="slot__empty" type="button" data-new>${icon.plus}${t("Choose a car to compare", "Elige un coche para comparar")}</button></div>`);
+    if (next.length < 2) root.insertAdjacentHTML("beforeend", `<div class="slot"><button class="slot__empty" type="button" data-new>${icon.plus}${t("Choose one to compare", "Elige otro para comparar")}</button></div>`);
     tools.innerHTML = toolbar(next.length);
     box.innerHTML = next.length > 1 ? results(next, garage) : next.length ? suggest(next[0]) : "";
     if (!replace && next.length > 1) appear(box);
+    watch(box, { fresh: true });
     const pair = next.map((car) => car.name).join(" vs ");
-    if (heading) heading.textContent = isOwn(next) ? firstHeading : next.length > 1 ? (next.length === 2 ? or(next[0].model, next[1].model) : next.map((car) => car.model).join(t(" or ", ", "))) : t("Compare cars", "Comparar coches");
+    if (heading) heading.textContent = isOwn(next) ? firstHeading : next.length > 1 ? (next.length === 2 ? or(next[0].model, next[1].model) : next.map((car) => car.model).join(t(" or ", ", "))) : t("Compare", "Comparar");
     // The bar with the parts of the page says which cars these are, and has nothing to link to until there are two.
     $("[data-local-name]").textContent = next.map((car) => car.model).join(" vs ");
     $(".local").hidden = next.length < 2;
-    document.title = isOwn(next) ? firstTitle : next.length > 1 ? `${pair} | Engine Starters` : t("Compare Cars Side by Side | Engine Starters", "Comparador de coches | Engine Starters");
+    document.title = isOwn(next) ? firstTitle : next.length > 1 ? `${pair} | Engine Starters` : t("Compare Side by Side | Engine Starters", "Comparador | Engine Starters");
     const url = isOwn(next) && heading ? home : compareUrl(next);
     if (window.location.pathname + window.location.search !== url) window.history[replace ? "replaceState" : "pushState"](null, "", url);
     document.documentElement.classList.remove("is-swapping");
@@ -85,7 +92,7 @@ async function update(next, { top = false } = {}) {
 }
 
 const choose = (index) => openSheet({
-    exclude: stage.cars.map((car) => car.id),
+    exclude: stage.cars.map((car) => car.id), kind: (stage.cars[index] || stage.cars[0])?.kind || "car",
     pick: async (id) => {
         await update(index < stage.cars.length ? stage.cars.map((car, i) => (i === index ? byId[id] : car)) : [...stage.cars, byId[id]]);
         focusSlot(index);

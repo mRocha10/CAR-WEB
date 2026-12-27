@@ -49,27 +49,27 @@
   "deeper": [],
   "near": [
    {
-    "href": "hatchback.html",
+    "href": "/cars/types/hatchback/",
     "label": "Mira también los hatchbacks",
     "note": "Si quieres un tamaño parecido con un maletero más versátil."
    },
    {
-    "href": "crossover.html",
+    "href": "/cars/types/crossover/",
     "label": "Compara pequeño y crossover",
     "note": "Si te tienta ir sentado más alto pero te sigue importando el consumo."
    },
    {
-    "href": "../brands/mini.html",
+    "href": "/cars/mini/",
     "label": "Los pequeños de MINI",
     "note": "Si quieres más personalidad en poco espacio."
    },
    {
-    "href": "../brands/honda.html",
+    "href": "/cars/honda/",
     "label": "Los pequeños de Honda",
     "note": "Para una lista sensata de coches que gastan poco."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara coches pequeños",
     "note": "Usa el comparador cuando tengas dos o tres candidatos."
    }
@@ -139,27 +139,27 @@
   "deeper": [],
   "near": [
    {
-    "href": "sports.html",
+    "href": "/cars/types/sports/",
     "label": "Mira también los deportivos",
     "note": "Si te importa más cómo se conduce que ir a cielo abierto."
    },
    {
-    "href": "luxury.html",
+    "href": "/cars/types/luxury/",
     "label": "Compara con los coches de lujo",
     "note": "Si te importan más la comodidad y los materiales que abrir el techo."
    },
    {
-    "href": "../brands/bmw.html",
+    "href": "/cars/bmw/",
     "label": "Los BMW",
     "note": "Descapotables de lujo dentro de una gama amplia."
    },
    {
-    "href": "../brands/aston-martin.html",
+    "href": "/cars/aston-martin/",
     "label": "Los Aston Martin",
     "note": "Si buscas el lujo de un gran turismo."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara descapotables",
     "note": "Comprueba lo práctico que es antes de comprar con el corazón."
    }
@@ -271,27 +271,27 @@
   ],
   "near": [
    {
-    "href": "hatchback.html",
+    "href": "/cars/types/hatchback/",
     "label": "Mira también los hatchbacks",
     "note": "Si quieres aparcar mejor y gastar menos."
    },
    {
-    "href": "suv.html",
+    "href": "/cars/types/suv/",
     "label": "Compara crossover y SUV",
     "note": "Si no sabes si necesitas el tamaño extra."
    },
    {
-    "href": "../brands/subaru.html",
+    "href": "/cars/subaru/",
     "label": "Los crossovers de Subaru",
     "note": "Si te importan el mal tiempo y el aire libre."
    },
    {
-    "href": "../brands/toyota.html",
+    "href": "/cars/toyota/",
     "label": "Los crossovers de Toyota",
     "note": "Para crossovers normales con versiones híbridas."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara crossovers",
     "note": "Mira maletero, consumo y tamaño antes de elegir marca."
    }
@@ -403,27 +403,27 @@
   ],
   "near": [
    {
-    "href": "sedan.html",
+    "href": "/cars/types/sedan/",
     "label": "Los sedanes eléctricos",
     "note": "Si te importan más el consumo y la autopista que la altura."
    },
    {
-    "href": "crossover.html",
+    "href": "/cars/types/crossover/",
     "label": "Los crossovers eléctricos",
     "note": "Si importan lo mismo la familia y la carga."
    },
    {
-    "href": "../brands/tesla.html",
+    "href": "/cars/tesla/",
     "label": "Los eléctricos de Tesla",
     "note": "Si lo primero es la red de carga."
    },
    {
-    "href": "../brands/byd.html",
+    "href": "/cars/byd/",
     "label": "Los eléctricos de BYD",
     "note": "Si lo primero es el precio."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara eléctricos",
     "note": "Precio, maletero y garantía. Confirma la autonomía con la marca."
    }
@@ -493,27 +493,27 @@
   "deeper": [],
   "near": [
    {
-    "href": "compact.html",
+    "href": "/cars/types/compact/",
     "label": "Compara con los coches pequeños",
     "note": "Si lo primero es el precio y ocupar poco."
    },
    {
-    "href": "crossover.html",
+    "href": "/cars/types/crossover/",
     "label": "Mira los crossovers",
     "note": "Si quieres entrar mejor o ir sentado más alto."
    },
    {
-    "href": "../brands/mazda.html",
+    "href": "/cars/mazda/",
     "label": "Los hatchbacks de Mazda",
     "note": "Si quieres un coche normal con tacto de marca de lujo."
    },
    {
-    "href": "../brands/volkswagen.html",
+    "href": "/cars/volkswagen/",
     "label": "Los hatchbacks de Volkswagen",
     "note": "Para un compacto familiar europeo y equilibrado."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara hatchbacks",
     "note": "Mira las diferencias de precio, consumo y maletero."
    }
@@ -583,27 +583,27 @@
   "deeper": [],
   "near": [
    {
-    "href": "sedan.html",
+    "href": "/cars/types/sedan/",
     "label": "Mira los sedanes de lujo",
     "note": "Si te importa más el refinamiento que la imagen de un SUV."
    },
    {
-    "href": "suv.html",
+    "href": "/cars/types/suv/",
     "label": "Mira los SUV de lujo",
     "note": "Si hace falta altura y sitio para la familia."
    },
    {
-    "href": "../brands/mercedes.html",
+    "href": "/cars/mercedes/",
     "label": "El lujo de Mercedes-Benz",
     "note": "Si mandan la comodidad y la imagen."
    },
    {
-    "href": "../brands/lexus.html",
+    "href": "/cars/lexus/",
     "label": "El lujo de Lexus",
     "note": "Si la fiabilidad importa tanto como la comodidad."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara coches de lujo",
     "note": "Mira tamaño, equipamiento y garantía antes de decidir."
    }
@@ -673,27 +673,27 @@
   "deeper": [],
   "near": [
    {
-    "href": "suv.html",
+    "href": "/cars/types/suv/",
     "label": "Compara con los SUV",
     "note": "Si la imagen te está alejando de lo más práctico."
    },
    {
-    "href": "crossover.html",
+    "href": "/cars/types/crossover/",
     "label": "Mira los crossovers grandes",
     "note": "Si quieres uso familiar en menos espacio."
    },
    {
-    "href": "../brands/honda.html",
+    "href": "/cars/honda/",
     "label": "Los familiares de Honda",
     "note": "Si lo que más importa es lo práctico y lo fiable."
    },
    {
-    "href": "../brands/toyota.html",
+    "href": "/cars/toyota/",
     "label": "Los familiares de Toyota",
     "note": "Para coches de familia que gastan poco."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara coches familiares",
     "note": "Mira qué ganas y qué pierdes en plazas y maletero."
    }
@@ -763,27 +763,27 @@
   "deeper": [],
   "near": [
    {
-    "href": "sports.html",
+    "href": "/cars/types/sports/",
     "label": "Compara con los deportivos",
     "note": "Si las curvas te importan tanto como el motor."
    },
    {
-    "href": "sedan.html",
+    "href": "/cars/types/sedan/",
     "label": "Mira los sedanes deportivos",
     "note": "Si sigues necesitando cuatro puertas."
    },
    {
-    "href": "../brands/dodge.html",
+    "href": "/cars/dodge/",
     "label": "Los muscle cars de Dodge",
     "note": "Si lo que buscas es drama y acelerar en recta."
    },
    {
-    "href": "../brands/ford.html",
+    "href": "/cars/ford/",
     "label": "Los Ford más rápidos",
     "note": "Si comparas una marca amplia con el encanto de un muscle car."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara muscle cars",
     "note": "Usa cifras y gastos reales, no solo la imagen."
    }
@@ -854,7 +854,7 @@
    {
     "h": "Cómo están hechas",
     "p": [
-     "Casi todas llevan un chasis de largueros: la carrocería va montada sobre un bastidor de acero aparte, que aguanta más peso y más trato duro. Una pickup ligera suele cargar entre 700 y 1.600 kg, y una pesada pasa de 3.400 kg. En remolque se va de unos 2.300 kg a más de 16.800 kg en las pesadas con enganche en la caja. Delante suele haber suspensión independiente y detrás un eje rígido con ballestas, o con muelles en algunas ligeras modernas. Es habitual la tracción a las cuatro ruedas con marchas cortas, muy útil fuera del asfalto y con mal tiempo.",
+     "Casi todas llevan un chasis de largueros: la carrocería va montada sobre un bastidor de acero aparte, que aguanta más peso y más trato duro. Una pickup ligera suele cargar entre 700 y 1600 kg, y una pesada pasa de 3400 kg. En remolque se va de unos 2300 kg a más de 16.800 kg en las pesadas con enganche en la caja. Delante suele haber suspensión independiente y detrás un eje rígido con ballestas, o con muelles en algunas ligeras modernas. Es habitual la tracción a las cuatro ruedas con marchas cortas, muy útil fuera del asfalto y con mal tiempo.",
      "La caja mide normalmente entre 1,7 y 2,4 metros y puede llevar protector, puntos de anclaje, luces y enchufes, como el sistema Pro Power Onboard de Ford. Algunas marcas añaden portones que se abren de varias formas, como el MultiPro de GMC o el Multifunction de Ram. La cabina puede ser sencilla, con dos puertas y una fila; ampliada, con puertas traseras pequeñas, o doble, con cuatro puertas y plazas traseras como las de un SUV. Las modernas ayudan con el remolque: controlan sus frenos y su balanceo, vigilan el ángulo muerto a lo largo de él y enseñan varias cámaras para engancharlo."
     ],
     "items": []
@@ -862,35 +862,35 @@
    {
     "h": "Tamaños",
     "p": [
-     "Las medianas, como la Ford Ranger o la Toyota Tacoma, equilibran utilidad y manejo. Llevan entre 450 y 725 kg y remolcan hasta unos 3.400 kg. Las grandes ligeras, como la Ford F-150, la Ram 1500 y la Chevrolet Silverado 1500, son las más vendidas en Estados Unidos: hay motores V6, V8, diésel e híbridos, cargan entre 800 y 1.500 kg y remolcan hasta unos 6.350 kg.",
-     "Las pesadas, como las Ford F-250 y F-350, las Ram 2500 y 3500 o las Chevrolet Silverado 2500HD y 3500HD, son para trabajar en serio. Llevan bastidor, suspensión y ejes reforzados y diésel que a menudo pasan de 1.350 Nm, y así cargan hasta unos 3.500 kg y remolcan más de 16.800 kg con enganche en la caja. Las eléctricas, como la Ford F-150 Lightning o la Rivian R1T, dan toda la fuerza al instante y sirven de enchufe para herramientas, pero remolcar les quita mucha autonomía."
+     "Las medianas, como la Ford Ranger o la Toyota Tacoma, equilibran utilidad y manejo. Llevan entre 450 y 725 kg y remolcan hasta unos 3400 kg. Las grandes ligeras, como la Ford F-150, la Ram 1500 y la Chevrolet Silverado 1500, son las más vendidas en Estados Unidos: hay motores V6, V8, diésel e híbridos, cargan entre 800 y 1500 kg y remolcan hasta unos 6350 kg.",
+     "Las pesadas, como las Ford F-250 y F-350, las Ram 2500 y 3500 o las Chevrolet Silverado 2500HD y 3500HD, son para trabajar en serio. Llevan bastidor, suspensión y ejes reforzados y diésel que a menudo pasan de 1350 Nm, y así cargan hasta unos 3500 kg y remolcan más de 16.800 kg con enganche en la caja. Las eléctricas, como la Ford F-150 Lightning o la Rivian R1T, dan toda la fuerza al instante y sirven de enchufe para herramientas, pero remolcar les quita mucha autonomía."
     ],
     "items": []
    }
   ],
   "near": [
    {
-    "href": "suv.html",
+    "href": "/cars/types/suv/",
     "label": "Mira también los SUV",
     "note": "Si quieres utilidad pero quizá no una caja abierta."
    },
    {
-    "href": "crossover.html",
+    "href": "/cars/types/crossover/",
     "label": "Compara con los crossovers",
     "note": "Si la comodidad diaria importa más que la capacidad de carga."
    },
    {
-    "href": "../brands/ford.html",
+    "href": "/cars/ford/",
     "label": "Las pickups de Ford",
     "note": "La referencia entre las más vendidas."
    },
    {
-    "href": "../brands/great-wall.html",
+    "href": "/cars/great-wall/",
     "label": "Las pickups de Great Wall",
     "note": "Si lo primero es el precio."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara pickups",
     "note": "Pon cara a cara la caja, el consumo y las medidas."
    }
@@ -1002,27 +1002,27 @@
   ],
   "near": [
    {
-    "href": "hatchback.html",
+    "href": "/cars/types/hatchback/",
     "label": "Mira también los hatchbacks",
     "note": "Si te importa más la boca del maletero que separar el equipaje."
    },
    {
-    "href": "suv.html",
+    "href": "/cars/types/suv/",
     "label": "Compara con los SUV",
     "note": "Si la duda es la familia y entrar y salir mejor."
    },
    {
-    "href": "../brands/bmw.html",
+    "href": "/cars/bmw/",
     "label": "Los sedanes de BMW",
     "note": "Para sedanes de lujo que se disfrutan conduciendo."
    },
    {
-    "href": "../brands/toyota.html",
+    "href": "/cars/toyota/",
     "label": "Los sedanes de Toyota",
     "note": "Si buscas un coche práctico para cada día."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara sedanes",
     "note": "Mira las diferencias de precio, consumo y garantía."
    }
@@ -1092,27 +1092,27 @@
   "deeper": [],
   "near": [
    {
-    "href": "convertible.html",
+    "href": "/cars/types/convertible/",
     "label": "Mira también los descapotables",
     "note": "Si disfrutar del momento importa tanto como las curvas."
    },
    {
-    "href": "muscle.html",
+    "href": "/cars/types/muscle/",
     "label": "Compara con los muscle cars",
     "note": "Si dudas entre el drama en recta y la ligereza."
    },
    {
-    "href": "../brands/lotus.html",
+    "href": "/cars/lotus/",
     "label": "Los deportivos de Lotus",
     "note": "La idea más pura de un deportivo ligero."
    },
    {
-    "href": "../brands/bmw.html",
+    "href": "/cars/bmw/",
     "label": "Los BMW más deportivos",
     "note": "Si dudas entre un deportivo puro y uno rápido más utilizable."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara deportivos",
     "note": "Mira peso, precio y uso diario cara a cara."
    }
@@ -1224,27 +1224,27 @@
   ],
   "near": [
    {
-    "href": "crossover.html",
+    "href": "/cars/types/crossover/",
     "label": "Mira también los crossovers",
     "note": "Si quieres sentir un SUV sin todo su tamaño."
    },
    {
-    "href": "minivan.html",
+    "href": "/cars/types/minivan/",
     "label": "Compara con los monovolúmenes",
     "note": "Si la familia importa más que la imagen."
    },
    {
-    "href": "../brands/toyota.html",
+    "href": "/cars/toyota/",
     "label": "Los SUV de Toyota",
     "note": "Para SUV familiares que gastan poco."
    },
    {
-    "href": "../brands/land-rover.html",
+    "href": "/cars/land-rover/",
     "label": "Los SUV de Land Rover",
     "note": "Si buscas lujo y capacidad en el campo."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compara SUV",
     "note": "Usa el comparador cuando tengas dos o tres candidatos."
    }

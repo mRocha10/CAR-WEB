@@ -1,4 +1,4 @@
-// The cars someone would look at next: the same kind of body, a similar price and size, and preferably another badge.
+// The cars or motorcycles someone would look at next: the same kind of body, a similar price and size, and preferably another badge.
 import { es } from "./lang.js";
 
 const BODY = ["compact", "hatchback", "sedan", "crossover", "suv", "pickup", "minivan", "sports", "muscle", "convertible"];
@@ -18,6 +18,18 @@ function distance(car, other) {
     if ((car.cargo3 === null) !== (other.cargo3 === null)) far += 0.6;
     return far;
 }
-const rivals = (car, cars, count = 3) => cars.filter((other) => other.id !== car.id && other.price && car.price).map((other) => [distance(car, other), other]).sort((a, b) => a[0] - b[0]).slice(0, count).map(([, other]) => other);
+// Between motorcycles and between e-scooters: the same type, a similar price, power and weight.
+const money = (ride) => (es && ride.eur) || ride.price;
+function rideDistance(ride, other) {
+    let far = Math.abs(Math.log(money(other) / money(ride))) * 1.6;
+    if (ride.hp && other.hp) far += Math.abs(Math.log(other.hp / ride.hp)) * 1.4;
+    if (ride.lbs && other.lbs) far += Math.abs(Math.log(other.lbs / ride.lbs)) * 1.5;
+    if (ride.shape !== other.shape) far += other.styles.includes(ride.shape) || ride.styles.includes(other.shape) ? 0.5 : 1.6;
+    if (ride.brand === other.brand) far += 0.6;
+    if (ride.ev !== other.ev) far += 0.8;
+    if (ride.licence !== other.licence) far += 0.5;
+    return far;
+}
+const rivals = (car, cars, count = 3) => cars.filter((other) => other.id !== car.id && other.kind === car.kind && other.price && car.price).map((other) => [car.kind ? rideDistance(car, other) : distance(car, other), other]).sort((a, b) => a[0] - b[0]).slice(0, count).map(([, other]) => other);
 
 export { rivals };

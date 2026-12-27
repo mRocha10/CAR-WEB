@@ -1,0 +1,2934 @@
+[
+ {
+  "id": "yamaha.mt125",
+  "brand": "Yamaha",
+  "model": "MT-125",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Yamaha MT-125 2027",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 11.03,
+  "nm": 11.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 142,
+  "seat": 810,
+  "tank": 10,
+  "size": [
+   1960,
+   800,
+   1065
+  ],
+  "l100": 2,
+  "eur": 5499,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/mt-125"
+  ]
+ },
+ {
+  "id": "yamaha.mt07",
+  "brand": "Yamaha",
+  "model": "MT-07",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Yamaha MT-07 2025-2027",
+  "cc": 689,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 53.99,
+  "nm": 67,
+  "gears": 6,
+  "final": "chain",
+  "kg": 183,
+  "seat": 805,
+  "tank": 14,
+  "size": [
+   2085,
+   780,
+   1105
+  ],
+  "l100": 4.1,
+  "eur": 7499,
+  "usd": 7999,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/mt-07",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.mt09",
+  "brand": "Yamaha",
+  "model": "MT-09",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Yamaha MT-09 2024-2027",
+  "cc": 890,
+  "cyl": 3,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 87.52,
+  "nm": 93,
+  "gears": 6,
+  "final": "chain",
+  "kg": 193,
+  "seat": 825,
+  "tank": 14,
+  "size": [
+   2090,
+   820,
+   1145
+  ],
+  "l100": 5,
+  "eur": 11299,
+  "usd": 10899,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/mt-09",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.r7",
+  "brand": "Yamaha",
+  "model": "YZF-R7",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Yamaha R7 2022-2025",
+  "cc": 689,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 53.99,
+  "nm": 67,
+  "gears": 6,
+  "final": "chain",
+  "kg": 188,
+  "seat": 830,
+  "tank": 14,
+  "size": [
+   2070,
+   705,
+   1160
+  ],
+  "eur": 9799,
+  "usd": 9399,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/yzf-r7",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.r9",
+  "brand": "Yamaha",
+  "model": "YZF-R9",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Yamaha R9 2025-2026",
+  "cc": 890,
+  "cyl": 3,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 87.52,
+  "nm": 93,
+  "gears": 6,
+  "final": "chain",
+  "kg": 195,
+  "seat": 830,
+  "tank": 14,
+  "size": [
+   2070,
+   705,
+   1180
+  ],
+  "eur": 13999,
+  "usd": 12499,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/r9",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.r1",
+  "brand": "Yamaha",
+  "model": "YZF-R1",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Yamaha YZF-R1 2024",
+  "cc": 998,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 147.1,
+  "nm": 113.3,
+  "gears": 6,
+  "final": "chain",
+  "kg": 201,
+  "seat": 855,
+  "tank": 17,
+  "size": [
+   2055,
+   690,
+   1165
+  ],
+  "l100": 6.8,
+  "usd": 19199,
+  "licence": "A",
+  "sources": [
+   "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/YZF1000R1/Factsheets/2024-YZF1000R1_en.pdf",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.tenere700",
+  "brand": "Yamaha",
+  "model": "Ténéré 700",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Yamaha Ténéré 700 2025-2027",
+  "cc": 689,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 53.99,
+  "nm": 68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 208,
+  "seat": 875,
+  "tank": 16,
+  "size": [
+   2370,
+   935,
+   1455
+  ],
+  "l100": 4.3,
+  "eur": 11199,
+  "usd": 10199,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/tenere-700",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.tracer9",
+  "brand": "Yamaha",
+  "model": "Tracer 9",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "Yamaha Tracer 9 2025-2027",
+  "cc": 889,
+  "cyl": 3,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 87.52,
+  "nm": 93,
+  "gears": 6,
+  "final": "chain",
+  "kg": 219,
+  "seat": 845,
+  "tank": 19,
+  "size": [
+   2175,
+   900,
+   1460
+  ],
+  "l100": 5,
+  "eur": 12799,
+  "usd": 12599,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/tracer-9",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.xsr700",
+  "brand": "Yamaha",
+  "model": "XSR700",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Yamaha XSR700 2022-2024",
+  "cc": 689,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 55.02,
+  "nm": 68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 186,
+  "seat": 815,
+  "tank": 14,
+  "size": [
+   2075,
+   820,
+   1130
+  ],
+  "l100": 4.3,
+  "eur": 8499,
+  "usd": 8599,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/xsr700",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.nmax125",
+  "brand": "Yamaha",
+  "model": "NMAX 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Yamaha NMAX 125 2025-2026",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 8.97,
+  "nm": 11.2,
+  "final": "belt",
+  "kg": 132,
+  "seat": 770,
+  "tank": 7.1,
+  "size": [
+   1935,
+   740,
+   1200
+  ],
+  "l100": 2.2,
+  "eur": 3599,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/nmax-125"
+  ]
+ },
+ {
+  "id": "yamaha.xmax300",
+  "brand": "Yamaha",
+  "model": "XMAX 300",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Yamaha XMAX 300 2025-2026",
+  "cc": 292,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 20.6,
+  "nm": 29,
+  "final": "belt",
+  "kg": 183,
+  "seat": 795,
+  "tank": 13.2,
+  "size": [
+   2180,
+   795,
+   1410
+  ],
+  "l100": 3,
+  "eur": 6499,
+  "usd": 6399,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/xmax-300",
+   "https://www.yamahamotorsports.com/"
+  ]
+ },
+ {
+  "id": "yamaha.tmax",
+  "brand": "Yamaha",
+  "model": "TMAX",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Yamaha TMax 2025-2026",
+  "cc": 562,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 34.57,
+  "nm": 55,
+  "final": "belt",
+  "kg": 219,
+  "seat": 800,
+  "tank": 15,
+  "size": [
+   2195,
+   780,
+   1415
+  ],
+  "l100": 4.8,
+  "eur": 14299,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/yamaha/tmax"
+  ]
+ },
+ {
+  "id": "honda.cb125r",
+  "brand": "Honda",
+  "model": "CB125R",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Honda CB125R 2024-2026",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 11.03,
+  "nm": 11.6,
+  "gears": 6,
+  "final": "chain",
+  "kg": 130,
+  "seat": 816,
+  "tank": 10.1,
+  "size": [
+   2025,
+   820,
+   1055
+  ],
+  "l100": 2.1,
+  "top": 105,
+  "eur": 5050,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/cb125r"
+  ]
+ },
+ {
+  "id": "honda.cb500hornet",
+  "brand": "Honda",
+  "model": "CB500 Hornet",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Honda CB500 Hornet E-Clutch 2026",
+  "cc": 471,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 34.57,
+  "nm": 43,
+  "gears": 6,
+  "final": "chain",
+  "kg": 188,
+  "seat": 785,
+  "tank": 17.1,
+  "size": [
+   2080,
+   800,
+   1060
+  ],
+  "l100": 3.5,
+  "top": 176,
+  "eur": 6550,
+  "usd": 5899,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/cb500-hornet",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.cb650r",
+  "brand": "Honda",
+  "model": "CB650R",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Honda CB650R 2026",
+  "cc": 649,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 69.87,
+  "nm": 64,
+  "gears": 6,
+  "final": "chain",
+  "kg": 207,
+  "seat": 810,
+  "tank": 15.4,
+  "size": [
+   2130,
+   780,
+   1075
+  ],
+  "l100": 5,
+  "eur": 9500,
+  "usd": 8699,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/cb650r",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.cb750hornet",
+  "brand": "Honda",
+  "model": "CB750 Hornet",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Honda CB750 Hornet 2026-2027",
+  "cc": 755,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 67.67,
+  "nm": 75,
+  "gears": 6,
+  "final": "chain",
+  "kg": 196,
+  "seat": 795,
+  "tank": 15.2,
+  "size": [
+   2090,
+   780,
+   1085
+  ],
+  "l100": 4.3,
+  "top": 205,
+  "eur": 8350,
+  "usd": 7999,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/cb750-hornet",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.cbr600rr",
+  "brand": "Honda",
+  "model": "CBR600RR",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Honda CBR600RR 2027",
+  "cc": 599,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 87.52,
+  "nm": 63,
+  "gears": 6,
+  "final": "chain",
+  "kg": 193,
+  "seat": 820,
+  "tank": 18.1,
+  "size": [
+   2030,
+   685,
+   1140
+  ],
+  "usd": 11499,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/cbr600rr",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.fireblade",
+  "brand": "Honda",
+  "model": "CBR1000RR-R Fireblade SP",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Honda CBR1000RR-R Fireblade SP 2027",
+  "cc": 1000,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 159.6,
+  "nm": 114,
+  "gears": 6,
+  "final": "chain",
+  "kg": 199,
+  "seat": 843,
+  "tank": 16.5,
+  "size": [
+   2105,
+   735,
+   1150
+  ],
+  "l100": 6.7,
+  "top": 299,
+  "usd": 28999,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/cbr1000rr-r-fireblade",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.africatwin",
+  "brand": "Honda",
+  "model": "Africa Twin",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Honda Africa Twin 2027",
+  "cc": 1131,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 88.26,
+  "nm": 119,
+  "gears": 6,
+  "final": "chain",
+  "kg": 237,
+  "seat": 850,
+  "tank": 18.8,
+  "size": [
+   2330,
+   945,
+   1415
+  ],
+  "l100": 5.1,
+  "usd": 15199,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/africa-twin",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.transalp",
+  "brand": "Honda",
+  "model": "Transalp",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Honda Transalp 750 2025",
+  "cc": 755,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 66.56,
+  "nm": 75,
+  "gears": 6,
+  "final": "chain",
+  "kg": 210,
+  "seat": 850,
+  "tank": 16.9,
+  "size": [
+   2325,
+   838,
+   1450
+  ],
+  "l100": 4.3,
+  "top": 195,
+  "eur": 11100,
+  "usd": 9999,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/transalp-750",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.nc750x",
+  "brand": "Honda",
+  "model": "NC750X",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "touring"
+  ],
+  "version": "Honda NC750X 2025-2027",
+  "cc": 745,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 42.51,
+  "nm": 69,
+  "gears": 6,
+  "final": "chain",
+  "kg": 216,
+  "seat": 802,
+  "tank": 14.1,
+  "size": [
+   2210,
+   846,
+   1330
+  ],
+  "l100": 3.5,
+  "eur": 9150,
+  "usd": 9499,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/nc750x",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.goldwing",
+  "brand": "Honda",
+  "model": "Gold Wing Tour",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "Honda Gold Wing Tour 2025-2027",
+  "cc": 1833,
+  "cyl": 6,
+  "layout": "boxer",
+  "cool": "liquid",
+  "kw": 91.94,
+  "nm": 170,
+  "gears": 7,
+  "final": "shaft",
+  "kg": 390,
+  "seat": 745,
+  "tank": 21.1,
+  "size": [
+   2615,
+   905,
+   1430
+  ],
+  "l100": 5.4,
+  "eur": 41750,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/gold-wing-tour"
+  ]
+ },
+ {
+  "id": "honda.rebel500",
+  "brand": "Honda",
+  "model": "Rebel 500",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Honda Rebel 500 2027",
+  "cc": 471,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 33.54,
+  "nm": 43.3,
+  "gears": 6,
+  "final": "chain",
+  "kg": 195,
+  "seat": 690,
+  "tank": 11.2,
+  "size": [
+   2205,
+   810,
+   1120
+  ],
+  "l100": 3.6,
+  "usd": 6799,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/cmx500-rebel",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.supercub",
+  "brand": "Honda",
+  "model": "Super Cub C125",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "scooter"
+  ],
+  "version": "Honda Super Cub C125 2025-2026",
+  "cc": 124,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 7.13,
+  "nm": 10.4,
+  "gears": 4,
+  "final": "chain",
+  "kg": 111,
+  "seat": 780,
+  "tank": 3.7,
+  "size": [
+   1915,
+   720,
+   1000
+  ],
+  "l100": 1.5,
+  "top": 95,
+  "eur": 4150,
+  "usd": 3899,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/super-cub-c125",
+   "https://www.webbikeworld.com/honda-motorcycles/"
+  ]
+ },
+ {
+  "id": "honda.sh125",
+  "brand": "Honda",
+  "model": "SH125i",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Honda SH125i Scoopy 2026",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 9.56,
+  "nm": 12,
+  "final": "belt",
+  "kg": 138,
+  "seat": 799,
+  "tank": 7,
+  "size": [
+   2090,
+   730,
+   1130
+  ],
+  "l100": 2.2,
+  "top": 98,
+  "eur": 4190,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/sh125i"
+  ]
+ },
+ {
+  "id": "honda.pcx125",
+  "brand": "Honda",
+  "model": "PCX125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Honda PCX125 2025-2027",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 9.05,
+  "nm": 11.7,
+  "final": "belt",
+  "kg": 133,
+  "seat": 763,
+  "tank": 8.1,
+  "size": [
+   1935,
+   740,
+   1125
+  ],
+  "l100": 2.1,
+  "top": 98,
+  "eur": 3810,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/pcx125"
+  ]
+ },
+ {
+  "id": "honda.forza350",
+  "brand": "Honda",
+  "model": "Forza 350",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Honda Forza 350 2025-2026",
+  "cc": 330,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 21.48,
+  "nm": 31.5,
+  "final": "belt",
+  "kg": 186,
+  "seat": 780,
+  "tank": 11.7,
+  "size": [
+   2145,
+   754,
+   1360
+  ],
+  "l100": 3.4,
+  "eur": 6550,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/forza-350"
+  ]
+ },
+ {
+  "id": "honda.xadv",
+  "brand": "Honda",
+  "model": "X-ADV",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "adventure"
+  ],
+  "version": "Honda X-ADV 2025-2027",
+  "cc": 745,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 42.51,
+  "nm": 69,
+  "final": "chain",
+  "kg": 237,
+  "seat": 820,
+  "tank": 13.1,
+  "size": [
+   2215,
+   940,
+   1370
+  ],
+  "l100": 3.6,
+  "top": 168,
+  "eur": 13500,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/honda/x-adv"
+  ]
+ },
+ {
+  "id": "kawasaki.ninja500",
+  "brand": "Kawasaki",
+  "model": "Ninja 500",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Kawasaki Ninja 500 2026",
+  "cc": 451,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 33.39,
+  "nm": 42.6,
+  "gears": 6,
+  "final": "chain",
+  "kg": 171,
+  "seat": 785,
+  "tank": 14,
+  "size": [
+   1995,
+   730,
+   1120
+  ],
+  "eur": 6375,
+  "usd": 5899,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/kawasaki/ninja-500",
+   "https://www.kawasaki.com/en-us/"
+  ]
+ },
+ {
+  "id": "kawasaki.zx6r",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-6R",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Kawasaki Ninja ZX-6R 2027",
+  "cc": 636,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 91.2,
+  "nm": 69,
+  "gears": 6,
+  "final": "chain",
+  "kg": 198,
+  "seat": 830,
+  "tank": 17,
+  "size": [
+   2025,
+   710,
+   1105
+  ],
+  "eur": 13395,
+  "usd": 11599,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/kawasaki/ninja-zx-6r",
+   "https://www.kawasaki.com/en-us/"
+  ]
+ },
+ {
+  "id": "kawasaki.z650",
+  "brand": "Kawasaki",
+  "model": "Z650",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Kawasaki Z650 2026",
+  "cc": 649,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 50.01,
+  "nm": 64,
+  "gears": 6,
+  "final": "chain",
+  "kg": 187,
+  "seat": 790,
+  "tank": 15,
+  "size": [
+   2055,
+   775,
+   1080
+  ],
+  "eur": 6250,
+  "usd": 7899,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/kawasaki/z650",
+   "https://www.kawasaki.com/en-us/"
+  ]
+ },
+ {
+  "id": "kawasaki.z900",
+  "brand": "Kawasaki",
+  "model": "Z900",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Kawasaki Z900 2027",
+  "cc": 948,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 91.2,
+  "nm": 97.4,
+  "gears": 6,
+  "final": "chain",
+  "kg": 213,
+  "seat": 830,
+  "tank": 17,
+  "size": [
+   2065,
+   830,
+   1075
+  ],
+  "eur": 10540,
+  "usd": 10199,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/kawasaki/z900",
+   "https://www.kawasaki.com/en-us/"
+  ]
+ },
+ {
+  "id": "kawasaki.versys650",
+  "brand": "Kawasaki",
+  "model": "Versys 650",
+  "shape": "touring",
+  "styles": [
+   "touring",
+   "adventure"
+  ],
+  "version": "Kawasaki Versys 650 2027",
+  "cc": 649,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 49.28,
+  "nm": 61,
+  "gears": 6,
+  "final": "chain",
+  "kg": 219,
+  "seat": 845,
+  "tank": 21,
+  "size": [
+   2165,
+   840,
+   1360
+  ],
+  "usd": 10599,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/kawasaki/versys-650",
+   "https://www.kawasaki.com/en-us/"
+  ]
+ },
+ {
+  "id": "kawasaki.vulcans",
+  "brand": "Kawasaki",
+  "model": "Vulcan S",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Kawasaki Vulcan S 2026",
+  "cc": 649,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 44.87,
+  "nm": 62.4,
+  "gears": 6,
+  "final": "chain",
+  "kg": 229,
+  "seat": 705,
+  "tank": 14,
+  "size": [
+   2310,
+   880,
+   1100
+  ],
+  "eur": 7960,
+  "usd": 8099,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/kawasaki/vulcan-s",
+   "https://www.kawasaki.com/en-us/"
+  ]
+ },
+ {
+  "id": "kawasaki.w800",
+  "brand": "Kawasaki",
+  "model": "W800",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Kawasaki W800 2025",
+  "cc": 773,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "air",
+  "kw": 35.3,
+  "nm": 62.9,
+  "gears": 5,
+  "final": "chain",
+  "kg": 221,
+  "seat": 790,
+  "tank": 15,
+  "size": [
+   2190,
+   790,
+   1075
+  ],
+  "eur": 11200,
+  "usd": 10999,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/kawasaki/w800",
+   "https://www.kawasaki.com/en-us/"
+  ]
+ },
+ {
+  "id": "suzuki.sv650",
+  "brand": "Suzuki",
+  "model": "SV650",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Suzuki SV650 2021-2025",
+  "cc": 645,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 56.27,
+  "nm": 64,
+  "gears": 6,
+  "final": "chain",
+  "kg": 198,
+  "seat": 785,
+  "tank": 14.5,
+  "size": [
+   2140,
+   760,
+   1090
+  ],
+  "l100": 4.1,
+  "eur": 7969,
+  "usd": 8149,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/suzuki/sv650-2021",
+   "https://suzukicycles.com/"
+  ]
+ },
+ {
+  "id": "suzuki.gsx8s",
+  "brand": "Suzuki",
+  "model": "GSX-8S",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Suzuki GSX-8S 2026-2027",
+  "cc": 776,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 60.31,
+  "nm": 78,
+  "gears": 6,
+  "final": "chain",
+  "kg": 202,
+  "seat": 810,
+  "tank": 14,
+  "size": [
+   2115,
+   775,
+   1105
+  ],
+  "l100": 4.2,
+  "eur": 7499,
+  "usd": 9249,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/suzuki/gsx-8s",
+   "https://suzukicycles.com/"
+  ]
+ },
+ {
+  "id": "suzuki.vstrom800",
+  "brand": "Suzuki",
+  "model": "V-Strom 800DE",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Suzuki V-Strom 800DE 2025-2027",
+  "cc": 776,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 61.05,
+  "nm": 78,
+  "gears": 6,
+  "final": "chain",
+  "kg": 230,
+  "seat": 855,
+  "tank": 20,
+  "size": [
+   2345,
+   975,
+   1310
+  ],
+  "l100": 4.4,
+  "eur": 8999,
+  "usd": 11799,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/suzuki/v-strom-800de",
+   "https://suzukicycles.com/"
+  ]
+ },
+ {
+  "id": "suzuki.gsxr1000",
+  "brand": "Suzuki",
+  "model": "GSX-R1000R",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Suzuki GSX-R1000R 2026-2027",
+  "cc": 999,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 143.42,
+  "nm": 110,
+  "gears": 6,
+  "final": "chain",
+  "kg": 203,
+  "seat": 825,
+  "tank": 16,
+  "size": [
+   2075,
+   705,
+   1145
+  ],
+  "l100": 6.8,
+  "eur": 20999,
+  "usd": 17939,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/suzuki/gsx-r1000r",
+   "https://suzukicycles.com/"
+  ]
+ },
+ {
+  "id": "suzuki.hayabusa",
+  "brand": "Suzuki",
+  "model": "Hayabusa",
+  "shape": "sport",
+  "styles": [
+   "sport",
+   "touring"
+  ],
+  "version": "Suzuki Hayabusa 1300 2021-2024",
+  "cc": 1340,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 139.75,
+  "nm": 150,
+  "gears": 6,
+  "final": "chain",
+  "kg": 264,
+  "seat": 800,
+  "tank": 20,
+  "size": [
+   2180,
+   735,
+   1165
+  ],
+  "l100": 6.7,
+  "eur": 22875,
+  "usd": 19699,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/suzuki/hayabusa",
+   "https://suzukicycles.com/"
+  ]
+ },
+ {
+  "id": "suzuki.burgman400",
+  "brand": "Suzuki",
+  "model": "Burgman 400",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Suzuki Burgman 400 2026-2027",
+  "cc": 400,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 21.33,
+  "final": "belt",
+  "kg": 218,
+  "seat": 755,
+  "tank": 13.5,
+  "size": [
+   2235,
+   765,
+   1350
+  ],
+  "l100": 4,
+  "eur": 6999,
+  "usd": 8949,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/suzuki/burgman-400",
+   "https://suzukicycles.com/"
+  ]
+ },
+ {
+  "id": "bmw.r1300gs",
+  "brand": "BMW",
+  "model": "R 1300 GS",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "touring"
+  ],
+  "version": "BMW R 1300 GS 2025-2026",
+  "cc": 1300,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "liquid",
+  "kw": 106.65,
+  "nm": 149,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 237,
+  "seat": 850,
+  "tank": 19,
+  "size": [
+   2212,
+   1000,
+   null
+  ],
+  "eur": 22230,
+  "usd": 20395,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/bmw/r-1300-gs",
+   "https://www.press.bmwgroup.com/usa/article/detail/T0459007EN_US/bmw-motorrad-usa-2027-model-year-update"
+  ]
+ },
+ {
+  "id": "bmw.s1000rr",
+  "brand": "BMW",
+  "model": "S 1000 RR",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "BMW S 1000 RR 2025-2027",
+  "cc": 999,
+  "cyl": 4,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 154.46,
+  "nm": 113,
+  "gears": 6,
+  "final": "chain",
+  "kg": 198,
+  "seat": 832,
+  "tank": 16.5,
+  "size": [
+   2073,
+   848,
+   1205
+  ],
+  "l100": 6.4,
+  "top": 303,
+  "eur": 24530,
+  "usd": 19975,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/bmw/s-1000-rr",
+   "https://www.press.bmwgroup.com/usa/article/detail/T0459007EN_US/bmw-motorrad-usa-2027-model-year-update"
+  ]
+ },
+ {
+  "id": "bmw.r12ninet",
+  "brand": "BMW",
+  "model": "R 12 nineT",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "BMW R 12 nineT 2024-2027",
+  "cc": 1170,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 80.17,
+  "nm": 115,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 220,
+  "seat": 795,
+  "tank": 16,
+  "size": [
+   2130,
+   870,
+   1070
+  ],
+  "top": 215,
+  "eur": 18250,
+  "usd": 17245,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/bmw/r-12-ninet",
+   "https://www.1000ps.com/en-us/model/11910/bmw-r-12-ninet/2025",
+   "https://www.press.bmwgroup.com/usa/article/detail/T0459007EN_US/bmw-motorrad-usa-2027-model-year-update"
+  ]
+ },
+ {
+  "id": "bmw.r18",
+  "brand": "BMW",
+  "model": "R 18",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "BMW R 18 2025-2027",
+  "cc": 1802,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 66.93,
+  "nm": 163,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 345,
+  "tank": 16,
+  "size": [
+   2440,
+   949,
+   1126
+  ],
+  "l100": 5.6,
+  "top": 180,
+  "eur": 19990,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/bmw/r-18"
+  ]
+ },
+ {
+  "id": "bmw.c400gt",
+  "brand": "BMW",
+  "model": "C 400 GT",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "BMW C 400 GT 2025-2026",
+  "cc": 350,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 25.01,
+  "nm": 35,
+  "final": "belt",
+  "kg": 219,
+  "seat": 765,
+  "tank": 12.8,
+  "size": [
+   2200,
+   845,
+   1500
+  ],
+  "l100": 3.6,
+  "top": 129,
+  "eur": 8940,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/bmw/c-400-gt"
+  ]
+ },
+ {
+  "id": "bmw.ce04",
+  "brand": "BMW",
+  "model": "CE 04",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "electric"
+  ],
+  "version": "BMW CE 04 A2 2026",
+  "cool": "liquid",
+  "kw": 30.89,
+  "nm": 62,
+  "final": "belt",
+  "kg": 231,
+  "seat": 780,
+  "size": [
+   2285,
+   855,
+   1150
+  ],
+  "top": 120,
+  "range": 130,
+  "ev": true,
+  "eur": 12260,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/bmw/ce-04"
+  ]
+ },
+ {
+  "id": "ducati.monster",
+  "brand": "Ducati",
+  "model": "Monster",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Ducati Monster 2026",
+  "cc": 890,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 81.64,
+  "nm": 91.1,
+  "gears": 6,
+  "final": "chain",
+  "kg": 175,
+  "dry": true,
+  "seat": 815,
+  "tank": 14,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 5.2,
+  "eur": 13190,
+  "usd": 12995,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/ducati/monster",
+   "https://www.ducati.com/us/en/bikes"
+  ]
+ },
+ {
+  "id": "ducati.scrambler",
+  "brand": "Ducati",
+  "model": "Scrambler Icon",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Ducati Scrambler Icon 2025-2026",
+  "cc": 803,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 53.69,
+  "nm": 65.2,
+  "gears": 6,
+  "final": "chain",
+  "kg": 170,
+  "dry": true,
+  "seat": 795,
+  "tank": 13.5,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 5.2,
+  "eur": 11890,
+  "usd": 11895,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/ducati/scrambler-icon",
+   "https://www.ducati.com/us/en/bikes"
+  ]
+ },
+ {
+  "id": "ducati.multistrada",
+  "brand": "Ducati",
+  "model": "Multistrada V4",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "touring"
+  ],
+  "version": "Ducati Multistrada V4 2025",
+  "cc": 1158,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 125.04,
+  "nm": 124,
+  "gears": 6,
+  "final": "chain",
+  "kg": 229,
+  "dry": true,
+  "seat": 840,
+  "tank": 22,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "eur": 22790,
+  "usd": 19995,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/ducati/multistrada-v4",
+   "https://www.ducati.com/us/en/bikes"
+  ]
+ },
+ {
+  "id": "ducati.desertx",
+  "brand": "Ducati",
+  "model": "DesertX",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Ducati DesertX 2026",
+  "cc": 890,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 81.13,
+  "nm": 92,
+  "gears": 6,
+  "final": "chain",
+  "kg": 209,
+  "dry": true,
+  "seat": 880,
+  "tank": 18,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 5.4,
+  "usd": 18995,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/ducati/desertx",
+   "https://www.ducati.com/us/en/bikes"
+  ]
+ },
+ {
+  "id": "ducati.diavelv4",
+  "brand": "Ducati",
+  "model": "Diavel V4",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser",
+   "naked"
+  ],
+  "version": "Ducati Diavel V4 2027",
+  "cc": 1158,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 123.56,
+  "nm": 126,
+  "gears": 6,
+  "final": "chain",
+  "kg": 225,
+  "dry": true,
+  "seat": 790,
+  "tank": 20,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 6.6,
+  "eur": 32190,
+  "usd": 27995,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/ducati/diavel-v4",
+   "https://www.ducati.com/us/en/bikes"
+  ]
+ },
+ {
+  "id": "ducati.streetfighter",
+  "brand": "Ducati",
+  "model": "Streetfighter V4",
+  "shape": "naked",
+  "styles": [
+   "naked",
+   "sport"
+  ],
+  "version": "Ducati Streetfighter V4 2025",
+  "cc": 1103,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 157.4,
+  "nm": 120,
+  "gears": 6,
+  "final": "chain",
+  "kg": 191,
+  "dry": true,
+  "seat": 845,
+  "tank": 16,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 7.1,
+  "eur": 28390,
+  "usd": 24995,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/ducati/streetfighter-v4",
+   "https://www.ducati.com/us/en/bikes"
+  ]
+ },
+ {
+  "id": "ducati.panigalev4",
+  "brand": "Ducati",
+  "model": "Panigale V4",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Ducati Panigale V4 2027",
+  "cc": 1103,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 160.34,
+  "nm": 120.6,
+  "gears": 6,
+  "final": "chain",
+  "kg": 191,
+  "dry": true,
+  "seat": 850,
+  "tank": 17,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 6.5,
+  "eur": 33490,
+  "usd": 27795,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/ducati/panigale-v4",
+   "https://www.ducati.com/us/en/bikes"
+  ]
+ },
+ {
+  "id": "ktm.390duke",
+  "brand": "KTM",
+  "model": "390 Duke",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "KTM 390 Duke 2026",
+  "cc": 399,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 32.8,
+  "nm": 39,
+  "gears": 6,
+  "final": "chain",
+  "kg": 165,
+  "seat": 820,
+  "tank": 15,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "eur": 5499,
+  "usd": 5499,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/ktm/390-duke",
+   "https://www.ktm.com/en-us.html"
+  ]
+ },
+ {
+  "id": "ktm.superduke",
+  "brand": "KTM",
+  "model": "1390 Super Duke R",
+  "shape": "naked",
+  "styles": [
+   "naked",
+   "sport"
+  ],
+  "version": "KTM 1390 Super Duke R 2027",
+  "cc": 1350,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 139.75,
+  "nm": 145,
+  "gears": 6,
+  "final": "chain",
+  "kg": 200.5,
+  "dry": true,
+  "seat": 834,
+  "tank": 17.5,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 5.9,
+  "eur": 21999,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/ktm/1390-super-duke-r"
+  ]
+ },
+ {
+  "id": "triumph.speed400",
+  "brand": "Triumph",
+  "model": "Speed 400",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Triumph Speed 400 2025-2027",
+  "cc": 398,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 29.42,
+  "nm": 37.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 170,
+  "seat": 790,
+  "tank": 13,
+  "size": [
+   2056,
+   795,
+   1075
+  ],
+  "eur": 5045,
+  "usd": 5495,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/triumph/speed-400",
+   "https://www.triumphmotorcycles.com/"
+  ]
+ },
+ {
+  "id": "triumph.trident660",
+  "brand": "Triumph",
+  "model": "Trident 660",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Triumph Trident 660 2026",
+  "cc": 660,
+  "cyl": 3,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 69.87,
+  "nm": 68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 195,
+  "seat": 810,
+  "tank": 14,
+  "size": [
+   2024,
+   815,
+   1088
+  ],
+  "l100": 4.9,
+  "eur": 8295,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/triumph/trident-660"
+  ]
+ },
+ {
+  "id": "triumph.streettriple",
+  "brand": "Triumph",
+  "model": "Street Triple 765 RS",
+  "shape": "naked",
+  "styles": [
+   "naked",
+   "sport"
+  ],
+  "version": "Triumph Street Triple 765 RS 2025-2026",
+  "cc": 765,
+  "cyl": 3,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 95.62,
+  "nm": 80,
+  "gears": 6,
+  "final": "chain",
+  "kg": 188,
+  "seat": 836,
+  "tank": 15,
+  "size": [
+   2052,
+   792,
+   1064
+  ],
+  "l100": 5.4,
+  "eur": 12595,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/triumph/street-triple-765-rs"
+  ]
+ },
+ {
+  "id": "triumph.bonneville",
+  "brand": "Triumph",
+  "model": "Bonneville T120",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Triumph Bonneville T120 2026",
+  "cc": 1200,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 58.84,
+  "nm": 105,
+  "gears": 6,
+  "final": "chain",
+  "kg": 233,
+  "seat": 790,
+  "tank": 14.5,
+  "size": [
+   2170,
+   780,
+   1100
+  ],
+  "l100": 4.4,
+  "eur": 14695,
+  "usd": 12895,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/triumph/bonneville-t120",
+   "https://www.triumphmotorcycles.com/"
+  ]
+ },
+ {
+  "id": "triumph.tiger900",
+  "brand": "Triumph",
+  "model": "Tiger 900 GT",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "touring"
+  ],
+  "version": "Triumph Tiger 900 GT 2027",
+  "cc": 888,
+  "cyl": 3,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 80.17,
+  "nm": 93,
+  "gears": 6,
+  "final": "chain",
+  "kg": 219,
+  "seat": 860,
+  "tank": 20,
+  "size": [
+   2258,
+   930,
+   1410
+  ],
+  "l100": 4.7,
+  "eur": 14895,
+  "usd": 15195,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/triumph/tiger-900-gt",
+   "https://www.triumphmotorcycles.com/"
+  ]
+ },
+ {
+  "id": "triumph.rocket3",
+  "brand": "Triumph",
+  "model": "Rocket 3 Storm R",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser",
+   "naked"
+  ],
+  "version": "Triumph Rocket 3 Storm R 2024-2026",
+  "cc": 2458,
+  "cyl": 3,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 133.86,
+  "nm": 225,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 317,
+  "seat": 773,
+  "tank": 18,
+  "size": [
+   2365,
+   920,
+   1125
+  ],
+  "l100": 6.6,
+  "eur": 26895,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/triumph/rocket-3-storm-r"
+  ]
+ },
+ {
+  "id": "harley.nightster",
+  "brand": "Harley-Davidson",
+  "model": "Nightster",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Harley-Davidson Nightster 2026",
+  "cc": 975,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 65.46,
+  "nm": 95,
+  "gears": 6,
+  "final": "belt",
+  "kg": 220,
+  "seat": 705,
+  "tank": 11.7,
+  "size": [
+   2250,
+   840,
+   null
+  ],
+  "l100": 5.5,
+  "usd": 9999,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/harley-davidson/nightster",
+   "https://www.harley-davidson.com/us/en/motorcycles/index.html"
+  ]
+ },
+ {
+  "id": "harley.sportsters",
+  "brand": "Harley-Davidson",
+  "model": "Sportster S",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Harley-Davidson Sportster S 2026",
+  "cc": 1252,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 89,
+  "nm": 125,
+  "gears": 6,
+  "final": "belt",
+  "kg": 228,
+  "seat": 765,
+  "tank": 11.7,
+  "size": [
+   2270,
+   840,
+   null
+  ],
+  "l100": 5.1,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/harley-davidson/sportster-s"
+  ]
+ },
+ {
+  "id": "harley.fatboy",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Harley-Davidson Fat Boy 2026",
+  "cc": 1923,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 75.76,
+  "nm": 168,
+  "gears": 6,
+  "final": "belt",
+  "kg": 315,
+  "seat": 675,
+  "tank": 18.9,
+  "size": [
+   2365,
+   965,
+   null
+  ],
+  "l100": 5.5,
+  "eur": 30500,
+  "usd": 21999,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/harley-davidson/fat-boy",
+   "https://www.harley-davidson.com/us/en/motorcycles/index.html"
+  ]
+ },
+ {
+  "id": "harley.streetglide",
+  "brand": "Harley-Davidson",
+  "model": "Street Glide",
+  "shape": "touring",
+  "styles": [
+   "touring",
+   "cruiser"
+  ],
+  "version": "Harley-Davidson Street Glide 2026",
+  "cc": 1923,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 78.7,
+  "nm": 175,
+  "gears": 6,
+  "final": "belt",
+  "kg": 368,
+  "seat": 715,
+  "tank": 22.7,
+  "size": [
+   2410,
+   975,
+   null
+  ],
+  "l100": 6,
+  "usd": 24999,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/harley-davidson/street-glide",
+   "https://www.harley-davidson.com/us/en/motorcycles/index.html"
+  ]
+ },
+ {
+  "id": "harley.panamerica",
+  "brand": "Harley-Davidson",
+  "model": "Pan America 1250 Special",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "touring"
+  ],
+  "version": "Harley-Davidson Pan America 1250 2021-2022",
+  "cc": 1252,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 110.33,
+  "nm": 128,
+  "gears": 6,
+  "final": "chain",
+  "kg": 262,
+  "seat": 890,
+  "tank": 21.2,
+  "size": [
+   2270,
+   975,
+   null
+  ],
+  "l100": 5.5,
+  "eur": 18100,
+  "usd": 19999,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/harley-davidson/pan-america",
+   "https://www.harley-davidson.com/us/en/motorcycles/index.html"
+  ]
+ },
+ {
+  "id": "royalenfield.classic350",
+  "brand": "Royal Enfield",
+  "model": "Classic 350",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Royal Enfield Classic 350 2025-2026",
+  "cc": 349,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 14.86,
+  "nm": 27,
+  "gears": 5,
+  "final": "chain",
+  "kg": 195,
+  "seat": 805,
+  "tank": 13,
+  "size": [
+   2145,
+   785,
+   1090
+  ],
+  "l100": 2.8,
+  "top": 114,
+  "eur": 4887,
+  "usd": 4999,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/royal-enfield/classic-350",
+   "https://www.royalenfield.com/us/en/"
+  ]
+ },
+ {
+  "id": "royalenfield.himalayan",
+  "brand": "Royal Enfield",
+  "model": "Himalayan 450",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Royal Enfield Himalayan 450 2024",
+  "cc": 452,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 29.42,
+  "nm": 40,
+  "gears": 6,
+  "final": "chain",
+  "kg": 196,
+  "seat": 825,
+  "tank": 17,
+  "size": [
+   2285,
+   852,
+   1316
+  ],
+  "l100": 3.6,
+  "eur": 5887,
+  "usd": 5999,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/royal-enfield/himalayan",
+   "https://www.royalenfield.com/us/en/"
+  ]
+ },
+ {
+  "id": "royalenfield.interceptor",
+  "brand": "Royal Enfield",
+  "model": "Interceptor 650",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Royal Enfield Interceptor 650 2025",
+  "cc": 648,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "air",
+  "kw": 34.42,
+  "nm": 52.3,
+  "gears": 6,
+  "final": "chain",
+  "kg": 217,
+  "seat": 805,
+  "tank": 13.7,
+  "size": [
+   2119,
+   835,
+   1067
+  ],
+  "eur": 6787,
+  "usd": 6149,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/royal-enfield/interceptor-650",
+   "https://www.royalenfield.com/us/en/"
+  ]
+ },
+ {
+  "id": "royalenfield.continental",
+  "brand": "Royal Enfield",
+  "model": "Continental GT 650",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "sport"
+  ],
+  "version": "Royal Enfield Continental GT 650 2025",
+  "cc": 648,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "air",
+  "kw": 34.42,
+  "nm": 52.3,
+  "gears": 6,
+  "final": "chain",
+  "kg": 212,
+  "seat": 820,
+  "tank": 12.5,
+  "size": [
+   2119,
+   780,
+   1067
+  ],
+  "l100": 4.2,
+  "eur": 6987,
+  "usd": 6349,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/royal-enfield/continental-gt-650",
+   "https://www.royalenfield.com/us/en/"
+  ]
+ },
+ {
+  "id": "aprilia.rs660",
+  "brand": "Aprilia",
+  "model": "RS 660",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Aprilia RS 660 2025",
+  "cc": 660,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 77.23,
+  "nm": 67,
+  "gears": 6,
+  "final": "chain",
+  "kg": 183,
+  "seat": 820,
+  "tank": 15,
+  "size": [
+   1995,
+   745,
+   null
+  ],
+  "eur": 12350,
+  "usd": 11749,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/aprilia/rs-660",
+   "https://www.1000ps.com/en-us/model/9956/aprilia-rs-660/2025"
+  ]
+ },
+ {
+  "id": "aprilia.tuareg",
+  "brand": "Aprilia",
+  "model": "Tuareg 660",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Aprilia Tuareg 660 2025-2027",
+  "cc": 660,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 58.84,
+  "nm": 70,
+  "gears": 6,
+  "final": "chain",
+  "kg": 204,
+  "seat": 860,
+  "tank": 18,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "eur": 12300,
+  "usd": 12499,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/aprilia/tuareg-660"
+  ]
+ },
+ {
+  "id": "aprilia.rsv4",
+  "brand": "Aprilia",
+  "model": "RSV4 1100",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Aprilia RSV4 1100 2025",
+  "cc": 1099,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 161.81,
+  "nm": 125,
+  "gears": 6,
+  "final": "chain",
+  "kg": 202,
+  "seat": 840,
+  "tank": 18,
+  "size": [
+   2055,
+   735,
+   1150
+  ],
+  "l100": 6.67,
+  "eur": 23150,
+  "licence": "A",
+  "sources": [
+   "https://www.motofichas.com/marcas/aprilia/rsv4",
+   "https://www.1000ps.com/en-us/model/10662/aprilia-rsv4-1100/2025"
+  ]
+ },
+ {
+  "id": "vespa.primavera",
+  "brand": "Vespa",
+  "model": "Primavera 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "classic"
+  ],
+  "version": "Vespa Primavera 125 2026",
+  "cc": 124,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 8.09,
+  "nm": 10.4,
+  "final": "belt",
+  "kg": 132,
+  "seat": 790,
+  "tank": 8,
+  "size": [
+   1870,
+   735,
+   null
+  ],
+  "eur": 5400,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/vespa/primavera-125",
+   "https://www.1000ps.com/en-us/model/10744/vespa-primavera-125"
+  ]
+ },
+ {
+  "id": "vespa.gts",
+  "brand": "Vespa",
+  "model": "GTS 310",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "classic"
+  ],
+  "version": "Vespa GTS 310 2025",
+  "cc": 310,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 18.39,
+  "nm": 28.9,
+  "final": "belt",
+  "kg": 163,
+  "seat": 790,
+  "tank": 8.5,
+  "size": [
+   1980,
+   765,
+   null
+  ],
+  "l100": 3.2,
+  "eur": 7300,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/vespa/gts-310",
+   "https://www.1000ps.com/en-us/model/12748/vespa-gts-310-super/2025"
+  ]
+ },
+ {
+  "id": "motoguzzi.v7",
+  "brand": "Moto Guzzi",
+  "model": "V7 Stone",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Moto Guzzi V7 Stone 2021-2024",
+  "cc": 853,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 47.81,
+  "nm": 73,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 198,
+  "dry": true,
+  "seat": 780,
+  "tank": 21,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 4.9,
+  "eur": 9449,
+  "usd": 9990,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/moto-guzzi/v7",
+   "https://www.gatewaycycles.com/search/inventory/Brand/Moto%20Guzzi"
+  ]
+ },
+ {
+  "id": "motoguzzi.v85",
+  "brand": "Moto Guzzi",
+  "model": "V85 TT",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "classic"
+  ],
+  "version": "Moto Guzzi V85 TT 2024-2026",
+  "cc": 853,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 58.84,
+  "nm": 83,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 230,
+  "seat": 830,
+  "tank": 23,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 4.9,
+  "eur": 12600,
+  "usd": 12790,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motofichas.com/marcas/moto-guzzi/v85-tt",
+   "https://www.gatewaycycles.com/search/inventory/Brand/Moto%20Guzzi"
+  ]
+ },
+ {
+  "id": "husqvarna.svartpilen",
+  "brand": "Husqvarna",
+  "model": "Svartpilen 401",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Husqvarna Svartpilen 401 2024",
+  "cc": 398,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 32.8,
+  "nm": 39,
+  "gears": 6,
+  "final": "chain",
+  "kg": 159,
+  "dry": true,
+  "seat": 820,
+  "tank": 13,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 3.4,
+  "eur": 5799,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/husqvarna/svartpilen-401"
+  ]
+ },
+ {
+  "id": "husqvarna.vitpilen",
+  "brand": "Husqvarna",
+  "model": "Vitpilen 401",
+  "shape": "naked",
+  "styles": [
+   "naked",
+   "classic"
+  ],
+  "version": "Husqvarna Vitpilen 401 2024",
+  "cc": 398,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 32.8,
+  "nm": 39,
+  "gears": 6,
+  "final": "chain",
+  "kg": 154.5,
+  "dry": true,
+  "seat": 820,
+  "tank": 13,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "l100": 3.4,
+  "eur": 5799,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/husqvarna/vitpilen-401"
+  ]
+ },
+ {
+  "id": "benelli.trk502",
+  "brand": "Benelli",
+  "model": "TRK 502",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "touring"
+  ],
+  "version": "Benelli TRK 502 2021-2024",
+  "cc": 500,
+  "cyl": 2,
+  "layout": "line",
+  "cool": "liquid",
+  "kw": 35.01,
+  "nm": 45,
+  "gears": 6,
+  "final": "chain",
+  "kg": 235,
+  "seat": 840,
+  "tank": 20,
+  "size": [
+   2200,
+   915,
+   1490
+  ],
+  "l100": 3.9,
+  "eur": 4990,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/benelli/trk-502"
+  ]
+ },
+ {
+  "id": "silence.s01",
+  "brand": "Silence",
+  "model": "S01",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "electric"
+  ],
+  "version": "Silence S01 2020",
+  "kw": 6.84,
+  "kg": 111,
+  "dry": true,
+  "seat": 790,
+  "size": [
+   2026,
+   722,
+   1193
+  ],
+  "range": 133,
+  "pack": 5.6,
+  "ev": true,
+  "eur": 3990,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/silence/s01"
+  ]
+ },
+ {
+  "id": "zero.dsrx",
+  "brand": "Zero",
+  "model": "DSR/X",
+  "shape": "adventure",
+  "styles": [
+   "adventure",
+   "electric"
+  ],
+  "version": "Zero DSR/X 2026",
+  "kw": 75,
+  "nm": 229,
+  "final": "belt",
+  "kg": 247,
+  "seat": 828,
+  "size": [
+   null,
+   null,
+   null
+  ],
+  "top": 180,
+  "range": 288,
+  "test": "EPA, city",
+  "pack": 17.3,
+  "ev": true,
+  "usd": 21995,
+  "licence": "A",
+  "sources": [
+   "https://zeromotorcycles.com/model/zero-dsrx"
+  ]
+ },
+ {
+  "id": "livewire.one",
+  "brand": "LiveWire",
+  "model": "LiveWire One",
+  "shape": "naked",
+  "styles": [
+   "naked",
+   "electric"
+  ],
+  "version": "LiveWire One 2026",
+  "kw": 75,
+  "nm": 114,
+  "final": "belt",
+  "kg": 255,
+  "seat": 762,
+  "size": [
+   2136,
+   null,
+   null
+  ],
+  "top": 177,
+  "range": 235,
+  "test": "EPA, city",
+  "pack": 15.4,
+  "ev": true,
+  "usd": 16499,
+  "licence": "A",
+  "sources": [
+   "https://www.livewire.com/livewire-one-electric-motorcycle"
+  ]
+ },
+ {
+  "id": "peugeot.xp400",
+  "brand": "Peugeot",
+  "model": "XP400 GT",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "adventure"
+  ],
+  "version": "Peugeot XP400 GT 2026",
+  "cc": 399,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 26.99,
+  "nm": 38.1,
+  "final": "belt",
+  "kg": 231,
+  "seat": 815,
+  "tank": 13.5,
+  "size": [
+   2190,
+   870,
+   1190
+  ],
+  "eur": 5299,
+  "licence": "A2",
+  "sources": [
+   "https://www.motofichas.com/marcas/peugeot/xp400-gt"
+  ]
+ },
+ {
+  "id": "kymco.agility",
+  "brand": "Kymco",
+  "model": "Agility City 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "KYMCO Agility City 125 2021-2023",
+  "cc": 124,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 6.62,
+  "nm": 9.5,
+  "kg": 131,
+  "dry": true,
+  "seat": 790,
+  "tank": 7,
+  "size": [
+   2050,
+   735,
+   1210
+  ],
+  "eur": 2349,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/kymco/agility-city-125"
+  ]
+ },
+ {
+  "id": "piaggio.liberty",
+  "brand": "Piaggio",
+  "model": "Liberty 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Piaggio Liberty 125 2025",
+  "cc": 124,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 8.1,
+  "final": "belt",
+  "kg": 128,
+  "seat": 787,
+  "tank": 6,
+  "size": [
+   1945,
+   690,
+   null
+  ],
+  "eur": 3050,
+  "licence": "A1",
+  "sources": [
+   "https://www.motofichas.com/marcas/piaggio/liberty-125",
+   "https://www.1000ps.com/en-us/model/10629/piaggio-liberty-125/2025"
+  ]
+ },
+ {
+  "id": "piaggio.mp3",
+  "brand": "Piaggio",
+  "model": "MP3 400",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Piaggio MP3 400/Sport 2023-2024",
+  "cc": 399,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 25.96,
+  "nm": 37.7,
+  "final": "belt",
+  "kg": 260,
+  "seat": 790,
+  "tank": 13.7,
+  "size": [
+   2160,
+   815,
+   null
+  ],
+  "l100": 3.8,
+  "eur": 10499,
+  "licence": "B",
+  "sources": [
+   "https://www.motofichas.com/marcas/piaggio/mp3-400"
+  ]
+ }
+]

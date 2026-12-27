@@ -1,0 +1,109 @@
+{
+ "title": "Batería del patinete: autonomía y carga | Engine Starters",
+ "description": "Cuánto anda de verdad un patinete eléctrico, cómo hacer que dure la batería y cómo cargarlo en casa sin riesgo, con cifras de las marcas.",
+ "h1": "La batería del patinete: autonomía real, cuidado y carga",
+ "lead": "Hasta dónde te lleva de verdad, qué gasta la batería y cómo cargarla en casa sin sustos.",
+ "topic": "Patinetes",
+ "quick": {
+  "h": "¿Cómo cuido la batería?",
+  "p": [
+   "Cárgala después de usarla, cuando se haya enfriado, con su cargador y contigo despierto. No la dejes llegar a cero. Si no vas a usarlo en semanas, déjala a medias en un sitio fresco y seco y dale una carga al mes. Y cuenta con tres cuartas partes de la autonomía que pone en la caja."
+  ],
+  "items": [
+   {
+    "label": "Autonomía",
+    "text": "Busca uno que haga tu ida y vuelta y la mitad más, a tope de velocidad."
+   },
+   {
+    "label": "Carga",
+    "text": "Entre 0 y 40 °C, lejos de la salida y nunca mientras duermes."
+   },
+   {
+    "label": "Guardado",
+    "text": "Nunca vacía. Una batería a cero durante meses puede no volver."
+   }
+  ]
+ },
+ "rule": {
+  "h": "Una regla para recordar",
+  "p": [
+   "Su cargador, alguien pendiente y nunca a cero. Con esas tres cosas evitas casi todo lo que le pasa a la batería de un patinete."
+  ]
+ },
+ "side": [
+  {
+   "h": "Conviene saber",
+   "items": [
+    {
+     "label": "Vatios hora (Wh)",
+     "text": "son el tamaño del depósito: voltios por amperios hora. Es la cifra que hay que comparar, más que los kilómetros de la caja."
+    },
+    {
+     "label": "Certificado de la DGT",
+     "text": "en España, desde el 22 de enero de 2027 no puede circular un patinete sin él. Míralo antes de comprar."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "/e-scooters/",
+     "label": "Comparativa de patinetes",
+     "note": "La autonomía que le queda a cada uno a tope."
+    },
+    {
+     "href": "/e-scooters/law/",
+     "label": "La normativa",
+     "note": "Por dónde puedes ir y qué necesitas."
+    },
+    {
+     "href": "/used/checklist/?for=scooter",
+     "label": "Revisar un patinete usado",
+     "note": "Cómo saber si la batería está cansada antes de pagar."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Puedo dejarlo cargando por la noche?",
+   "a": "Mejor no. Los bomberos británicos piden cargar solo cuando estás despierto y en casa, para poder reaccionar si pasa algo, y desenchufar cuando esté lleno."
+  },
+  {
+   "q": "¿Es malo cargarlo después de cada trayecto corto?",
+   "a": "No. Segway pide justo eso en su manual: cargarlo después de cada uso y no dejar que se agote."
+  },
+  {
+   "q": "¿Por qué anda menos en invierno?",
+   "a": "Porque el frío frena la batería. Por debajo de 0 °C se nota, y Segway dice que a 20 bajo cero la autonomía puede quedarse en la mitad. Se recupera cuando sube la temperatura."
+  },
+  {
+   "q": "¿Puedo ponerle una batería mayor o un cargador más rápido?",
+   "a": "Solo los que autorice la marca. Los cambios para que corra más o tenga más fuerza hacen trabajar más a la batería y al motor, y suben el riesgo de incendio."
+  }
+ ],
+ "prose": "<h2>Cuánto anda de verdad</h2>\n<p>La autonomía de la caja se mide yendo despacio, en llano y con una persona de unos 75 kg. Segway publica también lo que queda a tope de velocidad, y es entre un {drop:least} y un {drop:most} % menos.</p>\n{scooters}\n<p>Lo que más la recorta es la velocidad. Después van las cuestas, el frío, el peso de quien lo lleva y las ruedas bajas de aire. Para elegir, toma tu ida y vuelta y súmale la mitad. Si haces 10 km al día, busca 15 a tope.</p>\n<h2>Cuánto cabe en una carga y cuánto cuesta</h2>\n<p>La batería se mide en vatios hora. Los Segway que publican las dos cifras gastan unos 10 Wh por kilómetro a tope, así que 400 Wh son unos 40 km. Llenar una grande, de 551 Wh, cuesta unos 14 céntimos, con la luz a 0,25 € el kWh.</p>\n<h2>Qué hace que dure</h2>\n{photo:scooter-city}\n<ul>\n<li><strong>No la dejes a cero.</strong> Segway avisa de que agotarla del todo puede estropearla para siempre, y de que la garantía no lo cubre.</li>\n<li><strong>Déjala enfriar antes de cargar,</strong> sobre todo después de cuestas o en un día de calor.</li>\n<li><strong>En invierno, cárgala dentro de casa.</strong> Su manual permite cargar entre 0 y 40 °C, no por debajo de cero.</li>\n<li><strong>No la guardes vacía.</strong> Segway calcula que llena aguanta de 120 a 180 días apagada, y casi vacía solo de 30 a 60.</li>\n<li><strong>Para una parada larga, a medias.</strong> NIU aconseja el 50 % si no lo vas a usar en más de una o dos semanas, y una carga cada 30 días. Otras marcas piden otra cosa, así que mira tu manual.</li>\n<li><strong>Ni al sol</strong> ni dentro de un coche en verano.</li>\n</ul>\n<h2>Cómo cargarlo en casa sin riesgo</h2>\n<p>Una batería de litio que se incendia arde muy deprisa. Esto es lo que pide el gobierno británico junto con sus bomberos:</p>\n<ul>\n<li><strong>Con su cargador,</strong> o con uno que autorice la marca. Que entre la clavija no basta.</li>\n<li><strong>Ni en el pasillo ni junto a la puerta.</strong> Si arde, no puede cortarte la salida. Mejor en un garaje o un trastero ventilado.</li>\n<li><strong>Despierto y en casa.</strong> Desenchúfalo cuando esté lleno.</li>\n<li><strong>Destapado</strong> y lejos de lo que arde: sin abrigos encima ni un sofá al lado.</li>\n<li><strong>Con un detector de humo</strong> que funcione.</li>\n</ul>\n<h2>Señales de que algo va mal</h2>\n<p>Se calienta mucho, se hincha o pierde líquido, silba o cruje, huele raro o de repente tarda mucho más en cargar. Con cualquiera de ellas, deja de usarlo, desenchúfalo si puedes hacerlo sin peligro y sácalo fuera, lejos de la gente y de lo que pueda arder. Si echa humo, ya hay fuego: sal y llama al 112.</p>\n<h2>Cuando ya no da más</h2>\n<p>Con los años te llevará menos lejos. Si ya no cubre tu trayecto, pide la batería original a la marca o a un taller que la conozca. La vieja no va nunca a la basura, porque puede arder en el camión. Llévala a la tienda o al punto limpio.</p>",
+ "sources": [
+  {
+   "label": "Gobierno británico y bomberos: seguridad de las baterías de patinete (en inglés)",
+   "url": "https://www.gov.uk/government/publications/battery-safety-for-e-scooter-users/battery-safety-for-e-scooter-users"
+  },
+  {
+   "label": "Segway: manual de la serie ES, carga, guardado y frío (PDF, en inglés)",
+   "url": "https://store.segway.com/media/wysiwyg/warranty/kickscooter-es-user-manual.pdf"
+  },
+  {
+   "label": "NIU: cómo alargar la vida de la batería (en inglés)",
+   "url": "https://shop.niu.com/blogs/guide/6-ways-extend-electric-kick-scooter-battery-life"
+  },
+  {
+   "label": "Segway: autonomías y baterías de sus modelos",
+   "url": "https://es-es.segway.com/"
+  },
+  {
+   "label": "BOE: Real Decreto 52/2026, inscripción y certificado de los patinetes",
+   "url": "https://www.boe.es/eli/es/rd/2026/01/28/52"
+  }
+ ]
+}

@@ -57,8 +57,9 @@ for (const file of pages) {
         const crossing = [...text.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>/g)].filter(([tag, url]) => !tag.includes("data-language") && !/\.(css|js|webp|svg|jpg|png|ico|json)/.test(url) && url.startsWith("/es/") !== (lang === "es"));
         if (crossing.length) say(`${crossing.length} links go to the other language, first ${crossing[0][1]}`);
     }
-    if (lang === "es" && name !== "es/subPages/photo-credits.html") {
-        const words = text.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]*?(?:alt|aria-label|placeholder)="([^"]*)"[^>]*>/g, " $1 | ").replace(/<[^>]+>/g, " | ").replace(NAMES, "");
+    if (lang === "es" && name !== "es/creditos/index.html") {
+        // The recalls are quoted as their agency wrote them, in English, and marked as such. The names of the authors are theirs too.
+        const words = text.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<div lang="en">[\s\S]*?<\/div>/g, "").replace(/<(\w+)[^>]* translate="no">[\s\S]*?<\/\1>/g, "").replace(/\bmiles de\b/g, "").replace(/<[^>]*?(?:alt|aria-label|placeholder)="([^"]*)"[^>]*>/g, " $1 | ").replace(/<[^>]+>/g, " | ").replace(NAMES, "");
         const left = words.split("|").find((part) => ENGLISH.test(part));
         if (left) say(`English left: ${left.trim().slice(0, 90)}`);
     }
@@ -87,6 +88,8 @@ for (const file of pages) {
 }
 pages.filter((file) => !linked.has(file) && !html[file].includes('http-equiv="refresh"') && path.basename(file) !== "404.html").forEach((file) => issues.push(`${path.relative(root, file)}: nothing links here`));
 
+// The cars on their platforms while the viewer loads: two pictures of each model.
+for (const car of Object.keys(JSON.parse(fs.readFileSync(path.join(root, "content/pose.json"), "utf8")))) for (const size of ["", "-small"]) if (!fs.existsSync(path.join(root, `images/pose/${car.replace(".", "-")}${size}.avif`))) issues.push(`content/pose.json: missing picture of ${car}${size}`);
 // The lamps of the cars in 3D: each one needs its picture.
 for (const car of Object.keys(JSON.parse(fs.readFileSync(path.join(root, "content/lamps.json"), "utf8")))) if (!fs.existsSync(path.join(root, `images/lamps/${car.replace(".", "-")}.webp`))) issues.push(`content/lamps.json: no picture of the lamps of ${car}`);
 

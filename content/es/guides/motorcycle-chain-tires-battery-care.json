@@ -1,0 +1,113 @@
+{
+ "title": "Cadena, neumáticos y batería de la moto | Engine Starters",
+ "description": "Cada cuánto se engrasa y se tensa la cadena, cuándo cambiar los neumáticos y cómo guardar la batería, con cifras de manuales de verdad.",
+ "h1": "Cadena, neumáticos y batería: cómo cuidar una moto",
+ "lead": "Unos minutos de vez en cuando te ahorran un kit de arrastre, un susto en mojado y una mañana en que no arranca.",
+ "topic": "Motos",
+ "quick": {
+  "h": "¿Cada cuánto miro cada cosa?",
+  "p": [
+   "Los neumáticos, antes de salir. La cadena, cada 1000 km y después de lluvia o de un lavado. La batería, en cuanto sepas que la moto va a estar parada más de un mes. Las cifras exactas están en tu manual, y manda siempre él."
+  ],
+  "items": [
+   {
+    "label": "Cadena",
+    "text": "Límpiala, engrásala y mira la holgura cada 1000 km."
+   },
+   {
+    "label": "Neumáticos",
+    "text": "La presión, en frío. Y cámbialos antes de que el dibujo baje de 2 mm."
+   },
+   {
+    "label": "Batería",
+    "text": "Guardada con carga, en un sitio fresco y seco, y revisada una vez al mes."
+   }
+  ]
+ },
+ "rule": {
+  "h": "Una regla para recordar",
+  "p": [
+   "Si la acabas de lavar, engrasa la cadena. Si la vas a dejar un mes parada, piensa en la batería. Si vas a salir, mira los neumáticos."
+  ]
+ },
+ "side": [
+  {
+   "h": "Conviene saber",
+   "items": [
+    {
+     "label": "Cadena de retenes",
+     "text": "lleva la grasa encerrada en cada eslabón con unas gomas (O-ring o X-ring). El vapor, el agua a presión y los disolventes fuertes las estropean."
+    },
+    {
+     "label": "Kit de arrastre",
+     "text": "es la cadena con su piñón y su corona. Se gastan juntos y se cambian juntos."
+    }
+   ]
+  },
+  {
+   "h": "Qué leer ahora",
+   "items": [
+    {
+     "href": "/used/checklist/?for=motorcycle",
+     "label": "Revisar una moto usada",
+     "note": "Lo que la cadena y los neumáticos cuentan de su dueño."
+    },
+    {
+     "href": "/guides/how-to-choose-a-first-motorcycle/",
+     "label": "",
+     "note": "Altura, peso, ABS y carnet."
+    },
+    {
+     "href": "/glossary/#motorcycles",
+     "label": "Las palabras de la moto",
+     "note": "Avance, lanzamiento, quickshifter y embrague en seco."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Puedo echarle aceite de motor a la cadena?",
+   "a": "A una de retenes, no. Yamaha, por ejemplo, pide un lubricante para cadenas de retenes y avisa de que el aceite de motor y otros pueden llevar sustancias que dañan las gomas."
+  },
+  {
+   "q": "¿Puedo limpiarla con agua a presión?",
+   "a": "Mejor no. Yamaha lo desaconseja para la cadena y para toda la moto: el agua se mete en los rodamientos, los frenos y la parte eléctrica. Con un cubo, una manguera sin fuerza y un trapo basta."
+  },
+  {
+   "q": "¿Hay que hacer algo si lleva correa o cardán?",
+   "a": "Por fuera no se engrasan. La correa tiene su fecha de cambio y el cardán lleva su propio aceite, que también se cambia. Las dos cosas salen en la tabla de mantenimiento de tu manual."
+  },
+  {
+   "q": "¿Puedo dejar el cargador puesto todo el invierno?",
+   "a": "Solo si es un mantenedor, de los que paran solos cuando la batería está llena. Un cargador normal, semanas enchufado, acaba dañándola."
+  }
+ ],
+ "prose": "<h2>Lo primero: ¿qué mueve tu rueda?</h2>\n<p>Lo más normal es una cadena: la llevan {n:chain} de las {n:all} motos de esta web. Otras {n:belt} llevan correa, la mayoría scooters, y {n:shaft}, cardán. Si la tuya no lleva cadena, ve directo a los <a href=\"#neumaticos\">neumáticos</a>.</p>\n<h2>Cómo limpiar y engrasar la cadena</h2>\n<p>Yamaha lo pide cada 1000 km, y también después de lavar la moto o de ir con lluvia. Harley-Davidson dice cada 800. El mejor momento es al volver de una salida, porque la grasa entra mejor con la cadena caliente.</p>\n<ul>\n<li><strong>Motor apagado y en punto muerto.</strong> Gira la rueda con la mano. Nunca con el motor en marcha: una cadena se puede llevar un dedo.</li>\n<li><strong>Límpiala</strong> con limpiador de cadenas y un cepillo suave, y sécala con un trapo.</li>\n<li><strong>Engrasa la parte de dentro,</strong> la que toca los dientes. Por fuera, la grasa sale volando a la primera vuelta.</li>\n<li><strong>Quita lo que sobre.</strong> Ahí se pega el polvo, y es el polvo lo que gasta la cadena.</li>\n</ul>\n<h2>Cómo mirar la holgura</h2>\n<p>Con la moto en la pata de cabra y en punto muerto, busca el centro del tramo de abajo. Empuja la cadena hacia arriba hasta el tope, luego hacia abajo, y mide lo que hay entre los dos puntos. Repítelo en varios sitios de la rueda, porque no se gasta igual en todos.</p>\n<p>En una moto de carretera suele ser de 25 a 40 mm, y más en las de suspensión larga. Yamaha pide de 36 a 41 mm en la MT-09. Demasiado tensa, gasta la cadena, el piñón y la corona. Demasiado floja, puede salirse y bloquearse.</p>\n<p>Toca kit nuevo cuando la holgura cambia más de 10 mm de un punto a otro, cuando hay óxido en los rodillos o cuando los dientes de la corona se afilan en punta o en gancho. Un diente sano acaba en plano, como los de la foto de arriba.</p>\n<h2>Neumáticos</h2>\n{photo:bike-tires}\n<ul>\n<li><strong>Presión.</strong> Mírala en frío. El número bueno es el de la marca, en el manual o en una pegatina de la moto, y no el máximo que pone en la goma. Una MT-09 pide 2,5 bares delante y 2,9 detrás.</li>\n<li><strong>Dibujo.</strong> Yamaha pone el límite en 1,6 mm. Ride Forever, el programa para motoristas del seguro público de accidentes de Nueva Zelanda, aconseja cambiarlos a los 2 mm, porque el agarre en mojado se pierde antes.</li>\n<li><strong>Edad.</strong> La goma se endurece aunque la moto no se mueva. Cuenta con unos cinco años. La fecha va en el lateral: 2324 es la semana 23 de 2024.</li>\n<li><strong>Cortes, bultos y grietas.</strong> Con cualquiera de ellos, neumático nuevo, tenga el dibujo que tenga.</li>\n</ul>\n<h2>A la batería no le gusta estar parada</h2>\n<p>La alarma, el reloj y la electrónica la van gastando aunque quites la llave. Si la moto no se va a mover en más de un mes, Yamaha pide sacar la batería, cargarla del todo y guardarla en un sitio fresco y seco. Si son más de dos, revisarla una vez al mes.</p>\n<ul>\n<li><strong>Para sacarla:</strong> apaga el contacto, suelta primero el negativo y después el positivo. Para ponerla, al revés.</li>\n<li><strong>Para saber cómo está:</strong> Yuasa, que fabrica baterías, dice que la cargues si un voltímetro marca menos de 12,25 V.</li>\n<li><strong>Lo más cómodo:</strong> un mantenedor, que la tiene siempre llena y para solo. Si la tuya es de litio, que sea para litio.</li>\n</ul>\n<h2>Un minuto antes de salir</h2>\n<p>En las escuelas de Estados Unidos lo enseñan como una lista: neumáticos y ruedas, mandos, luces, aceite y fugas, chasis y cadena, y patas. Dale la vuelta a la moto en ese orden y verás una rueda baja o una bombilla fundida en casa, no en la carretera.</p>",
+ "sources": [
+  {
+   "label": "Manual de la Yamaha MT-09: cadena, neumáticos y batería (PDF, en inglés)",
+   "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PB7N28199E0E.PDF"
+  },
+  {
+   "label": "Ride Forever, Nueva Zelanda: la cadena (en inglés)",
+   "url": "https://rideforever.co.nz/maintenance-and-tips/maintaining-your-bike/chain"
+  },
+  {
+   "label": "Ride Forever, Nueva Zelanda: los neumáticos (en inglés)",
+   "url": "https://rideforever.co.nz/maintenance-and-tips/maintaining-your-bike/tyres"
+  },
+  {
+   "label": "Harley-Davidson: limpiar y engrasar la cadena (en inglés)",
+   "url": "https://www.harley-davidson.com/us/en/content/expert-advice/clean-lubricate-motorcycle-chain.html"
+  },
+  {
+   "label": "Yuasa: guardar la batería en invierno (en inglés)",
+   "url": "https://www.yuasabatteries.com/winter-battery-storage/"
+  },
+  {
+   "label": "Fabricantes de neumáticos de Estados Unidos: la lista antes de salir (PDF, en inglés)",
+   "url": "https://www.ustires.org/system/files/2026-05/Appendix%20Motorcycle%20Tire%20Guide.pdf"
+  }
+ ]
+}

@@ -6,6 +6,7 @@ import { headline, show, economy, economyLabel, metric, SPRINT } from "./specs.j
 import { icon } from "./icons.js";
 import { es, t, number, metric as units } from "./lang.js";
 import { appear, calm } from "./flow.js";
+import { hold } from "./draw.js";
 
 const cars = await getCars();
 const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
@@ -61,6 +62,16 @@ function frontier(list, low) {
     });
 }
 
+// The line is drawn from the cheapest car to the dearest.
+const sweep = (delay, duration) => $(".map__line", plot).animate([{ strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDasharray: "1 1", strokeDashoffset: 0 }], { delay, duration, easing: "cubic-bezier(.45, 0, .3, 1)", fill: "backwards" });
+// The first time someone gets to the chart, the cars come up in the order of their price, the line goes with them, and the one that is picked comes last.
+function enter() {
+    const { width } = plot.getBoundingClientRect();
+    $$("svg > circle", plot).forEach((node, index) => node.animate([{ opacity: 0, transform: "translateY(22px)" }, {}], { delay: (points[index].x / width) * 780, duration: 560, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "backwards" }));
+    sweep(160, 1080);
+    $("[data-focus]", plot).animate([{ opacity: 0 }, { opacity: 1 }], { delay: 1050, duration: 320, easing: "ease-out", fill: "backwards" });
+}
+
 // moving: another figure or another body style was picked, so each dot travels from where it was.
 function drawPlot(moving = false) {
     const { width, height } = plot.getBoundingClientRect();
@@ -89,9 +100,10 @@ function drawPlot(moving = false) {
     const ticks = view.ticks.map((tick) => [tick, es && view.raw ? view.raw(tick) : tick]);
     const narrow = width < 520;
 
-    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${ticks.filter(([, tick]) => tick >= min && tick <= max).map(([label, tick]) => `<line x1="${pad.left}" x2="${width - pad.right + 8}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${width - pad.right + 14}" y="${y(tick) + 4}">${number(label)}</text>`).join("")}${PRICES.filter((price) => price >= cheap && price <= dear && !(narrow && (width < 330 ? [50000, 100000, 500000, 1000000] : [50000, 200000, 1000000]).includes(price))).map((price) => `<text x="${x(price)}" y="${height - 14}" text-anchor="middle">${money(price)}</text>`).join("")}<text x="${pad.left}" y="24">${view.unit}, ${t("better at the top", "lo mejor arriba")}</text><path d="${path}" class="map__line"/>${points.map((point) => `<circle class="dot${point.on ? "" : " is-off"}${line.includes(point) ? " is-front" : ""}" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${narrow ? 4.5 : 5.5}"/>`).join("")}<g data-focus></g></svg>`;
+    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${ticks.filter(([, tick]) => tick >= min && tick <= max).map(([label, tick]) => `<line x1="${pad.left}" x2="${width - pad.right + 8}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${width - pad.right + 14}" y="${y(tick) + 4}">${number(label)}</text>`).join("")}${PRICES.filter((price) => price >= cheap && price <= dear && !(narrow && (width < 330 ? [50000, 100000, 500000, 1000000] : [50000, 200000, 1000000]).includes(price))).map((price) => `<text x="${x(price)}" y="${height - 14}" text-anchor="middle">${money(price)}</text>`).join("")}<text x="${pad.left}" y="24">${view.unit}, ${t("better at the top", "lo mejor arriba")}</text><path d="${path}" class="map__line" pathLength="1"/>${points.map((point) => `<circle class="dot${point.on ? "" : " is-off"}${line.includes(point) ? " is-front" : ""}" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${narrow ? 4.5 : 5.5}"/>`).join("")}<g data-focus></g></svg>`;
     if (old) {
-        $$("svg > :not(circle)", plot).forEach((node) => appear(node, 500));
+        $$("svg > :not(circle, .map__line)", plot).forEach((node) => appear(node, 500));
+        sweep(240, 760);
         $$("svg > circle", plot).forEach((node, index) => {
             const before = old.get(points[index].car.id);
             node.animate([before ? { transform: `translate(${before.x - points[index].x}px, ${before.y - points[index].y}px)` } : { opacity: 0 }, before ? { transform: "none" } : {}], { duration: 620, easing: "cubic-bezier(.23, 1, .32, 1)" });
@@ -156,9 +168,13 @@ const press = (group, on) => group.forEach((chip) => chip.setAttribute("aria-pre
 $$("[data-view]").forEach((chip, _, group) => chip.addEventListener("click", () => { state.view = chip.dataset.view; press(group, chip); drawPlot(true); }));
 $$("[data-style]").forEach((chip, _, group) => chip.addEventListener("click", () => { state.style = chip.dataset.style; press(group, chip); drawPlot(true); }));
 let lastWidth = 0;
+let first = true;
 new ResizeObserver(([entry]) => {
     if (Math.round(entry.contentRect.width) !== lastWidth) {
         lastWidth = Math.round(entry.contentRect.width);
         drawPlot();
+        if (!first) return;
+        first = false;
+        if (!calm.matches && entry.target.getBoundingClientRect().top > window.innerHeight * 0.9) hold(plot, (passed) => { if (!passed) enter(); });
     }
 }).observe(plot);

@@ -3,3 +3,4 @@ exclude:
   - tools
   - content
   - data/car-data.json
+  - data/ride-data.json

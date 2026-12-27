@@ -94,17 +94,17 @@
   ],
   "links": [
    {
-    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "href": "/guides/used-car-prepurchase-inspection-checklist/",
     "label": "Used-car inspection checklist",
     "note": "The full walk-around, in order, from paperwork to road test."
    },
    {
-    "href": "../blog/timing-belt-vs-timing-chain-maintenance-guide.html",
+    "href": "/guides/timing-belt-vs-timing-chain-maintenance-guide/",
     "label": "Timing belt or timing chain",
     "note": "Which one the car has, and what it will need."
    },
    {
-    "href": "../blog/engine-oil-grades-explained-5w30-vs-0w20.html",
+    "href": "/guides/engine-oil-grades-explained-5w30-vs-0w20/",
     "label": "Engine oil grades",
     "note": "What the numbers mean and how to choose."
    }
@@ -205,17 +205,17 @@
   ],
   "links": [
    {
-    "href": "../blog/brake-pads-ceramic-vs-semi-metallic.html",
+    "href": "/guides/brake-pads-ceramic-vs-semi-metallic/",
     "label": "Brake pads compared",
     "note": "Ceramic or semi-metallic, and which suits your driving."
    },
    {
-    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "href": "/guides/used-car-prepurchase-inspection-checklist/",
     "label": "Used-car inspection checklist",
     "note": "The full walk-around, in order, from paperwork to road test."
    },
    {
-    "href": "../car-types.html",
+    "href": "/cars/types/",
     "label": "Body styles",
     "note": "See how size and shape change between them."
    }
@@ -316,17 +316,17 @@
   ],
   "links": [
    {
-    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "href": "/guides/used-car-prepurchase-inspection-checklist/",
     "label": "Used-car inspection checklist",
     "note": "The full walk-around, in order, from paperwork to road test."
    },
    {
-    "href": "../types/luxury.html",
+    "href": "/cars/types/luxury/",
     "label": "Luxury cars",
     "note": "Where cabin quality is the reason to pay more."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Compare cars",
     "note": "Put two or three models side by side."
    }

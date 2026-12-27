@@ -2,9 +2,11 @@
 import { thumb, carUrl } from "./photo.js";
 import { icon } from "./icons.js";
 import { show } from "./specs.js";
-import { search, plain, STYLE } from "./search.js";
-import { es, t, base } from "./lang.js";
+import { search, plain, styleOf } from "./search.js";
+import { es, t } from "./lang.js";
+import { place } from "./paths.js";
 import { flow, appear, calm } from "./flow.js";
+import { watch } from "./draw.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -17,8 +19,11 @@ const load = (file) => fetch(file).then((response) => {
 let carsPromise;
 let pagesPromise;
 const getCars = () => (carsPromise ||= load(t("/data/cars.json", "/data/cars-es.json")).catch((error) => { carsPromise = null; throw error; }));
+// Motorcycles and e-scooters are in a list of their own: the car finder and its chart do not need them. The search, the comparison and the shortlist want everything.
+let allPromise;
+const getAll = () => (allPromise ||= Promise.all([getCars(), load(t("/data/rides.json", "/data/rides-es.json"))]).then(([cars, rides]) => [...cars, ...rides]).catch((error) => { allPromise = null; throw error; }));
 const getPages = () => (pagesPromise ||= load(t("/data/pages.json", "/data/pages-es.json")).catch((error) => { pagesPromise = null; throw error; }));
-const compareUrl = (cars) => `${base}/subPages/car-comparison.html?${cars.map((car, index) => `c${index + 1}b=${car.b}&c${index + 1}m=${car.m}`).join("&")}`;
+const compareUrl = (cars) => `${place("/compare/")}?${cars.map((car, index) => `c${index + 1}b=${car.b}&c${index + 1}m=${car.m}`).join("&")}`;
 
 // While a panel is open the page behind stays still, and it does not get wider when the scrollbar goes.
 function hold(on) {
@@ -37,10 +42,10 @@ nav.addEventListener("focusin", () => menus(), { once: true });
 // It is ready before the first visit to the menu, so it opens at once: first on a computer, and on a phone when the page has had time for its own photos.
 window.addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => menus().then(({ getMenu }) => getMenu()).catch(() => {}), { timeout: 4000 }), wideMenu.matches ? 0 : 2500));
 $$("[data-menu]").forEach((button) => button.addEventListener("click", async () => (await menus()).openDrawer()));
-$$('[data-dock="brands"]').forEach((link) => link.addEventListener("click", async (event) => {
+$$('[data-dock="cars"]').forEach((link) => link.addEventListener("click", async (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    try { (await menus()).openDrawer("brands"); } catch { window.location.href = link.href; }
+    try { (await menus()).openDrawer("cars"); } catch { window.location.href = link.href; }
 }));
 
 // On the way down the page has the screen for itself: the header and the bar at the foot of a phone go away. They come back as soon as you go up.
@@ -86,8 +91,10 @@ askTint();
 let sheet;
 let onPick;
 let taken = [];
+let pickKind = "car";
+const KINDS = [["car", t("Cars", "Coches")], ["bike", t("Motorcycles", "Motos")], ["scooter", t("E-scooters", "Patinetes")]];
 const closeSheet = () => { sheet.close(); hold(false); };
-const KIND_WORD = { Page: t("Page", "Página"), Brand: t("Brand", "Marca"), "Body style": t("Body style", "Carrocería"), Guide: t("Guide", "Guía"), Component: t("Guide", "Guía"), Comparison: t("Comparison", "Comparación") };
+const KIND_WORD = { Page: t("Page", "Página"), Brand: t("Brand", "Marca"), "Body style": t("Body style", "Carrocería"), Guide: t("Guide", "Guía"), Component: t("Guide", "Guía"), Comparison: t("Comparison", "Comparación"), "Motorcycle brand": t("Motorcycle brand", "Marca de motos"), "Motorcycle type": t("Type of motorcycle", "Tipo de moto"), Term: t("Glossary", "Glosario") };
 function buildSheet() {
     sheet = document.createElement("dialog");
     sheet.className = "sheet";
@@ -117,6 +124,12 @@ function buildSheet() {
     $(".sheet__close", sheet).addEventListener("click", closeSheet);
     sheet.addEventListener("click", (event) => {
         if (event.target === sheet) closeSheet();
+        const kind = event.target.closest("[data-kind]");
+        if (kind) {
+            pickKind = kind.dataset.kind;
+            input.value = "";
+            fill("");
+        }
         const car = event.target.closest("[data-car]");
         if (car && onPick) {
             onPick(car.dataset.car);
@@ -130,10 +143,11 @@ async function fill(text) {
     const list = $(".sheet__list", sheet);
     const query = plain(text);
     try {
-        const [cars, pages] = await Promise.all([getCars(), onPick ? [] : getPages()]);
-        const free = cars.filter((car) => !taken.includes(car.id));
+        const [cars, pages] = await Promise.all([getAll(), onPick ? [] : getPages()]);
+        const kindOf = (car) => car.kind || "car";
+        const free = cars.filter((car) => !taken.includes(car.id) && (!onPick || query || kindOf(car) === pickKind));
         const carHit = (car) => {
-            const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${STYLE[car.shape]}, ${show("price", car)}</small></span>`;
+            const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${styleOf(car)}, ${show("price", car)}</small></span>`;
             return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${carUrl(car)}">${inner}${icon.arrow}</a>`;
         };
         // Every result has its picture: the logo of a brand, the car of a body style, the two cars of a comparison.
@@ -142,7 +156,7 @@ async function fill(text) {
         const of = (kind) => pages.filter((entry) => entry[0] === kind);
         let html;
         if (query) {
-            const items = [...pages.map((entry) => [entry[0], entry[1], entry[3] || "", pageHit(entry)]), ...free.map((car) => ["Car", car.name, `${car.engine} ${STYLE[car.shape]} ${car.styles.join(" ")} ${car.fuel}`, carHit(car)])];
+            const items = [...pages.map((entry) => [entry[0], entry[1], entry[3] || "", pageHit(entry)]), ...free.map((car) => [{ bike: "Motorcycle", scooter: "E-scooter" }[car.kind] || "Car", car.name, `${car.engine} ${styleOf(car)} ${car.styles.join(" ")} ${car.fuel} ${car.kind ? t("motorcycle motorbike", car.kind === "bike" ? "moto motocicleta" : "patinete vmp") : ""}`, carHit(car)])];
             html = search(text, items).slice(0, 40).join("");
         } else {
             const lately = readSeen().map((id) => free.find((car) => car.id === id)).filter(Boolean);
@@ -150,8 +164,8 @@ async function fill(text) {
             if (onPick) {
                 const groups = {};
                 free.forEach((car) => (groups[car.brand] ||= []).push(car));
-                html = `${again}${Object.entries(groups).map(([brand, group]) => `<h3>${brand}</h3>${group.map(carHit).join("")}`).join("")}`;
-            } else html = `${again}<h3>${t("Brands", "Marcas")}</h3>${chips(of("Brand"), "logos")}<h3>${t("Body styles", "Carrocerías")}</h3>${chips(of("Body style"), "words")}<h3>${t("Go to", "Ir a")}</h3>${of("Page").slice(0, 3).map(pageHit).join("")}<h3>${t("Guides", "Guías")}</h3>${of("Guide").map(pageHit).join("")}`;
+                html = `<div class="sheet__kinds chips" role="group" aria-label="${t("Kind of vehicle", "Tipo de vehículo")}">${KINDS.map(([key, name]) => `<button class="chip" type="button" data-kind="${key}" aria-pressed="${key === pickKind}">${name}</button>`).join("")}</div>${again}${Object.entries(groups).map(([brand, group]) => `<h3>${brand}</h3>${group.map(carHit).join("")}`).join("")}`;
+            } else html = `${again}<h3>${t("Go to", "Ir a")}</h3>${of("Page").slice(0, 5).map(pageHit).join("")}<h3>${t("Car brands", "Marcas de coches")}</h3>${chips(of("Brand"), "logos")}<h3>${t("Motorcycle brands", "Marcas de motos")}</h3>${chips(of("Motorcycle brand"), "words")}<h3>${t("By type", "Por tipo")}</h3>${chips([...of("Body style"), ...of("Motorcycle type")], "words")}<h3>${t("Guides", "Guías")}</h3>${of("Guide").map(pageHit).join("")}`;
         }
         // The visitor may have typed more while the data was loading.
         if (query !== plain($("input", sheet).value)) return;
@@ -163,15 +177,16 @@ async function fill(text) {
     }
 }
 
-function openSheet({ pick = null, exclude = [] } = {}) {
+function openSheet({ pick = null, exclude = [], kind = "car" } = {}) {
     if (!sheet) buildSheet();
+    pickKind = kind;
     onPick = pick;
     taken = exclude;
     const input = $("input", sheet);
-    const label = pick ? t("Choose a car", "Elige un coche") : t("Search cars, brands and guides", "Busca coches, marcas y guías");
+    const label = pick ? t("Choose a vehicle", "Elige un vehículo") : t("Search the whole encyclopedia", "Busca en toda la enciclopedia");
     sheet.setAttribute("aria-label", label);
     input.setAttribute("aria-label", label);
-    input.placeholder = pick ? t("Brand or model", "Marca o modelo") : t("Car, brand or guide", "Coche, marca o guía");
+    input.placeholder = pick ? t("Brand or model", "Marca o modelo") : t("A model, a brand, a word", "Un modelo, una marca, una palabra");
     input.value = "";
     hold(true);
     sheet.showModal();
@@ -217,14 +232,14 @@ async function drawTray(message = "") {
         else old.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 240, easing: "cubic-bezier(.4, 0, 1, 1)", fill: "forwards" }).finished.finally(() => old.remove());
         return;
     }
-    const cars = (await getCars()).filter((car) => ids.includes(car.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+    const cars = (await getAll()).filter((car) => ids.includes(car.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
     if (!tray) {
         tray = document.createElement("aside");
         tray.className = "tray";
         tray.setAttribute("aria-label", t("Your shortlist", "Tu lista corta"));
         document.body.append(tray);
     }
-    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li>${thumb(car)}<span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="${t("Remove", "Quitar")} ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? t("Add one more to compare.", "Añade otro para comparar.") : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareUrl(cars)}">${t(`Compare<span> ${cars.length} cars</span>`, `Comparar<span> ${cars.length} coches</span>`)}${icon.arrow}</a>` : ""}</div>`;
+    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li>${thumb(car)}<span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="${t("Remove", "Quitar")} ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? t("Add one more to compare.", "Añade otro para comparar.") : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareUrl(cars)}">${t(`Compare<span> the ${cars.length}</span>`, `Comparar<span> los ${cars.length}</span>`)}${icon.arrow}</a>` : ""}</div>`;
 }
 function toggle(id) {
     const ids = readList();
@@ -256,9 +271,9 @@ document.addEventListener("click", (event) => {
     const index = Number(spot.dataset.matchSlot);
     const chosen = $$("[data-match-slot]", box).map((node) => node.dataset.matchCar || null);
     openSheet({
-        exclude: chosen.filter(Boolean),
+        exclude: chosen.filter(Boolean), kind: box.dataset.match || "car",
         pick: async (id) => {
-            const [{ place, matchUrl }, cars] = await Promise.all([import("./match.js"), getCars()]);
+            const [{ place, matchUrl }, cars] = await Promise.all([import("./match.js"), getAll()]);
             chosen[index] = id;
             const pair = chosen.map((entry) => cars.find((car) => car.id === entry) || null);
             const holder = document.createElement("template");
@@ -452,4 +467,7 @@ form?.addEventListener("submit", (event) => {
     $("[data-contact-status]").textContent = t("Your email app should now show the draft. If nothing opened, write to contact@enginestarters.org.", "Tu programa de correo debería mostrar ya el borrador. Si no se ha abierto nada, escribe a contact@enginestarters.org.");
 });
 
-export { $, $$, load, hold, getCars, openSheet, compareUrl, readList, readSeen, toggle };
+// The charts wait for you to get to them.
+watch();
+
+export { $, $$, load, hold, getCars, getAll, openSheet, compareUrl, readList, readSeen, toggle };

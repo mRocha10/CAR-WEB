@@ -1,0 +1,111 @@
+{
+ "title": "E-Scooter Battery: Range and Charging | Engine Starters",
+ "description": "How far an e-scooter really goes, how to make its battery last and how to charge it safely at home, with the makers' own figures.",
+ "h1": "E-Scooter Battery: Real Range, Care and Safe Charging",
+ "lead": "How far it will really take you, what wears the battery out and how to charge it at home without scares.",
+ "topic": "E-scooters",
+ "quick": {
+  "h": "How do I look after the battery?",
+  "p": [
+   "Charge it after riding, once it has cooled down, with its own charger and while you are awake. Do not let it run flat. If you will not use it for weeks, leave it about half full in a cool, dry place and top it up once a month. And count on three quarters of the range on the box."
+  ],
+  "items": [
+   {
+    "label": "Range",
+    "text": "Look for one that does your round trip and half as much again, at full speed."
+   },
+   {
+    "label": "Charging",
+    "text": "Between 32 and 104 °F, away from the way out and never while you sleep."
+   },
+   {
+    "label": "Storage",
+    "text": "Never empty. A flat battery left for months may not come back."
+   }
+  ]
+ },
+ "rule": {
+  "h": "A rule to remember",
+  "p": [
+   "Its own charger, an eye on it and never flat. With those three you avoid most of what goes wrong with an e-scooter battery."
+  ]
+ },
+ "image": "scooter-battery",
+ "side": [
+  {
+   "h": "Good to know",
+   "items": [
+    {
+     "label": "Watt-hours (Wh)",
+     "text": "are the size of the tank: volts times amp-hours. It is the figure to compare, more than the miles on the box."
+    },
+    {
+     "label": "UL 2272",
+     "text": "is the American safety standard for the electrical system of e-scooters. Look for the mark before you buy."
+    }
+   ]
+  },
+  {
+   "h": "What to read next",
+   "items": [
+    {
+     "href": "/e-scooters/",
+     "label": "E-scooters compared",
+     "note": "The range each one keeps at full speed."
+    },
+    {
+     "href": "/e-scooters/law/",
+     "label": "The rules",
+     "note": "Where you can ride and what you need."
+    },
+    {
+     "href": "/used/checklist/?for=scooter",
+     "label": "Check a used e-scooter",
+     "note": "How to tell a tired battery before you pay."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I leave it charging overnight?",
+   "a": "Better not. The British fire services ask you to charge only while you are awake and at home, so that you can react if something happens, and to unplug it when it is full."
+  },
+  {
+   "q": "Is it bad to charge it after every short ride?",
+   "a": "No. Segway asks for exactly that in its manual: charge it after each use and do not let it run flat."
+  },
+  {
+   "q": "Why does it go less far in winter?",
+   "a": "Because the cold slows the battery down. Below freezing you notice it, and Segway says that at -4 °F (-20 °C) the range can be half. It comes back when it warms up."
+  },
+  {
+   "q": "Can I fit a bigger battery or a faster charger?",
+   "a": "Only the ones its maker authorizes. Changes to get more speed or power make the battery and the motor work harder and raise the risk of fire."
+  }
+ ],
+ "prose": "<h2>How far it really goes</h2>\n<p>The range on the box is measured riding slowly, on flat ground, with a rider of about 165 lb. Segway also publishes what is left at full speed, and it is between {drop:least} and {drop:most}% less.</p>\n{scooters}\n<p>What eats most into it is speed. After that come hills, cold, a heavier rider and soft tires. To choose, take your round trip and add half as much again. If you ride 10 miles a day, look for 15 at full speed.</p>\n<h2>What a charge holds, and what it costs</h2>\n<p>The battery is measured in watt-hours. The Segways that publish both figures use about 16 Wh per mile at full speed, so 400 Wh are some 25 miles. Filling a big one, of 551 Wh, costs about 10 cents at the American average of 18 cents a kWh.</p>\n<h2>What makes it last</h2>\n{photo:scooter-city}\n<ul>\n<li><strong>Do not run it flat.</strong> Segway warns that emptying it completely can damage it for good, and that the warranty does not cover it.</li>\n<li><strong>Let it cool before you charge it,</strong> above all after hills or a hot day.</li>\n<li><strong>Charge it indoors in winter.</strong> Its manuals allow charging between 32 and 104 °F (0 to 40 °C), not below freezing.</li>\n<li><strong>Do not store it empty.</strong> Segway reckons that full it holds for 120 to 180 days switched off, and nearly empty only 30 to 60.</li>\n<li><strong>For a long stop, about half.</strong> NIU suggests 50% if you will not ride for more than a week or two, and a charge every 30 days. Others ask for something else, so check your manual.</li>\n<li><strong>Keep it out of the sun</strong> and out of a car in summer.</li>\n</ul>\n<h2>How to charge it at home without risk</h2>\n<p>When a lithium battery catches fire, it burns fast. This is what the British government asks for, together with its fire services:</p>\n<ul>\n<li><strong>Its own charger,</strong> or one its maker authorizes. One that merely fits is not enough.</li>\n<li><strong>Not in the hallway, or by the door.</strong> If it burns, it must not block your way out. A garage or a shed is better.</li>\n<li><strong>Awake and at home.</strong> Unplug it when it is full.</li>\n<li><strong>Uncovered</strong> and away from anything that burns: no coats on top, no sofa beside it.</li>\n<li><strong>With a smoke alarm</strong> that works.</li>\n</ul>\n<h2>Signs that something is wrong</h2>\n<p>It gets very hot, it swells or leaks, it hisses or crackles, it smells strange, or it suddenly takes much longer to charge. With any of them, stop using it, unplug it if you can do so safely and take it outside, away from people and from anything that burns. If there is smoke, there is already a fire: get out and call 911.</p>\n<h2>When it is worn out</h2>\n<p>With the years it will take you less far. If it no longer covers your trip, ask for the original battery from its maker or a shop that knows the brand. The old one never goes in the trash, because it can catch fire in the truck. Take it to the shop or to a battery recycling point.</p>",
+ "updated": "2026-12-27",
+ "sources": [
+  {
+   "label": "British government and fire services: battery safety for e-scooter users",
+   "url": "https://www.gov.uk/government/publications/battery-safety-for-e-scooter-users/battery-safety-for-e-scooter-users"
+  },
+  {
+   "label": "Segway ES series manual: charging, storage and cold (PDF)",
+   "url": "https://store.segway.com/media/wysiwyg/warranty/kickscooter-es-user-manual.pdf"
+  },
+  {
+   "label": "NIU: how to extend the life of an e-scooter battery",
+   "url": "https://shop.niu.com/blogs/guide/6-ways-extend-electric-kick-scooter-battery-life"
+  },
+  {
+   "label": "UL Solutions: UL 2272, the safety standard for e-scooters",
+   "url": "https://www.ul.com/insights/ul-2272-and-safety-personal-e-mobility-devices"
+  },
+  {
+   "label": "Segway: ranges and batteries of its models",
+   "url": "https://es-es.segway.com/"
+  }
+ ]
+}

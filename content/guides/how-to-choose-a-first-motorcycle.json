@@ -1,0 +1,113 @@
+{
+ "title": "How to Choose Your First Motorcycle | Engine Starters",
+ "description": "Seat height, weight, power, ABS, license and gear: what matters in a first motorcycle, with real figures and models to compare.",
+ "h1": "How to Choose Your First Motorcycle",
+ "lead": "Pick one you can hold up, with your feet on the ground, and keep money for the gear. Power comes last.",
+ "topic": "Motorcycles",
+ "quick": {
+  "h": "What should a first motorcycle be like?",
+  "p": [
+   "Light, low and gentle. Look for one you can steady with your feet, with ABS and with no more than about 47 hp, which is also the ceiling of the European A2 license. And set aside money for the helmet, gloves, jacket and boots before you choose the bike."
+  ],
+  "items": [
+   {
+    "label": "Your feet reach the ground",
+    "text": "Sit on it in your riding boots. If only the tips of your toes touch, try a lower one."
+   },
+   {
+    "label": "You can hold it up",
+    "text": "Push it, turn it and lift it off its stand in the showroom. A light one forgives more."
+   },
+   {
+    "label": "It has ABS",
+    "text": "The same models are in 22% fewer fatal crashes with it than without it."
+   }
+  ]
+ },
+ "rule": {
+  "h": "Three questions in the showroom",
+  "p": [
+   "Can you hold it upright with your feet on the ground, in your boots? Can you push it backward on your own? Is there money left for the gear?",
+   "If one of the answers is no, keep looking."
+  ]
+ },
+ "image": "bike-course",
+ "side": [
+  {
+   "h": "Good to know",
+   "items": [
+    {
+     "label": "Wet weight",
+     "text": "counts the oil, the battery and a full tank. Dry weight leaves them out, so never compare one with the other."
+    },
+    {
+     "label": "Displacement",
+     "text": "says how big the engine is, not how fast the bike is. Look at the power and the weight."
+    }
+   ]
+  },
+  {
+   "h": "What to read next",
+   "items": [
+    {
+     "href": "/motorcycles/licenses/",
+     "label": "Motorcycle licenses",
+     "note": "What each one lets you ride, and from what age."
+    },
+    {
+     "href": "/used/checklist/?for=motorcycle",
+     "label": "Check a used motorcycle",
+     "note": "A list to take with you when you go to see it."
+    },
+    {
+     "href": "/guides/motorcycle-chain-tires-battery-care/",
+     "label": "",
+     "note": "What it will ask of you once it is yours."
+    },
+    {
+     "href": "/motorcycles/types/",
+     "label": "Types of motorcycle",
+     "note": "What each one is for, with examples."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is a 125 enough to start with?",
+   "a": "For town, yes. It is light, uses very little and forgives mistakes. On a highway it struggles to keep up with traffic, so if you will ride there, look at a 300 to 500."
+  },
+  {
+   "q": "Is a scooter easier than a motorcycle?",
+   "a": "Yes. There are no gears to change, the engine sits low and your legs are out of the rain. A motorcycle with gears takes more practice, and in return the clutch gives you finer control at walking pace."
+  },
+  {
+   "q": "Can I start on a big sport bike?",
+   "a": "In the United States the license lets you, but it is the type with the highest death rate: for supersports it is about four times that of cruisers and standard bikes. Start with something milder and change later."
+  }
+ ],
+ "prose": "<h2>Start with the license</h2>\n<p>In the United States every state asks for a motorcycle endorsement, and in many of them passing a beginner course saves you the riding test. Take the course before you buy. Many schools lend you the motorcycle and the helmet, usually something between 125 and 500 cc, so you come out knowing what fits you without having spent anything on a bike.</p>\n<p>In Europe, power comes in steps. The A1 stops at 15 hp, the A2 at 47 hp, and the full A has no limit. Ages and exceptions are in our page about <a href=\"/motorcycles/licenses/\">motorcycle licenses</a>.</p>\n<h2>Seat height and weight matter more than engine size</h2>\n<p>At a stop, you hold the motorcycle up. A low seat lets you put both feet down. A light bike is easier to catch when it starts to tip, to push into a parking spot and to turn around in the street.</p>\n{photo:bike-feet}\n<p>This is what each type usually measures, from the {n:all} motorcycles on this site. Half of them are above each figure and half are below.</p>\n{ridetypes}\n<p>A low seat does not mean a light bike: cruisers sit the lowest and are among the heaviest. And the number does not tell the whole story. With a narrow seat your legs drop straight down, so a slim bike can feel lower than a wide one that measures less. The only real test is to sit on it.</p>\n<h2>How much power is enough</h2>\n<p>Up to 47 hp is plenty. It keeps up on the highway, and a clumsy twist of the throttle does not throw you forward.</p>\n<p>The IIHS, the American insurers' safety institute, compared the death rate of riders by type of motorcycle. For supersports, the fastest road bikes, it was about four times that of cruisers and standard bikes. Part of that comes from who buys them and how they ride. But a bike that is fast in an instant leaves a beginner no margin.</p>\n<h2>ABS, always</h2>\n<p>ABS keeps the wheels from locking when you brake hard or on a wet road, which is when an unpracticed hand squeezes too much. The IIHS followed 65 models that were sold with and without it. With ABS, the rate of fatal crashes was 22% lower.</p>\n<p>In the United States it is still not compulsory. Of the 2025 models, 71% came with it and another 11% offered it as an option, so ask, above all if you are buying used. In the European Union a new road bike above the A1 class must have it, while a 125 may carry linked brakes instead.</p>\n<h2>The gear is part of the price</h2>\n<p>A helmet cuts the risk of dying in a crash by 37 to 42%, and riders without one are three times as likely to suffer a brain injury. For the road, a full-face one: it also covers your chin and your eyes. Buy it new, because a used one may have taken a blow that does not show.</p>\n<p>After that come gloves, a jacket and pants with armor, and boots that cover your ankles. Add it all up before you choose the bike, together with the insurance and the maintenance.</p>\n<h2>Eight to start with</h2>\n<p>All of them fit within the European A2, which is a good yardstick wherever you live. They go from the lowest seat to the highest.</p>\n{rides:honda.rebel500,kawasaki.ninja500,honda.cb500hornet,triumph.speed400,yamaha.xmax300,royalenfield.classic350,ktm.390duke,royalenfield.himalayan}\n<p>You can sort the rest by seat height, weight or price in our <a href=\"/motorcycles/#find\">motorcycle finder</a>, or put two of them face to face in the <a href=\"/compare/\">comparator</a>.</p>\n<h2>New or used</h2>\n<p>You may well drop it once while you learn, standing still. On a used bike that someone else has already scratched it hurts less, and if you outgrow it in a year you lose less money. In exchange you have to check it well: brakes, tires, chain and papers. Our <a href=\"/used/checklist/?for=motorcycle\">inspection list</a> goes point by point.</p>",
+ "updated": "2026-12-27",
+ "sources": [
+  {
+   "label": "IIHS: motorcycles, helmets, types of bike and ABS",
+   "url": "https://www.iihs.org/research-topics/motorcycles"
+  },
+  {
+   "label": "IIHS: the largest study of motorcycle ABS",
+   "url": "https://www.iihs.org/news/detail/largest-study-of-its-kind-strengthens-argument-for-motorcycle-abs"
+  },
+  {
+   "label": "DGT, the Spanish traffic authority: choosing a motorcycle, licenses and helmets (in Spanish)",
+   "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-moto/"
+  },
+  {
+   "label": "Regulation (EU) 168/2013, Annex VIII: ABS on new motorcycles",
+   "url": "https://legislation.gov.uk/eur/2013/168/annex/VIII/2016-01-01/data.htm"
+  },
+  {
+   "label": "Virginia Peninsula Community College: what a beginner course includes",
+   "url": "https://www.vpcc.edu/program/motorcycle-safety-foundation-basic-rider-course/"
+  }
+ ]
+}

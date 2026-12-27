@@ -1,68 +1,182 @@
 {
-  "brake-disc": {
-    "alt": "A front brake with the wheel off: the rotor in the middle and the caliper that squeezes the pads against it",
-    "by": "Druschba 4",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Daihatsu_YRV_Bremse_VA_r_01.jpg"
-  },
-  "wheel": {
-    "alt": "A wheel with its tire, with the brake rotor and a red caliper behind the spokes",
-    "by": "Dietmar Rabich",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Auto_Bertels,_Toyota_GR_Supra_--_2021_--_9560.jpg"
-  },
-  "steering-wheel": {
-    "alt": "The steering wheel, dials and center screen of an Audi Q5",
-    "by": "Shixart1985",
-    "licence": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Audi_Q5_steering_wheel_closeup.jpg"
-  },
-  "hemi-v8": {
-    "alt": "The 5.7-liter V8 of a Dodge Challenger, seen from above with the hood open",
-    "by": "Ermell",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Dodge_Challenger_(LC)_Hemi_V8_Leimershof_-20190907-RM-170308.jpg"
-  },
-  "oil-cap": {
-    "alt": "A hand on the oil filler cap of a Volkswagen engine",
-    "by": "Shixart1985",
-    "licence": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Car_mechanic_checking_oil_levels.jpg"
-  },
-  "camshafts": {
-    "alt": "The open top of an engine, with the camshaft that a timing belt or a timing chain turns",
-    "by": "Shixart1985",
-    "licence": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Close-up_view_of_engine_components_showcasing_detailed_mechanical_craftsmanship_in_an_automotive_workshop_setting.jpg"
-  },
-  "timing-belt": {
-    "alt": "The timing belt of a 2001 Honda Accord, with its rubber teeth",
-    "by": "Terabass",
-    "licence": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:2001_honda_accord_timing_belt-terabass.jpg"
-  },
-  "key-handover": {
-    "alt": "A person handing over the key of a car",
-    "by": "kaboompics",
-    "licence": "CC0",
-    "page": "https://commons.wikimedia.org/wiki/File:Someone_handing_a_key_over.jpg"
-  },
-  "dipstick": {
-    "alt": "A person checking the oil of a car with the dipstick",
-    "by": "Shixart1985",
-    "licence": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Checking_oil_level_in_a_car_engine_during_a_sunny_afternoon_with_a_child_observing_nearby.jpg"
-  },
-  "leaf-charging": {
-    "alt": "A Nissan Leaf plugged into a charger, with the cable in the port at its nose",
-    "by": "Vauxford",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Leaf_Tekna_(Chraging)_(2).jpg"
-  },
-  "dash-keys": {
-    "alt": "A set of keys on the dashboard of a car",
-    "by": "Thayne Tuason",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Keys_on_the_dash.jpg"
-  }
+ "brake-disc": {
+  "alt": "A front brake with the wheel off: the rotor in the middle and the caliper that squeezes the pads against it",
+  "by": "Druschba 4",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Daihatsu_YRV_Bremse_VA_r_01.jpg"
+ },
+ "wheel": {
+  "alt": "A wheel with its tire, with the brake rotor and a red caliper behind the spokes",
+  "by": "Dietmar Rabich",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Auto_Bertels,_Toyota_GR_Supra_--_2021_--_9560.jpg"
+ },
+ "steering-wheel": {
+  "alt": "The steering wheel, dials and center screen of an Audi Q5",
+  "by": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Audi_Q5_steering_wheel_closeup.jpg"
+ },
+ "hemi-v8": {
+  "alt": "The 5.7-liter V8 of a Dodge Challenger, seen from above with the hood open",
+  "by": "Ermell",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dodge_Challenger_(LC)_Hemi_V8_Leimershof_-20190907-RM-170308.jpg"
+ },
+ "oil-cap": {
+  "alt": "A hand on the oil filler cap of a Volkswagen engine",
+  "by": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Car_mechanic_checking_oil_levels.jpg"
+ },
+ "camshafts": {
+  "alt": "The open top of an engine, with the camshaft that a timing belt or a timing chain turns",
+  "by": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Close-up_view_of_engine_components_showcasing_detailed_mechanical_craftsmanship_in_an_automotive_workshop_setting.jpg"
+ },
+ "timing-belt": {
+  "alt": "The timing belt of a 2001 Honda Accord, with its rubber teeth",
+  "by": "Terabass",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2001_honda_accord_timing_belt-terabass.jpg"
+ },
+ "key-handover": {
+  "alt": "A person handing over the key of a car",
+  "by": "kaboompics",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Someone_handing_a_key_over.jpg"
+ },
+ "dipstick": {
+  "alt": "A person checking the oil of a car with the dipstick",
+  "by": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Checking_oil_level_in_a_car_engine_during_a_sunny_afternoon_with_a_child_observing_nearby.jpg"
+ },
+ "leaf-charging": {
+  "alt": "A Nissan Leaf plugged into a charger, with the cable in the port at its nose",
+  "by": "Vauxford",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Leaf_Tekna_(Chraging)_(2).jpg"
+ },
+ "dash-keys": {
+  "alt": "A set of keys on the dashboard of a car",
+  "by": "Thayne Tuason",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_on_the_dash.jpg"
+ },
+ "scooter-city": {
+  "alt": "Black e-scooter on its kickstand in a square with white and orange buildings",
+  "by": "Claybox",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TurboAnt_X7_Pro.jpg"
+ },
+ "scooter-battery": {
+  "alt": "E-scooter with a detachable battery parked beside a lake",
+  "by": "Asheranderson1202",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TurboAnt_e-scooter_with_Detachable_Battery.jpg"
+ },
+ "scooter-wall": {
+  "alt": "Xiaomi M365 against an ocher wall with a climbing plant",
+  "by": "Baldesteinemanuel326",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_M365.jpg"
+ },
+ "scooter-stairs": {
+  "alt": "Inokim OX, a dual-suspension e-scooter, on a flight of steps",
+  "by": "FreeeeeWriter",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BD%D0%BE%D0%BA%D0%B8%D0%BC_%D0%9E%D0%A5.jpg"
+ },
+ "scooter-parking": {
+  "alt": "Parking stand for e-scooters at the entrance of a Spanish supermarket",
+  "by": "Caminetero",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aparcamiento_para_patinetes_el%C3%A9ctricos_Mercadona.jpg"
+ },
+ "scooter-skyline": {
+  "alt": "E-scooter with air-filled tires on a hill above a city",
+  "by": "Asheranderson1202",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:E-scooter_with_Pneumatic_Tires.jpg"
+ },
+ "scooter-brake": {
+  "alt": "Handlebar of an e-scooter with its brake lever and display",
+  "by": "Asheranderson1202",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Front_electronic_brake.jpg"
+ },
+ "scooter-tire": {
+  "alt": "Rear wheel of an e-scooter with air-filled tire and disc brake",
+  "by": "Asheranderson1202",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pneumatic_Tire.jpg"
+ },
+ "scooter-motor": {
+  "alt": "Hub motor of an e-scooter with the cover off, copper windings in view",
+  "by": "Andrez1",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wheel_hub_motor_of_an_electric_kick_scooter,_sidepanel_removed_(2022).jpg"
+ },
+ "scooter-square": {
+  "alt": "Xiaomi e-scooter in a cobbled square in Spain",
+  "by": "Neoredacturus",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Patinete_El%C3%A9ctrico.jpg"
+ },
+ "helmet": {
+  "alt": "Full-face motorcycle helmet resting on a handlebar",
+  "by": "Vignesh3597",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MT_helmet.jpg"
+ },
+ "recall-workshop": {
+  "alt": "Mechanic working under a car on a lift",
+  "by": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Car_mechanic_worker_repairing_suspension_of_lifted_automobile_at_auto_repair_garage_shop.jpg"
+ },
+ "odometer": {
+  "alt": "Instrument panel of a Peugeot 407 showing 222,222 km",
+  "by": "Sebleouf",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Compteur_kilom%C3%A9trique_odom%C3%A8tre_%C3%A0_222_222_km_(Peugeot_407,_France).jpg"
+ },
+ "bike-gauges": {
+  "alt": "Handlebar and round gauges of a BMW R 12 nineT",
+  "by": "Wikisympathisant",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2024-06_BMW_R12-nineT_Gauges.jpg"
+ },
+ "bike-tires": {
+  "alt": "Stack of new motorcycle tires in a workshop",
+  "by": "Robert",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Motorcycle_tyre_stack.jpg"
+ },
+ "bike-wheel": {
+  "alt": "Front wheel of a motorcycle with its fork, disc and brake caliper",
+  "by": "W.carter",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Honda_VTX_1800_C_2007_-_front_wheel.jpg"
+ },
+ "bike-course": {
+  "alt": "Rider with a helmet leaning a Yamaha between cones on a training course",
+  "by": "Sgt. Briana Vera, U.S. Marine Corps",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Motorcycle_Familiarization,_Basic_Riders_Course_(9658865).jpg"
+ },
+ "bike-feet": {
+  "alt": "Two riders sitting on their stopped motorcycles, one of them with a foot on the ground",
+  "by": "Sgt. Briana Vera, U.S. Marine Corps",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Motorcycle_Familiarization,_Basic_Riders_Course_(9658881).jpg"
+ },
+ "bike-chain": {
+  "alt": "Rear sprocket of an off-road motorcycle, its teeth still flat at the tip, with the chain",
+  "by": "SICD Ltd",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:MX_Olimunllum_Chain_Wheel.JPG"
+ }
 }

@@ -4,14 +4,18 @@ import { t } from "./lang.js";
 const plain = (text) => String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const tight = (text) => plain(text).replace(/ /g, "");
 const STYLE = { hatch: "Hatchback", wagon: t("Wagon", "Familiar"), sedan: t("Sedan", "Sedán"), suv: "SUV", offroad: t("Off-road SUV", "Todoterreno"), pickup: "Pickup", minivan: t("Minivan", "Monovolumen"), sports: t("Sports car", "Deportivo"), coupe: t("Coupe", "Cupé"), convertible: t("Convertible", "Descapotable") };
+// What kind of motorcycle or e-scooter it is. The order is the one of the site.
+const RIDE_STYLE = { naked: "Naked", sport: t("Sport bike", "Deportiva"), adventure: t("Adventure", "Trail"), touring: t("Touring", "Turismo"), cruiser: t("Cruiser", "Custom"), classic: t("Classic", "Clásica"), scooter: "Scooter", "off-road": t("Off-road", "Campo"), electric: t("Electric motorcycle", "Eléctrica"), kick: t("E-scooter", "Patinete eléctrico") };
+const styleOf = (car) => (car.kind ? RIDE_STYLE[car.shape] : STYLE[car.shape]);
 
 const ALIAS = {
     vw: "volkswagen", chevy: "chevrolet", merc: "mercedes", benz: "mercedes", mb: "mercedes", beemer: "bmw", bimmer: "bmw", caddy: "cadillac", landy: "land rover", rolls: "rolls royce",
     jag: "jaguar", lambo: "lamborghini", alfa: "alfa romeo", aston: "aston martin", mitsu: "mitsubishi", subie: "subaru", vette: "corvette", stang: "mustang", miata: "mx 5", mg: "saic", gwm: "great wall",
     truck: "pickup", van: "minivan", ev: "electric", evs: "electric", cabrio: "convertible", roadster: "convertible", saloon: "sedan", estate: "wagon", "4x4": "off road", suvs: "suv", hibrid: "hybrid", petrol: "gas", class: "clase",
+    guzzi: "moto guzzi", hd: "harley davidson", harley: "harley davidson", enfield: "royal enfield", tenere: "tenere", gs: "gs", africa: "africa twin", busa: "hayabusa", motorbike: "motorcycle", moped: "scooter", escooter: "e scooter", vmp: "patinete",
     // What Spanish speakers type, on either version of the site.
     electrico: "electric", electricos: "electric", hibrido: "hybrid", hibridos: "hybrid", gasolina: "gas", diesel: "diesel", todoterreno: "off road", "4x4s": "off road", berlina: "sedan", berlinas: "sedan", familiar: "wagon", ranchera: "wagon",
-    descapotable: "convertible", descapotables: "convertible", cabriolet: "convertible", deportivo: "sports", deportivos: "sports", monovolumen: "minivan", furgoneta: "minivan", camioneta: "pickup", todocamino: "suv", compacto: "hatchback", utilitario: "compact", urbano: "compact", lujo: "luxury", coupe: "coupe", clase: "class"
+    descapotable: "convertible", descapotables: "convertible", cabriolet: "convertible", deportivo: "sports", deportivos: "sports", monovolumen: "minivan", furgoneta: "minivan", camioneta: "pickup", todocamino: "suv", compacto: "hatchback", utilitario: "compact", urbano: "compact", lujo: "luxury", coupe: "coupe", clase: "class", moto: "motorcycle", motos: "motorcycle", motocicleta: "motorcycle", patinete: "e scooter", patinetes: "e scooter", ciclomotor: "scooter", custom: "cruiser", trail: "adventure", campo: "off road", carenada: "sport", deportiva: "sport", clasica: "classic"
 };
 
 // How many letters have to change, move, appear or go to turn one word into the other. Stops counting past the limit.
@@ -66,7 +70,7 @@ function score(text, name, extra, loose) {
     return total / query.split(" ").length + (joinedTitle.startsWith(joined) ? 20 : 0);
 }
 
-const ORDER = { "Body style": 6, Brand: 6, Car: 4, Page: 1, Guide: 0, Component: 0, Comparison: -6 };
+const ORDER = { "Body style": 6, "Motorcycle type": 6, Brand: 6, "Motorcycle brand": 5, Car: 4, Motorcycle: 4, "E-scooter": 4, Page: 1, Guide: 0, Term: 0, Component: 0, Comparison: -6 };
 // items: [kind, name, extra words, whatever the caller wants back]
 function search(text, items) {
     if (!plain(text)) return [];
@@ -77,4 +81,4 @@ function search(text, items) {
     return [];
 }
 
-export { search, plain, STYLE };
+export { search, plain, STYLE, RIDE_STYLE, styleOf };

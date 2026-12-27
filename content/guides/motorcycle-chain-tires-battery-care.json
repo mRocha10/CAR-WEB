@@ -1,0 +1,115 @@
+{
+ "title": "Motorcycle Chain, Tire and Battery Care | Engine Starters",
+ "description": "How often to clean and tighten a motorcycle chain, when to change the tires and how to store the battery, with figures from real manuals.",
+ "h1": "Chain, Tires and Battery: How to Look After a Motorcycle",
+ "lead": "A few minutes now and then save you a chain kit, a scare in the rain and a morning when it will not start.",
+ "topic": "Motorcycles",
+ "quick": {
+  "h": "How often should I look at each thing?",
+  "p": [
+   "Tires, before each ride. Chain, every 600 miles and after rain or a wash. Battery, as soon as you know the motorcycle will sit for more than a month. The exact figures are in your manual, and it always wins."
+  ],
+  "items": [
+   {
+    "label": "Chain",
+    "text": "Clean it, oil it and check the slack every 600 miles."
+   },
+   {
+    "label": "Tires",
+    "text": "Pressure with the tires cold. New ones before the tread drops below 2 mm."
+   },
+   {
+    "label": "Battery",
+    "text": "Stored charged, in a cool, dry place, and checked once a month."
+   }
+  ]
+ },
+ "rule": {
+  "h": "A rule to remember",
+  "p": [
+   "If you have just washed it, oil the chain. If you are about to park it for a month, think of the battery. If you are about to ride, look at the tires."
+  ]
+ },
+ "image": "bike-chain",
+ "side": [
+  {
+   "h": "Good to know",
+   "items": [
+    {
+     "label": "Sealed chain",
+     "text": "has its grease shut inside each link by rubber rings (O-ring or X-ring). Steam, pressure washers and harsh solvents ruin them."
+    },
+    {
+     "label": "Chain kit",
+     "text": "is the chain and its two sprockets. They wear together, so they are changed together."
+    }
+   ]
+  },
+  {
+   "h": "What to read next",
+   "items": [
+    {
+     "href": "/used/checklist/?for=motorcycle",
+     "label": "Check a used motorcycle",
+     "note": "What the chain and the tires say about its last owner."
+    },
+    {
+     "href": "/guides/how-to-choose-a-first-motorcycle/",
+     "label": "",
+     "note": "Seat height, weight, ABS and license."
+    },
+    {
+     "href": "/glossary/#motorcycles",
+     "label": "The words of motorcycles",
+     "note": "Rake, trail, quickshifter and dry clutch."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I use engine oil on the chain?",
+   "a": "Not on a sealed one. Yamaha, for example, asks for a lubricant made for O-ring chains and warns that engine oil and others can carry substances that damage the rings."
+  },
+  {
+   "q": "Can I clean it with a pressure washer?",
+   "a": "Better not. Yamaha advises against it for the chain, and for the whole motorcycle: the water gets into bearings, brakes and electrics. A bucket, a hose without force and a cloth do the job."
+  },
+  {
+   "q": "Do I have to do anything if it has a belt or a shaft?",
+   "a": "No oil on the outside. The belt has its own replacement date and the shaft has its own oil to change. Both are in the maintenance table of your manual."
+  },
+  {
+   "q": "Can I leave the charger plugged in all winter?",
+   "a": "Only if it is a maintainer, one that stops by itself when the battery is full. An ordinary charger left on for weeks ends up damaging it."
+  }
+ ],
+ "prose": "<h2>First, what drives your wheel?</h2>\n<p>Most motorcycles have a chain: {n:chain} of the {n:all} on this site. Another {n:belt} have a belt, most of them scooters, and {n:shaft} have a shaft. If yours has no chain, go straight to the <a href=\"#tires\">tires</a>.</p>\n<h2>How to clean and oil the chain</h2>\n<p>Yamaha asks for it every 600 miles (1,000 km), and also after washing the motorcycle or riding in the rain. Harley-Davidson says every 500 miles. The best moment is when you come back from a ride, because the oil gets into a warm chain better.</p>\n<ul>\n<li><strong>Engine off, in neutral.</strong> Turn the wheel by hand. Never do it with the engine running: a chain can take a finger.</li>\n<li><strong>Clean it</strong> with chain cleaner and a soft brush, and dry it with a cloth.</li>\n<li><strong>Oil the inside,</strong> the side that touches the sprockets. On the outside it flies off with the first turn.</li>\n<li><strong>Wipe off what is left over.</strong> Dust sticks to it, and that is what wears the chain.</li>\n</ul>\n<h2>How to check the slack</h2>\n<p>With the motorcycle on its sidestand and in neutral, find the middle of the lower run. Push the chain up as far as it goes, then down, and measure the distance between the two. Repeat it at several points of the wheel, because it does not wear evenly.</p>\n<p>On a road bike it is usually 25 to 40 mm (1 to 1.6 in), and more on bikes with long suspension. Yamaha asks for 36 to 41 mm on the MT-09. Too tight, it wears the chain and the sprockets. Too loose, it can jump off and jam.</p>\n<p>It is time for a new kit when the slack changes by more than 10 mm from one point to another, when there is rust on the rollers, or when the teeth of the sprocket wear down to a point or a hook. A healthy tooth ends in a flat tip, like the ones in the photo at the top.</p>\n<h2>Tires</h2>\n{photo:bike-tires}\n<ul>\n<li><strong>Pressure.</strong> Check it with the tires cold. The good number is the maker's, in the manual or on a sticker on the bike, not the maximum printed on the tire. An MT-09 asks for 36 psi in front and 42 at the back.</li>\n<li><strong>Tread.</strong> Yamaha sets the limit at 1.6 mm (0.06 in), and each country has its own. Ride Forever, the riding program of New Zealand's public accident insurer, advises changing at 2 mm, because grip in the wet goes before that.</li>\n<li><strong>Age.</strong> Rubber hardens even if the bike does not move. Count on about five years. The date is on the side: 2324 means week 23 of 2024.</li>\n<li><strong>Cuts, bulges and cracks.</strong> Any of them means a new tire, whatever the tread.</li>\n</ul>\n<h2>The battery hates standing still</h2>\n<p>The alarm, the clock and the electronics drain it even with the key out. If the motorcycle will not move for more than a month, Yamaha asks you to take the battery out, charge it fully and keep it in a cool, dry place. If it is more than two, check it once a month.</p>\n<ul>\n<li><strong>To take it out:</strong> switch off, then disconnect the negative first and the positive after. To put it back, the other way around.</li>\n<li><strong>To know how it is:</strong> Yuasa, which makes batteries, says to charge it when a voltmeter reads less than 12.25 V.</li>\n<li><strong>The easy way:</strong> a maintainer, which keeps it full and stops by itself. If yours is lithium, use one made for lithium.</li>\n</ul>\n<h2>One minute before you set off</h2>\n<p>American riding schools teach it as a list: tires and wheels, controls, lights, oil and leaks, chassis and chain, and stands. Walk around the bike in that order and you will see a flat tire or a blown bulb at home, not on the road.</p>",
+ "updated": "2026-12-27",
+ "sources": [
+  {
+   "label": "Yamaha MT-09 owner's manual: chain, tires and battery (PDF)",
+   "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PB7N28199E0E.PDF"
+  },
+  {
+   "label": "Ride Forever, New Zealand: the chain",
+   "url": "https://rideforever.co.nz/maintenance-and-tips/maintaining-your-bike/chain"
+  },
+  {
+   "label": "Ride Forever, New Zealand: tires",
+   "url": "https://rideforever.co.nz/maintenance-and-tips/maintaining-your-bike/tyres"
+  },
+  {
+   "label": "Harley-Davidson: how to clean and lubricate a chain",
+   "url": "https://www.harley-davidson.com/us/en/content/expert-advice/clean-lubricate-motorcycle-chain.html"
+  },
+  {
+   "label": "Yuasa: storing a battery in winter",
+   "url": "https://www.yuasabatteries.com/winter-battery-storage/"
+  },
+  {
+   "label": "U.S. Tire Manufacturers Association: the pre-ride inspection list (PDF)",
+   "url": "https://www.ustires.org/system/files/2026-05/Appendix%20Motorcycle%20Tire%20Guide.pdf"
+  }
+ ]
+}

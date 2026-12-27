@@ -9,6 +9,8 @@ import { DEFAULTS, fields, monthly, money } from "../js/cost.js";
 import { esc, icon, button, turner, cut, thumb, photoOf, crumbs, scene, local } from "./parts.mjs";
 import { cars, brands, credits, models, studio, pictured, source, compareUrl, carUrl } from "./data.mjs";
 import { fill } from "./fill.mjs";
+import { ordinal, place, standing, strips } from "./strips.mjs";
+import { carRecalls } from "./used-pages.mjs";
 
 /* Where it stands */
 const OPEN = ["sports", "muscle", "convertible"];
@@ -16,37 +18,16 @@ const KIND = { hatchback: "hatchbacks", sedan: t("sedans", "sedanes"), crossover
 // The cars it is measured against. Kinds with very few models borrow their closest neighbors.
 export function peers(car) {
     const kind = Object.keys(KIND).find((style) => car.styles.includes(style));
-    if (kind) return { name: KIND[kind], href: `/subPages/types/${kind}.html`, list: cars.filter((other) => other.styles.includes(kind)) };
-    if (car.styles.includes("minivan")) return { name: t("cars with three rows", "coches con tres filas"), href: "/subPages/types/minivan.html", list: cars.filter((other) => other.cargo3 !== null) };
-    return { name: t("sports, muscle and open cars", "deportivos, muscle cars y descapotables"), href: `/subPages/types/${OPEN.find((style) => car.styles.includes(style))}.html`, list: cars.filter((other) => OPEN.some((style) => other.styles.includes(style))) };
+    if (kind) return { name: KIND[kind], href: `/cars/types/${kind}/`, list: cars.filter((other) => other.styles.includes(kind)) };
+    if (car.styles.includes("minivan")) return { name: t("cars with three rows", "coches con tres filas"), href: "/cars/types/minivan/", list: cars.filter((other) => other.cargo3 !== null) };
+    return { name: t("sports, muscle and open cars", "deportivos, muscle cars y descapotables"), href: `/cars/types/${OPEN.find((style) => car.styles.includes(style))}/`, list: cars.filter((other) => OPEN.some((style) => other.styles.includes(style))) };
 }
-const ordinal = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
-// "The 4th roomiest" in English and "el 4.º con más maletero" in Spanish.
-const place = (n, word) => (es ? (n === 1 ? `el ${word}` : `el ${n}.º ${word}`) : n === 1 ? `the ${word}` : `the ${ordinal(n)} ${word}`);
 const RANKS = es
     ? [["price", "Precio", "más barato", "el precio", true], ["mpg", "Consumo", "que menos gasta", "el consumo"], ["range", "Autonomía eléctrica", "con más autonomía", "la autonomía"], ["cargo", "Maletero", "con más maletero", "el maletero"], ["sec", SPRINT, "más rápido en acelerar", "la aceleración"], ["hp", "Potencia", "más potente", "la potencia", true]]
     : [["price", "Price", "cheapest", "price", true], ["mpg", "Fuel economy", "most frugal", "fuel economy"], ["range", "Electric range", "longest range", "range"], ["cargo", "Cargo space", "roomiest", "cargo space"], ["sec", "0-60 mph", "quickest", "pace"], ["hp", "Power", "most powerful", "power", true]];
 
-function standing(car) {
-    const group = peers(car);
-    return RANKS.flatMap(([key, label, word, topic, log]) => {
-        if (car[key] === null) return [];
-        // Electric ranges only compare inside the same test, so they are measured against every electric car in it.
-        const pool = key === "range" ? cars.filter((other) => other.test === car.test && other.range !== null) : group.list;
-        const known = pool.filter((other) => other[key] !== null);
-        if (known.length < 4) return [];
-        const low = metric(key).better === "low";
-        const sorted = [...known].sort((a, b) => (low ? a[key] - b[key] : b[key] - a[key]));
-        const rank = 1 + known.filter((other) => (low ? other[key] < car[key] : other[key] > car[key])).length;
-        const f = log ? Math.log : (value) => value;
-        const [best, worst] = [sorted[0], sorted.at(-1)];
-        const at = (value) => (best[key] === worst[key] ? 0.5 : (f(value) - f(worst[key])) / (f(best[key]) - f(worst[key])));
-        return [{ key, label, word, topic, rank, of: known.length, share: (rank - 1) / (known.length - 1), best, worst, x: at(car[key]), dots: [...new Set(known.map((other) => Math.round(at(other[key]) * 1000)))], pool: key === "range" ? t(`electric cars in the ${car.test} test`, `eléctricos medidos con la prueba ${car.test}`) : group.name }];
-    });
-}
-const strips = (car, list) => `<ul class="strips">${list.map((row) => `<li class="strip${row.rank === 1 ? " is-best" : ""}"><h3>${row.label}</h3><p class="strip__say"><b>${show(row.key, car)}</b> ${es ? `${place(row.rank, row.word).replace(/^el /, row.rank === 1 ? "El " : "")} de ${row.of}` : `${row.rank === 1 ? `The ${row.word}` : `${ordinal(row.rank)} ${row.word}`} of ${row.of}`}</p>
-<div class="strip__plot"><svg viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><path d="${row.dots.map((x) => `M${x} 5h0`).join("")}"/></svg><i style="--x:${row.x.toFixed(4)}"></i></div>
-<p class="strip__ends"><span>${row.worst === car ? "" : `${esc(row.worst.name)}, ${show(row.key, row.worst)}`}</span><span>${row.best === car || row.rank === 1 ? "" : `${esc(row.best.name)}, ${show(row.key, row.best)}`}</span></p></li>`).join("")}</ul>`;
+// Electric ranges only compare inside the same test, so they are measured against every electric car in it.
+const sameTest = (car) => (key) => (key === "range" ? { name: t(`electric cars in the ${car.test} test`, `eléctricos medidos con la prueba ${car.test}`), list: cars.filter((other) => other.test === car.test && other.range !== null) } : null);
 
 // What the ranks say in two or three sentences.
 function verdict(car, list) {
@@ -102,7 +83,7 @@ const rivalCards = (car, list) => `<div class="duels rail">${list.map((other) =>
 
 /* Where the figures come from */
 const SITE_NAME = { "media.audiusa.com": "Audi media", "supercars.net": "Supercars.net", "luxe.digital": "Luxe Digital", "newsroom.bmwgroup.com": "BMW Group press", "media.vw.com": "Volkswagen media", "evspecifications.com": "EV Specifications", "pressroom.toyota.com": "Toyota pressroom", "acuranews.com": "Acura News", "genesisnewsusa.com": "Genesis News", "carmagazine.co.uk": "CAR Magazine", "news.gm.com": "GM News", "news.chevrolet.com": "Chevrolet News", "media.ford.com": "Ford Media", "paultan.org": "Paul Tan", "hondanews.com": "Honda News", "encycarpedia.com": "encyCARpedia", "media.jaguar.com": "Jaguar media", "pressroom.lexus.com": "Lexus pressroom", "fortune.com": "Fortune", "media.subaru.com": "Subaru media", "toyota.com": "Toyota", "media.toyota.co.uk": "Toyota UK media", "prnewswire.com": "PR Newswire", "hyundai.com": "Hyundai", "lambocars.com": "LamboCars", "hotcars.com": "HotCars", "newatlas.com": "New Atlas", "koenigsegg.com": "Koenigsegg", "pagani.com": "Pagani", "public.opendatasoft.com": t("EPA fuel economy data", "Datos de consumo de la EPA"), "en.wikipedia.org": "Wikipedia", "cars.com": "Cars.com", "kbb.com": "Kelley Blue Book", "edmunds.com": "Edmunds", "zeroto60times.com": "Zero to 60 Times", "autoexpress.co.uk": "Auto Express", "truecar.com": "TrueCar", "cargurus.com": "CarGurus", "ev-database.org": "EV Database", "topgear.com": "Top Gear", "carbuzz.com": "CarBuzz", "parkers.co.uk": "Parkers", "insideevs.com": "InsideEVs", "motormatchup.com": "Motor Matchup", "download.newsroom.porsche.com": "Porsche Newsroom", "press.bmwgroup.com": "BMW Group press", "volvocars.com": "Volvo Cars", "tesla.com": "Tesla", "lamborghini.com": "Lamborghini", "subaru.com": "Subaru", "byd.com": "BYD", "media.mitsubishicars.com": "Mitsubishi media", "carmax.com": "CarMax", "thedrive.com": "The Drive", "iseecars.com": "iSeeCars", "caredge.com": "CarEdge", "autoblog.com": "Autoblog", "truedelta.com": "TrueDelta", "jdpower.com": "J.D. Power", "slashgear.com": "SlashGear", "skoda.co.uk": "Skoda UK", "autos.yahoo.com": "Yahoo Autos", "uk.news.yahoo.com": "Yahoo News UK", "motor1.com": "Motor1", "carbuyer.co.uk": "Carbuyer", "honestjohn.co.uk": "Honest John", "whatcar.com": "What Car?", "aol.com": "AOL Autos", "carscoops.com": "Carscoops", "motortrend.com": "MotorTrend", "carvana.com": "Carvana", "news.dupontregistry.com": "duPont Registry", "gmauthority.com": "GM Authority", "autocarindia.com": "Autocar India", "jalopnik.com": "Jalopnik", "drivearabia.com": "DriveArabia", "carsguide.com.au": "CarsGuide", "hondainfocenter.com": "Honda Info Center", "media.lotuscars.com": "Lotus media", "news.mazdausa.com": "Mazda USA news", "media.mbusa.com": "Mercedes-Benz USA media", "mbusa.com": "Mercedes-Benz USA", "usa.nissannews.com": "Nissan USA news", "nissanusa.com": "Nissan USA", "electrek.co": "Electrek", "businesswire.com": "Business Wire", "gwm.com.my": "GWM Malaysia", "evkx.net": "EVKX", "auto-data.net": "Auto-Data" };
-const siteOf = (url) => { const host = new URL(url).hostname.replace(/^www\./, ""); return SITE_NAME[host] || host; };
+export const siteOf = (url) => { const host = new URL(url).hostname.replace(/^www\./, ""); return SITE_NAME[host] || host; };
 const spanishPrice = (text) => `${text.slice(1).replaceAll(",", ".")} ${{ "£": "libras", "₽": "rublos", "¥": "yuanes" }[text[0]]}`;
 function sources(car) {
     const { sources: list, converted, sprint } = car.notes;
@@ -120,7 +101,7 @@ function sources(car) {
         sprint ? "The acceleration time was measured to 62 mph (100 km/h), which takes slightly longer than 60." : null,
         credits[car.id].shows ? `The photo shows the ${credits[car.id].shows}.` : "The year or trim in the photo may differ from the one measured."
     ].filter(Boolean);
-    return `<div class="split" id="sources"><h2>${t("Where the figures come from", "De dónde salen las cifras")}</h2><div class="sources"><ul class="sources__links">${links.join("")}</ul>${notes.map((text) => `<p>${esc(text)}</p>`).join("")}<p>${t("Photo by", "Foto de")} ${source(car)}, ${t("cropped and relit with the plate hidden.", "recortada, con la luz ajustada y la matrícula tapada.")}</p><p>${t("Found a mistake?", "¿Has visto un error?")} <a href="/subPages/contact.html">${t("Tell us", "Dínoslo")}</a> ${t("and we will check it.", "y lo revisamos.")}</p></div></div>`;
+    return `<div class="split" id="sources"><h2>${t("Where the figures come from", "De dónde salen las cifras")}</h2><div class="sources"><ul class="sources__links">${links.join("")}</ul>${notes.map((text) => `<p>${esc(text)}</p>`).join("")}<p>${t("Photo by", "Foto de")} ${source(car)}, ${t("cropped and relit with the plate hidden.", "recortada, con la luz ajustada y la matrícula tapada.")}</p><p>${t("Found a mistake?", "¿Has visto un error?")} <a href="/contact/">${t("Tell us", "Dínoslo")}</a> ${t("and we will check it.", "y lo revisamos.")}</p></div></div>`;
 }
 
 // The car from the side with its measures on it, over lines that mark every meter (every five feet in English). Only the ones with a 3D model have that picture.
@@ -129,7 +110,7 @@ const measured = (car) => Boolean(car.L && studio[car.id]);
 function measure(car, rows) {
     const [left, top, right, bottom] = studio[car.id];
     const percent = (value) => `${(value * 100).toFixed(2)}%`;
-    const step = (es ? 1 : 1.524) / SIDE.wide;
+    const step = (es ? 1 : 1.524) / SIDE.car.wide;
     const [long, , high] = es ? [car.L, car.W, car.H].map(inches) : [car.L, car.W, car.H].map((value) => `${value.toFixed(1).replace(/\.0$/, "")} in`);
     // The picture has air over the car: what is left out of it, as a part of its width.
     const air = Math.max(0, top * 0.5625 - 0.075);
@@ -146,11 +127,11 @@ const specs = (car) => [
 export function carPage(car) {
     const brand = brands.find((entry) => entry.slug === car.slug);
     const from = carUrl(car);
-    const ranks = standing(car);
+    const ranks = standing(car, peers(car), RANKS, sameTest(car));
     const near = rivals(car, cars);
     const family = cars.filter((other) => other.b === car.b && other !== car);
     const group = peers(car);
-    const trail = [[t("Home", "Inicio"), "/"], [t("Brands", "Marcas"), "/subPages/brands.html"], [car.brand, `/subPages/brands/${car.slug}.html`], [car.model, ""]];
+    const trail = [[t("Home", "Inicio"), "/"], [t("Cars", "Coches"), "/cars/"], [car.brand, `/cars/${car.slug}/`], [car.model, ""]];
     // What the brand page already says about this model.
     const sold = cars.filter((other) => other.b === car.b && !brand.text.aside?.includes(other.notes.model));
     const mention = new RegExp(`(^|[^\\w-])${car.model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`);
@@ -161,15 +142,16 @@ export function carPage(car) {
         path: from, trail, dark: true, scripts: ["/js/car.js"], image: photoOf(car, "wide"), cls: "car-page",
         title: [`${short} | Engine Starters`, short, t(`${car.name}: Price, Size and Rivals`, `${car.name}: precio, medidas y rivales`)].find((text) => text.length <= 62) || car.name,
         description: `${car.version && car.version.length < 40 ? `${car.version}: ` : ""}${show("price", car)}, ${show("hp", car)}${car.sec === null ? "" : t(`, 0-60 in ${show("sec", car)}`, `, 0-96 km/h en ${show("sec", car)}`)}, ${economy(car)}. ${t(`See how the ${car.name} ranks, its monthly cost and its rivals.`, `Mira en qué destaca el ${car.name}, lo que cuesta al mes y sus rivales.`)}`.slice(0, 165),
-        main: `${scene({ trail: crumbs([trail[0], trail[1], trail[2], [car.model]]), kicker: car.brand, name: car.model, photo: { wide: photoOf(car, "wide"), tall: photoOf(car, "tall") }, alt: pictured(car), live: models[car.id] ? car : null, foot: `<dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${models[car.id] ? turner([car.id], models[car.id].uid, `<span data-label>${t("In 3D", "En 3D")}</span>`) : ""}${button(`/subPages/car-comparison.html?c1b=${car.b}&amp;c1m=${car.m}`, t("Compare this car", "Comparar este coche"))}</div>` })}
+        main: `${scene({ trail: crumbs([trail[0], trail[1], trail[2], [car.model]]), kicker: car.brand, name: car.model, photo: { wide: photoOf(car, "wide"), tall: photoOf(car, "tall") }, alt: pictured(car), live: models[car.id] ? car : null, foot: `<dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${models[car.id] ? turner([car.id], models[car.id].uid, `<span data-label>${t("In 3D", "En 3D")}</span>`) : ""}${button(`/compare/?c1b=${car.b}&amp;c1m=${car.m}`, t("Compare this car", "Comparar este coche"))}</div>` })}
 ${local({ name: car.model, hop: family.length ? { label: t(`Go to another ${car.brand}`, `Ir a otro ${car.brand}`), list: [car, ...family].sort((one, two) => one.model.localeCompare(two.model, "en", { numeric: true })).map((other) => [other.model, other === car ? "" : carUrl(other), show("price", other), thumb(other)]) } : null, links: [["rank", t("Ranking", "Posición")], ["cost", t("Monthly cost", "Coste al mes")], ["specs", t("All figures", "Cifras")], ["rivals", t("Rivals", "Rivales")], ["sources", t("Sources", "Fuentes")]], action: `<button class="add" type="button" data-add="${car.id}" aria-pressed="false" aria-label="${t(`Add ${esc(car.name)} to comparison`, `Añadir ${esc(car.name)} a la comparación`)}">${icon.plus}${icon.yes}<span>${t("Compare", "Comparar")}</span></button>` })}
 <section class="section" id="rank"><div class="wrap"><p class="say">${esc(verdict(car, ranks))}</p>
 <div class="rank__head"><h2>${t("Against the other", "Frente a los demás")} ${group.name}</h2><p class="muted">${t("Each dot is a car. Further right is better.", "Cada punto es un coche. Más a la derecha, mejor.")}</p></div>
 ${strips(car, ranks)}</div></section>
 ${cost(car)}
 <section class="section" id="specs"><div class="wrap"><div class="section__head"><h2>${t("All the figures", "Todas las cifras")}</h2></div>${measured(car) ? measure(car, specs(car).find(([title]) => title === SPACE)[1]) : ""}<div class="specs${measured(car) ? " specs--three" : ""}">${specs(car).filter(([title]) => !measured(car) || title !== SPACE).map(([title, list]) => `<div><h3>${title}</h3><dl class="spec">${list.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl></div>`).join("")}</div></div></section>
-${know.length ? `<section class="section surface"><div class="wrap"><div class="split"><h2>${t("Good to know", "Conviene saber")}</h2><div class="know">${know.map(([head, body]) => `<div><h3>${esc(head)}</h3><p>${esc(body)}</p></div>`).join("")}<p><a class="more" href="/subPages/brands/${car.slug}.html">${t("More about", "Más sobre")} ${esc(car.brand)}${icon.arrow}</a></p></div></div></div></section>` : ""}
+${know.length ? `<section class="section surface"><div class="wrap"><div class="split"><h2>${t("Good to know", "Conviene saber")}</h2><div class="know">${know.map(([head, body]) => `<div><h3>${esc(head)}</h3><p>${esc(body)}</p></div>`).join("")}<p><a class="more" href="/cars/${car.slug}/">${t("More about", "Más sobre")} ${esc(car.brand)}${icon.arrow}</a></p></div></div></div></section>` : ""}
 <section class="section" id="rivals"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Look at these too", "Mira también estos")}</h2><p class="lead">${t(`The three closest in body, price and size. What each one gives and takes against the ${esc(car.model)}:`, `Los tres más parecidos en forma, precio y tamaño. Qué da y qué quita cada uno frente al ${esc(car.model)}:`)}</p></div>${rivalCards(car, near)}</div></section>
+${carRecalls(car)}
 <section class="section"><div class="wrap">${sources(car)}</div></section>
 <section class="section surface"><div class="wrap"><div class="section__head"><h2>${t(`More from ${esc(car.brand)}`, `Más coches de ${esc(car.brand)}`)}</h2></div><div class="styles rail">${family.map((other) => `<a class="style" href="${carUrl(other)}"><div class="photo">${cut(other, { alt: esc(other.name), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${esc(other.model)}</b><span>${t("From", "Desde")} ${show("price", other)}</span></a>`).join("")}</div></div></section>`
     };

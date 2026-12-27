@@ -91,17 +91,17 @@
   ],
   "links": [
    {
-    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "href": "/guides/used-car-prepurchase-inspection-checklist/",
     "label": "Revisar un coche usado",
     "note": "La vuelta completa al coche, en orden, de los papeles a la prueba."
    },
    {
-    "href": "../blog/timing-belt-vs-timing-chain-maintenance-guide.html",
+    "href": "/guides/timing-belt-vs-timing-chain-maintenance-guide/",
     "label": "Correa o cadena de distribución",
     "note": "Cuál lleva el coche y qué va a necesitar."
    },
    {
-    "href": "../blog/engine-oil-grades-explained-5w30-vs-0w20.html",
+    "href": "/guides/engine-oil-grades-explained-5w30-vs-0w20/",
     "label": "Grados del aceite de motor",
     "note": "Qué significan los números y cómo elegir."
    }
@@ -199,17 +199,17 @@
   ],
   "links": [
    {
-    "href": "../blog/brake-pads-ceramic-vs-semi-metallic.html",
+    "href": "/guides/brake-pads-ceramic-vs-semi-metallic/",
     "label": "Pastillas de freno",
     "note": "Cerámicas o semimetálicas, y cuáles le van a tu forma de conducir."
    },
    {
-    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "href": "/guides/used-car-prepurchase-inspection-checklist/",
     "label": "Revisar un coche usado",
     "note": "La vuelta completa al coche, en orden, de los papeles a la prueba."
    },
    {
-    "href": "../car-types.html",
+    "href": "/cars/types/",
     "label": "Carrocerías",
     "note": "Cómo cambian el tamaño y la forma de unas a otras."
    }
@@ -307,17 +307,17 @@
   ],
   "links": [
    {
-    "href": "../blog/used-car-prepurchase-inspection-checklist.html",
+    "href": "/guides/used-car-prepurchase-inspection-checklist/",
     "label": "Revisar un coche usado",
     "note": "La vuelta completa al coche, en orden, de los papeles a la prueba."
    },
    {
-    "href": "../types/luxury.html",
+    "href": "/cars/types/luxury/",
     "label": "Coches de lujo",
     "note": "Donde la calidad del interior es el motivo para pagar más."
    },
    {
-    "href": "../car-comparison.html",
+    "href": "/compare/",
     "label": "Comparar coches",
     "note": "Pon dos o tres modelos cara a cara."
    }

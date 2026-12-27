@@ -1,7 +1,7 @@
 // Brand page: the garage of the brand. You pick a car in the row at the foot and its photo is there at once. Its 3D model loads behind the photo and takes over by itself when it is ready.
 import { $, $$ } from "./site.js";
 import { motion, touch } from "./turntable.js";
-import { seat, onMesh, whenIdle, calm } from "./live.js";
+import { seat, onMesh, whenSeen, sparing, calm } from "./live.js";
 import { icon } from "./icons.js";
 import { t } from "./lang.js";
 
@@ -23,7 +23,7 @@ const label = (car, text) => { $("[data-label]", car.larger).textContent = text;
 const line = (car, part) => { if (part === null) car.link.style.removeProperty("--load"); else car.link.style.setProperty("--load", Math.max(START, part).toFixed(3)); };
 // seat: where its 3D model goes. A car without one stays as a photo.
 const cars = $$(".bay", track).map((bay, i) => {
-    const car = { bay, link: links[i], note: $("[data-said]", bay), larger: $("[data-turn]", bay), get state() { return car.seat ? car.seat.state : "still"; } };
+    const car = { bay, link: links[i], note: $("[data-said]", bay), tail: $("[data-tail]", bay), tries: 0, larger: $("[data-turn]", bay), get state() { return car.seat ? car.seat.state : "still"; } };
     if (car.larger) car.seat = seat({ id: bay.dataset.car, host: bay, photo: $(".bay__photo", bay), onLoad: (part) => line(car, part), onSpin: () => car.engine.spin() });
     return car;
 });
@@ -37,24 +37,34 @@ function drop(car) {
     order = order.filter((other) => other !== car);
     label(car, t("In 3D", "En 3D"));
     say(car, "");
+    car.bay.classList.remove("is-still");
     line(car, 0);
 }
 
 async function bring(car) {
     say(car, t("Loading it in 3D…", "Cargándolo en 3D…"));
-    if (!await car.seat.bring()) {
-        if (car.state !== "still") return; // sent away in the meantime
+    car.bay.classList.remove("is-still");
+    const came = await car.seat.bring();
+    if (came === null) return; // sent away in the meantime
+    if (!came) {
         line(car, null);
         say(car, car.seat.why);
+        car.tail.textContent = car.seat.why;
+        car.bay.classList.add("is-still");
+        // A line that failed once is often back a moment later.
+        car.tries += 1;
+        if (!sparing() && car.tries < 6) setTimeout(() => { if (car.state !== "still") return; car.seat.state = ""; if (car === cars[now]) follow(0); }, 5000 * car.tries);
         return;
     }
-    car.engine = motion([car.seat.view], { inline: true, isOpen: () => isOpen(car), onMesh, onSpin: (on) => car.seat.spinning(on) });
+    const { posed } = car.seat;
+    car.tail.textContent = t("Drag it to turn it.", "Arrástralo para girarlo.");
+    car.engine = motion([car.seat.view], { inline: true, posed, isOpen: () => isOpen(car), onMesh, onSpin: (on) => car.seat.spinning(on) });
     label(car, t("Enlarge", "Ampliar"));
     say(car, "");
     line(car, null);
     order.push(car);
     order.filter((other) => other !== car && other !== cars[now]).slice(0, Math.max(0, order.length - KEEP)).forEach(drop);
-    car.engine.go(0, 2200);
+    if (posed) car.engine.home(); else car.engine.go(0, 2200);
     resume();
 }
 
@@ -62,7 +72,13 @@ async function bring(car) {
 function follow(wait) {
     clearTimeout(timer);
     const car = cars[now];
-    cars.forEach((other) => { if (other !== car && other.state === "loading") drop(other); });
+    cars.forEach((other) => {
+        if (other === car || !other.seat) return;
+        if (other.state === "loading") { other.seat.halt(); line(other, 0); say(other, ""); }
+        // The one that leaves stays on its platform while it fades out.
+        if (other.seat.posed && other.state !== "ready") setTimeout(() => { if (other !== cars[now] && other.state !== "ready" && other.state !== "loading") drop(other); }, 800);
+    });
+    car.seat?.pose();
     if (car.state === "ready") {
         order = [...order.filter((other) => other !== car), car];
         resume();
@@ -157,12 +173,12 @@ document.addEventListener("close", () => { if (!cars[now].state) follow(0); resu
 // On a phone two viewers of the same car are too much: this one makes room for the full screen one.
 if (KEEP === 1) garage.addEventListener("click", (event) => { if (event.target.closest("[data-turn]") && cars[now].state === "ready") drop(cars[now]); });
 let fits = 0;
-window.addEventListener("resize", () => { clearTimeout(fits); fits = setTimeout(() => { reach(); order.forEach((car) => car.engine.fit()); }, 200); });
+window.addEventListener("resize", () => { clearTimeout(fits); fits = setTimeout(() => { reach(); order.forEach((car) => car.engine.fit()); const { seat: on } = cars[now]; if (on?.posed && on.state !== "ready") on.align(); }, 200); });
 
-/* The start. The first photo comes before anything else; the 3D waits until the page has loaded. */
+/* The start. The first photo comes before anything else, and then its car on the platform. */
 cars.forEach((car, i) => { car.bay.classList.toggle("is-on", i === 0); car.bay.inert = i !== 0; });
 garage.classList.add("is-live");
 reach();
 if (window.location.hash) pick(cars.findIndex((car) => `#${car.bay.id}` === window.location.hash));
 requestAnimationFrame(() => requestAnimationFrame(() => garage.classList.add("is-set")));
-whenIdle(() => { begun = true; follow(0); });
+whenSeen(() => { begun = true; follow(0); });

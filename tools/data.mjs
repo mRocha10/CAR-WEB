@@ -21,7 +21,7 @@ export function write(file, text) {
     if (fs.existsSync(target) && fs.readFileSync(target, "utf8") === text) return;
     fs.mkdirSync(path.dirname(target), { recursive: true });
     for (let attempt = 0; ; attempt += 1) {
-        try { return fs.writeFileSync(target, text); } catch (error) { if (attempt === 20) throw error; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); }
+        try { return fs.writeFileSync(target, text); } catch (error) { if (attempt === 80) throw error; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); }
     }
 }
 export const slugify = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -44,15 +44,18 @@ export const content = { brands: brandTexts(), types: spanish("types.json") || j
 export const credits = json("content/photos.json");
 export const pictures = json("content/pictures.json");
 // The 3D models, shown in Sketchfab's viewer: who published each one, and where its car stands, how big it is and which way it looks.
-export const models = json("content/models.json");
+// The ones of motorcycles and e-scooters are apart: content/ride-models.json.
+const rideModels = json("content/ride-models.json");
+export const models = { ...json("content/models.json"), ...rideModels };
 export const studio = json("content/studio.json");
 if (es) {
     const { shows, alt } = spanish("photos.json");
     Object.entries(credits).filter(([, credit]) => credit.shows).forEach(([id, credit]) => { if (!shows[id]) throw new Error(`${id}: no Spanish note for its photo`); credit.shows = shows[id]; });
     const said = spanish("models.json");
-    Object.entries(models).filter(([, model]) => model.shows).forEach(([id, model]) => { if (!said[id]) throw new Error(`${id}: no Spanish note for its 3D model`); model.shows = said[id]; });
+    Object.values(rideModels).forEach((model) => { if (model.shows) [, model.shows] = model.shows; });
+    Object.entries(models).filter(([id, model]) => model.shows && !rideModels[id]).forEach(([id, model]) => { if (!said[id]) throw new Error(`${id}: no Spanish note for its 3D model`); model.shows = said[id]; });
     Object.entries(pictures).forEach(([name, credit]) => { if (!alt[name]) throw new Error(`${name}: no Spanish alt text`); credit.alt = alt[name]; });
-}
+} else Object.values(rideModels).forEach((model) => { if (model.shows) [model.shows] = model.shows; });
 // Brands with no dealers in the United States. Their dollar prices are conversions. A car of another brand that is not sold there says it itself, with "abroad" in its data.
 const ABROAD = new Set(["alpine", "byd", "citroen", "cupra", "geely", "great-wall", "nio", "peugeot", "renault", "saic", "seat", "skoda", "suzuki", "xpeng"]);
 // Where each brand was founded, for the list of brands and its menu.
@@ -72,7 +75,7 @@ export const cars = brands.flatMap((brand) => {
         const { engine } = spec;
         const ev = (/electric/i.test(engine) && !/hybrid|V6/i.test(engine)) || /range|mpge/i.test(spec.mpg);
         const car = {
-            id: `${brand.key}.${id}`, b: brand.key, m: id, slug: brand.slug, page: `${brand.slug}-${slugify(name)}`, brand: brand.name, model: name, name: name.startsWith(brand.name) ? name : `${brand.name} ${name}`,
+            id: `${brand.key}.${id}`, b: brand.key, m: id, slug: brand.slug, page: `${brand.slug}/${slugify(name)}`, brand: brand.name, model: name, name: name.startsWith(brand.name) ? name : `${brand.name} ${name}`,
             engine, gearbox: spec.transmission, assist: spec.driverAssist, warranty: spec.warranty, version: spec.version, tank: /([\d.]+) kWh/.test(spec.fuelTank) ? spec.fuelTank.replace(/.*?([\d.]+) kWh.*/, "$1 kWh battery") : /gal/i.test(spec.fuelTank) ? spec.fuelTank : null, economy: spec.mpg,
             ev, fuel: ev ? "electric" : /(?<!mild-)hybrid|electric motor/i.test(engine) ? "hybrid" : /diesel/i.test(engine) ? "diesel" : "gas",
             abroad: Boolean(spec.abroad) || ABROAD.has(brand.slug), shape: SHAPE[id] || FROM_IMAGE[spec.image.split("/").pop()], ...readSpecs(spec)
@@ -110,7 +113,7 @@ for (const entry of cars) {
 const unplaced = Object.keys(models).filter((id) => studio[id] !== null && studio[id]?.length !== 4);
 if (unplaced.length && !es) console.warn(`content/studio.json does not say where the car is in ${unplaced.length} pictures: ${unplaced.slice(0, 3).join(", ")}...`);
 for (const [id, model] of Object.entries(models)) {
-    car(id);
+    if (!rideModels[id]) car(id);
     if (!/^[0-9a-f]{32}$/.test(model.uid) || !model.by || !["by", "by-sa"].includes(model.licence) || !(model.mb > 0) || model.at?.length !== 3 || !(model.long > 0) || !(model.wide > 0) || !(model.high > 0) || typeof model.nose !== "number") throw new Error(`${id}: 3D model without all its data in content/models.json`);
     // body: the pieces that carry the paint, and the color they came with, or the one of ours they start with.
     const { body } = model;
@@ -126,7 +129,7 @@ for (const [name, { alt, by, licence, page: href }] of Object.entries(pictures))
 export const picture = (name) => { if (!pictures[name]) throw new Error(`No photo ${name} in content/pictures.json`); return pictures[name]; };
 // What the photo shows, for readers who cannot see it, and who took it.
 export const pictured = (entry) => esc(credits[entry.id].shows || entry.name);
-export const signed = ({ by, licence, page: href }) => `<a href="${esc(href)}">${esc(by)}</a> (<a href="${LICENCE[licence]}">${licence}</a>)`;
+export const signed = ({ by, licence, page: href }) => `<a href="${esc(href)}" translate="no">${esc(by)}</a> (<a href="${LICENCE[licence]}">${licence === "Public domain" ? t("public domain", "dominio público") : licence}</a>)`;
 export const source = (entry) => signed(credits[entry.id]);
 
 export const pick = (key, list) => {
@@ -146,10 +149,10 @@ export const modelOf = named;
 const samples = json("content/pairs.json").map((pair) => pair.map(car));
 const key = (list) => list.map((entry) => entry.id).sort().join("+");
 export const pairs = [...samples, ...brands.map((brand) => brand.text.versus.map((name) => named(name, brand)))].filter((pair, index, all) => all.findIndex((other) => key(other) === key(pair)) === index);
-const pairAddress = new Map(pairs.map((pair) => [key(pair), `/subPages/compare/${pair[0].page}-vs-${pair[1].page}.html`]));
+const pairAddress = new Map(pairs.map((pair) => [key(pair), `/compare/${pair.map((entry) => entry.page.replace("/", "-")).join("-vs-")}/`]));
 export const pairUrl = (pair) => pairAddress.get(key(pair));
 // The twelve the comparison page offers to start with. In Spanish, more of the cars sold in Spain and Latin America; every one has its own page.
 export const starters = es ? [["seat.leon", "skoda.octavia"], ["peugeot.208", "renault.clio"], ["renault.captur", "peugeot.2008"], ["volkswagen.golf", "mazda.mazda3"], ["toyota.rav4", "honda.crv"], ["hyundai.tucson", "kia.sportage"], ["tesla.model_3", "bmw.i4"], ["byd.seal", "tesla.model_3"], ["audi.a4", "mercedes.c_class"], ["bmw.x5", "mercedes.gle"], ["porsche.911", "chevrolet.corvette"], ["ford.mustang", "chevrolet.camaro"]].map((pair) => pair.map(car)) : samples.slice(0, 12);
 if (starters.some((pair) => !pairUrl(pair))) throw new Error("A starting comparison has no page of its own");
 // A pair with its own page links there. Anything else opens the comparison tool.
-export const compareUrl = (list) => pairUrl(list) || `/subPages/car-comparison.html?${list.map((entry, i) => `c${i + 1}b=${entry.b}&amp;c${i + 1}m=${entry.m}`).join("&amp;")}`;
+export const compareUrl = (list) => pairUrl(list) || `/compare/?${list.map((entry, i) => `c${i + 1}b=${entry.b}&amp;c${i + 1}m=${entry.m}`).join("&amp;")}`;

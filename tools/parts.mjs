@@ -3,35 +3,41 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { icon } from "../js/icons.js";
 import { es, t } from "../js/lang.js";
+import { place, inSpanish } from "../js/paths.js";
 
-export { icon };
+export { icon, place };
 export { slot, inches, size } from "../js/slot.js";
-export { carUrl, photoOf, card, cutOf, cut, thumb } from "../js/photo.js";
+export { carUrl, photoOf, card, cutOf, cut, thumb, faces } from "../js/photo.js";
 
 export const SITE = "https://enginestarters.org";
-// Where the pages of this language start.
-export const PLACE = es ? "/es" : "";
-export const HOME = SITE + PLACE;
+// The whole address of a page, in the language of this build.
+export const full = (path) => SITE + place(path);
 
 // Browsers keep the scripts for some minutes. With the version in the address, a new page never runs with half of the old ones: the map below sends every import to it.
 const here = new URL("../", import.meta.url);
 const versions = {};
 const versioned = (file) => (versions[file] ||= `${file}?v=${createHash("sha256").update(fs.readFileSync(new URL(`.${file}`, here), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 8)}`);
+// The scripts import each other, and the browser finds out one step at a time. With this it asks for all of them at once.
+const imports = {};
+const importsOf = (file) => (imports[file] ||= [...fs.readFileSync(new URL(`.${file}`, here), "utf8").matchAll(/^import [^;]*?from "\.\/([\w-]+\.js)";/gm)].map(([, name]) => `/js/${name}`));
+function every(files, found = new Set()) { files.forEach((file) => { if (!found.has(file)) { found.add(file); every(importsOf(file), found); } }); return found; }
 const scriptMap = JSON.stringify({ imports: Object.fromEntries(fs.readdirSync(new URL("js/", here)).filter((name) => name.endsWith(".js") && !["glide.js", "ads.js"].includes(name)).sort().map((name) => [`/js/${name}`, versioned(`/js/${name}`)])) });
 export const MAIL = "contact@enginestarters.org";
 export const esc = (text) => String(text).replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const mark = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#131414"/><circle cx="15" cy="15" r="11.6" fill="#0b5e47"/><path d="M15 7.6v6.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10.9 10.7a6 6 0 1 0 8.2 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
-// The five doors of the site. Each one opens a panel in the header (js/menu.js); without JavaScript it is a plain link. The last value says which pages are behind it.
+// The doors of the site: one for each kind of vehicle, and the comparison and the guides, which are about all of them. Each one opens a panel in the header (js/menu.js); without JavaScript it is a plain link. The last value says which pages are behind it.
 const NAV = [
-    ["brands", "/subPages/brands.html", t("Brands", "Marcas"), /^\/subPages\/(brands|cars\/)/],
-    ["types", "/subPages/car-types.html", t("Body styles", "Carrocerías"), /^\/subPages\/(car-types|types\/)/],
-    ["compare", "/subPages/car-comparison.html", t("Compare", "Comparar"), /^\/subPages\/(car-comparison|compare\/)/],
-    ["turn", "/subPages/cars-in-3d.html", t("Cars in 3D", "Coches en 3D"), /^\/subPages\/cars-in-3d/],
-    ["guides", "/subPages/blog.html", t("Guides", "Guías"), /^\/subPages\/(blog|components)/]
+    ["cars", "/cars/", t("Cars", "Coches"), /^\/cars\//],
+    ["bikes", "/motorcycles/", t("Motorcycles", "Motos"), /^\/motorcycles\//],
+    ["scooters", "/e-scooters/", t("E-scooters", "Patinetes"), /^\/e-scooters\//],
+    ["used", "/used/", t("Used", "Segunda mano"), /^\/used\//],
+    ["compare", "/compare/", t("Compare", "Comparar"), /^\/compare\//],
+    ["guides", "/guides/", t("Guides", "Guías"), /^\/(guides|parts|glossary)\//]
 ];
-const FINDER = "/subPages/find-your-car.html";
+// The one question behind the whole site: js/choose.js answers it with a car, a motorcycle or a scooter.
+const CHOOSE = "/choose/";
 const isHere = (path, href, behind) => (path === href ? ' aria-current="page"' : behind.test(path) ? ' aria-current="true"' : "");
 
 // The same page in the other language. page() fills in the address once the rest of the links are ready.
@@ -41,21 +47,24 @@ const header = (path) => `<a class="skip" href="#main">${t("Skip to main content
 <header class="head"><div class="wrap head__in">
 <a class="brand" href="/">${mark}Engine Starters</a>
 <nav class="nav" id="nav" aria-label="${t("Main", "Principal")}"><ul>${NAV.map(([key, href, label, behind]) => `<li data-menu-item="${key}"><a href="${href}"${isHere(path, href, behind)}>${label}</a><button class="nav__open" type="button" aria-expanded="false" aria-label="${t(`Open the menu: ${label}`, `Abrir el menú: ${label}`)}">${icon.down}</button></li>`).join("")}</ul></nav>
-<div class="head__tools"><button class="tool tool--search" type="button" data-search>${icon.search}<span class="tool__label">${t("Search", "Buscar")}</span><kbd aria-hidden="true">/</kbd></button>${other(path, "tool tool--lang")}<a class="btn" href="${FINDER}"${path === FINDER ? ' aria-current="page"' : ""}>${t("Find your car", "Busca tu coche")}</a><button class="tool menu-btn" type="button" data-menu aria-haspopup="dialog">${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span></button></div>
+<div class="head__tools"><button class="tool tool--search" type="button" data-search>${icon.search}<span class="tool__label">${t("Search", "Buscar")}</span><kbd aria-hidden="true">/</kbd></button>${other(path, "tool tool--lang")}<a class="btn" href="${CHOOSE}"${path === CHOOSE ? ' aria-current="page"' : ""}>${t("What suits you?", "¿Qué te conviene?")}</a><button class="tool menu-btn" type="button" data-menu aria-haspopup="dialog">${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span></button></div>
 </div><div class="head__floor" aria-hidden="true"></div></header>`;
 
 // On phones and upright tablets the same doors are at the foot of the screen, within reach of the thumb.
 const dock = (path, dark) => {
     const link = (key, picture, label) => { const [, href, name, behind] = NAV.find((entry) => entry[0] === key); return `<a href="${href}" data-dock="${key}"${isHere(path, href, behind)}>${picture}<span>${label || name}</span></a>`; };
-    return `<nav class="dock${dark ? " is-dark" : ""}" aria-label="${t("Shortcuts", "Accesos rápidos")}">${link("brands", icon.garage)}${link("turn", icon.cube, t("In 3D", "En 3D"))}<button type="button" data-search>${icon.search}<span>${t("Search", "Buscar")}</span></button>${link("compare", icon.versus)}<button type="button" data-menu aria-haspopup="dialog">${icon.menu}<span>${t("Menu", "Menú")}</span></button></nav>`;
+    return `<nav class="dock${dark ? " is-dark" : ""}" aria-label="${t("Shortcuts", "Accesos rápidos")}">${link("cars", icon.car)}${link("bikes", icon.bike)}<button type="button" data-search>${icon.search}<span>${t("Search", "Buscar")}</span></button>${link("compare", icon.versus)}<button type="button" data-menu aria-haspopup="dialog">${icon.menu}<span>${t("Menu", "Menú")}</span></button></nav>`;
 };
 
+const links = (list) => `<ul>${list.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>`;
 const footer = (path) => `<footer class="foot dark"><div class="wrap">
 <div class="foot__grid">
-<div><a class="brand" href="/">${mark}Engine Starters</a><p>${t("A buyer's guide to cars: side-by-side comparisons, real photos and plain ownership advice.", "Una guía para elegir coche: comparaciones cara a cara, fotos reales y consejos claros.")}</p></div>
-<div><h2>${t("Find a car", "Elige coche")}</h2><ul><li><a href="${FINDER}">${t("Find your car", "Busca tu coche")}</a></li>${NAV.slice(0, 4).map(([, href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></div>
-<div><h2>${t("Learn", "Aprende")}</h2><ul><li><a href="/subPages/blog.html">${t("Guides", "Guías")}</a></li><li><a href="/subPages/components.html">${t("Components", "Componentes")}</a></li><li><a href="/subPages/about.html">${t("About", "Quiénes somos")}</a></li><li>${other(path, "foot__lang")}</li></ul></div>
-<div><h2>${t("Trust", "Confianza")}</h2><ul><li><a href="/subPages/editorial-policy.html">${t("Editorial policy", "Política editorial")}</a></li><li><a href="/subPages/photo-credits.html">${t("Photo credits", "Autores de las fotos")}</a></li><li><a href="/subPages/privacy-policy.html">${t("Privacy", "Privacidad")}</a></li><li><a href="/subPages/terms-and-conditions.html">${t("Terms", "Condiciones")}</a></li><li><a href="/subPages/contact.html">${t("Contact", "Contacto")}</a></li></ul></div>
+<div class="foot__say"><a class="brand" href="/">${mark}Engine Starters</a><p>${t("The encyclopedia of what moves you: cars, motorcycles and e-scooters, new and used, with figures you can check.", "La enciclopedia de lo que te mueve: coches, motos y patinetes, nuevos y usados, con cifras que puedes comprobar.")}</p><p>${other(path, "foot__lang")}</p></div>
+<div><h2>${t("Cars", "Coches")}</h2>${links([["/cars/", t("All about cars", "Todo sobre coches")], ["/cars/brands/", t("Brands", "Marcas")], ["/cars/types/", t("Body styles", "Carrocerías")], ["/cars/3d/", t("Cars in 3D", "Coches en 3D")], ["/cars/find/", t("Find your car", "Busca tu coche")]])}</div>
+<div><h2>${t("On two wheels", "Sobre dos ruedas")}</h2>${links([["/motorcycles/", t("Motorcycles", "Motos")], ["/motorcycles/types/", t("Types of motorcycle", "Tipos de moto")], ["/motorcycles/licenses/", t("Motorcycle licenses", "Carnets de moto")], ["/e-scooters/", t("E-scooters", "Patinetes")], ["/e-scooters/law/", t("E-scooter law", "Normativa del patinete")]])}</div>
+<div><h2>${t("Decide", "Decidir")}</h2>${links([["/choose/", t("What suits you?", "¿Qué te conviene?")], ["/compare/", t("Compare", "Comparar")], ["/used/", t("Used vehicles", "Segunda mano")], ["/used/checklist/", t("Inspection checklist", "Lista de revisión")], ["/used/recalls/", t("Recalls", "Llamadas a revisión")]])}</div>
+<div><h2>${t("Learn", "Aprende")}</h2>${links([["/guides/", t("Guides", "Guías")], ["/parts/", t("Car components", "Las partes del coche")], ["/glossary/", t("Glossary", "Glosario")]])}</div>
+<div><h2>${t("Trust", "Confianza")}</h2>${links([["/about/", t("About", "Quiénes somos")], ["/editorial-policy/", t("Editorial policy", "Política editorial")], ["/photo-credits/", t("Photo credits", "Autores de las fotos")], ["/privacy/", t("Privacy", "Privacidad")], ["/terms/", t("Terms", "Condiciones")], ["/contact/", t("Contact", "Contacto")]])}</div>
 </div>
 <div class="foot__base"><p>&copy; <span data-year>2026</span> Engine Starters</p><p>${t("Prices and figures are a guide. Confirm them with the manufacturer before you buy.", "Precios y cifras orientativos. Confírmalos con la marca antes de comprar.")}</p></div>
 </div></footer>`;
@@ -66,15 +75,18 @@ export function crumbs(trail) {
 
 const crumbData = (trail, path) => ({
     "@type": "BreadcrumbList",
-    itemListElement: trail.map(([name, href], index) => ({ "@type": "ListItem", position: index + 1, name, item: HOME + (href || path) }))
+    itemListElement: trail.map(([name, href], index) => ({ "@type": "ListItem", position: index + 1, name, item: full(href || path) }))
 });
 export const faqData = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map((entry) => ({ "@type": "Question", name: entry.q, acceptedAnswer: { "@type": "Answer", text: entry.a } })) });
 
 export function page({ path, title, description, main, trail, data = [], image = t("/images/share.jpg", "/images/share-es.jpg"), ads = false, scripts = [], noindex = false, dark = false, cls = "", head = "" }) {
     const bodyClass = [dark && "on-dark", main.includes('<nav class="local"') && "has-local", cls].filter(Boolean).join(" ");
     const graph = [...(trail ? [crumbData(trail, path)] : []), ...data];
-    const address = path === "/index.html" ? "/" : path;
-    const url = HOME + address;
+    const url = full(path);
+    const run = ["/js/site.js", ...scripts, ...(main.includes(" data-live=") ? ["/js/live.js"] : [])];
+    const needs = every(run);
+    // And with a big car on the page, what is known about its model comes along with them.
+    const ahead = [...[...needs].filter((file) => !run.includes(file)).map((file) => `<link rel="modulepreload" href="${versioned(file)}">`), ...(needs.has("/js/live.js") ? [`<link rel="preload" href="${t("/data/models.json", "/data/models-es.json")}" as="fetch" crossorigin>`] : [])].join("\n");
     const html = `<!DOCTYPE html>
 <html lang="${t("en", "es")}">
 <head>
@@ -83,13 +95,14 @@ export function page({ path, title, description, main, trail, data = [], image =
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? "noindex" : "index, follow, max-image-preview:large"}">
-${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hreflang="en" href="${SITE}${address}">\n<link rel="alternate" hreflang="es" href="${SITE}/es${address}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${address}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#f3f3f1"}">
+${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hreflang="en" href="${SITE}${path}">\n<link rel="alternate" hreflang="es" href="${SITE}${inSpanish(path)}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${path}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#f3f3f1"}">
 <link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/logo/touch.png">
 <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${versioned("/js/glide.js")}"></script>
 <link rel="stylesheet" href="${versioned("/css/site.css")}">
 <script type="importmap">${scriptMap}</script>
+${ahead}
 <meta property="og:site_name" content="Engine Starters">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${t("en_US", "es_ES")}">
@@ -98,9 +111,8 @@ ${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hr
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
-${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="module" src="${versioned("/js/site.js")}"></script>
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-${head}${(main.includes(" data-live=") ? [...scripts, "/js/live.js"] : scripts).map((src) => `<script type="module" src="${versioned(src)}"></script>\n`).join("")}${ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="${versioned("/js/ads.js")}"></script>\n` : ""}</head>
+${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}${run.map((src) => `<script type="module" src="${versioned(src)}"></script>\n`).join("")}<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+${head}${ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="${versioned("/js/ads.js")}"></script>\n` : ""}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 ${header(path)}
 <main id="main">
@@ -111,8 +123,8 @@ ${dock(path, dark)}
 </body>
 </html>
 `;
-    // Every address in the templates is the English one. The Spanish pages live under /es/.
-    return (es ? html.replace(/ href="\/(?=subPages\/|[#"])/g, ' href="/es/').replace(/(\d) \$/g, "$1\u00a0$$") : html).replaceAll('href="@other"', `href="${es ? "" : "/es"}${address}"`);
+    // Every address in the templates is the English one (js/paths.js).
+    return (es ? html.replace(/ href="(\/(?!images\/|css\/|js\/|fonts\/|data\/)[^"]*)"/g, (_, href) => ` href="${place(href)}"`).replace(/(\d) \$/g, "$1\u00a0$$") : html).replaceAll('href="@other"', `href="${es ? path : inSpanish(path)}"`);
 }
 
 // A page that opens in the showroom: one photo from edge to edge, the name over it and a few words at its foot.

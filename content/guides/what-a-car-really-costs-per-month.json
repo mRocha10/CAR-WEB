@@ -26,7 +26,7 @@
    }
   ]
  },
- "prose": "<h2>The loan</h2>\n<p>Three things decide the payment: the price after the down payment, the interest rate and the number of months. A longer loan makes the payment smaller and the car more expensive, because you pay interest for longer. It also leaves you owing more than the car is worth for more of the time.</p>\n<p>Ask for the total you will have paid at the end, not only for the monthly figure. It is the easiest way to compare two offers.</p>\n<h2>Gas or electricity</h2>\n<p>Here two similar cars can be far apart. This is what six popular models cost with an average American loan, average mileage and average energy prices.</p>\n{costs:toyota.camry,honda.crv,toyota.rav4,hyundai.ioniq5,tesla.model_y,ford.f150}\n<p>The electric cars cost about half as much to run as the gas ones, and more to buy. If you drive a lot, the first part wins. If you drive little, the second one does. Public fast chargers also cost much more than charging at home.</p>\n<h2>The value it loses</h2>\n<p>A car is worth less every year whether you drive it or not, and the first years are the worst. You do not pay for it each month, so it is easy to forget until you sell. AAA estimates it at $4,422 a year for a new car.</p>\n<ul>\n<li>A car that is two or three years old has already taken the steepest drop.</li>\n<li>Keeping a car longer spreads the loss over more years.</li>\n<li>Look up what the same model sells for used today. It is the best clue to what yours will be worth.</li>\n</ul>\n<h2>Insurance, service and taxes</h2>\n<p>These depend on you as much as on the car: your age, your address, your record and your state. That is why we do not put a number on them. Ask for an insurance quote with the exact version before you sign, because two trims of the same model can differ a lot.</p>\n<h2>Work out your own figure</h2>\n<p>The page of each car on this site has a calculator that starts from these averages. Change the down payment, the rate, the months, your miles and the price you pay for energy, and it keeps your numbers for the next car you open. If you would rather start from a budget, tell the <a href=\"../find-your-car.html\">car finder</a> what you can spend a month.</p>",
+ "prose": "<h2>The loan</h2>\n<p>Three things decide the payment: the price after the down payment, the interest rate and the number of months. A longer loan makes the payment smaller and the car more expensive, because you pay interest for longer. It also leaves you owing more than the car is worth for more of the time.</p>\n<p>Ask for the total you will have paid at the end, not only for the monthly figure. It is the easiest way to compare two offers.</p>\n<h2>Gas or electricity</h2>\n<p>Here two similar cars can be far apart. This is what six popular models cost with an average American loan, average mileage and average energy prices.</p>\n{costs:toyota.camry,honda.crv,toyota.rav4,hyundai.ioniq5,tesla.model_y,ford.f150}\n<p>The electric cars cost about half as much to run as the gas ones, and more to buy. If you drive a lot, the first part wins. If you drive little, the second one does. Public fast chargers also cost much more than charging at home.</p>\n<h2>The value it loses</h2>\n<p>A car is worth less every year whether you drive it or not, and the first years are the worst. You do not pay for it each month, so it is easy to forget until you sell. AAA estimates it at $4,422 a year for a new car.</p>\n<ul>\n<li>A car that is two or three years old has already taken the steepest drop.</li>\n<li>Keeping a car longer spreads the loss over more years.</li>\n<li>Look up what the same model sells for used today. It is the best clue to what yours will be worth.</li>\n</ul>\n<h2>Insurance, service and taxes</h2>\n<p>These depend on you as much as on the car: your age, your address, your record and your state. That is why we do not put a number on them. Ask for an insurance quote with the exact version before you sign, because two trims of the same model can differ a lot.</p>\n<h2>Work out your own figure</h2>\n<p>The page of each car on this site has a calculator that starts from these averages. Change the down payment, the rate, the months, your miles and the price you pay for energy, and it keeps your numbers for the next car you open. If you would rather start from a budget, tell the <a href=\"/cars/find/\">car finder</a> what you can spend a month.</p>",
  "rule": {
   "h": "One rule to remember",
   "p": [
@@ -59,17 +59,17 @@
    "h": "What to read next",
    "items": [
     {
-     "href": "epa-wltp-cltc-electric-range-explained.html",
+     "href": "/guides/epa-wltp-cltc-electric-range-explained/",
      "label": "",
      "note": "How far an electric car really goes."
     },
     {
-     "href": "used-car-prepurchase-inspection-checklist.html",
+     "href": "/guides/used-car-prepurchase-inspection-checklist/",
      "label": "",
      "note": "Let someone else pay for the first years, and check what you are buying."
     },
     {
-     "href": "../car-comparison.html",
+     "href": "/compare/",
      "label": "",
      "note": "See two or three cars with their figures and their cost."
     }

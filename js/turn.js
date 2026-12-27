@@ -4,17 +4,18 @@ import { carUrl, photoOf } from "./photo.js";
 import { icon } from "./icons.js";
 import { credit } from "./credit.js";
 import { paints, connect, shade, wornBy } from "./colors.js";
-import { onMesh } from "./live.js";
+import { onMesh, posable } from "./live.js";
 import { switcher } from "./lamps.js";
 import { calm } from "./flow.js";
-import { viewer, motion, getModels, getScript, spinner, touch, ANGLES } from "./turntable.js";
-import { t, or, number } from "./lang.js";
+import { viewer, motion, side, getModels, getScript, spinner, touch, ANGLES } from "./turntable.js";
+import { t, or, and, number } from "./lang.js";
 
 /* The view itself: a panel as big as the window */
 let panel;
 let views = [];
 let drive = null;
 
+const she = (model) => model.kind === "bike"; // in Spanish a motorcycle is a she
 const weight = (list) => number(Math.max(1, Math.round(list.reduce((sum, model) => sum + model.mb, 0))));
 
 function build() {
@@ -49,37 +50,53 @@ async function openTurn(ids) {
     const list = ids.filter((id) => all[id]).slice(0, 2).map((id) => ({ id, ...all[id] }));
     if (!list.length) return;
     const names = list.map((model) => model.name);
+    const turnIt = she(list[0]) ? "girarla" : "girarlo";
     // Sizes are compared only when both cars list their length.
     const longest = list.length > 1 && list.every((model) => model.inches) ? Math.max(...list.map((model) => model.inches)) : 0;
     list.forEach((model) => { model.size = longest ? model.inches / longest : 1; });
-    panel.setAttribute("aria-label", t(`${names.join(" and ")} in 3D`, `${names.join(" y ")} en 3D`));
-    panel.classList.remove("is-ready");
+    panel.setAttribute("aria-label", t(`${and(...names)} in 3D`, `${and(...names)} en 3D`));
+    panel.classList.remove("is-ready", "is-posed");
     panel.innerHTML = `<div class="turn__top"><p class="turn__title">${list.length > 1 ? or(...names) : names[0]}</p><button class="turn__shut" type="button" data-shut autofocus>${icon.close}<span>${t("Close", "Cerrar")}</span></button></div>
 <div class="turn__cars" style="--n:${list.length}">${list.map((model) => `<div class="turn__car"><div class="turn__frame"><img src="${photoOf(model, window.innerWidth < 600 ? "tall" : "wide")}" alt=""></div>${model.body ? `<div class="rig">${paints(model)}</div>` : ""}</div>`).join("")}</div>
-<p class="turn__wait" role="status">${t(`Bringing in the 3D ${list.length > 1 ? "cars" : "car"}, about ${weight(list)} MB`, `Trayendo ${list.length > 1 ? "los coches" : "el coche"} en 3D, unos ${weight(list)} MB`)}<i></i></p>
-<div class="turn__foot"><div class="turn__angles" role="group" aria-label="${t("Look from", "Mirar desde")}">${ANGLES.map(([label], index) => `<button class="chip" type="button" data-angle="${index}">${label}</button>`).join("")}${list.some((model) => model.lamps) ? switcher("chip") : ""}<button class="chip" type="button" data-spin>${spinner(!calm.matches)}</button></div><div class="turn__notes">${list.map((model) => `<p>${list.length > 1 ? `<b>${model.name}</b>. ` : ""}${credit(model)}${window.location.pathname === carUrl(model) ? "" : ` <a href="${carUrl(model)}">${t(`Figures of the ${model.name}`, `Ficha del ${model.name}`)}</a>.`}</p>`).join("")}${longest ? `<p>${t("Both at the same scale. Turn one and the other follows.", "Los dos a la misma escala. Gira uno y el otro le sigue.")}</p>` : `<p>${touch.matches ? t("Drag to turn it, pinch to get closer, tap to stop it.", "Arrastra para girarlo, pellizca para acercarte, toca para pararlo.") : t("Drag to turn it, scroll to get closer.", "Arrastra para girarlo, usa la rueda para acercarte.")}</p>`}</div></div>`;
+<p class="turn__wait" role="status">${t(`Bringing in the 3D ${list.length > 1 ? "models" : "model"}, about ${weight(list)} MB`, `Trayendo ${list.length > 1 ? "los modelos" : "el modelo"} en 3D, unos ${weight(list)} MB`)}<i></i></p>
+<div class="turn__foot"><div class="turn__angles" role="group" aria-label="${t("Look from", "Mirar desde")}">${ANGLES.map(([label], index) => `<button class="chip" type="button" data-angle="${index}">${label}</button>`).join("")}${list.some((model) => model.lamps) ? switcher("chip") : ""}<button class="chip" type="button" data-spin>${spinner(!calm.matches)}</button></div><div class="turn__notes">${list.map((model) => `<p>${list.length > 1 ? `<b>${model.name}</b>. ` : ""}${credit(model)}${window.location.pathname === carUrl(model) ? "" : ` <a href="${carUrl(model)}">${t(`Figures of the ${model.name}`, `Ficha ${she(model) ? "de la" : "del"} ${model.name}`)}</a>.`}</p>`).join("")}${longest ? `<p>${t("Both at the same scale. Turn one and the other follows.", list.every(she) ? "Las dos a la misma escala. Gira una y la otra la sigue." : "Los dos a la misma escala. Gira uno y el otro le sigue.")}</p>` : `<p>${touch.matches ? t("Drag to turn it, pinch to get closer, tap to stop it.", `Arrastra para ${turnIt}, pellizca para acercarte, toca para ${she(list[0]) ? "pararla" : "pararlo"}.`) : t("Drag to turn it, scroll to get closer.", `Arrastra para ${turnIt}, usa la rueda para acercarte.`)}</p>`}</div></div>`;
     hold(true);
     panel.showModal();
 
-    const mine = [...panel.querySelectorAll(".turn__frame")].map((frame, index) => viewer(list[index], frame, { color: shade(wornBy(list[index]), list[index]) }));
+    const posed = list.every(posable);
+    const mine = [...panel.querySelectorAll(".turn__frame")].map((frame, index) => viewer(list[index], frame, { color: shade(wornBy(list[index]), list[index]), posed }));
     mine.forEach((view) => {
         const row = $("[data-paints]", view.frame.parentElement);
         if (row) view.seat = { wear: connect(row, view.model, () => view) };
     });
     const current = () => panel.open && views === mine;
     views = mine;
+    // The cars on their platforms from the start, in a picture of their models, while the viewer comes.
+    let stands = false;
+    const pose = async () => {
+        await Promise.all(mine.map((view) => view.pose()));
+        if (!current()) return;
+        const stand = () => { side(mine, ANGLES[0][2]); mine.forEach((view) => view.stand()); };
+        stand();
+        stands = true;
+        panel.classList.add("is-posed");
+        const shine = () => { if (!current() || panel.classList.contains("is-ready")) return; stand(); requestAnimationFrame(shine); };
+        requestAnimationFrame(shine);
+        mine.forEach((view) => view.lit().catch(() => {}));
+    };
     try {
+        if (posed) await pose().catch(() => {});
         await getScript();
         if (!current()) return;
         await Promise.all(mine.map((view) => view.start()));
         if (!current()) return;
-        const engine = motion(mine, { home: panel, isOpen: current, onMesh, onSpin(on) { $("[data-spin]", panel).innerHTML = spinner(on); } });
+        const engine = motion(mine, { home: panel, isOpen: current, posed: stands, onMesh, onSpin(on) { $("[data-spin]", panel).innerHTML = spinner(on); } });
         await new Promise((resolve) => { setTimeout(resolve, 260); });
         if (!current()) return;
         engine.begin();
         drive = engine;
         panel.classList.add("is-ready");
-        engine.go(0, 2200);
+        if (stands) engine.home(); else engine.go(0, 2200);
     } catch {
         if (!current()) return;
         const wait = $(".turn__wait", panel);

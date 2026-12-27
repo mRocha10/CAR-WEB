@@ -7,7 +7,7 @@ import { es, t } from "./lang.js";
 const inches = (value) => (es ? metres(value) : `${value.toFixed(1).replace(/\.0$/, "")} in (${metres(value)})`);
 const facts = (list) => list.map((fact) => `<div${fact.best ? ' class="is-best"' : ""}><dt>${fact.label}</dt><dd>${fact.text}</dd></div>`).join("");
 const size = (car) => (car.L ? inches(car.L) : t("Not listed", "Sin dato"));
-const NO_MODEL = t("There is no free 3D model of this car.", "No hay un modelo 3D libre de este coche.");
+const NO_MODEL = t("There is no free 3D model of it.", "No hay un modelo 3D libre.");
 
 // data-said: who made the 3D model that takes the place of the photo (js/live.js).
 function slot(car, max, figures, { removable = false, sizes } = {}) {
