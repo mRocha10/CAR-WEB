@@ -1,7 +1,7 @@
 // The menu. On a wide screen each door of the header opens a panel under it; on the rest a sheet comes up from the foot with the same contents, one level at a time.
 // site.js brings it in when someone reaches for the menu. Without it every door is a plain link.
 import { $, $$, load, hold, getCars, readSeen, openSheet } from "./site.js";
-import { thumb, carUrl } from "./photo.js";
+import { thumb, cutOf, carUrl } from "./photo.js";
 import { show } from "./specs.js";
 import { plain } from "./search.js";
 import { icon } from "./icons.js";
@@ -14,6 +14,8 @@ const getMenu = () => (promise ||= load(t("/data/menu.json", "/data/menu-es.json
 const at = (path) => `${base}/subPages/${path}.html`;
 const shot = (id, size = "card") => `/images/cars/${id.replace(".", "-")}-${size}.webp`;
 const picture = (src, w = 360, h = 240) => `<img src="${src}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`;
+// A car without its background. big: for the pictures wider than 480 pixels.
+const car = (id, pose, big = false) => `<img class="cut" src="${cutOf({ id }, pose, !big)}" width="${big ? 960 : 480}" height="${big ? 540 : 270}" alt="" loading="lazy" decoding="async">`;
 const logo = (slug) => `<img class="plate" src="/images/logos/${slug}.webp" alt="" loading="lazy" decoding="async">`;
 const amount = (n) => `${n} ${n === 1 ? t("car", "coche") : t("cars", "coches")}`;
 const more = (href, label) => `<a class="more" href="${href}">${label}${icon.arrow}</a>`;
@@ -36,13 +38,13 @@ const PANELS = {
         const face = menu.brands.find((brand) => brand.slug === own) || menu.brands.find((brand) => brand.slug === menu.hall);
         return `<div class="mega__in mega__in--brands"><div><ul class="mega__index">${menu.brands.map((brand) => `<li><a href="${at(`brands/${brand.slug}`)}" data-face="${brand.slug}"${isHere(at(`brands/${brand.slug}`))}>${brand.name}</a></li>`).join("")}</ul><p class="mega__foot">${more(at("brands"), t("Brands by country and price", "Marcas por país y por precio"))}</p></div><a class="mega__face" data-mega-face href="${at(`brands/${face.slug}`)}">${faceOf(face)}</a></div>`;
     },
-    types: (menu) => `<div class="mega__in"><ul class="mega__tiles">${menu.types.map((type) => `<li><a href="${at(`types/${type.slug}`)}"${isHere(at(`types/${type.slug}`))}><span class="photo">${picture(shot(type.face, "thumb"))}</span><b>${type.name}</b><small>${amount(type.count)}</small></a></li>`).join("")}</ul></div>`,
-    compare: (menu) => `<div class="mega__in mega__in--compare"><div><h2>${t("Any two cars", "Los dos que quieras")}</h2>${matcher()}</div><div><h2>${t("Or start from one of these", "O empieza por una de estas")}</h2><ul class="mega__pairs">${menu.pairs.map((pair) => `<li><a href="${base}${pair.url}"${isHere(base + pair.url)}><span class="photo">${pair.ids.map((id) => picture(shot(id, "thumb"))).join("")}</span><b>${pair.name}</b></a></li>`).join("")}</ul></div></div>`,
+    types: (menu) => `<div class="mega__in"><ul class="mega__tiles shapes">${menu.types.map((type) => `<li><a href="${at(`types/${type.slug}`)}"${isHere(at(`types/${type.slug}`))}><span class="photo">${car(type.face, "s")}</span><b>${type.name}</b><small>${amount(type.count)}</small></a></li>`).join("")}</ul></div>`,
+    compare: (menu) => `<div class="mega__in mega__in--compare"><div><h2>${t("Any two cars", "Los dos que quieras")}</h2>${matcher()}</div><div><h2>${t("Or start from one of these", "O empieza por una de estas")}</h2><ul class="mega__pairs">${menu.pairs.map((pair) => `<li><a href="${base}${pair.url}"${isHere(base + pair.url)}><span class="photo photo--two">${pair.ids.map((id, index) => car(id, index ? "r" : "l")).join("")}</span><b>${pair.name}</b></a></li>`).join("")}</ul></div></div>`,
     turn: (menu) => `<div class="mega__in"><ul class="mega__cards">${TURN(menu).map(([href, src, name, line]) => `<li><a href="${href}"><span class="photo">${picture(src, 960, 640)}</span><b>${name}</b><small>${line}</small></a></li>`).join("")}</ul></div>`,
     guides: (menu) => `<div class="mega__in mega__in--guides"><div><h2>${t("Buy and look after", "Comprar y cuidar")}</h2><ul class="mega__guides">${menu.guides.map((guide) => reading(guide)).join("")}</ul></div><div><h2>${t("How a car is made", "Las partes del coche")}</h2><ul class="mega__guides">${menu.parts.map((part) => reading(part)).join("")}</ul></div></div>`
 };
 const reading = (entry) => `<li><a href="${base}${entry.url}"${isHere(base + entry.url)}><span class="photo">${picture(`/images/photos/${entry.image}-640.webp`, 640, 451)}</span><span><b>${entry.name}</b>${entry.line ? `<small>${entry.line}</small>` : ""}</span></a></li>`;
-const faceOf = (brand) => `<span class="photo">${picture(shot(brand.face), 960, 640)}</span><span class="mega__name">${logo(brand.slug)}<span><b>${brand.name}</b><small>${aboutBrand(brand)}<br>${in3d(brand)}</small></span></span>`;
+const faceOf = (brand) => `<span class="photo">${car(brand.face, "l", true)}</span><span class="mega__name">${logo(brand.slug)}<span><b>${brand.name}</b><small>${aboutBrand(brand)}<br>${in3d(brand)}</small></span></span>`;
 
 const head = $(".head");
 const floor = $(".head__floor");
@@ -94,7 +96,7 @@ async function reveal(item) {
     item.classList.add("is-open");
     $(".nav__open", item).setAttribute("aria-expanded", "true");
     head.classList.add("is-open");
-    // The floor of the panel is one dark sheet that slides down from behind the header, and moves to the next height when you change door.
+    // The floor of the panel is one sheet that slides down from behind the header, and moves to the next height when you change door.
     floor.style.setProperty("--down", `${panel.offsetHeight}px`);
     veil.classList.add("is-on");
 }
@@ -133,7 +135,7 @@ function panels() {
         if (face.dataset.shows === brand.slug) return;
         face.dataset.shows = brand.slug;
         const image = new Image();
-        image.src = shot(brand.face);
+        image.src = cutOf({ id: brand.face });
         try { await image.decode(); } catch { /* The name and the figures change all the same. */ }
         if (face.dataset.shows !== brand.slug) return;
         face.href = link.href;
@@ -149,16 +151,16 @@ const enter = (item) => { if (item) reveal(item); };
 
 /* ---------- The sheet of phones and tablets ---------- */
 
-const row = (view, src, name, detail) => `<button class="door" type="button" data-view="${view}"><span class="photo">${picture(src)}</span><span><b>${name}</b><small>${detail}</small></span>${icon.arrow}</button>`;
+const row = (view, image, name, detail) => `<button class="door" type="button" data-view="${view}"><span class="photo">${image}</span><span><b>${name}</b><small>${detail}</small></span>${icon.arrow}</button>`;
 const line = (href, name, extra = "") => `<a href="${href}"${isHere(href)}${extra}>${name}</a>`;
 const VIEWS = {
     root: [t("Menu", "Menú"), (menu) => `<a class="btn door__find" href="${at("find-your-car")}">${t("Find your car by budget", "Busca tu coche por presupuesto")}${icon.arrow}</a>
-<div class="doors">${row("brands", shot(menu.brands.find((brand) => brand.slug === menu.hall).face, "thumb"), t("Brands", "Marcas"), t(`${menu.brands.length} garages, ${menu.cars} cars`, `${menu.brands.length} garajes, ${menu.cars} coches`))}${row("types", shot("landrover.defender", "thumb"), t("Body styles", "Carrocerías"), t("From compact to pickup", "Del utilitario a la pickup"))}${row("compare", shot(menu.pairs[0].ids[0], "thumb"), t("Compare", "Comparar"), t("Two or three, side by side", "Dos o tres, cara a cara"))}${row("turn", shot(menu.star, "thumb"), t("Cars in 3D", "Coches en 3D"), t(`${menu.turned} to turn around`, `${menu.turned} para girarlos`))}${row("guides", `/images/photos/${menu.guides[0].image}-640.webp`, t("Guides", "Guías"), t("Buy well, look after it", "Comprar bien y cuidarlo"))}</div>
+<div class="doors">${row("brands", car(menu.brands.find((brand) => brand.slug === menu.hall).face), t("Brands", "Marcas"), t(`${menu.brands.length} garages, ${menu.cars} cars`, `${menu.brands.length} garajes, ${menu.cars} coches`))}${row("types", car("landrover.defender", "s"), t("Body styles", "Carrocerías"), t("From compact to pickup", "Del utilitario a la pickup"))}${row("compare", car(menu.pairs[0].ids[1], "r"), t("Compare", "Comparar"), t("Two or three, side by side", "Dos o tres, cara a cara"))}${row("turn", car(menu.star), t("Cars in 3D", "Coches en 3D"), t(`${menu.turned} to turn around`, `${menu.turned} para girarlos`))}${row("guides", picture(`/images/photos/${menu.guides[0].image}-640.webp`), t("Guides", "Guías"), t("Buy well, look after it", "Comprar bien y cuidarlo"))}</div>
 <div data-seen></div>
 <p class="drawer__links">${line(`${base}/`, t("Home", "Inicio"))}${line(at("about"), t("About", "Quiénes somos"))}${line(at("contact"), t("Contact", "Contacto"))}${line(at("editorial-policy"), t("Editorial policy", "Política editorial"))}${line(at("privacy-policy"), t("Privacy", "Privacidad"))}<a href="${$(".head [data-language]").getAttribute("href")}" lang="${t("es", "en")}" data-drawer-language>${t("Español", "English")}</a></p>`],
     brands: [t("Brands", "Marcas"), (menu) => `<div class="drawer__tools"><input type="search" placeholder="${t("Filter by name", "Filtrar por nombre")}" aria-label="${t("Filter by name", "Filtrar por nombre")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-drawer-filter><div class="chips" role="group" aria-label="${t("Country", "País")}"><button class="chip" type="button" data-land="" aria-pressed="true">${t("All", "Todas")}</button>${menu.lands.map(([key, name]) => `<button class="chip" type="button" data-land="${key}" aria-pressed="false">${name}</button>`).join("")}</div></div><ul class="lines">${menu.brands.map((brand) => `<li data-name="${plain(brand.name)}" data-of="${brand.land}"><a href="${at(`brands/${brand.slug}`)}"${isHere(at(`brands/${brand.slug}`))}>${logo(brand.slug)}<span><b>${brand.name}</b><small>${aboutBrand(brand)}</small></span></a></li>`).join("")}</ul><p class="sheet__none" data-drawer-none hidden>${t("No brand matches that.", "Ninguna marca coincide.")}</p>`],
-    types: [t("Body styles", "Carrocerías"), (menu) => `<ul class="mega__tiles">${menu.types.map((type) => `<li><a href="${at(`types/${type.slug}`)}"${isHere(at(`types/${type.slug}`))}><span class="photo">${picture(shot(type.face, "thumb"))}</span><b>${type.name}</b><small>${amount(type.count)}</small></a></li>`).join("")}</ul>`],
-    compare: [t("Compare", "Comparar"), (menu) => `${matcher()}<h3>${t("Or start from one of these", "O empieza por una de estas")}</h3><ul class="mega__pairs">${menu.pairs.map((pair) => `<li><a href="${base}${pair.url}"><span class="photo">${pair.ids.map((id) => picture(shot(id, "thumb"))).join("")}</span><b>${pair.name}</b></a></li>`).join("")}</ul>`],
+    types: [t("Body styles", "Carrocerías"), (menu) => `<ul class="mega__tiles shapes">${menu.types.map((type) => `<li><a href="${at(`types/${type.slug}`)}"${isHere(at(`types/${type.slug}`))}><span class="photo">${car(type.face, "s")}</span><b>${type.name}</b><small>${amount(type.count)}</small></a></li>`).join("")}</ul>`],
+    compare: [t("Compare", "Comparar"), (menu) => `${matcher()}<h3>${t("Or start from one of these", "O empieza por una de estas")}</h3><ul class="mega__pairs">${menu.pairs.map((pair) => `<li><a href="${base}${pair.url}"><span class="photo photo--two">${pair.ids.map((id, index) => car(id, index ? "r" : "l")).join("")}</span><b>${pair.name}</b></a></li>`).join("")}</ul>`],
     turn: [t("Cars in 3D", "Coches en 3D"), (menu) => `<ul class="mega__cards">${TURN(menu).map(([href, src, name, about]) => `<li><a href="${href}"><span class="photo">${picture(src, 960, 640)}</span><b>${name}</b><small>${about}</small></a></li>`).join("")}</ul>`],
     guides: [t("Guides", "Guías"), (menu) => `<ul class="mega__guides">${menu.guides.map(reading).join("")}</ul><h3>${t("How a car is made", "Las partes del coche")}</h3><ul class="mega__guides">${menu.parts.map(reading).join("")}</ul>`]
 };

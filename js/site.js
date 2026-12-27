@@ -34,8 +34,8 @@ const menus = () => import("./menu.js");
 const nav = $("#nav");
 nav.addEventListener("pointerover", (event) => { if (event.pointerType !== "touch") { const item = event.target.closest("[data-menu-item]"); menus().then(({ enter }) => enter(item && item.matches(":hover") ? item : null)); } }, { once: true });
 nav.addEventListener("focusin", () => menus(), { once: true });
-// With the mouse at hand it is ready before the first visit to the menu, so it opens at once.
-window.addEventListener("load", () => { if (wideMenu.matches) (window.requestIdleCallback || setTimeout)(() => menus(), { timeout: 4000 }); });
+// It is ready before the first visit to the menu, so it opens at once: first on a computer, and on a phone when the page has had time for its own photos.
+window.addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => menus().then(({ getMenu }) => getMenu()).catch(() => {}), { timeout: 4000 }), wideMenu.matches ? 0 : 2500));
 $$("[data-menu]").forEach((button) => button.addEventListener("click", async () => (await menus()).openDrawer()));
 $$('[data-dock="brands"]').forEach((link) => link.addEventListener("click", async (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -61,6 +61,26 @@ window.addEventListener("scroll", () => {
     const gap = local ? before - local.getBoundingClientRect().top : 0;
     if (gap && !calm.matches) local.animate([{ transform: `translateY(${gap}px)` }, { transform: "none" }], { duration: 360, easing: "cubic-bezier(.23, 1, .32, 1)" });
 }, { passive: true });
+
+// The header and the bars take the color of what is under them: dark over the hall where the cars turn, light over the rest.
+const head = $(".head");
+const dock = $(".dock");
+const halls = $$(".walk, .garage, .room");
+// The page that follows the hall has round corners, so the bar waits until they have gone under it.
+const over = (nodes, y) => nodes.some((node) => { const { top, bottom } = node.getBoundingClientRect(); return top <= y && bottom > y - 30; });
+const tint = () => {
+    const down = document.body.classList.contains("is-down");
+    const dark = over(halls, (down ? 0 : head.offsetHeight) + (local && local.getBoundingClientRect().top <= (down ? 1 : head.offsetHeight + 1) ? local.offsetHeight : 0) + 1);
+    dock.classList.toggle("is-dark", over([...halls, $(".foot")], window.innerHeight - 24));
+    if (dark === document.body.classList.contains("on-dark")) return;
+    document.body.classList.toggle("on-dark", dark);
+    $('meta[name="theme-color"]').content = dark ? "#08090a" : "#f3f3f1";
+};
+let tinting = 0;
+const askTint = () => { tinting ||= requestAnimationFrame(() => { tinting = 0; tint(); }); };
+window.addEventListener("scroll", askTint, { passive: true });
+window.addEventListener("resize", askTint);
+askTint();
 
 /* Search sheet: finds pages and cars, or picks a car for the comparison */
 let sheet;
@@ -117,7 +137,7 @@ async function fill(text) {
             return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${carUrl(car)}">${inner}${icon.arrow}</a>`;
         };
         // Every result has its picture: the logo of a brand, the car of a body style, the two cars of a comparison.
-        const pageHit = ([kind, name, href, , image]) => `<a class="hit" role="option" href="${href}">${image ? `<div class="hit__photo${kind === "Brand" ? " hit__photo--logo" : ""}">${image.split(",").map((src) => `<img src="${src}" alt="" loading="lazy" decoding="async">`).join("")}</div>` : `<div class="hit__photo hit__photo--icon">${icon.arrow}</div>`}<span>${name}<small>${KIND_WORD[kind]}</small></span>${icon.arrow}</a>`;
+        const pageHit = ([kind, name, href, , image]) => `<a class="hit" role="option" href="${href}">${image ? `<div class="hit__photo${kind === "Brand" ? " hit__photo--logo" : ""}">${image.split(",").map((src) => `<img${src.includes("/studio/") ? ' class="cut"' : ""} src="${src}" alt="" loading="lazy" decoding="async">`).join("")}</div>` : `<div class="hit__photo hit__photo--icon">${icon.arrow}</div>`}<span>${name}<small>${KIND_WORD[kind]}</small></span>${icon.arrow}</a>`;
         const chips = (list, kind) => `<div class="sheet__chips sheet__chips--${kind}">${list.map(([, name, href, , image]) => `<a class="hit" role="option" href="${href}">${kind === "logos" ? `<img src="${image}" alt="" loading="lazy" decoding="async">` : ""}<span>${name}</span></a>`).join("")}</div>`;
         const of = (kind) => pages.filter((entry) => entry[0] === kind);
         let html;
@@ -270,7 +290,7 @@ function speaksSpanish() {
     note.className = "speaks";
     note.lang = "es";
     note.setAttribute("aria-label", "Idioma");
-    note.innerHTML = `<p>Esta página también está en español.</p><button class="btn" type="button">Ver en español</button><button class="speaks__close" type="button" aria-label="Cerrar">${icon.close}</button>`;
+    note.innerHTML = `<p>También está en español.</p><button class="btn" type="button">Ver en español</button><button class="speaks__close" type="button" aria-label="Cerrar">${icon.close}</button>`;
     const [go, close] = $$("button", note);
     go.addEventListener("click", () => twin.click());
     close.addEventListener("click", () => { asked(); note.hidden = true; });

@@ -11,7 +11,7 @@
         return area.width > 0 && Math.min(area.bottom, innerHeight) - Math.max(area.top, 0) > Math.min(area.height, innerHeight) * .4;
     };
     var opening = function () {
-        var node = document.querySelector(".walk, .garage");
+        var node = document.querySelector(".walk, .garage, .cover__photo");
         return node && inView(node) ? node : null;
     };
     // The photo of the link that leads to that page.
@@ -48,7 +48,7 @@
         var photo = link && (link.querySelector(".photo") || (link.closest("li, tr") || link).querySelector(".photo, .cell-car__photo"));
         var images = photo ? photo.querySelectorAll("img") : [];
         if (images.length !== 1 || /compar|find-your/.test(link.pathname) || (navigator.connection && navigator.connection.saveData)) return;
-        var address = images[0].src.replace(/-(card|thumb|1216|640)\.webp$/, innerWidth < 600 ? "-tall.webp" : "-wide.webp");
+        var address = images[0].src.replace("/images/studio/", "/images/cars/").replace(/-(card|thumb|[lrs](-480)?)\.webp$/, innerWidth < 600 ? "-tall.webp" : "-wide.webp").replace(/(\/images\/photos\/.*)-640\.webp$/, "$1-1216.webp");
         if (asked[address]) return;
         asked[address] = setTimeout(function () { new Image().src = address; }, event.type === "touchstart" ? 0 : 90);
         link.addEventListener("pointerleave", function () { clearTimeout(asked[address]); }, { once: true });

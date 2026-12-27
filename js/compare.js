@@ -4,7 +4,7 @@ import { $, getCars, openSheet, compareUrl, readList } from "./site.js";
 import { createStage } from "./stage.js";
 import { rivals } from "./rivals.js";
 import { results, sizes, GARAGE, LIMITS, dollars } from "./verdict.js";
-import { card } from "./photo.js";
+import { cut } from "./photo.js";
 import { icon } from "./icons.js";
 import { appear, shift } from "./flow.js";
 import { t, or } from "./lang.js";
@@ -46,7 +46,7 @@ function fromAddress() {
 }
 const isOwn = (list) => list.map((car) => car.id).join() === own.join();
 
-const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Compare it with", "Compáralo con")}</h2><p class="lead">${t(`The closest to the ${car.name} in body, price and size. Or choose any other car above.`, `Los más parecidos al ${car.name} en forma, precio y tamaño. O elige cualquier otro arriba.`)}</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo photo--one">${card(other, { sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${Math.abs(other.price - car.price) < 100 ? t("About the same price", "Casi el mismo precio") : `${dollars(Math.abs(other.price - car.price))} ${other.price > car.price ? t("more", "más") : t("less", "menos")}`}</span></button>`).join("")}</div></div></section>`;
+const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Compare it with", "Compáralo con")}</h2><p class="lead">${t(`The closest to the ${car.name} in body, price and size. Or choose any other car above.`, `Los más parecidos al ${car.name} en forma, precio y tamaño. O elige cualquier otro arriba.`)}</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo">${cut(other, { pose: "r", sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${Math.abs(other.price - car.price) < 100 ? t("About the same price", "Casi el mismo precio") : `${dollars(Math.abs(other.price - car.price))} ${other.price > car.price ? t("more", "más") : t("less", "menos")}`}</span></button>`).join("")}</div></div></section>`;
 
 // Two cars can be turned side by side. With three, or with one that has no 3D model, there is no button.
 const both = () => (stage.cars.length === 2 && stage.cars.every((car) => car.turn) ? `<button class="btn btn--line" type="button" data-turn="${stage.cars.map((car) => car.id).join()}">${icon.cube}${t("Both in 3D", "Los dos en 3D")}</button>` : "");

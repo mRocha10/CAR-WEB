@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSpecs, metric } from "../js/specs.js";
 import { SHAPE, FROM_IMAGE, styles } from "./shapes.mjs";
-import { photoOf, carUrl, esc } from "./parts.mjs";
+import { photoOf, cutOf, carUrl, esc } from "./parts.mjs";
 import { es, t } from "../js/lang.js";
 import { inSpanish } from "./spec-es.mjs";
 import { SHADES } from "../js/colors.js";
@@ -45,6 +45,7 @@ export const credits = json("content/photos.json");
 export const pictures = json("content/pictures.json");
 // The 3D models, shown in Sketchfab's viewer: who published each one, and where its car stands, how big it is and which way it looks.
 export const models = json("content/models.json");
+export const studio = json("content/studio.json");
 if (es) {
     const { shows, alt } = spanish("photos.json");
     Object.entries(credits).filter(([, credit]) => credit.shows).forEach(([id, credit]) => { if (!shows[id]) throw new Error(`${id}: no Spanish note for its photo`); credit.shows = shows[id]; });
@@ -80,6 +81,7 @@ export const cars = brands.flatMap((brand) => {
         car.styles = styles(car);
         if (es) inSpanish(car);
         if (models[car.id]) car.turn = 1;
+        if (studio[car.id] === null) car.front = 1; // its picture for the lists is its photo cut out, so there is none from the side
         // Only the build needs these, so they stay out of data/cars.json.
         Object.defineProperty(car, "notes", { value: { model: name, sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint } });
         return car;
@@ -101,6 +103,12 @@ for (const entry of cars) {
     if (!credit?.by || !credit.page || !LICENCE[credit.licence]) throw new Error(`${entry.id}: photo without a complete credit in content/photos.json`);
     ["wide", "tall", "card", "thumb"].forEach((size) => { if (!fs.existsSync(path.join(root, photoOf(entry, size)))) throw new Error(`${entry.id}: no ${photoOf(entry, size)}`); });
 }
+// And a picture without its background, from the two sides, for the lists. The ones with a 3D model are also seen from the side: content/studio.json says where the car is in that picture, or null if there is none.
+for (const entry of cars) {
+    ["l", "r", ...(entry.turn && !entry.front ? ["s"] : [])].forEach((pose) => [false, true].forEach((small) => { if (!fs.existsSync(path.join(root, cutOf(entry, pose, small)))) throw new Error(`${entry.id}: no ${cutOf(entry, pose, small)}`); }));
+}
+const unplaced = Object.keys(models).filter((id) => studio[id] !== null && studio[id]?.length !== 4);
+if (unplaced.length && !es) console.warn(`content/studio.json does not say where the car is in ${unplaced.length} pictures: ${unplaced.slice(0, 3).join(", ")}...`);
 for (const [id, model] of Object.entries(models)) {
     car(id);
     if (!/^[0-9a-f]{32}$/.test(model.uid) || !model.by || !["by", "by-sa"].includes(model.licence) || !(model.mb > 0) || model.at?.length !== 3 || !(model.long > 0) || !(model.wide > 0) || !(model.high > 0) || typeof model.nose !== "number") throw new Error(`${id}: 3D model without all its data in content/models.json`);
@@ -113,7 +121,7 @@ for (const [id, model] of Object.entries(models)) {
 // The same rule for the photos of the guides and the components.
 for (const [name, { alt, by, licence, page: href }] of Object.entries(pictures)) {
     if (!alt || !by || !href || !LICENCE[licence]) throw new Error(`${name}: photo without a complete credit in content/pictures.json`);
-    ["wide", "tall", "1216", "640"].forEach((size) => { if (!fs.existsSync(path.join(root, `images/photos/${name}-${size}.webp`))) throw new Error(`No images/photos/${name}-${size}.webp`); });
+    ["1560", "1216", "640"].forEach((size) => { if (!fs.existsSync(path.join(root, `images/photos/${name}-${size}.webp`))) throw new Error(`No images/photos/${name}-${size}.webp`); });
 }
 export const picture = (name) => { if (!pictures[name]) throw new Error(`No photo ${name} in content/pictures.json`); return pictures[name]; };
 // What the photo shows, for readers who cannot see it, and who took it.

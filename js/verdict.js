@@ -1,7 +1,7 @@
 // What a comparison says in words, bars, sizes and details. Pure text: the build uses it for the finished pages and the comparison tool for every change.
 import { METRICS, metric, winners, headline, show, economy, economyKey, metres, NONE } from "./specs.js";
 import { inches } from "./slot.js";
-import { carUrl } from "./photo.js";
+import { carUrl, cutOf, SIDE } from "./photo.js";
 import { es, t, number, dollars, list, metric as units } from "./lang.js";
 
 // Names such as "Model 3" or "F-150" never break in two.
@@ -104,12 +104,28 @@ function fit(car, garage) {
     if (over.length) return { fits: false, say: `Does not fit. ${over.map((entry) => `${amount(entry.left)} too ${{ length: "long", width: "wide", height: "tall" }[entry.side]}`).join(", ")}.` };
     return { fits: true, say: `Fits, with ${amount(spare[0].left)} left in length, ${amount(spare[1].left)} in width and ${amount(spare[2].left)} in height.` };
 }
+// The garage from the side, with the car inside at its real scale: its nose near the back wall and the door behind it.
+function parked(car, garage, group) {
+    const meters = (value) => value * 0.0254;
+    const [long, high] = [meters(garage.length * UNIT), meters(garage.height * UNIT)];
+    const edge = 0.25;
+    // Every drawing of the group takes the same space, so the cars can be compared with each other too.
+    const wide = Math.max(long, ...group.map((other) => meters(other.L || 0) + 0.3)) + edge * 2;
+    const tall = Math.max(high, ...group.map((other) => meters(other.H || 0))) + edge * 2;
+    const part = (value, of) => `${(value / of * 100).toFixed(2)}%`;
+    const length = meters(car.L);
+    const nose = Math.min(0.3, Math.max(0, (long - length) / 2));
+    const picture = car.turn && !car.front
+        ? `<img class="park__car" src="${cutOf(car, "s")}" width="960" height="540" alt="" loading="lazy" decoding="async" style="left:${part(edge + nose + length / 2 - SIDE.wide / 2, wide)};bottom:${part(edge - SIDE.floor, tall)};width:${part(SIDE.wide, wide)}">`
+        : `<i class="park__box" style="left:${part(edge + nose, wide)};bottom:${part(edge, tall)};width:${part(length, wide)};height:${part(meters(car.H), tall)}"></i>`;
+    return `<div class="park" style="aspect-ratio:${wide.toFixed(3)} / ${tall.toFixed(3)}" aria-hidden="true"><i class="park__room" style="left:${part(edge, wide)};bottom:${part(edge, tall)};width:${part(long, wide)};height:${part(high, tall)}"></i>${picture}</div>`;
+}
 function sizes(group, garage) {
-    return `<div class="sizes">${SIDES.map(([side, key, label]) => {
+    return `<ul class="fits" style="--cars:${group.length}">${group.map((car) => { const { fits, say } = fit(car, garage); return `<li${fits === false ? ' class="is-over"' : ""}>${car.L ? parked(car, garage, group) : ""}<b>${car.name}</b>${say}</li>`; }).join("")}</ul><div class="sizes">${SIDES.map(([side, key, label]) => {
         const room = garage[side] * UNIT;
         const top = Math.max(room, ...group.map((car) => car[key] || 0));
         return `<div class="size" style="--room:${(room / top).toFixed(4)}"><h3>${label}</h3><ul>${group.map((car) => `<li${car[key] > room ? ' class="is-over"' : ""}><span>${car.name}</span><i style="--v:${((car[key] || 0) / top).toFixed(4)}"></i><b>${car[key] ? inches(car[key]) : t("Not listed", "Sin dato")}</b></li>`).join("")}</ul><p>${es ? `Tu garaje: ${metres(room)}` : `Your garage: ${garage[side]} ft`}</p></div>`;
-    }).join("")}</div><ul class="fits" style="--cars:${group.length}">${group.map((car) => `<li><b>${car.name}</b>${fit(car, garage).say}</li>`).join("")}</ul>`;
+    }).join("")}</div>`;
 }
 const garageForm = (garage = GARAGE) => `<form class="garage-form" data-garage>${SIDES.map(([side, , label]) => `<div class="field"><label for="garage-${side}">${label}, ${t("in feet", "en metros")}</label><input id="garage-${side}" name="${side}" type="number" inputmode="decimal" min="${LIMITS[0]}" max="${LIMITS[1]}" step="${es ? 0.1 : 0.5}" value="${garage[side]}"></div>`).join("")}</form>`;
 
@@ -125,8 +141,8 @@ const cargoText = (car) => (car.cargo === null ? t("Not listed", "Sin dato") : e
 
 // Everything under the photos.
 const results = (group, garage = GARAGE) => `<section class="section" id="which"><div class="wrap"><div class="section__head"><h2>${t("Which one is for you", "Cuál es para ti")}</h2><div class="said">${sentences(group).map((text) => `<p>${whole(text)}</p>`).join("")}</div></div>${choose(group)}</div></section>
-<section class="section surface" id="figures"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Figure by figure", "Cifra a cifra")}</h2><p class="lead">${t("The better figure is in yellow. When there is no yellow, they are level or cannot be ranked.", "La mejor cifra va en amarillo. Si no hay amarillo, están empatados o no se pueden comparar.")}</p></div>${bars(group)}</div></section>
-<section class="section dark" id="fits"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Will it fit in your garage?", "¿Cabe en tu garaje?")}</h2><p class="lead">${t("Measure yours from wall to wall and up to the open door. Widths do not count the mirrors, and you still need room to get out.", "Mide el tuyo de pared a pared y hasta la puerta abierta. El ancho no cuenta los retrovisores, y necesitas sitio para salir.")}</p></div>${garageForm(garage)}<div data-sizes aria-live="polite">${sizes(group, garage)}</div></div></section>
+<section class="section" id="figures"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Figure by figure", "Cifra a cifra")}</h2><p class="lead">${t("The better figure is in green. When there is no green, they are level or cannot be ranked.", "La mejor cifra va en verde. Si no hay verde, están empatados o no se pueden comparar.")}</p></div>${bars(group)}</div></section>
+<section class="section" id="fits"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Will it fit in your garage?", "¿Cabe en tu garaje?")}</h2><p class="lead">${t("Measure yours from wall to wall and up to the open door. Widths do not count the mirrors, and you still need room to get out.", "Mide el tuyo de pared a pared y hasta la puerta abierta. El ancho no cuenta los retrovisores, y necesitas sitio para salir.")}</p></div><div class="panel">${garageForm(garage)}<div data-sizes aria-live="polite">${sizes(group, garage)}</div></div></div></section>
 <section class="section" id="details"><div class="wrap"><div class="section__head"><h2>${t("Everything else", "Todo lo demás")}</h2></div>${details(group)}<p class="note" style="margin-top:1.25rem">${t("Figures are a guide and include past models. Cargo is with the rear seats up and any third row folded. They change with year, market and trim, so confirm them with the manufacturer or dealer. Each car's page lists where its figures come from.", "Las cifras son orientativas e incluyen modelos de otros años. El maletero se mide con los asientos traseros puestos y la tercera fila plegada. Cambian con el año, el país y el acabado: confírmalas con la marca. La página de cada coche enlaza de dónde salen.")}</p></div></section>`;
 
 export { dollars, whole, sentences, reasons, choose, bars, fit, sizes, garageForm, GARAGE, LIMITS, details, sizeText, cargoText, results };

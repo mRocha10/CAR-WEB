@@ -6,7 +6,7 @@ import { es, t } from "../js/lang.js";
 
 export { icon };
 export { slot, inches, size } from "../js/slot.js";
-export { carUrl, photoOf, card, thumb } from "../js/photo.js";
+export { carUrl, photoOf, card, cutOf, cut, thumb } from "../js/photo.js";
 
 export const SITE = "https://enginestarters.org";
 // Where the pages of this language start.
@@ -21,7 +21,7 @@ const scriptMap = JSON.stringify({ imports: Object.fromEntries(fs.readdirSync(ne
 export const MAIL = "contact@enginestarters.org";
 export const esc = (text) => String(text).replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const mark = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#101416"/><circle cx="15" cy="15" r="11.4" fill="#ffcc00"/><path d="M15 7.6v6.2" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/><path d="M10.9 10.7a6 6 0 1 0 8.2 0" fill="none" stroke="#101416" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const mark = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#131414"/><circle cx="15" cy="15" r="11.6" fill="#0b5e47"/><path d="M15 7.6v6.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10.9 10.7a6 6 0 1 0 8.2 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
 // The five doors of the site. Each one opens a panel in the header (js/menu.js); without JavaScript it is a plain link. The last value says which pages are behind it.
 const NAV = [
@@ -41,13 +41,13 @@ const header = (path) => `<a class="skip" href="#main">${t("Skip to main content
 <header class="head"><div class="wrap head__in">
 <a class="brand" href="/">${mark}Engine Starters</a>
 <nav class="nav" id="nav" aria-label="${t("Main", "Principal")}"><ul>${NAV.map(([key, href, label, behind]) => `<li data-menu-item="${key}"><a href="${href}"${isHere(path, href, behind)}>${label}</a><button class="nav__open" type="button" aria-expanded="false" aria-label="${t(`Open the menu: ${label}`, `Abrir el menú: ${label}`)}">${icon.down}</button></li>`).join("")}</ul></nav>
-<div class="head__tools"><button class="tool tool--search" type="button" data-search>${icon.search}<span class="tool__label">${t("Search", "Buscar")}</span><kbd aria-hidden="true">/</kbd></button>${other(path, "tool tool--lang")}<a class="btn btn--ink" href="${FINDER}"${path === FINDER ? ' aria-current="page"' : ""}>${t("Find your car", "Busca tu coche")}</a><button class="tool menu-btn" type="button" data-menu aria-haspopup="dialog">${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span></button></div>
+<div class="head__tools"><button class="tool tool--search" type="button" data-search>${icon.search}<span class="tool__label">${t("Search", "Buscar")}</span><kbd aria-hidden="true">/</kbd></button>${other(path, "tool tool--lang")}<a class="btn" href="${FINDER}"${path === FINDER ? ' aria-current="page"' : ""}>${t("Find your car", "Busca tu coche")}</a><button class="tool menu-btn" type="button" data-menu aria-haspopup="dialog">${icon.menu}<span class="tool__label">${t("Menu", "Menú")}</span></button></div>
 </div><div class="head__floor" aria-hidden="true"></div></header>`;
 
 // On phones and upright tablets the same doors are at the foot of the screen, within reach of the thumb.
-const dock = (path) => {
+const dock = (path, dark) => {
     const link = (key, picture, label) => { const [, href, name, behind] = NAV.find((entry) => entry[0] === key); return `<a href="${href}" data-dock="${key}"${isHere(path, href, behind)}>${picture}<span>${label || name}</span></a>`; };
-    return `<nav class="dock" aria-label="${t("Shortcuts", "Accesos rápidos")}">${link("brands", icon.garage)}${link("turn", icon.cube, t("In 3D", "En 3D"))}<button type="button" data-search>${icon.search}<span>${t("Search", "Buscar")}</span></button>${link("compare", icon.versus)}<button type="button" data-menu aria-haspopup="dialog">${icon.menu}<span>${t("Menu", "Menú")}</span></button></nav>`;
+    return `<nav class="dock${dark ? " is-dark" : ""}" aria-label="${t("Shortcuts", "Accesos rápidos")}">${link("brands", icon.garage)}${link("turn", icon.cube, t("In 3D", "En 3D"))}<button type="button" data-search>${icon.search}<span>${t("Search", "Buscar")}</span></button>${link("compare", icon.versus)}<button type="button" data-menu aria-haspopup="dialog">${icon.menu}<span>${t("Menu", "Menú")}</span></button></nav>`;
 };
 
 const footer = (path) => `<footer class="foot dark"><div class="wrap">
@@ -83,7 +83,7 @@ export function page({ path, title, description, main, trail, data = [], image =
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? "noindex" : "index, follow, max-image-preview:large"}">
-${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hreflang="en" href="${SITE}${address}">\n<link rel="alternate" hreflang="es" href="${SITE}/es${address}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${address}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#eef0f1"}">
+${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hreflang="en" href="${SITE}${address}">\n<link rel="alternate" hreflang="es" href="${SITE}/es${address}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${address}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#f3f3f1"}">
 <link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/logo/touch.png">
 <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -107,7 +107,7 @@ ${header(path)}
 ${main}
 </main>
 ${footer(path)}
-${dock(path)}
+${dock(path, dark)}
 </body>
 </html>
 `;
@@ -122,6 +122,9 @@ export const scene = ({ trail = "", kicker = "", name, photo, alt = "", foot = "
 <div class="bay"${live ? ` data-live="${live.id}"${called ? ` data-called="${esc(live.name)}"` : ""}` : ""}><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photo.tall}" width="900" height="1080"><img src="${photo.wide}" width="1920" height="1104" alt="${alt}" fetchpriority="high" decoding="async"></picture>
 <div class="wrap bay__in"><h1${wrap ? ' class="is-long"' : `${name.length > 13 && name.includes(" ") ? ' class="is-two"' : ""} style="--n:${name.length}"`}>${kicker ? `<span>${esc(kicker)}</span> ` : ""}${esc(name)}</h1><div class="bay__foot">${foot}</div>${live ? '<p class="live__by" data-said></p>' : ""}</div></div>
 </section>`;
+
+// A page to read opens in the light: its title and a few words beside one photo, as in a magazine.
+export const cover = ({ trail, name, lead, image, alt }) => `${trail}<section class="cover"><div class="wrap"><div class="cover__in"><div class="cover__say"><h1>${esc(name)}</h1><p class="lead">${esc(lead)}</p></div><div class="cover__photo"><img src="/images/photos/${image}-1216.webp" srcset="/images/photos/${image}-640.webp 640w, /images/photos/${image}-1216.webp 1216w, /images/photos/${image}-1560.webp 1560w" sizes="(max-width: 900px) 94vw, 54vw" width="1216" height="857" alt="${esc(alt)}" fetchpriority="high" decoding="async"></div></div></div></section>`;
 
 // The bar that stays at the top of a long page: its parts, and a list to jump to another car, brand or body style. js/site.js marks the part you are reading.
 // hop: what the list says and its entries, [name, href, detail, image]. action: the button on the right.

@@ -1,7 +1,7 @@
 // Home page: the two cars you can change, and the chart of every model.
 import { $, $$, getCars, openSheet, compareUrl, readList, toggle } from "./site.js";
 import { createStage } from "./stage.js";
-import { card as photo, carUrl } from "./photo.js";
+import { cut, carUrl } from "./photo.js";
 import { headline, show, economy, economyLabel, metric, SPRINT } from "./specs.js";
 import { icon } from "./icons.js";
 import { es, t, number, metric as units } from "./lang.js";
@@ -18,8 +18,8 @@ stage.adopt($$(".slot", root).map((node) => byId[node.dataset.slot]));
 const COUNT = t(["none", "one", "two", "three", "four"], ["ninguna", "una", "dos", "tres", "cuatro"]);
 function verdict(pair) {
     const { index, wins, total } = headline(pair);
-    if (es) return `El amarillo marca la mejor cifra. ${index === null ? "Estos dos quedan empatados" : `El ${pair[index].name} gana en ${wins[index] === total ? "las" : `${COUNT[wins[index]]} de las`} ${COUNT[total]}`}.`;
-    return index === null ? "Yellow marks the better figure. These two come out level." : `Yellow marks the better figure. The ${pair[index].name} leads on ${wins[index] === total ? `all ${COUNT[total]}` : `${COUNT[wins[index]]} of the ${COUNT[total]}`}.`;
+    if (es) return `El verde marca la mejor cifra. ${index === null ? "Estos dos quedan empatados" : `El ${pair[index].name} gana en ${wins[index] === total ? "las" : `${COUNT[wins[index]]} de las`} ${COUNT[total]}`}.`;
+    return index === null ? "Green marks the better figure. These two come out level." : `Green marks the better figure. The ${pair[index].name} leads on ${wins[index] === total ? `all ${COUNT[total]}` : `${COUNT[wins[index]]} of the ${COUNT[total]}`}.`;
 }
 function swap(next) {
     stage.change(next);
@@ -89,7 +89,7 @@ function drawPlot(moving = false) {
     const ticks = view.ticks.map((tick) => [tick, es && view.raw ? view.raw(tick) : tick]);
     const narrow = width < 520;
 
-    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${ticks.filter(([, tick]) => tick >= min && tick <= max).map(([label, tick]) => `<line x1="${pad.left}" x2="${width - pad.right + 8}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${width - pad.right + 14}" y="${y(tick) + 4}">${number(label)}</text>`).join("")}${PRICES.filter((price) => price >= cheap && price <= dear && !(narrow && [50000, 200000, 1000000].includes(price))).map((price) => `<text x="${x(price)}" y="${height - 14}" text-anchor="middle">${money(price)}</text>`).join("")}<text x="${pad.left}" y="24">${view.unit}, ${t("better at the top", "lo mejor arriba")}</text><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>${points.map((point) => `<circle class="dot${point.on ? "" : " is-off"}${line.includes(point) ? " is-front" : ""}" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${narrow ? 4.5 : 5.5}"/>`).join("")}<g data-focus></g></svg>`;
+    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${ticks.filter(([, tick]) => tick >= min && tick <= max).map(([label, tick]) => `<line x1="${pad.left}" x2="${width - pad.right + 8}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${width - pad.right + 14}" y="${y(tick) + 4}">${number(label)}</text>`).join("")}${PRICES.filter((price) => price >= cheap && price <= dear && !(narrow && (width < 330 ? [50000, 100000, 500000, 1000000] : [50000, 200000, 1000000]).includes(price))).map((price) => `<text x="${x(price)}" y="${height - 14}" text-anchor="middle">${money(price)}</text>`).join("")}<text x="${pad.left}" y="24">${view.unit}, ${t("better at the top", "lo mejor arriba")}</text><path d="${path}" class="map__line"/>${points.map((point) => `<circle class="dot${point.on ? "" : " is-off"}${line.includes(point) ? " is-front" : ""}" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${narrow ? 4.5 : 5.5}"/>`).join("")}<g data-focus></g></svg>`;
     if (old) {
         $$("svg > :not(circle)", plot).forEach((node) => appear(node, 500));
         $$("svg > circle", plot).forEach((node, index) => {
@@ -108,20 +108,17 @@ function focus(id) {
     const { car } = point;
     const name = car.name;
     const group = $("[data-focus]", plot);
-    group.innerHTML = `<circle cx="${point.x}" cy="${point.y}" r="13" fill="none" stroke="#ffcc00" stroke-width="2"/><circle class="dot is-picked" cx="${point.x}" cy="${point.y}" r="7"/><g class="tag"><rect rx="5"/><text>${name}</text></g>`;
-    const wide = $("text", group).getComputedTextLength() + 20;
+    group.innerHTML = `<circle class="map__ring" cx="${point.x}" cy="${point.y}" r="13"/><circle class="dot is-picked" cx="${point.x}" cy="${point.y}" r="7"/><g class="tag"><rect rx="14"/><text>${name}</text></g>`;
+    const wide = $("text", group).getComputedTextLength() + 24;
     const left = Math.max(4, Math.min(point.x - wide / 2, plot.clientWidth - wide - 4));
     const above = point.y > 74;
     $(".tag", group).setAttribute("transform", `translate(${left} ${above ? point.y - 50 : point.y + 22})`);
     $("rect", group).setAttribute("width", wide);
     $("rect", group).setAttribute("height", 28);
-    $("text", group).setAttribute("x", 10);
+    $("text", group).setAttribute("x", 12);
     $("text", group).setAttribute("y", 19);
     const added = readList().includes(id);
-    // The last photo stays behind while the next one loads.
-    const last = $(".map__car img", card)?.currentSrc;
-    card.innerHTML = `<h3><a href="${carUrl(car)}">${name}</a></h3><div class="map__car">${photo(car, { sizes: "340px" })}</div><dl>${[[t("Price", "Precio"), show("price", car)], [t("Power", "Potencia"), show("hp", car)], [SPRINT, show("sec", car)], [economyLabel(car), economy(car)], [t("Cargo", "Maletero"), show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}${t("Remove from comparison", "Quitar de la comparación")}` : `${icon.plus}${t("Add to comparison", "Añadir a la comparación")}`}</button>`;
-    if (last) $(".map__car", card).style.background = `url("${last}") 50% 72% / cover`;
+    card.innerHTML = `<h3><a href="${carUrl(car)}">${name}</a></h3><div class="map__car">${cut(car, { alt: "", sizes: "340px" })}</div><dl>${[[t("Price", "Precio"), show("price", car)], [t("Power", "Potencia"), show("hp", car)], [SPRINT, show("sec", car)], [economyLabel(car), economy(car)], [t("Cargo", "Maletero"), show("cargo", car)]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><button class="btn" type="button" data-toggle="${id}">${added ? `${icon.close}${t("Remove from comparison", "Quitar de la comparación")}` : `${icon.plus}${t("Add to comparison", "Añadir a la comparación")}`}</button>`;
 }
 
 const nearest = (event) => {
