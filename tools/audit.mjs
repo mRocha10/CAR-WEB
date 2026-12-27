@@ -89,6 +89,10 @@ for (const file of pages) {
 pages.filter((file) => !linked.has(file) && !html[file].includes('http-equiv="refresh"') && path.basename(file) !== "404.html").forEach((file) => issues.push(`${path.relative(root, file)}: nothing links here`));
 
 // The cars on their platforms while the viewer loads: two pictures of each model.
+// The photos with relief: the picture in two sizes and its depth.
+const flat = JSON.parse(fs.readFileSync(path.join(root, "content/reliefs.json"), "utf8"));
+for (const id of Object.keys(flat)) for (const size of ["", "-small", "-deep"]) if (!fs.existsSync(path.join(root, `images/relief/${id.replace(".", "-")}${size}.webp`))) issues.push(`content/reliefs.json: ${id} has no images/relief/${id.replace(".", "-")}${size}.webp`);
+for (const name of fs.readdirSync(path.join(root, "images/relief"))) if (!flat[name.replace(/(-small|-deep)?\.webp$/, "").replace("-", ".")]) issues.push(`images/relief/${name}: nobody uses it`);
 for (const car of Object.keys(JSON.parse(fs.readFileSync(path.join(root, "content/pose.json"), "utf8")))) for (const size of ["", "-small"]) if (!fs.existsSync(path.join(root, `images/pose/${car.replace(".", "-")}${size}.avif`))) issues.push(`content/pose.json: missing picture of ${car}${size}`);
 // The lamps of the cars in 3D: each one needs its picture.
 for (const car of Object.keys(JSON.parse(fs.readFileSync(path.join(root, "content/lamps.json"), "utf8")))) if (!fs.existsSync(path.join(root, `images/lamps/${car.replace(".", "-")}.webp`))) issues.push(`content/lamps.json: no picture of the lamps of ${car}`);

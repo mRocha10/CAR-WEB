@@ -7,6 +7,9 @@ import { credit } from "./credit.js";
 import { switcher } from "./lamps.js";
 import { t } from "./lang.js";
 
+// A photo with relief (js/relief.js) is a small file of ours: it neither waits for its turn nor asks anything of Sketchfab.
+let known = null;
+const light = (it) => Boolean(known?.[it.id]?.relief);
 // With little data, a very slow line or little memory the photo stays, and the 3D view is one tap away.
 const sparing = () => {
     const net = navigator.connection;
@@ -77,14 +80,14 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {}, align = n
                 const all = await getModels();
                 if (gone()) return null;
                 it.model ||= { size: it.size, ...all[id], id };
-                if (sparing()) {
+                if (sparing() && !it.model.relief) {
                     visit = null;
                     it.state = "still";
                     it.why = t(`To save data it does not load in 3D by itself: it is about ${Math.round(it.model.mb)} MB.`, `Para ahorrar datos no se carga solo en 3D: son unos ${Math.round(it.model.mb)} MB.`);
                     return false;
                 }
                 // First its picture and its platform, which take the graphics card for a moment. The viewer would leave them waiting for many seconds.
-                await Promise.all([getScript(), Promise.race([it.stood, wait(2500)])]);
+                await Promise.all([it.model.relief ? null : getScript(), Promise.race([it.stood, wait(2500)])]);
                 if (gone()) return null;
                 it.build();
                 it.view.dress(shade(wornBy(it.model), it.model));
@@ -108,7 +111,7 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {}, align = n
                 if (gone()) return null;
                 it.halt();
                 it.state = "still";
-                it.why = it.posed ? t("The 3D view is not loading right now.", "El 3D no carga ahora mismo.") : t("The 3D model did not load, so the photo stays.", "El 3D no ha cargado, así que se queda la foto.");
+                it.why = it.model?.relief ? "" : it.posed ? t("The 3D view is not loading right now.", "El 3D no carga ahora mismo.") : t("The 3D model did not load, so the photo stays.", "El 3D no ha cargado, así que se queda la foto.");
                 return false;
             }
         },
@@ -161,13 +164,13 @@ function settle() {
     const list = all();
     list.forEach((it) => { if (it.near) it.pose(); else if (it.posed && !it.state) it.row.empty(it); });
     if (!begun) return;
-    const next = list.filter((it) => !it.state && it.near).sort((a, b) => b.seen - a.seen)[0];
+    const next = list.filter((it) => !it.state && it.near).sort((a, b) => light(b) - light(a) || b.seen - a.seen)[0];
     if (!next) return;
     // One went off the screen halfway, where it hardly moves on, and another one is being looked at.
     const lost = next.seen && list.find((it) => it.state === "loading" && !it.seen);
     if (lost) lost.row.empty(lost, true);
     const on = list.filter((it) => it.state === "loading");
-    if (on.length >= (next.seen ? AT_ONCE : 1)) return;
+    if (!light(next) && on.filter((it) => !light(it)).length >= (next.seen ? AT_ONCE : 1)) return;
     const up = list.filter((it) => it.state === "ready");
     let far = null;
     if (up.length + on.length >= KEEP) {
@@ -179,7 +182,7 @@ function settle() {
     settle();
 }
 async function fetchIn(next, after) {
-    next.row.say(next, next.posed ? "" : t("Loading it in 3D…", "Cargándolo en 3D…"));
+    next.row.say(next, next.posed || light(next) ? "" : t("Loading it in 3D…", "Cargando en 3D…"));
     const came = await next.bring(after);
     if (came === null) return; // it was sent away in the meantime
     if (came) next.row.join(next);
@@ -257,7 +260,7 @@ function row(find) {
             it.drop();
             engine?.seat(ready().map((other) => other.view));
             own.say(it, "");
-            $$(`[data-turn]`, it.host).forEach((link) => { const label = $("[data-label]", link); if (label) label.textContent = t("In 3D", "En 3D"); });
+            $$(`[data-turn]`, it.host).forEach((link) => { const label = $("[data-label]", link); if (label && !it.model?.relief) label.textContent = t("In 3D", "En 3D"); });
         },
         // The cars on the page have changed.
         update() {
@@ -299,11 +302,11 @@ const whenIdle = (run) => { const soon = () => idle(run, { timeout: 1500 }); if 
 const whenSeen = (run) => {
     const first = $("[data-live] img, .slot__photo img, .bay__photo img");
     Promise.race([first ? first.decode().catch(() => {}) : null, wait(1000)]).then(run);
-    // The way to Sketchfab is open by then.
-    if (sparing() || !first) return;
+    getModels().then((all) => { known = all; settle(); }).catch(() => {});
+    // The way to Sketchfab is open by then, if any of them comes from there.
+    if (sparing() || !first || !$("[data-live]:not([data-relief]), .slot:not([data-relief]), .bay[data-car]:not([data-relief])")) return;
     ["https://sketchfab.com", "https://static.sketchfab.com", "https://media.sketchfab.com"].forEach((href) => document.head.append(Object.assign(document.createElement("link"), { rel: "preconnect", href })));
     getScript().catch(() => {});
-    getModels().catch(() => {});
 };
 whenSeen(() => { begun = true; settle(); });
 

@@ -14,7 +14,7 @@ function createStage(root, { removable = false, sizes } = {}) {
     let cars = [];
     let live = null;
     // The photos turn into 3D cars by themselves (js/live.js). A car without a model keeps its photo.
-    const seats = () => $$("[data-slot]", root).map((host) => ({ host, car: cars.find((car) => car.id === host.dataset.slot) })).filter(({ car }) => car?.turn)
+    const seats = () => $$("[data-slot]", root).map((host) => ({ host, car: cars.find((car) => car.id === host.dataset.slot) })).filter(({ car }) => car?.turn || car?.relief)
         .map(({ host, car }) => ({ id: car.id, host, photo: host.querySelector(".slot__photo"), note: host.querySelector("[data-said]"), length: car.L }));
     const wake = () => { if (live) live.update(); else live = row(seats); };
 
@@ -83,7 +83,7 @@ function createStage(root, { removable = false, sizes } = {}) {
             appear(node.querySelector("[data-facts]"));
             if (!moved) return;
             appear(node.querySelector(".slot__pick span"));
-            node.querySelector("[data-said]").textContent = car.turn ? "" : NO_MODEL;
+            node.querySelector("[data-said]").textContent = car.turn || car.relief ? "" : NO_MODEL;
             swapPhoto(node, car);
         });
     }

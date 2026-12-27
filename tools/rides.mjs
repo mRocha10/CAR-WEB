@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { es, t, number } from "../js/lang.js";
 import { photoOf, esc } from "./parts.mjs";
-import { json, root, LANDS, LICENCE, signed, cars, models } from "./data.mjs";
+import { json, root, LANDS, LICENCE, signed, cars, models, reliefs, isCut } from "./data.mjs";
 import { slugify } from "./data.mjs";
 
 export const say = (pair) => t(pair[0], pair[1]);
@@ -57,6 +57,10 @@ export const rides = raw.map((ride) => {
         tank: ride.pack ? t(`${number(ride.pack)} kWh battery`, `batería de ${number(ride.pack)} kWh`) : ride.tank ? t(`${number(ride.tank / 3.78541, 1)} gal`, `${number(ride.tank)} litros`) : null
     };
     if (models[entry.id]) entry.turn = 1;
+    else if (reliefs[entry.id]) entry.relief = 1;
+    if (isCut(entry.id)) entry.cut = 1;
+    // Its photo without the street, looking the same way as it will on the platform.
+    if (entry.cut && (models[entry.id] || reliefs[entry.id])) Object.defineProperty(entry, "alone", { value: `/images/studio/${entry.id.replace(".", "-")}-${reliefs[entry.id]?.eye[1] < 0 ? "l" : "r"}.webp` });
     Object.defineProperty(entry, "notes", { value: { model: ride.model, sources: ride.sources, raw: ride, text: own, credit } });
     ["wide", "card", "thumb"].forEach((size) => { if (!fs.existsSync(path.join(root, photoOf(entry, size)))) throw new Error(`${entry.id}: no ${photoOf(entry, size)}`); });
     return entry;

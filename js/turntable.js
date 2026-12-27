@@ -4,6 +4,7 @@ import { load } from "./site.js";
 import { icon } from "./icons.js";
 import { calm } from "./flow.js";
 import { plinth, grain, RADIUS, DEEP } from "./plinth.js";
+import { relief, nearest, most } from "./relief.js";
 import { t } from "./lang.js";
 
 const API = "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
@@ -48,7 +49,7 @@ function distance(model, rise, frame) {
 // Cars that stand side by side: both at the scale of the one that needs more room, so the longer one looks longer. And both on the same ground: the camera looks at the same height above it,
 // a little under the middle of the taller one. Leaves in each one how far its camera is and how high it looks, and gives back that height.
 function side(views, rise) {
-    const scale = Math.max(...views.map((view) => distance(view.model, rise, view.frame) * view.model.size));
+    const scale = Math.max(...views.map((view) => distance(view.model, view.above?.(rise) ?? rise, view.frame) * view.model.size));
     const eyeline = Math.max(...views.map((view) => view.model.high * view.model.size)) / 2 - UP;
     views.forEach((view) => { view.base = scale / view.model.size; view.level = eyeline / view.model.size - view.model.high / 2; });
 }
@@ -56,6 +57,7 @@ function side(views, rise) {
 // inline: it is part of a page that scrolls. color: the one it comes in with, or nothing for its own. onLoad: how much of it has arrived, from 0 to 1.
 // posed: its picture is wanted first (images/pose).
 function viewer(model, frame, { inline = false, color = null, posed = false, onLoad = () => {} } = {}) {
+    if (model.relief) return relief(model, frame, { half, start: ANGLES[0].slice(1), onLoad });
     let api;
     let late;
     let light;
@@ -288,6 +290,9 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
     let asked = 0;
     const rest = (view) => (home || view.frame.parentElement).focus({ preventScroll: true });
     const shown = () => views.filter((view) => !view.away); // on a phone, one of the two may be off the screen
+    // Photos with relief only swing. Under the hand they go the way it goes, and stop at the end.
+    const swings = () => views.every((view) => view.relief);
+    const kept = (turn) => (swings() ? clamp(turn, across - most, across + most) : turn);
 
     const measure = () => side([...new Set([...views, ...mates()])], clamp(pose.rise, 0, 1.1));
     const put = (but) => shown().forEach((view) => {
@@ -437,6 +442,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
             trip = null;
             near = null;
             speed = 0;
+            if (swings()) pose.turn = nearest(pose.turn, across);
             moment = event.timeStamp;
             pad.classList.add("is-held");
         });
@@ -451,7 +457,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
             finger.x = event.clientX;
             finger.y = event.clientY;
             const pace = 3.6 / clamp(view.frame.clientWidth, 340, 900) / fingers.size;
-            pose.turn -= x * pace;
+            pose.turn = kept(pose.turn - x * pace);
             pose.rise = clamp(pose.rise + y * pace * 0.8, LOW, HIGH);
             if (old) { const now = spread(); if (now.gap > 10) closer(old.gap / now.gap, now.mid); }
             const time = Math.max(4, event.timeStamp - moment);
@@ -466,7 +472,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
         pad.addEventListener("pointermove", (event) => {
             const box = view.frame.getBoundingClientRect();
             const over = !inline && event.pointerType === "mouse" && !event.buttons && (event.clientY < box.top + 52 || event.clientY > box.bottom - 52);
-            if (!over) leave(); else dwell ||= setTimeout(() => { dwell = 0; if (!guest && !held && isOpen()) lend(view, STUDY, { hover: true }); }, 160);
+            if (!over) leave(); else dwell ||= setTimeout(() => { dwell = 0; if (!guest && !held && !view.relief && isOpen()) lend(view, STUDY, { hover: true }); }, 160);
         });
         pad.addEventListener("pointerleave", leave);
         const drop = (event) => {
@@ -477,7 +483,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
             view.push = 0;
             pad.classList.remove("is-held");
             // A tap is not for turning: it is for the viewer.
-            if (event.type === "pointerup" && path < 6) lend(view, STUDY);
+            if (event.type === "pointerup" && path < 6 && !view.relief) lend(view, STUDY);
         };
         ["pointerup", "pointercancel", "lostpointercapture"].forEach((name) => pad.addEventListener(name, drop));
         // After a touch the browser sends a click to whatever is there by then: with this layer gone, the viewer.
@@ -521,7 +527,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
         key(name) {
             const turns = { ArrowLeft: [-0.14, 0], ArrowRight: [0.14, 0], ArrowUp: [0, 0.07], ArrowDown: [0, -0.07] }[name];
             if (name === "Tab") { tabbed = performance.now(); return false; }
-            if (turns) { trip = null; pose.turn += turns[0]; pose.rise = clamp(pose.rise + turns[1], LOW, HIGH); if (turns[0]) sense = Math.sign(turns[0]); measure(); put(); } else if (name === "+" || name === "-") closer(name === "+" ? 0.88 : 1.14); else return false;
+            if (turns) { trip = null; pose.turn = kept((swings() ? nearest(pose.turn, across) : pose.turn) + turns[0]); pose.rise = clamp(pose.rise + turns[1], LOW, HIGH); if (turns[0]) sense = Math.sign(turns[0]); measure(); put(); } else if (name === "+" || name === "-") closer(name === "+" ? 0.88 : 1.14); else return false;
             since = performance.now();
             return true;
         },

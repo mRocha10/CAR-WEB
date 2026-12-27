@@ -10,6 +10,7 @@ const DEEP = 0.042; // how thick the platform is
 const VERTEX = "attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }";
 const FRAGMENT = `precision highp float;
 uniform vec2 size; uniform vec3 eye, right, up, ahead; uniform float lens, azimuth, wide, high, R;
+uniform float alone; // 1 for a photo with relief, which covers what is behind it by itself
 uniform float two; // 1 for what stands on two wheels: a motorcycle, or an e-scooter if it is as high as it is long
 uniform vec4 spot[16]; // the lamps as the eye sees them, four places along each: two in front, two behind
 uniform vec3 nose, tail; uniform float lamps; // where the lamps are, and how much of their light is on
@@ -124,7 +125,7 @@ void main() {
     vec2 uv = at / size * 2. - 1.;
     // A breath of light behind the car, so that the dark ones stand out.
     vec2 back = (uv - vec2(0., .05)) * vec2(2., 2.1);
-    float hidden = seen.b > HALL.b * 1.6 ? covered(at) : 0.; // where there is no light there is nothing to hide
+    float hidden = alone < .5 && seen.b > HALL.b * 1.6 ? covered(at) : 0.; // where there is no light there is nothing to hide
     vec3 col = mix(seen.rgb, min(seen.rgb, HALL), hidden) + vec3(.0062, .0068, .0075) * max(0., exp(-dot(back, back)) - .02);
     // At the edges it has to be the color of the page: the light on the floor fades from far, the platform only at the very end. And from under the ground there is no platform.
     vec2 soft = smoothstep(vec2(1.), vec2(.45), abs(uv)), rim = smoothstep(vec2(1.), vec2(.92, .86), abs(uv));
@@ -202,10 +203,11 @@ function plinth(frame, model) {
         if (!works) return;
         gl.useProgram(program);
         whole = { buffer: store(new Float32Array([-1, -1, 3, -1, -1, 3])), at: gl.getAttribLocation(program, "at") };
-        at = places(program, ["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "two", "R", "spot", "nose", "tail", "lamps"]);
+        at = places(program, ["size", "eye", "right", "up", "ahead", "lens", "azimuth", "wide", "high", "two", "alone", "R", "spot", "nose", "tail", "lamps"]);
         gl.uniform1f(at.wide, model.wide);
         gl.uniform1f(at.high, model.high);
         gl.uniform1f(at.two, model.kind ? 1 : 0);
+        gl.uniform1f(at.alone, model.relief ? 1 : 0);
         if (!lamps || !gl.getProgramParameter(lit, gl.LINK_STATUS)) return;
         lamps.forEach((end, i) => { const [x, y, z] = end ? end.spots[0][2].at : [0, 0, -1]; gl.uniform3f(i ? at.tail : at.nose, x, Math.abs(y), end ? z + model.high / 2 : 0); });
         const { points, front, all } = surface(lamps);

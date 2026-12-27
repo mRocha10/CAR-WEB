@@ -7,8 +7,8 @@ const carUrl = (car) => at(`/${HOME[car.kind] || "cars"}/${car.page}/`);
 const photoOf = (car, size) => `/images/${car.kind ? "rides" : "cars"}/${car.id.replace(".", "-")}-${size}.webp`;
 // The photos of motorcycles are a little smaller: 900 x 600 and 330 x 220.
 const card = (car, { eager = false, sizes = "(max-width: 760px) 92vw, 640px", alt = car.name } = {}) => `<img src="${photoOf(car, "card")}" srcset="${photoOf(car, "thumb")} ${car.kind ? 330 : 360}w, ${photoOf(car, "card")} ${car.kind ? 900 : 960}w" sizes="${sizes}" width="${car.kind ? 900 : 960}" height="${car.kind ? 600 : 640}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
-// A motorcycle without a 3D model has no picture without its background: its photo takes the place.
-const whole = (car) => !car.kind || car.turn;
+// Some have no picture without its background: their photo takes the place.
+const whole = (car) => !car.kind || car.cut;
 // The same cars without a background, on their own shadow, for lists, cards and tables. pose: "l" and "r" are the two sides from the front, so that two cars can face each other, and "s" is the side.
 // Two sizes: 960 x 540 and, with -480, 480 x 270.
 const cutOf = (car, pose = "l", small = false) => `/images/studio/${car.id.replace(".", "-")}-${pose}${small ? "-480" : ""}.webp`;
@@ -21,4 +21,4 @@ const thumb = (car, pose = "l", plain = false) => (plain || !whole(car) ? `<img 
 // Two that face each other: both without their background, or both in their photos.
 const faces = (pair) => pair.map((car, index) => thumb(car, index ? "r" : "l", !pair.every(whole))).join("");
 
-export { faces, carUrl, photoOf, card, cutOf, cut, thumb, SIDE };
+export { whole, faces, carUrl, photoOf, card, cutOf, cut, thumb, SIDE };

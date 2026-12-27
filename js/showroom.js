@@ -19,7 +19,7 @@ let timer = 0;
 let order = []; // the cars in 3D, the last one seen at the end
 
 const say = (car, text) => { car.note.textContent = text; };
-const label = (car, text) => { $("[data-label]", car.larger).textContent = text; };
+const label = (car, text) => { const place = $("[data-label]", car.larger); if (place) place.textContent = text; }; // a photo with relief always says the same
 const line = (car, part) => { if (part === null) car.link.style.removeProperty("--load"); else car.link.style.setProperty("--load", Math.max(START, part).toFixed(3)); };
 // seat: where its 3D model goes. A car without one stays as a photo.
 const cars = $$(".bay", track).map((bay, i) => {
@@ -42,7 +42,7 @@ function drop(car) {
 }
 
 async function bring(car) {
-    say(car, t("Loading it in 3D…", "Cargándolo en 3D…"));
+    if (!("relief" in car.bay.dataset)) say(car, t("Loading it in 3D…", "Cargando en 3D…"));
     car.bay.classList.remove("is-still");
     const came = await car.seat.bring();
     if (came === null) return; // sent away in the meantime
@@ -57,7 +57,7 @@ async function bring(car) {
         return;
     }
     const { posed } = car.seat;
-    car.tail.textContent = t("Drag it to turn it.", "Arrástralo para girarlo.");
+    car.tail.textContent = t("Drag it to turn it.", car.seat.model?.kind === "bike" ? "Arrástrala para girarla." : "Arrástralo para girarlo.");
     car.engine = motion([car.seat.view], { inline: true, posed, isOpen: () => isOpen(car), onMesh, onSpin: (on) => car.seat.spinning(on) });
     label(car, t("Enlarge", "Ampliar"));
     say(car, "");

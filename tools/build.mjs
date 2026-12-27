@@ -13,8 +13,8 @@ import { matcher } from "../js/match.js";
 import { inSpanish } from "../js/paths.js";
 import { es, t, number, dollars, and, or, list, metric as units } from "../js/lang.js";
 import { finder, finderCard, BODIES, FUELS, WANTS, PRICES, START } from "../js/finder.js";
-import { page, crumbs, faqData, faq, more, button, turner, local, ad, photo, photoOf, cutOf, cut, thumb, faces, slot, size, icon, esc, scene, cover, SITE, full, place, MAIL } from "./parts.mjs";
-import { root, read, json, write, slugify, content, credits, models, picture, pictures, signed, brands, cars, byId, car, LICENCE, pictured, source, pick, modelOf, starters, pairs, pairUrl, compareUrl, carUrl, spanish, LANDS } from "./data.mjs";
+import { page, crumbs, faqData, faq, more, button, turner, local, ad, photo, photoOf, cutOf, cut, thumb, faces, whole, slot, size, icon, esc, scene, cover, SITE, full, place, MAIL } from "./parts.mjs";
+import { root, read, json, write, slugify, content, credits, models, picture, pictures, signed, brands, cars, byId, car, reliefs, LICENCE, pictured, source, pick, modelOf, starters, pairs, pairUrl, compareUrl, carUrl, spanish, LANDS } from "./data.mjs";
 import { fill } from "./fill.mjs";
 import { carPage } from "./car-page.mjs";
 import { ridePages, rideDuel } from "./ride-pages.mjs";
@@ -22,6 +22,7 @@ import { scooterPages, scooterModel, scooters, DROP } from "./scooter-pages.mjs"
 import { usedPages } from "./used-pages.mjs";
 import { learnPages, glossary } from "./learn-pages.mjs";
 import { homePage } from "./home-page.mjs";
+import { garage, inRelief } from "./garage.mjs";
 import { rides, rideById, ride, makers as rideMakers, rideTypes, rideSource, ridePhoto } from "./rides.mjs";
 import { written, named, publish, resolve, items, rows, folds, steps, linkCards, verdicts, section, questions, close, title, trimmed, still } from "./kit.mjs";
 
@@ -34,7 +35,8 @@ const lamps = json("content/lamps.json");
 const pose = json("content/pose.json");
 const unposed = Object.keys(models).filter((id) => (byId[id] || rideById[id]) && !pose[id]);
 if (unposed.length && !es) console.warn(`content/pose.json has no picture of ${unposed.length} models: ${unposed.slice(0, 3).join(", ")}...`);
-write(t("data/models.json", "data/models-es.json"), JSON.stringify(Object.fromEntries(Object.entries(models).map(([id, model]) => { const entry = byId[id] || rideById[id] || scooterModel(id); return [id, { name: entry.name, page: entry.page, kind: entry.kind, inches: entry.L, ...model, lamps: lamps[id], pose: pose[id] }]; }))));
+const flats = Object.keys(reliefs).filter((id) => !models[id]);
+write(t("data/models.json", "data/models-es.json"), JSON.stringify(Object.fromEntries([...Object.entries(models).map(([id, model]) => { const entry = byId[id] || rideById[id] || scooterModel(id); return [id, { name: entry.name, page: entry.page, kind: entry.kind, inches: entry.L, ...model, lamps: lamps[id], pose: pose[id] }]; }), ...flats.map((id) => [id, inRelief(id)])])));
 
 /* ---------- Pieces that need the data ---------- */
 
@@ -67,7 +69,7 @@ function related(list, from) {
 }
 const find = (text, pattern) => text.blocks.find((block) => pattern.test(block.h));
 // An opening with a car: its photo, and its 3D model if there is one.
-const sceneOf = (entry) => ({ photo: { wide: photoOf(entry, "wide"), tall: photoOf(entry, "tall") }, alt: pictured(entry), live: models[entry.id] ? entry : null, called: true });
+const sceneOf = (entry) => ({ photo: { wide: photoOf(entry, "wide"), tall: photoOf(entry, "tall") }, alt: pictured(entry), live: models[entry.id] || entry.relief ? entry : null, called: true });
 
 /* ---------- Home ---------- */
 
@@ -233,20 +235,11 @@ ${close()}`
 
 /* ---------- Brand pages ---------- */
 
-// The page opens in the brand's garage: one car at a time, and the row at the foot to pick another. js/showroom.js puts the 3D model in place of the photo when it has loaded. Without JavaScript the cars stand side by side.
-function walk(brand, list, trail, together) {
-    const bay = (car, index) => {
-        const facts = [[t("Price", "Precio"), show("price", car)], [economyLabel(car), economy(car).replace(/ \((\w+)\)$/, " <small>$1</small>")], [SPRINT, show("sec", car)], [t("Power", "Potencia"), show("hp", car)]];
-        const model = models[car.id];
-        return `<li class="bay" id="${car.m}" data-car="${car.id}"><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photoOf(car, "tall")}" width="900" height="1080"><img src="${photoOf(car, "wide")}" width="1920" height="1104" alt="${pictured(car)}"${index ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>
-<div class="wrap bay__in"><h2 style="--n:${car.model.length}">${esc(car.model)}</h2><div class="bay__foot"><dl>${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${button(carUrl(car), car.model.length > 10 ? `${t("See this car", "Ver este coche")}<span class="sr">: ${esc(car.model)}</span>` : `${t("See the", "Ver el")} ${esc(car.model)}`)}${model ? turner([car.id], model.uid, `<span data-label>${t("In 3D", "En 3D")}</span><span class="sr">: ${esc(car.model)}</span>`) : ""}</div><div class="bay__note">${model ? `<p class="bay__by">${credit(model)} <span data-tail>${t("Drag it to turn it.", "Arrástralo para girarlo.")}</span></p>` : ""}<p data-said>${model ? "" : t("There is no free 3D model of this car.", "No hay un modelo 3D libre de este coche.")}</p></div></div></div></li>`;
-    };
-    return `<section class="walk walk--garage${list.length === 1 ? " walk--single" : list.length < 4 ? " walk--few" : ""}" data-garage aria-label="${t(`${esc(brand.name)} garage`, `Garaje de ${esc(brand.name)}`)}">
-<div class="walk__top">${trail}<div class="wrap"><h1>${esc(brand.name)}</h1>${together ? `<a class="walk__all" href="#room">${t(`All ${list.length} together`, `Los ${list.length} juntos`)}${icon.arrow}</a>` : ""}</div></div>
-<ul class="walk__track" data-walk tabindex="0" aria-label="${t(`${esc(brand.name)} models. Use the left and right arrow keys to move between cars.`, `Modelos de ${esc(brand.name)}. Usa las flechas izquierda y derecha para pasar de un coche a otro.`)}">${list.map(bay).join("\n")}</ul>
-<nav class="walk__index" data-walk-index aria-label="${t(`${esc(brand.name)} models`, `Modelos de ${esc(brand.name)}`)}"><div class="wrap">${list.map((car, index) => `<a href="#${car.m}"${models[car.id] ? ' style="--load:.05"' : ""}${index ? "" : ' aria-current="true"'}><img src="${photoOf(car, "thumb")}" width="360" height="240" alt="" decoding="async"><b>${esc(car.model)}</b><span>${show("price", car)}</span></a>`).join("")}</div></nav>
-</section>`;
-}
+// Its garage (tools/garage.mjs), with the four figures of each car.
+const walk = (brand, list, trail, together) => garage({
+    name: brand.name, trail, list, facts: (car) => [[t("Price", "Precio"), show("price", car)], [economyLabel(car), economy(car).replace(/ \((\w+)\)$/, " <small>$1</small>")], [SPRINT, show("sec", car)], [t("Power", "Potencia"), show("hp", car)]],
+    top: together ? `<a class="walk__all" href="#room">${t(`All ${list.length} together`, `Los ${list.length} juntos`)}${icon.arrow}</a>` : "", price: (car) => show("price", car), alt: pictured
+});
 
 // The room with every car of the brand, for the brands whose cars all have a 3D model. js/exhibit.js brings it to life. content/rooms.json says in which order they stand: one on each side in turn, starting on the left.
 // "civic red" is a Civic in our red, so that a room is not all white: its button to turn it in 3D opens it in that color.
@@ -658,7 +651,7 @@ publish({
     main: `${crumbs([[t("Home", "Inicio"), "/"], [t("Photo credits", "Autores de las fotos")]])}
 <section class="wrap open"><div class="open__in"><h1>${t("Photo credits", "Autores de las fotos")}</h1><p class="lead">${t(`The vehicles on this site are real. ${authors} photographers took these ${photoCount} photos and share them for free. Thank you to all of them.`, `Los vehículos de esta web son reales. ${authors} fotógrafos hicieron estas ${photoCount} fotos y las comparten gratis. Gracias a todos.`)}</p></div></section>
 <section class="section section--flush"><div class="wrap">
-<div class="prose" style="max-width:46rem"><h2>${t("What we changed", "Qué hemos cambiado")}</h2><p>${t("We cropped every photo, darkened and blurred what is behind the car, adjusted the light and hid license plates. In a few we also removed a sign or a passer-by behind the car. The cars themselves are as they were photographed.", "Recortamos todas las fotos, oscurecimos y desenfocamos lo que hay detrás del coche, ajustamos la luz y tapamos las matrículas. En algunas quitamos también un cartel o una persona que pasaba por detrás. Los coches están tal como se fotografiaron.")}</p><p>${t("Photos under a CC BY-SA license keep it: you can reuse our version on the same terms, with credit to the photographer. The photographers have no part in this site and do not endorse what it says.", "Las fotos con licencia CC BY-SA la conservan: puedes reutilizar nuestra versión con las mismas condiciones y citando al autor. Los fotógrafos no tienen relación con esta web ni avalan lo que dice.")}</p></div>
+<div class="prose" style="max-width:46rem"><h2>${t("What we changed", "Qué hemos cambiado")}</h2><p>${t("We cropped every photo, darkened and blurred what is behind the car, adjusted the light and hid license plates. In a few we also removed a sign or a passer-by behind the car. The cars themselves are as they were photographed.", "Recortamos todas las fotos, oscurecimos y desenfocamos lo que hay detrás del coche, ajustamos la luz y tapamos las matrículas. En algunas quitamos también un cartel o una persona que pasaba por detrás. Los coches están tal como se fotografiaron.")}</p><p>${t(`For the lists we also cut the vehicle out of its background. The ${flats.length} that have no free 3D model stand on the platform as a photo with relief: we worked out from the photo itself how far away each part is, so it can turn a little. It is an effect and not a 3D model, and it never shows a side the photographer did not see. In the motorcycles we also evened out the color of the light and removed stands, signs and other vehicles that were in the way.`, `Para las listas, además, separamos el vehículo del fondo. Los ${flats.length} que no tienen un modelo 3D libre salen en la plataforma como una foto con relieve: calculamos a partir de la propia foto a qué distancia está cada parte, y por eso puede girar un poco. Es un efecto, no un modelo 3D, y nunca enseña un lado que el fotógrafo no vio. En las motos también igualamos el color de la luz y quitamos soportes, carteles y otros vehículos que estorbaban.`)}</p><p>${t("Photos under a CC BY-SA license keep it: you can reuse our version on the same terms, with credit to the photographer. The photographers have no part in this site and do not endorse what it says.", "Las fotos con licencia CC BY-SA la conservan: puedes reutilizar nuestra versión con las mismas condiciones y citando al autor. Los fotógrafos no tienen relación con esta web ni avalan lo que dice.")}</p></div>
 ${brands.map((brand) => `<section class="credits" id="${brand.slug}"><h2>${esc(brand.name)}</h2><ul>${cars.filter((car) => car.b === brand.key).map((car) => `<li><img src="${photoOf(car, "thumb")}" width="360" height="240" alt="" loading="lazy" decoding="async"><div><b>${esc(car.model)}</b>${credits[car.id].shows ? `<span>${t("Shows the", "Muestra el")} ${esc(credits[car.id].shows)}</span>` : ""}<span>${t("Photo by", "Foto de")} ${esc(credits[car.id].by)}</span><span><a href="${esc(credits[car.id].page)}">Original ${t("on", "en")} ${credits[car.id].licence === "Unsplash" ? "Unsplash" : "Wikimedia Commons"}</a>, <a href="${LICENCE[credits[car.id].licence]}">${credits[car.id].licence === "Unsplash" ? t("Unsplash License", "Licencia de Unsplash") : credits[car.id].licence}</a></span></div></li>`).join("")}</ul></section>`).join("\n")}
 <section class="credits" id="motorcycles"><h2>${t("Motorcycles", "Motos")}</h2><ul>${rides.map((entry) => `<li><img src="${photoOf(entry, "thumb")}" width="330" height="220" alt="" loading="lazy" decoding="async"><div><b>${esc(entry.name)}</b>${entry.notes.credit.shows ? `<span>${t("Shows the", "Muestra la")} ${ridePhoto(entry)}</span>` : ""}<span>${t("Photo by", "Foto de")} ${rideSource(entry)}</span></div></li>`).join("")}</ul></section>
 <section class="credits" id="models"><h2>${t("3D models", "Modelos 3D")}</h2><p class="note">${t("Published on Sketchfab and shown in its viewer, most of them with our light and finish. We do not keep a copy. The cars on a white background in the lists, the ones in the room of each brand and the one you see while a model loads are pictures we took of them, under the same license.", "Publicados en Sketchfab y mostrados en su visor, casi todos con nuestra luz y nuestro acabado. No guardamos ninguna copia. Los coches sobre fondo blanco de las listas, los de la sala de cada marca y el que ves mientras carga un modelo son fotos que les hemos hecho, con la misma licencia.")}</p><ul class="credits__plain">${onSketchfab.map((entry) => { const model = models[entry.id]; return `<li><b>${esc(entry.name)}</b><span>${model.shows ? `${t("Shows the", "Muestra el")} ${esc(model.shows)}. ` : ""}${t("Published by", "Publicado por")} <a href="https://sketchfab.com/3d-models/${model.uid}">${esc(model.by)}</a>, <a href="https://creativecommons.org/licenses/${model.licence}/4.0/">CC ${model.licence.toUpperCase()} 4.0</a>${model.paint ? t(", colors by us", ", colores nuestros") : ""}</span></li>`; }).join("")}</ul></section>
@@ -692,7 +685,7 @@ if (!es) for (const [from, to, label] of json("content/redirects.json")) goesOn(
 // What the search box finds besides the cars: [kind, name, address, other words, pictures].
 const shot = (entry, index = 0) => cutOf(entry, index ? "r" : "l", true);
 const small = (name) => `/images/photos/${name}-640.webp`;
-const snap = (entry, index = 0) => (entry.kind && !entry.turn ? photoOf(entry, "card") : shot(entry, index));
+const snap = (entry, index = 0) => (whole(entry) ? shot(entry, index) : photoOf(entry, "card"));
 write(t("data/pages.json", "data/pages-es.json"), JSON.stringify([
     ["Page", t("What suits you?", "¿Qué te conviene?"), place("/choose/"), t("choose quiz help which car motorcycle scooter should i buy", "elegir ayuda test que coche moto patinete compro cual"), small("scooter-city")],
     ["Page", t("Compare", "Comparador"), place("/compare/"), t("comparison versus vs tool cars motorcycles", "comparar comparacion comparativa versus vs coches motos"), usual.map((entry, index) => shot(entry, index)).join()],

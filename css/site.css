@@ -630,8 +630,8 @@ button.duel .photo { width: 100%; margin: 0; }
 .open .photo img { aspect-ratio: 4 / 3; }
 
 /* Motorcycles and e-scooters: photographs, on the same white cards as the cars */
-.photo .shot, .photos .photo img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.photos .style .photo, .duel .photo:has(> img:not(.cut)) { padding: 0; }
+.photo .shot { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+:is(.style, .duel) .photo:has(> img:not(.cut)) { padding: 0; }
 .photo--two:has(.shot) { gap: 2px; padding: 0; }
 .photo--two .shot { aspect-ratio: auto; height: 100%; min-height: 0; }
 .style .photo + b, .duel .photo + b { margin-top: .875rem; }
@@ -668,6 +668,7 @@ button.duel .photo { width: 100%; margin: 0; }
 .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 1.3vw, 1.25rem); }
 .kind { display: grid; align-content: start; border-radius: var(--card); background: var(--surface); overflow: hidden; text-decoration: none; }
 .kind .photo { border-radius: 0; }
+.kind .photo:has(> img.cut) { padding: 1rem .75rem 0; background: none; }
 .kind .photo img { aspect-ratio: 16 / 9; }
 .kind > div:last-child { display: grid; gap: .5rem; padding: 1.25rem 1.5rem 1.5rem; }
 .kind h2 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
@@ -1521,6 +1522,8 @@ button.duel .photo { width: 100%; margin: 0; }
 .turn__frame :is(img, iframe, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* The viewer has a black background. Added as light over the platform, black adds nothing and the platform shows. */
 .turn__glass { position: absolute; z-index: 2; inset: 0; mix-blend-mode: screen; }
+/* A photo with relief has its own edges: it covers what is behind it (js/relief.js). */
+.turn__frame .turn__relief { z-index: 2; pointer-events: none; }
 /* The hall, for the moment when the car is there and its platform is not yet: what is black needs something under it to add its light to. */
 .turn__frame::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--hall); opacity: 0; transition: opacity .7s var(--ease); }
 .is-posed .turn__frame::after { opacity: 1; }
@@ -1581,7 +1584,11 @@ button.duel .photo { width: 100%; margin: 0; }
 .band { width: min(100% - 2 * clamp(.75rem, 2vw, 1.5rem), 1720px); margin-inline: auto; border-radius: 28px; position: relative; display: grid; grid-template-rows: minmax(21rem, 1fr) auto; min-height: clamp(30rem, 78svh, 50rem); overflow: hidden; background: var(--hall); }
 .band__photo { position: absolute; inset: 0; }
 /* The car in 3D has the first row for itself, and the words the second. */
-.band .live { grid-area: 1 / 1 / 2 / 2; inset: 1.5rem 0 0; }
+/* A motorcycle on its own, exactly where the platform will be */
+:is(.walk .bay, .band) > :is(.bay__photo--cut, .band__photo--cut) { z-index: 2; width: auto; padding-bottom: 3rem; -webkit-mask: none; mask: none; }
+:is(.walk .bay, .band) > :is(.bay__photo--cut, .band__photo--cut) img { object-fit: contain; object-position: 50% 50%; transform: scale(.78); animation: none; }
+@media (max-width: 899px) { :is(.walk .bay, .band) > :is(.bay__photo--cut, .band__photo--cut) img { transform: scale(.88); } }
+.band :is(.live, .band__photo--cut) { grid-area: 1 / 1 / 2 / 2; inset: 1.5rem 0 0; }
 .band__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 53% 60%; }
 .band::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 40%, rgb(8 9 10 / .74) 74%, var(--hall) 98%); }
 .band__in { position: relative; z-index: 2; grid-area: 2 / 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: end; padding-block: 1rem clamp(2.5rem, 5vw, 4rem); }
@@ -1595,6 +1602,13 @@ button.duel .photo { width: 100%; margin: 0; }
 .band h2 { grid-column: 1 / -1; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.02; }
 .band .lead { max-width: 34rem; color: #d5d6d4; }
 .band__in--rows > * { grid-column: 1 / -1; }
+/* With many buttons there is room for both side by side: the words on the left and the whole height for the platform. */
+@media (min-width: 1000px) {
+    .band--beside { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.2fr); min-height: clamp(30rem, 72svh, 44rem); }
+    .band--beside :is(.live, .band__photo--cut) { grid-area: 1 / 2 / 2 / 3; }
+    .band--beside .band__in { grid-area: 1 / 1; align-content: end; width: auto; margin: 0; padding-inline: clamp(1.5rem, 3vw, 3.5rem) 0; }
+    .band--beside::before { background: none; }
+}
 .band .btn--line { background: rgb(8 9 10 / .4); color: #fff; }
 .credits .credits__plain { gap: .875rem 1.5rem; }
 .credits .credits__plain li { display: block; }
@@ -1654,14 +1668,14 @@ button.duel .photo { width: 100%; margin: 0; }
 /* The openings with one car: the words to the left and at the foot, the platform in the rest */
 .walk--one .bay__in { gap: 1rem; }
 .walk--one .bay__in h1 { margin-bottom: auto; }
-.walk--one .live { inset: 1.5rem 0 10.5rem 21vw; }
+.walk--one :is(.live, .bay__photo--cut) { inset: 1.5rem 0 10.5rem 21vw; }
 @media (max-width: 899px) {
-    .walk--one .live { inset: calc(6.5rem + var(--name) * .94) 0 auto; height: calc(var(--photo) - 6.25rem - var(--name) * .94); }
-    .walk--one:not(:has(h1 span)) .live { top: calc(4.25rem + var(--name) * .94); }
+    .walk--one :is(.live, .bay__photo--cut) { inset: calc(6.5rem + var(--name) * .94) 0 auto; height: calc(var(--photo) - 6.25rem - var(--name) * .94); }
+    .walk--one:not(:has(h1 span)) :is(.live, .bay__photo--cut) { top: calc(4.25rem + var(--name) * .94); }
     .walk--one:has(.is-long) .live { inset: 11.5rem 0 auto; height: calc(118vw - 5rem); }
 }
 .band .live__by { grid-column: 1 / -1; }
-@media (max-width: 760px) { .band .live { inset: 0; } }
+@media (max-width: 760px) { .band :is(.live, .band__photo--cut) { inset: 0; } }
 
 /* The garage of a brand: its cars parked in a row at the foot, and the one you pick on the platform. The photo is there first; the 3D model comes up in the same place (js/showroom.js). */
 .walk--garage { --index: 7.5rem; --words: clamp(17.5rem, 27vw, 23rem); --edge: max(var(--gutter), (100vw - var(--wrap)) / 2); --left: calc(var(--edge) + var(--words)); }
@@ -1720,7 +1734,7 @@ button.duel .photo { width: 100%; margin: 0; }
     .walk--garage .bay__photo, .walk--garage .bay::before { inset: 0 0 var(--index); }
     .walk--garage .bay__photo { --high: calc(var(--tall) - var(--index)); left: calc((100% + var(--left)) / 2 - var(--high) * .87); right: auto; width: calc(var(--high) * 1.74); -webkit-mask: linear-gradient(90deg, transparent, #000 20%); mask: linear-gradient(90deg, transparent, #000 20%); }
     .walk--garage .bay::before { background: linear-gradient(90deg, var(--hall) 6%, transparent 46%), linear-gradient(transparent 74%, var(--hall) 99%); }
-    .walk--garage .live { inset: 1rem 0 calc(var(--index) + .5rem) var(--left); }
+    .walk--garage :is(.live, .bay__photo--cut) { inset: 1rem 0 calc(var(--index) + .5rem) var(--left); }
     .walk--garage .bay__in { padding-bottom: calc(var(--index) + 1rem); }
     .walk--garage .bay__foot { display: grid; justify-content: start; gap: clamp(.875rem, 2.4vh, 1.5rem); width: calc(var(--words) - 1.5rem); }
     .walk--garage .bay dl { display: grid; grid-template-columns: repeat(2, max-content); gap: .75rem 2rem; }
@@ -1753,7 +1767,7 @@ button.duel .photo { width: 100%; margin: 0; }
     .walk__index a { height: var(--index); padding: .5rem .75rem; }
     .walk--garage .bay__in { padding-bottom: 1.5rem; }
     .walk--garage .bay__foot { gap: 1.25rem; margin-top: calc(var(--photo) - 5.5rem - var(--name) * .94 + var(--index) + 1.5rem); }
-    .walk--garage .live { inset: calc(5.5rem + var(--name) * .94) 0 auto; height: calc(var(--photo) - 5.5rem - var(--name) * .94); }
+    .walk--garage :is(.live, .bay__photo--cut) { inset: calc(5.5rem + var(--name) * .94) 0 auto; height: calc(var(--photo) - 5.5rem - var(--name) * .94); }
 }
 
 /* The room with every car of the brand (js/exhibit.js). The canvas fills the section and the words stand on the dark end of the floor. On a phone they go under it. */

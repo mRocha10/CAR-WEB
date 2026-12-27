@@ -48,6 +48,11 @@ export const pictures = json("content/pictures.json");
 const rideModels = json("content/ride-models.json");
 export const models = { ...json("content/models.json"), ...rideModels };
 export const studio = json("content/studio.json");
+// Photos with relief, for what has no 3D model (js/relief.js): where each one was taken from, in meters from the ground under the middle of the vehicle, and where its picture and its depth are.
+export const reliefs = json("content/reliefs.json");
+// The pictures without a background, by the name of their file.
+const cuts = new Set(fs.readdirSync(path.join(root, "images/studio")));
+export const isCut = (id) => cuts.has(`${id.replace(".", "-")}-l.webp`);
 if (es) {
     const { shows, alt } = spanish("photos.json");
     Object.entries(credits).filter(([, credit]) => credit.shows).forEach(([id, credit]) => { if (!shows[id]) throw new Error(`${id}: no Spanish note for its photo`); credit.shows = shows[id]; });
@@ -84,6 +89,7 @@ export const cars = brands.flatMap((brand) => {
         car.styles = styles(car);
         if (es) inSpanish(car);
         if (models[car.id]) car.turn = 1;
+        else if (reliefs[car.id]) car.relief = 1;
         if (studio[car.id] === null) car.front = 1; // its picture for the lists is its photo cut out, so there is none from the side
         // Only the build needs these, so they stay out of data/cars.json.
         Object.defineProperty(car, "notes", { value: { model: name, sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint } });

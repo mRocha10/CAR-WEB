@@ -3,11 +3,12 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { icon } from "../js/icons.js";
 import { es, t } from "../js/lang.js";
+import { photoOf as photoFile } from "../js/photo.js";
 import { place, inSpanish } from "../js/paths.js";
 
 export { icon, place };
 export { slot, inches, size } from "../js/slot.js";
-export { carUrl, photoOf, card, cutOf, cut, thumb, faces } from "../js/photo.js";
+export { carUrl, photoOf, card, cutOf, cut, thumb, faces, whole } from "../js/photo.js";
 
 export const SITE = "https://enginestarters.org";
 // The whole address of a page, in the language of this build.
@@ -127,11 +128,14 @@ ${dock(path, dark)}
     return (es ? html.replace(/ href="(\/(?!images\/|css\/|js\/|fonts\/|data\/)[^"]*)"/g, (_, href) => ` href="${place(href)}"`).replace(/(\d) \$/g, "$1\u00a0$$") : html).replaceAll('href="@other"', `href="${es ? path : inSpanish(path)}"`);
 }
 
+// A motorcycle on its own, with no street behind it, where its platform will be: what is there while it loads. In the showroom a photo by daylight would be a flash of white.
+export const cutout = (src, alt, { lazy = false, band = false } = {}) => `<picture class="${band ? "band__photo band__photo--cut" : "bay__photo bay__photo--cut"}"><img src="${src}" width="960" height="540" alt="${alt}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>`;
+
 // A page that opens in the showroom: one photo from edge to edge, the name over it and a few words at its foot.
 // live: the car of the photo, { id, name }, when it has a 3D model. js/live.js brings it in; called says its name in the credit, on the pages that are not about it.
 export const scene = ({ trail = "", kicker = "", name, photo, alt = "", foot = "", wrap = false, shade = false, live = null, called = false }) => `<section class="walk walk--one${shade ? " walk--shade" : ""}">
 <div class="walk__top">${trail}</div>
-<div class="bay"${live ? ` data-live="${live.id}"${called ? ` data-called="${esc(live.name)}"` : ""}` : ""}><picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photo.tall}" width="900" height="1080"><img src="${photo.wide}" width="1920" height="1104" alt="${alt}" fetchpriority="high" decoding="async"></picture>
+<div class="bay"${live ? ` data-live="${live.id}"${live.relief ? " data-relief" : ""}${called ? ` data-called="${esc(live.name)}"` : ""}` : ""}>${photo.cut ? cutout(photo.cut, alt) : `<picture class="bay__photo"><source media="(max-width: 599px)" srcset="${photo.tall}" width="900" height="1080"><img src="${photo.wide}" width="1920" height="1104" alt="${alt}" fetchpriority="high" decoding="async"></picture>`}
 <div class="wrap bay__in"><h1${wrap ? ' class="is-long"' : `${name.length > 13 && name.includes(" ") ? ' class="is-two"' : ""} style="--n:${name.length}"`}>${kicker ? `<span>${esc(kicker)}</span> ` : ""}${esc(name)}</h1><div class="bay__foot">${foot}</div>${live ? '<p class="live__by" data-said></p>' : ""}</div></div>
 </section>`;
 
@@ -146,6 +150,8 @@ export const more = (href, label) => `<a class="more" href="${href}">${label}${i
 export const button = (href, label, style = "") => `<a class="btn${style}" href="${href}">${label}${icon.arrow}</a>`;
 // Opens the 3D view (js/turn.js). Without JavaScript it goes to the first one on Sketchfab.
 export const turner = (ids, uid, label, style = " btn--line") => `<a class="btn${style}" href="https://sketchfab.com/3d-models/${uid}" data-turn="${ids.join(",")}">${icon.cube}${label}</a>`;
+// The same view for a photo with relief (js/relief.js). Without JavaScript it goes to the photo.
+export const enlarger = (entry, label, style = " btn--line") => `<a class="btn${style}" href="${photoFile(entry, "wide")}" data-turn="${entry.id}">${icon.expand}${label}</a>`;
 export const ad = (key) => `<aside class="ad" data-ad-slot-key="${key}" aria-label="${t("Advertisement", "Publicidad")}"><p class="ad__label">${t("Advertisement", "Publicidad")}</p><div data-ad-frame></div></aside>`;
 
 export function photo(name, alt, { eager = false, sizes = "(max-width: 760px) 92vw, 600px" } = {}) {

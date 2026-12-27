@@ -4,11 +4,12 @@ import { es, t, number, list as and, dollars, euros, metric as units } from "../
 import { rivals } from "../js/rivals.js";
 import { sizeText, seatText } from "../js/verdict.js";
 import { compareUrl, models } from "./data.mjs";
-import { esc, icon, button, turner, thumb, faces, photoOf, crumbs, scene, local, faqData, more, carUrl, card } from "./parts.mjs";
+import { esc, icon, button, turner, enlarger, thumb, faces, photoOf, crumbs, scene, cutout, local, faqData, more, carUrl, cut } from "./parts.mjs";
 import { publish, section, verdicts, questions, close, linkCards, steps, title, trimmed } from "./kit.mjs";
 import { siteOf } from "./car-page.mjs";
 
 import { ordinal, place, standing, strips } from "./strips.mjs";
+import { garage } from "./garage.mjs";
 import { rides, ride, rideTypes, makers, lands, say, byPrice, cost, ridePhoto, rideSource } from "./rides.mjs";
 
 const HOME = [t("Home", "Inicio"), "/"];
@@ -22,8 +23,8 @@ export const opening = ({ trail, kicker = "", name, lead, src, alt, does = "", f
 const base = (entry) => photoOf(entry, "wide").replace("-wide.webp", "");
 
 const three = (entry) => [show("hp", entry), show("lbs", entry), price(entry)].filter((text) => text !== NONE).join(", ");
-export const rideCard = (entry, { data = false } = {}) => `<a class="style" href="${carUrl(entry)}"${data ? ` data-types="${entry.styles.join(" ")}" data-licence="${entry.licence}${entry.limited ? " A2" : ""}${entry.licence === "A1" ? " B" : ""}" data-price="${cost(entry) ?? entry.price ?? ""}" data-hp="${entry.hp ?? ""}" data-lbs="${entry.lbs ? Math.round(entry.lbs) : ""}" data-seat="${entry.seat ? entry.seat.toFixed(1) : ""}"` : ""}><div class="photo">${card(entry, { alt: esc(entry.name), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${esc(entry.name)}</b><span>${three(entry)}</span></a>`;
-export const rideGrid = (list) => `<div class="styles photos">${list.map((entry) => rideCard(entry)).join("")}</div>`;
+export const rideCard = (entry, { data = false } = {}) => `<a class="style" href="${carUrl(entry)}"${data ? ` data-types="${entry.styles.join(" ")}" data-licence="${entry.licence}${entry.limited ? " A2" : ""}${entry.licence === "A1" ? " B" : ""}" data-price="${cost(entry) ?? entry.price ?? ""}" data-hp="${entry.hp ?? ""}" data-lbs="${entry.lbs ? Math.round(entry.lbs) : ""}" data-seat="${entry.seat ? entry.seat.toFixed(1) : ""}"` : ""}><div class="photo">${cut(entry, { alt: esc(entry.name), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${esc(entry.name)}</b><span>${three(entry)}</span></a>`;
+export const rideGrid = (list) => `<div class="styles">${list.map((entry) => rideCard(entry)).join("")}</div>`;
 
 /* The table of a brand or a type */
 export function rideTable(list, { withBrand = false } = {}) {
@@ -125,31 +126,32 @@ function ridePage(entry) {
     const path = carUrl(entry);
     const trail = [HOME, HUB, ...(maker.list.length > 1 ? [[entry.brand, maker.url]] : []), [entry.model, ""]];
     const facts = [[t("Price", "Precio"), price(entry)], [t("Power", "Potencia"), show("hp", entry)], [t("Weight", "Peso"), show("lbs", entry)], [t("Seat", "Asiento"), entry.seat ? seatText(entry) : NONE], [t("License in Spain", "Carnet"), entry.licence]].filter(([, value]) => value !== NONE);
-    const does = `${models[entry.id] ? turner([entry.id], models[entry.id].uid, t("In 3D", "En 3D"), "") : ""}${button(`/compare/?c1b=${entry.b}&amp;c1m=${entry.m}`, t("Compare this motorcycle", "Comparar esta moto"), models[entry.id] ? " btn--line" : "")}`;
+    const staged = models[entry.id] || entry.relief; // it opens on the platform
+    const does = `${entry.relief ? enlarger(entry, t("Enlarge", "Ampliar"), "") : ""}${models[entry.id] ? turner([entry.id], models[entry.id].uid, t("In 3D", "En 3D"), "") : ""}${button(`/compare/?c1b=${entry.b}&amp;c1m=${entry.m}`, t("Compare this motorcycle", "Comparar esta moto"), staged ? " btn--line" : "")}`;
     const short = t(`${entry.name}: Price, Power, Weight and Rivals`, `${entry.name}: precio, potencia, peso y rivales`);
     publish({
-        path, trail, dark: Boolean(models[entry.id]), image: photoOf(entry, "wide"), cls: "car-page",
+        path, trail, dark: Boolean(staged), image: photoOf(entry, "wide"), cls: "car-page",
         title: title(`${short} | Engine Starters`, short, `${entry.name} | Engine Starters`, entry.name),
         description: trimmed(`${entry.name}: ${price(entry)}, ${show("hp", entry)}, ${show("lbs", entry)}${entry.seat ? t(`, seat at ${seatText(entry)}`, `, asiento a ${seatText(entry)}`) : ""}. ${t(`Who it suits, the license it takes in Spain and its rivals.`, `Para quién es, qué carnet pide y sus rivales.`)}`),
-        main: `${models[entry.id]
-            ? scene({ trail: crumbs(trail.map(([name, href]) => [name, href || undefined])), kicker: entry.brand, name: entry.model, photo: { wide: photoOf(entry, "wide"), tall: photoOf(entry, "wide") }, alt: ridePhoto(entry), live: entry, foot: `<dl>${facts.slice(0, 4).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${does}</div>` })
+        main: `${staged
+            ? scene({ trail: crumbs(trail.map(([name, href]) => [name, href || undefined])), kicker: entry.brand, name: entry.model, photo: { cut: entry.alone, wide: photoOf(entry, "wide"), tall: photoOf(entry, "wide") }, alt: ridePhoto(entry), live: entry, foot: `<dl>${facts.slice(0, 4).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl><div class="bay__does">${does}</div>` })
             : opening({ trail: trail.map(([name, href]) => [name, href || undefined]), kicker: entry.brand, name: entry.model, lead: say(text.say), src: base(entry), alt: ridePhoto(entry), does, facts })}
 ${local({ name: entry.model, hop: family.length ? { label: t(`Go to another ${entry.brand}`, `Ir a otra ${entry.brand}`), list: [entry, ...family].sort((a, b) => a.model.localeCompare(b.model, "en", { numeric: true })).map((other) => [other.model, other === entry ? "" : carUrl(other), price(other), thumb(other)]) } : null, links: [["rank", t("Ranking", "Posición")], ["who", t("Who it is for", "Para quién")], ["specs", t("All figures", "Cifras")], ["rivals", t("Rivals", "Rivales")], ["sources", t("Sources", "Fuentes")]], action: add(entry) })}
-<section class="section" id="rank"><div class="wrap">${models[entry.id] ? `<p class="say">${esc(say(text.say))}</p><p class="lead">${esc(verdict(entry, ranks, group))}</p>` : `<p class="say">${esc(verdict(entry, ranks, group))}</p>`}
+<section class="section" id="rank"><div class="wrap">${staged ? `<p class="say">${esc(say(text.say))}</p><p class="lead">${esc(verdict(entry, ranks, group))}</p>` : `<p class="say">${esc(verdict(entry, ranks, group))}</p>`}
 <div class="rank__head"><h2>${t("Against the other", "Frente a las demás")} ${group.name}</h2><p class="muted">${t("Each dot is a motorcycle. Further right is better.", "Cada punto es una moto. Más a la derecha, mejor.")}</p></div>
 ${strips(entry, ranks)}</div></section>
 ${section(t("Who it is for", "Para quién es"), `${verdicts(text.yes.map((item) => ({ text: say(item) })), t("Buy it if", "Cómprala si"), text.no.map((item) => ({ text: say(item) })), t("Look elsewhere if", "Mira otra si"))}<div class="licence"><b>${entry.licence}</b><p>${licenceSay(entry)} ${more("/motorcycles/licenses/", t("How licenses work", "Cómo van los carnets"))}</p></div>`, { cls: "surface", id: "who" })}
 <section class="section" id="specs"><div class="wrap"><div class="section__head"><h2>${t("All the figures", "Todas las cifras")}</h2></div><div class="specs">${specs(entry).map(([head, list]) => `<div><h3>${head}</h3><dl class="spec">${list.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl></div>`).join("")}</div></div></section>
-<section class="section surface" id="rivals"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Look at these too", "Mira también estas")}</h2><p class="lead">${t(`The three closest in type, price and power. What each one gives and takes against the ${esc(entry.model)}:`, `Las tres más parecidas en tipo, precio y potencia. Qué da y qué quita cada una frente a la ${esc(entry.model)}:`)}</p></div><div class="duels rail">${near.map((other) => `<a class="duel" href="${compareUrl([entry, other])}"><div class="photo">${card(other, { alt: esc(other.name), sizes: "(max-width: 760px) 92vw, 410px" })}</div><b>${esc(other.name)}</b><span>${against(entry, other)}</span><em class="more">${t("Compare the two", "Comparar las dos")}${icon.arrow}</em></a>`).join("")}</div></div></section>
+<section class="section surface" id="rivals"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Look at these too", "Mira también estas")}</h2><p class="lead">${t(`The three closest in type, price and power. What each one gives and takes against the ${esc(entry.model)}:`, `Las tres más parecidas en tipo, precio y potencia. Qué da y qué quita cada una frente a la ${esc(entry.model)}:`)}</p></div><div class="duels rail">${near.map((other) => `<a class="duel" href="${compareUrl([entry, other])}"><div class="photo">${cut(other, { alt: esc(other.name), sizes: "(max-width: 760px) 92vw, 410px" })}</div><b>${esc(other.name)}</b><span>${against(entry, other)}</span><em class="more">${t("Compare the two", "Comparar las dos")}${icon.arrow}</em></a>`).join("")}</div></div></section>
 <section class="section"><div class="wrap">${sources(entry)}</div></section>
-${family.length ? section(t(`More from ${esc(entry.brand)}`, `Más motos de ${esc(entry.brand)}`), `<div class="styles photos rail">${family.slice(0, 8).map((other) => rideCard(other)).join("")}</div>${maker.list.length > 1 ? `<p class="mores">${more(maker.url, t(`Everything about ${esc(entry.brand)}`, `Todo sobre ${esc(entry.brand)}`))}</p>` : ""}`, { cls: "surface" }) : section(t(`More ${group.name}`, `Más ${group.name}`), rideGrid(byPrice(group.list.filter((other) => other !== entry)).slice(0, 4)), { cls: "surface" })}`
+${family.length ? section(t(`More from ${esc(entry.brand)}`, `Más motos de ${esc(entry.brand)}`), `<div class="styles rail">${family.slice(0, 8).map((other) => rideCard(other)).join("")}</div>${maker.list.length > 1 ? `<p class="mores">${more(maker.url, t(`Everything about ${esc(entry.brand)}`, `Todo sobre ${esc(entry.brand)}`))}</p>` : ""}`, { cls: "surface" }) : section(t(`More ${group.name}`, `Más ${group.name}`), rideGrid(byPrice(group.list.filter((other) => other !== entry)).slice(0, 4)), { cls: "surface" })}`
     });
 }
 
 /* ---------- Types ---------- */
 
-const typeCard = (type) => `<a class="style" href="${type.url}"><div class="photo">${card(type.face, { alt: esc(type.face.name), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${type.name}</b><span>${type.list.length} ${t("models", "modelos")}${from(type.list) ? `, ${t("from", "desde")} ${from(type.list)}` : ""}</span></a>`;
-const typeGrid = `<div class="styles photos">${rideTypes.map(typeCard).join("")}</div>`;
+const typeCard = (type) => `<a class="style" href="${type.url}"><div class="photo">${cut(type.face, { alt: esc(type.face.name), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${type.name}</b><span>${type.list.length} ${t("models", "modelos")}${from(type.list) ? `, ${t("from", "desde")} ${from(type.list)}` : ""}</span></a>`;
+const typeGrid = `<div class="styles">${rideTypes.map(typeCard).join("")}</div>`;
 
 function typePage(type) {
     const { text, list, name } = type;
@@ -165,29 +167,33 @@ ${section(t(`${name} to compare`, `${name} para comparar`), `${rideTable(list, {
 ${section(t("Who they suit", "A quién le van"), verdicts(text.yes.map((item) => ({ text: say(item) })), t("A good fit if", "Van bien si"), text.no.map((item) => ({ text: say(item) })), t("Think twice if", "Piénsalo si")), { cls: "surface", id: "fit" })}
 ${section(t("Living with one", "El día a día"), `<div class="rows">${text.live.map(([[head], [body]]) => [head, body]).length ? text.live.map(([head, body]) => `<div class="row"><h3>${esc(say(head))}</h3><div><p>${esc(say(body))}</p></div></div>`).join("") : ""}</div>`, { id: "living" })}
 ${questions(faq, t("Common questions", "Preguntas frecuentes"), "surface", "faq")}
-${section(t("Other types", "Otros tipos"), `<div class="styles photos rail">${rideTypes.filter((other) => other !== type).slice(0, 7).map(typeCard).join("")}</div>`)}
+${section(t("Other types", "Otros tipos"), `<div class="styles rail">${rideTypes.filter((other) => other !== type).slice(0, 7).map(typeCard).join("")}</div>`)}
 ${close(type.face)}`
     });
 }
 
 /* ---------- Brands ---------- */
 
-const makerCard = (maker) => { const face = maker.list.find((entry) => entry.notes.credit) || maker.list[0]; return `<a class="style" href="${maker.url}"><div class="photo">${card(face, { alt: esc(face.name), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${esc(maker.name)}</b><span>${maker.list.length === 1 ? t("1 motorcycle", "1 moto") : t(`${maker.list.length} motorcycles`, `${maker.list.length} motos`)}${from(maker.list) ? `, ${t("from", "desde")}\u00a0${from(maker.list)}` : ""}</span></a>`; };
+const makerCard = (maker) => { const face = maker.list.find((entry) => entry.notes.credit) || maker.list[0]; return `<a class="style" href="${maker.url}"><div class="photo">${cut(face, { alt: esc(face.name), sizes: "(max-width: 760px) 46vw, 310px" })}</div><b>${esc(maker.name)}</b><span>${maker.list.length === 1 ? t("1 motorcycle", "1 moto") : t(`${maker.list.length} motorcycles`, `${maker.list.length} motos`)}${from(maker.list) ? `, ${t("from", "desde")}\u00a0${from(maker.list)}` : ""}</span></a>`; };
 export const makerFace = (maker) => maker.list[0];
 
+const rank = (entry) => (models[entry.id] ? 0 : entry.relief ? 1 : 2);
 function makerPage(maker) {
     const { name, list, text, url } = maker;
     const trail = [HOME, HUB, [name, ""]];
     const face = maker.list[0];
+    // The ones on the platform first, and in 3D before the ones with relief.
+    const parade = [...byPrice(list)].sort((a, b) => rank(a) - rank(b));
     const types = rideTypes.map((type) => [type, list.filter((entry) => entry.styles.includes(type.slug)).length]).filter(([, count]) => count);
     const cars = carsOf[maker.slug];
     const pairsHere = byPrice(list).slice(0, 6).map((entry) => [entry, rivals(entry, rides, 6).find((other) => other.b !== entry.b)]).filter(([, other]) => other).slice(0, 3);
     publish({
-        path: url, ads: true, trail, image: photoOf(face, "wide"),
+        path: url, ads: true, trail, dark: true, scripts: ["/js/showroom.js"], image: photoOf(face, "wide"),
         title: es ? title(`Motos ${name}: ${list.length} modelos y precios | Engine Starters`, `Motos ${name} | Engine Starters`) : title(`${name} Motorcycles: ${list.length} Models and Prices | Engine Starters`, `${name} Motorcycles | Engine Starters`),
         description: trimmed(t(`${list.length} ${name} motorcycles with price, power, weight and seat height. What the brand does well, what to check and which rivals to look at.`, `${list.length} motos ${name} con precio, potencia, peso y altura del asiento. Qué hace bien la marca, qué mirar y con qué rivales compararla.`)),
-        main: `${opening({ trail: [...trail.slice(0, -1), [name]], name: t(`${name} motorcycles`, `Motos ${name}`), lead: say(text.say), src: base(face), alt: ridePhoto(face), does: button("#models", t(`See ${list.length} models`, `Ver ${list.length} modelos`)), facts: [[t("Making motorcycles since", "Hace motos desde"), maker.since], [t("Country", "País"), lands[maker.land]], [t("Models here", "Modelos aquí"), list.length], ...(from(list) ? [[t("From", "Desde"), from(list)]] : [])] })}
+        main: `${garage({ name, title: t(`${name} motorcycles`, `Motos ${name}`), trail: crumbs([...trail.slice(0, -1), [name]].map(([label, href]) => [label, href || undefined])), list: parade, alt: ridePhoto, price, facts: (entry) => [[t("Price", "Precio"), price(entry)], [t("Power", "Potencia"), show("hp", entry)], [t("Weight", "Peso"), show("lbs", entry)], [t("Seat", "Asiento"), seatText(entry)]] })}
 ${local({ name: t(`${name} motorcycles`, `Motos ${name}`), hop: { label: t("Go to another brand", "Ir a otra marca"), list: makers.map((other) => [other.name, other === maker ? "" : other.url, `${other.list.length}`]) }, links: [["models", t("Models", "Modelos")], ["know", t("The brand", "La marca")], ["rivals", t("Rivals", "Rivales")]] })}
+<section class="section walk__say"><div class="wrap"><p class="say">${esc(say(text.say))}</p><dl class="glance">${[[t("Making motorcycles since", "Hace motos desde"), maker.since], [t("Country", "País"), lands[maker.land]], [t("Models here", "Modelos aquí"), list.length], ...(from(list) ? [[t("From", "Desde"), from(list)]] : [])].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl></div></section>
 ${section(t("The motorcycles", "Las motos"), `${rideGrid(byPrice(list))}`, { id: "models", lead: types.length > 1 ? t(`From the cheapest to the most expensive: ${and(types.slice(0, 4).map(([type, count]) => `${count} ${type.name.toLowerCase()}`))}.`, `De la más barata a la más cara. Hay de ${types.length} tipos.`) : "" })}
 ${section(t("Figure by figure", "Cifra a cifra"), `${rideTable(list)}${NOTE}`)}
 ${section(t(`What to know about ${esc(name)}`, `Lo que hay que saber de ${esc(name)}`), `<div class="know know--wide">${[[t("What it does well", "Lo que hace bien"), text.good], [t("Where to be careful", "Dónde ir con cuidado"), text.care], [t("A short history", "Un poco de historia"), text.story]].map(([head, body]) => `<div><h3>${head}</h3><p>${esc(say(body))}</p></div>`).join("")}</div>${cars ? `<p class="mores">${more(`/cars/${cars}/`, t(`${esc(name)} also makes cars`, `${esc(name)} también hace coches`))}</p>` : ""}`, { cls: "surface", id: "know" })}
@@ -245,7 +251,7 @@ const FIRST = 24;
 const showcase = () => {
     const list = rides.filter((entry) => models[entry.id]);
     const star = ride("ducati.panigalev4");
-    return `<section class="band" id="turn" data-live="${star.id}" data-called="${esc(star.name)}"><picture class="band__photo"><img src="${photoOf(star, "wide")}" width="1920" height="1104" alt="${esc(ridePhoto(star))}" loading="lazy" decoding="async"></picture>
+    return `<section class="band band--beside" id="turn" data-live="${star.id}" data-called="${esc(star.name)}">${cutout(star.alone, esc(ridePhoto(star)), { lazy: true, band: true })}
 <div class="wrap band__in band__in--rows"><h2>${t("Walk around it.", "Dale la vuelta.")}</h2><p class="lead">${t(`${list.length} motorcycles in 3D, on the same platform as the cars. Turn them with your finger and get close.`, `${list.length} motos en 3D, sobre la misma plataforma que los coches. Gíralas con el dedo y acércate.`)}</p><div class="bay__does bay__does--many">${list.map((entry) => turner([entry.id], models[entry.id].uid, esc(entry.name), entry === star ? "" : " btn--line")).join("")}</div><p class="live__by" data-said></p></div></section>`;
 };
 const DUELS = [["yamaha.mt07", "kawasaki.z650"], ["honda.africatwin", "bmw.r1300gs"], ["honda.pcx125", "yamaha.nmax125"], ["ducati.panigalev4", "bmw.s1000rr"], ["triumph.bonneville", "bmw.r12ninet"], ["kawasaki.zx6r", "honda.cbr600rr"]].map((pair) => pair.map(ride));
@@ -263,12 +269,12 @@ ${section(t("Eight ways to ride.", "Ocho formas de ir en moto."), typeGrid, { id
 <div class="sift__row"><h3 id="sift-type">${t("Type", "Tipo")}</h3><div class="chips" role="group" aria-labelledby="sift-type">${pick("type", "", t("All", "Todos"), true)}${rideTypes.map((type) => pick("type", type.slug, type.name)).join("")}</div></div>
 <div class="sift__row"><h3 id="sift-order">${t("First", "Primero")}</h3><div class="chips" role="group" aria-labelledby="sift-order">${pick("order", "price", t("Cheapest", "La más barata"), true)}${pick("order", "lbs", t("Lightest", "La más ligera"))}${pick("order", "seat", t("Lowest seat", "La más baja"))}${pick("order", "hp", t("Most powerful", "La más potente"))}</div></div>
 <p class="sift__count" role="status" data-rides-count>${t(`${rides.length} motorcycles`, `${rides.length} motos`)}</p></div>
-<div class="styles photos" data-rides data-first="${FIRST}">${byPrice(rides).map((entry) => rideCard(entry, { data: true })).join("")}</div>
+<div class="styles" data-rides data-first="${FIRST}">${byPrice(rides).map((entry) => rideCard(entry, { data: true })).join("")}</div>
 <p class="note" data-rides-none hidden>${t("No motorcycle here passes all of that. Drop one of the filters.", "Ninguna moto de aquí cumple todo eso. Quita algún filtro.")}</p>
 <p class="mores" data-rides-more hidden><button class="btn btn--line" type="button">${t("Show all", "Ver todas")}</button></p>${NOTE}</div></section>
 ${showcase()}
 ${section(t("First, the license.", "Primero, el carnet."), `${ladder}<p class="mores">${more("/motorcycles/licenses/", t("Ages, limits and the official text", "Edades, límites y el texto oficial"))}</p>`, { id: "licence", lead: t("In Spain and most of Europe, power comes in steps.", "La potencia se abre por escalones, y con el de coche ya puedes empezar.") })}
-${section(t(`${makers.length} brands.`, `${makers.length} marcas.`), `<div class="styles photos styles--makers">${[...makers].sort((a, b) => b.list.length - a.list.length).map(makerCard).join("")}</div>`, { cls: "surface", id: "brands" })}
+${section(t(`${makers.length} brands.`, `${makers.length} marcas.`), `<div class="styles styles--makers">${[...makers].sort((a, b) => b.list.length - a.list.length).map(makerCard).join("")}</div>`, { cls: "surface", id: "brands" })}
 ${section(t("The ones people cannot decide between.", "Las que más dudas dan."), `<div class="duels rail">${DUELS.map(rideDuel).join("")}</div>`, { id: "duels" })}
 ${section(t("Before you ride", "Antes de salir"), linkCards([
             { href: "/guides/how-to-choose-a-first-motorcycle/", label: t("Your first motorcycle", "Tu primera moto"), note: t("What to look at, and eight to start on.", "En qué fijarte y ocho para empezar.") }, { href: "/guides/motorcycle-chain-tires-battery-care/", label: t("Looking after it", "Cómo cuidarla"), note: t("Chain, tires and battery, and how often.", "Cadena, neumáticos y batería, y cada cuánto.") },
@@ -287,7 +293,7 @@ export function ridePages() {
         description: t("Naked, sport, adventure, touring, cruiser, classic, scooter and electric motorcycles: what each type is good at, what it gives up and who it suits.", "Naked, deportivas, trail, turismo, custom, clásicas, scooters y eléctricas: qué hace bien cada tipo de moto, a qué renuncia y a quién le va."),
         main: `${crumbs([HOME, HUB, [t("Types", "Tipos")]])}
 <section class="wrap open"><div class="open__in"><h1>${t("Types of motorcycle", "Tipos de moto")}</h1><p class="lead">${t("The shape tells you what it is for before you read a single figure.", "La forma te dice para qué sirve antes de leer una sola cifra.")}</p></div></section>
-<section class="section section--flush"><div class="wrap"><div class="kinds">${rideTypes.map((type) => `<a class="kind" href="${type.url}"><div class="photo">${card(type.face, { alt: esc(type.face.name), sizes: "(max-width: 760px) 92vw, 400px" })}</div><div><h2>${type.name}</h2><p>${esc(say(type.text.lead))}</p><span>${type.list.length} ${t("models", "modelos")}${from(type.list) ? `, ${t("from", "desde")} ${from(type.list)}` : ""}</span></div></a>`).join("")}</div></div></section>
+<section class="section section--flush"><div class="wrap"><div class="kinds">${rideTypes.map((type) => `<a class="kind" href="${type.url}"><div class="photo">${cut(type.face, { alt: esc(type.face.name), sizes: "(max-width: 760px) 92vw, 400px" })}</div><div><h2>${type.name}</h2><p>${esc(say(type.text.lead))}</p><span>${type.list.length} ${t("models", "modelos")}${from(type.list) ? `, ${t("from", "desde")} ${from(type.list)}` : ""}</span></div></a>`).join("")}</div></div></section>
 ${section(t("Three questions that decide it", "Tres preguntas que lo deciden"), steps([
             { label: t("Where will you ride?", "¿Por dónde vas a ir?"), text: t("City, a scooter or a small naked. Mountain roads, a naked or a sport bike. Everything, an adventure bike.", "Por ciudad, un scooter o una naked pequeña. Por puertos, una naked o una deportiva. Por todo, una trail.") },
             { label: t("Do your feet reach?", "¿Llegas al suelo?"), text: t("Sit on it with the shoes you ride in. If only your toes touch, ask for the low seat before you give up.", "Súbete con el calzado con el que vas a montar. Si solo tocas de puntillas, pregunta por el asiento bajo antes de descartarla.") },
