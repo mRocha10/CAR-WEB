@@ -9,7 +9,7 @@ const box = $("[data-recall-list]");
 const say = $("[data-recall-say]");
 const { brand, model, year } = form.elements;
 const files = {};
-const get = (slug) => (files[slug] ||= load(`/data/recalls/${slug}.json`).catch((error) => { delete files[slug]; throw error; }));
+const get = (slug) => (files[slug] ||= load(`/data/recalls/${t("", "es/")}${slug}.json`).catch((error) => { delete files[slug]; throw error; }));
 const option = (value, label) => `<option value="${value}">${label}</option>`;
 const cars = await getCars();
 const slugOf = (car) => car.page.split("/")[0];
@@ -37,7 +37,7 @@ async function draw() {
     const name = `${car.name}${year.value ? t(` (${year.value})`, ` de ${year.value}`) : ""}`;
     say.hidden = false;
     say.innerHTML = list.length
-        ? `<h2>${name}: ${list.length === 1 ? t("1 campaign", "1 campaña") : t(`${list.length} campaigns`, `${list.length} campañas`)}</h2><p>${t("Most about", "Lo más repetido:")} ${topics.slice(0, 3).map(([key, count]) => `${ABOUT[key].toLowerCase()} (${count})`).join(", ")}. ${t("Each one covers only some of the cars of those years: the VIN says whether yours is in.", "Cada una afecta solo a una parte de los coches de esos años: el bastidor dice si el tuyo está dentro.")}</p>`
+        ? `<h2>${name}: ${list.length === 1 ? t("1 campaign", "1 campaña") : t(`${list.length} campaigns`, `${list.length} campañas`)}</h2><p>${topics[0][1] > 1 ? `${t("Most about", "Lo más repetido:")} ${topics.slice(0, 3).map(([key, count]) => `${ABOUT[key].toLowerCase()} (${count})`).join(", ")}. ` : ""}${t("Each one covers only some of the cars of those years: the VIN says whether yours is in.", "Cada una afecta solo a una parte de los coches de esos años: el bastidor dice si el tuyo está dentro.")}</p>`
         : `<h2>${name}</h2><p>${t("The NHTSA has no campaign on record for it since 2012.", "La NHTSA no tiene ninguna campaña registrada desde 2012.")}</p>`;
     box.innerHTML = list.map(recall).join("");
     appear(box);
@@ -49,7 +49,6 @@ function keep() {
 const trouble = () => { say.hidden = false; say.innerHTML = `<p>${t("The list did not load. Check your connection and try again.", "La lista no se ha cargado. Mira la conexión y prueba otra vez.")}</p>`; };
 
 const asked = new URLSearchParams(window.location.search);
-form.hidden = false;
 try {
     if ([...brand.options].some((entry) => entry.value === asked.get("brand"))) {
         brand.value = asked.get("brand");

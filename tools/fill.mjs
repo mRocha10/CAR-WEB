@@ -4,7 +4,7 @@
 //   {Stelvio vs Giulia lbs}       the difference between two models
 //   {XF low price}, {XF high hp}  the model's name; the build stops if it is not the lowest or highest of its brand
 import { inches } from "./parts.mjs";
-import { es, number, dollars, metric } from "../js/lang.js";
+import { es, number, dollars, euros, metric } from "../js/lang.js";
 import { modelOf } from "./data.mjs";
 
 // What each figure looks like in Spanish: the value it turns into and its unit. A difference is taken between the values on screen.
@@ -23,14 +23,19 @@ const TOKEN = new RegExp(`\\{([^{}]+?) (?:(low|high) )?(${Object.keys(SAY).join(
 export function fill(value, brand, list) {
     const text = value.replace(TOKEN, (token, name, edge, key) => {
         const [first, second] = name.split(" vs ").map((entry) => modelOf(entry, brand));
-        const figures = [first, second].filter(Boolean).map((car) => car[key]);
+        const named = [first, second].filter(Boolean);
+        const figures = named.map((car) => car[key]);
         if (figures.some((figure) => figure === null)) throw new Error(`${brand.slug}: no figure for ${token}`);
         if (edge) {
-            const all = list.map((car) => car[key]).filter((figure) => figure !== null);
-            if (first[key] !== Math[edge === "low" ? "min" : "max"](...all)) throw new Error(`${brand.slug}: ${token} is not true`);
+            // In Spanish, the cheapest of the brand is so among the ones with a price in Spain, or in dollars when it has none itself.
+            const euro = key === "price" && es && first.eur;
+            const all = list.map((car) => (euro ? car.eur ?? null : car[key])).filter((figure) => figure !== null);
+            if ((euro ? first.eur : first[key]) !== Math[edge === "low" ? "min" : "max"](...all)) throw new Error(`${brand.slug}: ${token} is not true`);
             return first.model;
         }
         if (es) {
+            // The price in Spain, if every car in the sentence has one.
+            if (key === "price" && named.every((car) => car.eur)) return euros(second ? Math.abs(first.eur - second.eur) : first.eur);
             const [turn, tell] = SPANISH[key];
             const [one, two] = figures.map(turn);
             if (second && ["L", "H"].includes(key)) return `${number(Math.abs(one - two))} cm`;

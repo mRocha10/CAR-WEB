@@ -9,6 +9,11 @@ const number = (value, digits) => value.toLocaleString(es ? "es-ES" : "en-US", d
 const dollars = (value) => (es ? `${number(Math.round(value))}\u00a0$` : `$${number(Math.round(value))}`);
 // Motorcycles and scooters are sold in Spain, so there they have their own price in euros.
 const euros = (value) => (es ? `${number(Math.round(value))}\u00a0€` : `€${number(Math.round(value))}`);
+// The European Central Bank's rate of December 24, 2026, in dollars for a euro.
+const RATE = 1.0695;
+// What a vehicle costs in the money of the page: only to filter, to sort and to place it on a scale. What is shown is always its own price (show() in js/specs.js).
+// In Spanish, a car with no price in Spain counts with its American one turned into euros.
+const worth = (car) => (es ? car.eur ?? (car.price === null ? null : car.price / RATE) : car.price);
 // Spanish changes "y" and "o" before a word that starts with the same sound: "Ferrari e Infiniti", "Toyota u Honda".
 const and = (before, after) => (es ? `${before} ${/^h?[ií](?![aeou])/i.test(after) ? "e" : "y"} ${after}` : `${before} and ${after}`);
 const or = (before, after) => (es ? `${before} ${/^h?[oó]/i.test(after) ? "u" : "o"} ${after}` : `${before} or ${after}`);
@@ -29,4 +34,7 @@ const metric = {
     cm: (inches) => round(inches * 2.54)
 };
 
-export { es, t, base, number, dollars, euros, and, or, list, metric };
+// The years a motorcycle was made: "1969–1978", "since 1932" when it still is, and only the first one when nobody tells when it stopped.
+const span = ([from, to]) => (!to ? `${from}` : to === "now" ? t(`since ${from}`, `desde ${from}`) : from === to ? `${from}` : `${from}–${to}`);
+
+export { span, es, t, base, number, dollars, euros, RATE, worth, and, or, list, metric };

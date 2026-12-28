@@ -7,9 +7,8 @@ import { credit } from "./credit.js";
 import { switcher } from "./lamps.js";
 import { t } from "./lang.js";
 
-// A photo with relief (js/relief.js) is a small file of ours: it neither waits for its turn nor asks anything of Sketchfab.
-let known = null;
-const light = (it) => Boolean(known?.[it.id]?.relief);
+// A photo on the platform (js/relief.js) is a small file of ours: it neither waits for its turn nor asks anything of Sketchfab.
+const light = (it) => "relief" in it.host.dataset;
 // With little data, a very slow line or little memory the photo stays, and the 3D view is one tap away.
 const sparing = () => {
     const net = navigator.connection;
@@ -37,11 +36,11 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {}, align = n
             it.stage.className = "live";
             it.stage.tabIndex = -1;
             it.stage.inert = true; // until it can be used
-            it.stage.innerHTML = `<div class="turn__frame"></div><i class="live__load"></i><div class="rig">${it.model.body ? paints(it.model) : ""}${it.model.lamps ? switcher() : ""}<button class="rig__stop" type="button" data-stop>${spinner(!calm.matches)}</button></div>`;
+            it.stage.innerHTML = `<div class="turn__frame"></div><i class="live__load"></i><div class="rig">${it.model.body ? paints(it.model) : ""}${it.model.lamps ? switcher() : ""}${it.model.relief ? "" : `<button class="rig__stop" type="button" data-stop>${spinner(!calm.matches)}</button>`}</div>`;
             photo.after(it.stage);
             it.view = viewer(it.model, it.stage.firstChild, { inline: true, posed, onLoad(part) { if (visit) line(part * 0.96); } });
             it.view.seat = it;
-            $("[data-stop]", it.stage).addEventListener("click", () => onSpin());
+            $("[data-stop]", it.stage)?.addEventListener("click", () => onSpin());
         },
         align() { if (align) { align(); return; } side([it.view], ANGLES[0][2]); it.view.stand(); },
         // The car on its platform, in a picture of this same model, as soon as the page opens. One in another color, or without its picture, keeps its photo until the viewer comes.
@@ -50,7 +49,7 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {}, align = n
             const mine = {};
             posing = mine;
             try {
-                const all = await getModels();
+                const all = await getModels([id]);
                 if (posing !== mine || sparing()) return;
                 it.model ||= { size: it.size, ...all[id], id };
                 if (!posable(it.model)) return;
@@ -77,7 +76,7 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {}, align = n
             line(0);
             try {
                 await after;
-                const all = await getModels();
+                const all = await getModels([id]);
                 if (gone()) return null;
                 it.model ||= { size: it.size, ...all[id], id };
                 if (sparing() && !it.model.relief) {
@@ -102,7 +101,7 @@ function seat({ id, host, photo, onLoad = () => {}, onSpin = () => {}, align = n
                 if (row) it.wear = connect(row, it.model, () => it.view);
                 it.state = "ready";
                 host.classList.remove("is-loading");
-                const show = () => { it.stage.inert = false; host.classList.add("is-ready"); const { view } = it; setTimeout(() => view.bare(), 1600); };
+                const show = () => { it.stage.inert = false; host.classList.add("is-ready"); if (it.model.relief) it.view.after($("img", photo)); const { view } = it; setTimeout(() => view.bare(), 1600); };
                 // Off the screen browsers do not let the viewer draw. The picture stays until someone gets there and the car has been drawn once.
                 if (it.view.away) it.late = async () => { it.late = null; await it.view.quiet(); if (!gone()) show(); };
                 else show();
@@ -302,7 +301,6 @@ const whenIdle = (run) => { const soon = () => idle(run, { timeout: 1500 }); if 
 const whenSeen = (run) => {
     const first = $("[data-live] img, .slot__photo img, .bay__photo img");
     Promise.race([first ? first.decode().catch(() => {}) : null, wait(1000)]).then(run);
-    getModels().then((all) => { known = all; settle(); }).catch(() => {});
     // The way to Sketchfab is open by then, if any of them comes from there.
     if (sparing() || !first || !$("[data-live]:not([data-relief]), .slot:not([data-relief]), .bay[data-car]:not([data-relief])")) return;
     ["https://sketchfab.com", "https://static.sketchfab.com", "https://media.sketchfab.com"].forEach((href) => document.head.append(Object.assign(document.createElement("link"), { rel: "preconnect", href })));

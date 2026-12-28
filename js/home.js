@@ -4,7 +4,7 @@ import { createStage } from "./stage.js";
 import { cut, carUrl } from "./photo.js";
 import { headline, show, economy, economyLabel, metric, SPRINT } from "./specs.js";
 import { icon } from "./icons.js";
-import { es, t, number, metric as units } from "./lang.js";
+import { es, t, number, worth, metric as units } from "./lang.js";
 import { appear, calm } from "./flow.js";
 import { hold } from "./draw.js";
 
@@ -55,7 +55,7 @@ let points = [];
 function frontier(list, low) {
     // Cars no cheaper model beats on this figure.
     let best = low ? Infinity : -Infinity;
-    return [...list].sort((a, b) => a.car.price - b.car.price || (low ? a.value - b.value : b.value - a.value)).filter((point) => {
+    return [...list].sort((a, b) => worth(a.car) - worth(b.car) || (low ? a.value - b.value : b.value - a.value)).filter((point) => {
         const wins = low ? point.value < best : point.value > best;
         if (wins) best = point.value;
         return wins;
@@ -85,17 +85,17 @@ function drawPlot(moving = false) {
         return start + ((f(value) - f(from)) / (f(to) - f(from))) * (end - start);
     };
     const [min, max] = [Math.min(...values) * (view.log ? 0.9 : 1), Math.max(...values) * 1.03];
-    const prices = known.map((car) => car.price);
+    const prices = known.map(worth);
     const [cheap, dear] = [Math.min(...prices) * 0.92, Math.max(...prices) * 1.1];
     const x = (price) => scale(price, cheap, dear, pad.left + 8, width - pad.right, true);
     const y = (value) => scale(value, min, max, low ? pad.top : height - pad.bottom - 8, low ? height - pad.bottom - 8 : pad.top, view.log);
 
     const old = moving && !calm.matches ? new Map(points.map((point) => [point.car.id, point])) : null;
-    points = known.map((car) => ({ car, value: car[state.view], x: x(car.price), y: y(car[state.view]), on: !state.style || car.styles.includes(state.style) })).sort((a, b) => a.car.price - b.car.price);
+    points = known.map((car) => ({ car, value: car[state.view], x: x(worth(car)), y: y(car[state.view]), on: !state.style || car.styles.includes(state.style) })).sort((a, b) => worth(a.car) - worth(b.car));
     const shown = points.filter((point) => point.on);
     const line = frontier(shown, low);
     const path = line.map((point, index) => (index ? `H${point.x.toFixed(1)}V${point.y.toFixed(1)}` : `M${point.x.toFixed(1)} ${point.y.toFixed(1)}`)).join("");
-    const money = (price) => (es ? (price >= 1e6 ? `${price / 1e6} M$` : `${number(price)} $`) : price >= 1e6 ? `$${price / 1e6}M` : `$${price / 1000}k`);
+    const money = (price) => (es ? (price >= 1e6 ? `${price / 1e6} M€` : `${number(price)} €`) : price >= 1e6 ? `$${price / 1e6}M` : `$${price / 1000}k`);
     // The marks of the scale in Spanish are metric, and the chart is drawn with the American figures.
     const ticks = view.ticks.map((tick) => [tick, es && view.raw ? view.raw(tick) : tick]);
     const narrow = width < 520;
@@ -110,7 +110,7 @@ function drawPlot(moving = false) {
         });
     }
     if (!shown.some((point) => point.car.id === state.id)) state.id = (line[Math.floor(line.length / 2)] || points[0]).car.id;
-    note.textContent = t(`The line joins the cars that no cheaper model beats: for ${view.best}, you have to pay more.`, `La línea une los coches a los que ninguno más barato supera: si quieres ${view.best}, toca pagar más.`) + (state.view === "mpg" ? t(" Electric cars are left out because they do not use fuel.", " Los eléctricos no salen porque no gastan gasolina.") : "");
+    note.textContent = t(`The line joins the cars that no cheaper model beats: for ${view.best}, you have to pay more.`, `La línea une los coches a los que ninguno más barato supera: si quieres ${view.best}, toca pagar más.`) + (state.view === "mpg" ? t(" Electric cars are left out because they do not use fuel.", " Los eléctricos no salen porque no gastan gasolina.") : "") + t("", " Los que no tienen precio en España van por el de Estados Unidos, pasado a euros.");
     focus(state.id);
 }
 

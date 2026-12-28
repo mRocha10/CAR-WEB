@@ -62,7 +62,7 @@ const footer = (path) => `<footer class="foot dark"><div class="wrap">
 <div class="foot__grid">
 <div class="foot__say"><a class="brand" href="/">${mark}Engine Starters</a><p>${t("The encyclopedia of what moves you: cars, motorcycles and e-scooters, new and used, with figures you can check.", "La enciclopedia de lo que te mueve: coches, motos y patinetes, nuevos y usados, con cifras que puedes comprobar.")}</p><p>${other(path, "foot__lang")}</p></div>
 <div><h2>${t("Cars", "Coches")}</h2>${links([["/cars/", t("All about cars", "Todo sobre coches")], ["/cars/brands/", t("Brands", "Marcas")], ["/cars/types/", t("Body styles", "Carrocerías")], ["/cars/3d/", t("Cars in 3D", "Coches en 3D")], ["/cars/find/", t("Find your car", "Busca tu coche")]])}</div>
-<div><h2>${t("On two wheels", "Sobre dos ruedas")}</h2>${links([["/motorcycles/", t("Motorcycles", "Motos")], ["/motorcycles/types/", t("Types of motorcycle", "Tipos de moto")], ["/motorcycles/licenses/", t("Motorcycle licenses", "Carnets de moto")], ["/e-scooters/", t("E-scooters", "Patinetes")], ["/e-scooters/law/", t("E-scooter law", "Normativa del patinete")]])}</div>
+<div><h2>${t("On two wheels", "Sobre dos ruedas")}</h2>${links([["/motorcycles/", t("Motorcycles", "Motos")], ["/motorcycles/types/", t("Types of motorcycle", "Tipos de moto")], ["/motorcycles/classics/", t("Classic motorcycles", "Motos clásicas")], ["/motorcycles/licenses/", t("Motorcycle licenses", "Carnets de moto")], ["/e-scooters/", t("E-scooters", "Patinetes")], ["/e-scooters/law/", t("E-scooter law", "Normativa del patinete")]])}</div>
 <div><h2>${t("Decide", "Decidir")}</h2>${links([["/choose/", t("What suits you?", "¿Qué te conviene?")], ["/compare/", t("Compare", "Comparar")], ["/used/", t("Used vehicles", "Segunda mano")], ["/used/checklist/", t("Inspection checklist", "Lista de revisión")], ["/used/recalls/", t("Recalls", "Llamadas a revisión")]])}</div>
 <div><h2>${t("Learn", "Aprende")}</h2>${links([["/guides/", t("Guides", "Guías")], ["/parts/", t("Car components", "Las partes del coche")], ["/glossary/", t("Glossary", "Glosario")]])}</div>
 <div><h2>${t("Trust", "Confianza")}</h2>${links([["/about/", t("About", "Quiénes somos")], ["/editorial-policy/", t("Editorial policy", "Política editorial")], ["/photo-credits/", t("Photo credits", "Autores de las fotos")], ["/privacy/", t("Privacy", "Privacidad")], ["/terms/", t("Terms", "Condiciones")], ["/contact/", t("Contact", "Contacto")]])}</div>
@@ -80,14 +80,21 @@ const crumbData = (trail, path) => ({
 });
 export const faqData = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map((entry) => ({ "@type": "Question", name: entry.q, acceptedAnswer: { "@type": "Answer", text: entry.a } })) });
 
+// What is known about the 3D models of the vehicles on a page goes written at its foot, so nothing else has to come before the first one. build.mjs fills the list in. A page that only links to them (all the cars in 3D) asks for it when someone opens one.
+export const sent = {};
+const known = (main) => {
+    const ids = [...new Set([...main.matchAll(/ data-(live|car|slot|turn)="([a-z0-9.,]+)"/gi)].flatMap((found) => found[2].split(",")))].filter((id) => sent[id]);
+    return ids.length && ids.length <= 60 ? `<script type="application/json" data-models>${JSON.stringify(Object.fromEntries(ids.map((id) => [id, sent[id]]))).replaceAll("<", "\\u003c")}</script>\n` : "";
+};
+
 export function page({ path, title, description, main, trail, data = [], image = t("/images/share.jpg", "/images/share-es.jpg"), ads = false, scripts = [], noindex = false, dark = false, cls = "", head = "" }) {
     const bodyClass = [dark && "on-dark", main.includes('<nav class="local"') && "has-local", cls].filter(Boolean).join(" ");
     const graph = [...(trail ? [crumbData(trail, path)] : []), ...data];
     const url = full(path);
     const run = ["/js/site.js", ...scripts, ...(main.includes(" data-live=") ? ["/js/live.js"] : [])];
     const needs = every(run);
-    // And with a big car on the page, what is known about its model comes along with them.
-    const ahead = [...[...needs].filter((file) => !run.includes(file)).map((file) => `<link rel="modulepreload" href="${versioned(file)}">`), ...(needs.has("/js/live.js") ? [`<link rel="preload" href="${t("/data/models.json", "/data/models-es.json")}" as="fetch" crossorigin>`] : [])].join("\n");
+    // The page is painted first: its words, its look and its first photo. Its programs are asked for right after, all at once.
+    const later = `<script>{const add=(tag,own)=>document.head.append(Object.assign(document.createElement(tag),own));let done;const go=()=>{if(done)return;done=1;${JSON.stringify([...needs].filter((file) => !run.includes(file)).map(versioned))}.forEach((href)=>add("link",{rel:"modulepreload",href}));${JSON.stringify(run.map(versioned))}.forEach((src)=>add("script",{type:"module",async:false,src}))};requestAnimationFrame(()=>setTimeout(go));setTimeout(go,document.hidden?0:1500)}</script>\n`;
     const html = `<!DOCTYPE html>
 <html lang="${t("en", "es")}">
 <head>
@@ -99,11 +106,9 @@ export function page({ path, title, description, main, trail, data = [], image =
 ${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hreflang="en" href="${SITE}${path}">\n<link rel="alternate" hreflang="es" href="${SITE}${inSpanish(path)}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${path}">\n`}<meta name="theme-color" content="${dark ? "#08090a" : "#f3f3f1"}">
 <link rel="icon" href="/images/logo/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/logo/touch.png">
-<link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${versioned("/js/glide.js")}"></script>
 <link rel="stylesheet" href="${versioned("/css/site.css")}">
 <script type="importmap">${scriptMap}</script>
-${ahead}
 <meta property="og:site_name" content="Engine Starters">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${t("en_US", "es_ES")}">
@@ -112,8 +117,8 @@ ${ahead}
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
-${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}${run.map((src) => `<script type="module" src="${versioned(src)}"></script>\n`).join("")}<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-${head}${ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" crossorigin="anonymous"></script>\n<script defer src="${versioned("/js/ads.js")}"></script>\n` : ""}</head>
+${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+${head}${ads ? `<meta name="google-adsense-account" content="ca-pub-1971438271362376">\n<script defer src="${versioned("/js/ads.js")}"></script>\n` : ""}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 ${header(path)}
 <main id="main">
@@ -121,7 +126,7 @@ ${main}
 </main>
 ${footer(path)}
 ${dock(path, dark)}
-</body>
+${known(main)}${later}</body>
 </html>
 `;
     // Every address in the templates is the English one (js/paths.js).
@@ -129,7 +134,8 @@ ${dock(path, dark)}
 }
 
 // A motorcycle on its own, with no street behind it, where its platform will be: what is there while it loads. In the showroom a photo by daylight would be a flash of white.
-export const cutout = (src, alt, { lazy = false, band = false } = {}) => `<picture class="${band ? "band__photo band__photo--cut" : "bay__photo bay__photo--cut"}"><img src="${src}" width="960" height="540" alt="${alt}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>`;
+// On a phone the small one is enough: the platform comes right after.
+export const cutout = (src, alt, { lazy = false, band = false } = {}) => `<picture class="${band ? "band__photo band__photo--cut" : "bay__photo bay__photo--cut"}"><source media="(max-width: 599px)" srcset="${src.replace(".webp", "-480.webp")}" width="480" height="270"><img src="${src}" width="960" height="540" alt="${alt}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"></picture>`;
 
 // A page that opens in the showroom: one photo from edge to edge, the name over it and a few words at its foot.
 // live: the car of the photo, { id, name }, when it has a 3D model. js/live.js brings it in; called says its name in the credit, on the pages that are not about it.
@@ -150,7 +156,7 @@ export const more = (href, label) => `<a class="more" href="${href}">${label}${i
 export const button = (href, label, style = "") => `<a class="btn${style}" href="${href}">${label}${icon.arrow}</a>`;
 // Opens the 3D view (js/turn.js). Without JavaScript it goes to the first one on Sketchfab.
 export const turner = (ids, uid, label, style = " btn--line") => `<a class="btn${style}" href="https://sketchfab.com/3d-models/${uid}" data-turn="${ids.join(",")}">${icon.cube}${label}</a>`;
-// The same view for a photo with relief (js/relief.js). Without JavaScript it goes to the photo.
+// The same view for a photo on the platform (js/relief.js). Without JavaScript it goes to the photo.
 export const enlarger = (entry, label, style = " btn--line") => `<a class="btn${style}" href="${photoFile(entry, "wide")}" data-turn="${entry.id}">${icon.expand}${label}</a>`;
 export const ad = (key) => `<aside class="ad" data-ad-slot-key="${key}" aria-label="${t("Advertisement", "Publicidad")}"><p class="ad__label">${t("Advertisement", "Publicidad")}</p><div data-ad-frame></div></aside>`;
 

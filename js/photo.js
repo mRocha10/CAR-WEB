@@ -16,9 +16,11 @@ const cut = (car, { pose = "l", eager = false, sizes = "(max-width: 760px) 92vw,
 // The pictures from the side are all taken from the same distance, so they are to scale: how much of its ground each one shows, in meters, and how high above its lower edge the ground is. Motorcycles and scooters are taken from closer.
 const across = (meters) => ({ wide: meters / 0.97, floor: 0.06 * (meters / 0.97) * 0.5625 });
 const SIDE = { car: across(6.05), bike: across(2.75), scooter: across(2.75) };
+// What is in its place in the comparator until its platform comes: a motorcycle goes without its street, facing the way it will on the platform (face).
+const seated = (car, { sizes, alt } = {}) => (car.face ? cut(car, { pose: car.face, eager: true, sizes, alt }).replace('class="cut"', 'class="alone"') : card(car, { eager: true, sizes, alt }));
 // plain: its photo even if it has the other, to go along with others that do not.
 const thumb = (car, pose = "l", plain = false) => (plain || !whole(car) ? `<img class="shot" src="${photoOf(car, "thumb")}" width="360" height="240" alt="" loading="lazy" decoding="async">` : `<img class="cut" src="${cutOf(car, pose, true)}" width="480" height="270" alt="" loading="lazy" decoding="async">`);
 // Two that face each other: both without their background, or both in their photos.
 const faces = (pair) => pair.map((car, index) => thumb(car, index ? "r" : "l", !pair.every(whole))).join("");
 
-export { whole, faces, carUrl, photoOf, card, cutOf, cut, thumb, SIDE };
+export { whole, faces, carUrl, photoOf, card, seated, cutOf, cut, thumb, SIDE };

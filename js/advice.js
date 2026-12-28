@@ -1,5 +1,5 @@
 // What suits you: six answers, and which kind of vehicle fits them, with its reasons. Pure functions, shared by the build and the page (js/choose.js).
-import { es, t } from "./lang.js";
+import { es, t, worth } from "./lang.js";
 import { energy, DEFAULTS } from "./cost.js";
 
 const QUESTIONS = [
@@ -158,22 +158,22 @@ function advise(answers) {
 const by = (value, up = true) => (a, b) => (value(a) === null) - (value(b) === null) || (up ? 1 : -1) * (value(a) - value(b));
 function examples(kind, answers, vehicles, scooters = []) {
     const money = Number(answers.money) || Infinity;
-    const cars = vehicles.filter((one) => !one.kind && one.price && one.price <= money && (es || !one.abroad));
-    const bikes = vehicles.filter((one) => one.kind === "bike" && one.price && one.price <= money && (es || !one.abroad));
+    const near = vehicles.filter((one) => one.price && worth(one) <= money && (es ? one.eur : !one.abroad));
+    const [cars, bikes] = [near.filter((one) => !one.kind), near.filter((one) => one.kind === "bike")];
     const has = (one, ...styles) => styles.some((style) => one.styles.includes(style));
     if (kind === "escooter") return scooters.filter((one) => one.real >= (Number(answers.km) || 0) * 1.4).sort((a, b) => a.kg - b.kg).slice(0, 3);
-    if (kind === "light") return bikes.filter((one) => one.licence === "A1" && has(one, "scooter")).sort(by((one) => one.price)).slice(0, 3);
+    if (kind === "light") return bikes.filter((one) => one.licence === "A1" && has(one, "scooter")).sort(by(worth)).slice(0, 3);
     if (kind === "bike") {
         const styles = { fun: ["naked", "sport", "classic"], trips: ["adventure", "touring"], daily: ["naked", "scooter"] }[answers.use] || ["naked", "classic"];
-        const list = bikes.filter((one) => (answers.licence === "A2" ? one.licence === "A2" : one.licence !== "A1" && one.licence !== "B") && has(one, ...styles)).sort(by((one) => one.price));
+        const list = bikes.filter((one) => (answers.licence === "A2" ? one.licence === "A2" : one.licence !== "A1" && one.licence !== "B") && has(one, ...styles)).sort(by(worth));
         // Not the three cheapest: one from the bottom, one from the middle and one near the top of what you can pay.
-        const top = list.filter((one) => one.price <= (money === Infinity ? 15000 : money));
+        const top = list.filter((one) => worth(one) <= (money === Infinity ? 15000 : money));
         return top.length < 4 ? top : [top[0], top[Math.floor(top.length / 2)], top[top.length - 1]];
     }
-    if (kind === "small") return cars.filter((one) => has(one, "hatchback", "sedan") && !one.ev && !has(one, "sports", "luxury")).sort(by((one) => one.price)).slice(0, 3);
-    if (kind === "family") return cars.filter((one) => has(one, "crossover", "suv", "minivan") && one.cargo && (Number(answers.who) < 4 || one.cargo > 25)).filter((one) => one.price <= 45000).sort(by((one) => one.price / one.cargo)).slice(0, 3);
-    if (kind === "electric") return cars.filter((one) => one.ev && one.range).sort(by((one) => one.price / one.range)).slice(0, 3);
-    if (kind === "fun") return cars.filter((one) => has(one, "sports", "muscle", "convertible") && one.sec).sort(by((one) => one.price)).slice(0, 3);
+    if (kind === "small") return cars.filter((one) => has(one, "hatchback", "sedan") && !one.ev && !has(one, "sports", "luxury")).sort(by(worth)).slice(0, 3);
+    if (kind === "family") return cars.filter((one) => has(one, "crossover", "suv", "minivan") && one.cargo && (Number(answers.who) < 4 || one.cargo > 25)).filter((one) => worth(one) <= 45000).sort(by((one) => worth(one) / one.cargo)).slice(0, 3);
+    if (kind === "electric") return cars.filter((one) => one.ev && one.range).sort(by((one) => worth(one) / one.range)).slice(0, 3);
+    if (kind === "fun") return cars.filter((one) => has(one, "sports", "muscle", "convertible") && one.sec).sort(by(worth)).slice(0, 3);
     return [];
 }
 // What it burns or charges in a month with your miles: 22 days.

@@ -2,7 +2,7 @@
 import { $$ } from "./site.js";
 import { headline } from "./specs.js";
 import { slot, facts, size, NO_MODEL } from "./slot.js";
-import { card } from "./photo.js";
+import { seated } from "./photo.js";
 import { row } from "./live.js";
 import { t } from "./lang.js";
 import { appear } from "./flow.js";
@@ -48,7 +48,7 @@ function createStage(root, { removable = false, sizes } = {}) {
     async function swapPhoto(node, car) {
         const box = node.querySelector(".slot__photo");
         const holder = document.createElement("template");
-        holder.innerHTML = card(car, { eager: true, sizes });
+        holder.innerHTML = seated(car, { sizes });
         const image = holder.content.firstElementChild;
         try { await image.decode(); } catch { /* A photo that cannot be decoded is still shown: the browser draws its alt text. */ }
         // The visitor may have picked another car while this photo was loading.
@@ -57,7 +57,7 @@ function createStage(root, { removable = false, sizes } = {}) {
         const turning = node.matches(".is-ready, .is-posed"); // the last car was in 3D, so its photo is not on screen
         box.append(image);
         if (calm.matches || turning) old.forEach((entry) => entry.remove());
-        else image.animate([{ opacity: 0, transform: "scale(1.03)" }, { opacity: 1, transform: "none" }], { duration: 620, easing: "cubic-bezier(.23, 1, .32, 1)" }).finished.finally(() => old.forEach((entry) => entry.remove()));
+        else image.animate([{ opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1 }], { duration: 620, easing: "cubic-bezier(.23, 1, .32, 1)" }).finished.finally(() => old.forEach((entry) => entry.remove()));
         wake();
     }
 

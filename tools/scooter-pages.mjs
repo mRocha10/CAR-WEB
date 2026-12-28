@@ -38,7 +38,7 @@ const line = (one) => `<li data-reach-item data-kg="${one.kg}" data-real="${real
 const chip = (name, key, label, on = false) => `<button class="chip" type="button" data-${name}="${key}" aria-pressed="${on}">${label}</button>`;
 const byRange = [...scooters].sort((a, b) => real(b) - real(a) || a.kg - b.kg);
 const TRIPS = es ? [["8", "8 km"], ["15", "15 km"], ["25", "25 km"], ["40", "40 km"]] : [["8", "5 mi"], ["16", "10 mi"], ["24", "15 mi"], ["40", "25 mi"]];
-const reach = `<div class="sift" data-reach-tools hidden>
+const reach = `<div class="sift" data-reach-tools data-js>
 <div class="sift__row"><h3 id="reach-trip">${t("There and back", "Ida y vuelta")}</h3><div class="chips" role="group" aria-labelledby="reach-trip">${chip("trip", "", t("Any distance", "Da igual"), true)}${TRIPS.map(([key, label]) => chip("trip", key, label)).join("")}</div></div>
 <div class="sift__row"><h3 id="reach-carry">${t("Carrying it", "Cargar con él")}</h3><div class="chips" role="group" aria-labelledby="reach-carry">${chip("carry", "", t("I hardly will", "Casi nunca"), true)}${chip("carry", "18", t("Stairs or trains every day", "Escaleras o tren cada día"))}</div></div>
 <div class="sift__row"><h3 id="reach-order">${t("First", "Primero")}</h3><div class="chips" role="group" aria-labelledby="reach-order">${chip("order", "real", t("The farthest", "El que más llega"), true)}${chip("order", "kg", t("The lightest", "El más ligero"))}${chip("order", "w", t("The most powerful", "El más potente"))}</div></div>

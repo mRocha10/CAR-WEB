@@ -46,13 +46,13 @@ function build() {
 
 async function openTurn(ids) {
     if (!panel) build();
-    const all = await getModels();
+    const all = await getModels(ids);
     const list = ids.filter((id) => all[id]).slice(0, 2).map((id) => ({ id, ...all[id] }));
     if (!list.length) return;
     const names = list.map((model) => model.name);
     const turnIt = she(list[0]) ? "girarla" : "girarlo";
     // Sizes are compared only when both cars list their length.
-    const flat = list.every((model) => model.relief); // photos with relief (js/relief.js): there is no other side to look from
+    const flat = list.every((model) => model.relief); // photos on the platform (js/relief.js): they stand still, there is no other side to look from
     const longest = list.length > 1 && list.every((model) => model.inches) ? Math.max(...list.map((model) => model.inches)) : 0;
     list.forEach((model) => { model.size = longest ? model.inches / longest : 1; });
     panel.setAttribute("aria-label", flat ? and(...names) : t(`${and(...names)} in 3D`, `${and(...names)} en 3D`));
@@ -60,7 +60,7 @@ async function openTurn(ids) {
     panel.innerHTML = `<div class="turn__top"><p class="turn__title">${list.length > 1 ? or(...names) : names[0]}</p><button class="turn__shut" type="button" data-shut autofocus>${icon.close}<span>${t("Close", "Cerrar")}</span></button></div>
 <div class="turn__cars" style="--n:${list.length}">${list.map((model) => `<div class="turn__car"><div class="turn__frame"><img src="${photoOf(model, window.innerWidth < 600 ? "tall" : "wide")}" alt=""></div>${model.body ? `<div class="rig">${paints(model)}</div>` : ""}</div>`).join("")}</div>
 <p class="turn__wait" role="status">${flat ? t("Setting it on the platform", "Subiéndola a la plataforma") : t(`Bringing in the 3D ${list.length > 1 ? "models" : "model"}, about ${weight(list)} MB`, `Trayendo ${list.length > 1 ? "los modelos" : "el modelo"} en 3D, unos ${weight(list)} MB`)}<i></i></p>
-<div class="turn__foot"><div class="turn__angles" role="group" aria-label="${t("Look from", "Mirar desde")}">${(flat ? [] : ANGLES).map(([label], index) => `<button class="chip" type="button" data-angle="${index}">${label}</button>`).join("")}${list.some((model) => model.lamps) ? switcher("chip") : ""}<button class="chip" type="button" data-spin>${spinner(!calm.matches)}</button></div><div class="turn__notes">${list.map((model) => `<p>${list.length > 1 ? `<b>${model.name}</b>. ` : ""}${credit(model)}${window.location.pathname === carUrl(model) ? "" : ` <a href="${carUrl(model)}">${t(`Figures of the ${model.name}`, `Ficha ${she(model) ? "de la" : "del"} ${model.name}`)}</a>.`}</p>`).join("")}${longest ? `<p>${t("Both at the same scale. Turn one and the other follows.", list.every(she) ? "Las dos a la misma escala. Gira una y la otra la sigue." : "Los dos a la misma escala. Gira uno y el otro le sigue.")}</p>` : `<p>${flat ? (touch.matches ? t("Drag it to both sides, pinch to get closer.", "Arrástrala a los dos lados, pellizca para acercarte.") : t("Drag it to both sides, scroll to get closer.", "Arrástrala a los dos lados, usa la rueda para acercarte.")) : touch.matches ? t("Drag to turn it, pinch to get closer, tap to stop it.", `Arrastra para ${turnIt}, pellizca para acercarte, toca para ${she(list[0]) ? "pararla" : "pararlo"}.`) : t("Drag to turn it, scroll to get closer.", `Arrastra para ${turnIt}, usa la rueda para acercarte.`)}</p>`}</div></div>`;
+<div class="turn__foot"><div class="turn__angles" role="group" aria-label="${t("Look from", "Mirar desde")}">${(flat ? [] : ANGLES).map(([label], index) => `<button class="chip" type="button" data-angle="${index}">${label}</button>`).join("")}${list.some((model) => model.lamps) ? switcher("chip") : ""}${flat ? "" : `<button class="chip" type="button" data-spin>${spinner(!calm.matches)}</button>`}</div><div class="turn__notes">${list.map((model) => `<p>${list.length > 1 ? `<b>${model.name}</b>. ` : ""}${credit(model)}${window.location.pathname === carUrl(model) ? "" : ` <a href="${carUrl(model)}">${t(`Figures of the ${model.name}`, `Ficha ${she(model) ? "de la" : "del"} ${model.name}`)}</a>.`}</p>`).join("")}${longest ? `<p>${t("Both at the same scale.", list.every(she) ? "Las dos a la misma escala." : "Los dos a la misma escala.")}${list.some((model) => model.relief) ? "" : t(" Turn one and the other follows.", list.every(she) ? " Gira una y la otra la sigue." : " Gira uno y el otro le sigue.")}</p>` : `<p>${flat ? (touch.matches ? t("Pinch to get closer.", "Pellizca para acercarte.") : t("Scroll to get closer.", "Usa la rueda para acercarte.")) : touch.matches ? t("Drag to turn it, pinch to get closer, tap to stop it.", `Arrastra para ${turnIt}, pellizca para acercarte, toca para ${she(list[0]) ? "pararla" : "pararlo"}.`) : t("Drag to turn it, scroll to get closer.", `Arrastra para ${turnIt}, usa la rueda para acercarte.`)}</p>`}</div></div>`;
     hold(true);
     panel.showModal();
 
@@ -91,7 +91,7 @@ async function openTurn(ids) {
         if (!current()) return;
         await Promise.all(mine.map((view) => view.start()));
         if (!current()) return;
-        const engine = motion(mine, { home: panel, isOpen: current, posed: stands, onMesh, onSpin(on) { $("[data-spin]", panel).innerHTML = spinner(on); } });
+        const engine = motion(mine, { home: panel, isOpen: current, posed: stands, onMesh, onSpin(on) { const button = $("[data-spin]", panel); if (button) button.innerHTML = spinner(on); } });
         await new Promise((resolve) => { setTimeout(resolve, 260); });
         if (!current()) return;
         engine.begin();

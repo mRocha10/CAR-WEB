@@ -40,7 +40,6 @@ function draw({ fresh = false } = {}) {
     $$("[data-check-group]", board).forEach((group) => { const own = points(group); $("[data-check-left]", group).textContent = `${own.filter(value).length}/${own.length}`; });
 }
 
-$$("[data-check-tools]").forEach((node) => { node.hidden = false; });
 boards.forEach((board) => points(board).forEach((point) => { const kept = answers[point.id]; if (kept) $$("input", point).forEach((input) => { input.checked = input.value === kept; }); }));
 draw({ fresh: true });
 tabs.forEach((tab) => tab.addEventListener("click", () => {

@@ -4,3 +4,4 @@ exclude:
   - content
   - data/car-data.json
   - data/ride-data.json
+  - data/lastmod.json

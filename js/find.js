@@ -1,7 +1,7 @@
 // The car finder page. The address holds the filters, so a search can be shared or found again with the back button.
 import { $, $$, getCars, readList } from "./site.js";
 import { finder, finderCard, BODIES, FUELS, WANTS, PRICES, MONTHS, START } from "./finder.js";
-import { es, t, list as sayList } from "./lang.js";
+import { t, list as sayList } from "./lang.js";
 import { read, save, values, money, FIELDS } from "./cost.js";
 import { flow } from "./flow.js";
 
@@ -22,7 +22,7 @@ function fromAddress() {
     const known = (key, list_) => (query.get(key) || "").split(",").filter((entry) => list_.includes(entry));
     const by = query.get("by") === "month" ? "month" : "price";
     const max = Number(query.get("max"));
-    return { by, max: (by === "month" ? MONTHS : PRICES).includes(max) ? max : null, body: known("body", BODIES.map(([key]) => key)), fuel: known("fuel", FUELS.map(([key]) => key)), rows: query.get("rows") === "3", want: known("want", Object.keys(WANTS)), us: es ? query.get("us") === "1" : query.get("all") !== "1" };
+    return { by, max: (by === "month" ? MONTHS : PRICES).includes(max) ? max : null, body: known("body", BODIES.map(([key]) => key)), fuel: known("fuel", FUELS.map(([key]) => key)), rows: query.get("rows") === "3", want: known("want", Object.keys(WANTS)), us: query.get("all") !== "1" };
 }
 let state = fromAddress();
 
@@ -40,7 +40,7 @@ function toAddress() {
     if (state.max !== null) query.push(...(state.by === "month" ? ["by=month"] : []), `max=${state.max}`);
     ["body", "fuel", "want"].forEach((key) => state[key].length && query.push(`${key}=${state[key].join(",")}`));
     if (state.rows) query.push("rows=3");
-    if (state.us !== START.us) query.push(es ? "us=1" : "all=1");
+    if (!state.us) query.push("all=1");
     const next = window.location.pathname + (query.length ? `?${query.join("&")}` : "");
     if (next !== window.location.pathname + window.location.search) window.history.replaceState(null, "", next);
 }

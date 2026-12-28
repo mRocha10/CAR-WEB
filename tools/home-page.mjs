@@ -107,8 +107,8 @@ ${shelf(t("Cars by body style", "Coches por carrocería"), "/cars/types/", types
 <div class="shelves__pile">${shelf(t("Used", "Segunda mano"), "/used/", [["/used/checklist/", t("Inspection checklist", "Lista de revisión")], ["/used/recalls/", t("Recalls", "Llamadas a revisión")]])}
 ${shelf(t("E-scooters", "Patinetes"), "/e-scooters/", [["/e-scooters/", t("Comparison", "Comparativa")], ["/e-scooters/law/", t("The law", "Normativa")]])}
 ${shelf(t("Decide", "Decidir"), "/choose/", [["/choose/", t("What suits you?", "¿Qué te conviene?")], ["/cars/find/", t("Find your car", "Busca tu coche")], ["/compare/", t("Compare", "Comparar")]])}</div>
-${shelf(t("Motorcycles by brand", "Motos por marca"), "/motorcycles/#brands", makers.map((maker) => [maker.url, esc(maker.name)])).replace("<div>", '<div class="is-wide">')}
-${shelf(t("Motorcycles by type", "Motos por tipo"), "/motorcycles/types/", rideTypes.map((type) => [type.url, type.name]))}
+${shelf(t("Motorcycles by brand", "Motos por marca"), "/motorcycles/#brands", makers.filter((maker) => maker.now.length).map((maker) => [maker.url, esc(maker.name)])).replace("<div>", '<div class="is-wide">')}
+${shelf(t("Motorcycles by type", "Motos por tipo"), "/motorcycles/types/", [...rideTypes.map((type) => [type.url, type.name]), ["/motorcycles/classics/", t("Classics", "Clásicas")]])}
 ${shelf(t("Learn", "Aprende"), "/guides/", [["/guides/", t("Guides", "Guías")], ["/parts/", t("The parts of a car", "Las partes del coche")], ["/glossary/", t("Glossary", "Glosario")], ["/motorcycles/licenses/", t("Motorcycle licenses", "Carnets de moto")]])}
 </div></div></section>
 

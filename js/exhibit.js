@@ -129,7 +129,7 @@ async function fill(own) {
         }
     };
     // The headlights come with them. Without theirs, a car stays with its lights off.
-    getModels().then((all) => Promise.all(cars.map((car, i) => all[car.id]?.lamps && own.dress(i, all[car.id].lamps, fileOf(car.id)).then(wake)))).catch(() => {});
+    getModels(cars.map((car) => car.id)).then((all) => Promise.all(cars.map((car, i) => all[car.id]?.lamps && own.dress(i, all[car.id].lamps, fileOf(car.id)).then(wake)))).catch(() => {});
     await Promise.all([work(), work()]);
     if (made === own && absent.size === cars.length) fail();
 }

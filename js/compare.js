@@ -4,11 +4,12 @@ import { $, getAll, openSheet, compareUrl, readList } from "./site.js";
 import { createStage } from "./stage.js";
 import { rivals } from "./rivals.js";
 import { results, sizes, GARAGE, LIMITS, dollars } from "./verdict.js";
+import { isRide } from "./specs.js";
 import { cut } from "./photo.js";
 import { icon } from "./icons.js";
 import { appear, shift } from "./flow.js";
 import { watch } from "./draw.js";
-import { t, or, euros } from "./lang.js";
+import { t, or, euros, span } from "./lang.js";
 import { figure, inEuros } from "./specs.js";
 
 const root = $('[data-stage="compare"]');
@@ -50,6 +51,7 @@ const isOwn = (list) => list.map((car) => car.id).join() === own.join();
 
 function dearer(car, other) {
     const [own, its] = [car, other].map((entry) => figure("price", entry, [car, other]));
+    if (own === null || its === null) return other.years ? span(other.years) : t("No price", "Sin precio");
     return Math.abs(its - own) < (car.kind ? 40 : 100) ? t("About the same price", "Casi el mismo precio") : `${(inEuros([car, other]) ? euros : dollars)(Math.abs(its - own))} ${its > own ? t("more", "más") : t("less", "menos")}`;
 }
 const suggest = (car) => `<section class="section"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Compare it with", "Compáralo con")}</h2><p class="lead">${t(`The closest to the ${car.name} in body, price and size. Or choose any other car above.`, `Los más parecidos al ${car.name} en forma, precio y tamaño. O elige cualquier otro arriba.`).replace("al ", car.kind === "bike" ? "a la " : "al ")}</p></div><div class="duels">${rivals(car, cars, 6).map((other) => `<button class="duel" type="button" data-rival="${other.id}"><span class="photo">${cut(other, { pose: "r", sizes: "(max-width: 760px) 92vw, 410px" })}</span><b>${other.name}</b><span>${dearer(car, other)}</span></button>`).join("")}</div></div></section>`;
@@ -71,6 +73,18 @@ function draw(next, { replace = false } = {}) {
     // The bar with the parts of the page says which cars these are, and has nothing to link to until there are two.
     $("[data-local-name]").textContent = next.map((car) => car.model).join(" vs ");
     $(".local").hidden = next.length < 2;
+    // Motorcycles are compared by size and cars by whether they fit; when nobody has the sizes there is no such part.
+    let fits = $('.local a[href="#fits"]');
+    if (!fits && document.getElementById("fits")) {
+        fits = $('.local a[href="#details"]').cloneNode();
+        fits.setAttribute("href", "#fits");
+        fits.removeAttribute("aria-current");
+        $('.local a[href="#details"]').before(fits);
+    }
+    if (fits) {
+        fits.textContent = next.every(isRide) ? t("Size", "Tamaño") : t("In your garage", "En tu garaje");
+        fits.hidden = next.length > 1 && !document.getElementById("fits");
+    }
     document.title = isOwn(next) ? firstTitle : next.length > 1 ? `${pair} | Engine Starters` : t("Compare Side by Side | Engine Starters", "Comparador | Engine Starters");
     const url = isOwn(next) && heading ? home : compareUrl(next);
     if (window.location.pathname + window.location.search !== url) window.history[replace ? "replaceState" : "pushState"](null, "", url);
@@ -143,7 +157,7 @@ const first = fromAddress().map((id) => byId[id]);
 if (isOwn(first)) {
     stage.adopt(first);
     document.documentElement.classList.remove("is-swapping");
-    if (Object.keys(GARAGE).some((key) => garage[key] !== GARAGE[key])) {
+    if ($("[data-garage]", box) && Object.keys(GARAGE).some((key) => garage[key] !== GARAGE[key])) {
         Object.keys(GARAGE).forEach((key) => { $(`#garage-${key}`, box).value = garage[key]; });
         drawSizes();
     }

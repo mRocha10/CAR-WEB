@@ -4,7 +4,7 @@ import { load } from "./site.js";
 import { icon } from "./icons.js";
 import { calm } from "./flow.js";
 import { plinth, grain, RADIUS, DEEP } from "./plinth.js";
-import { relief, nearest, most } from "./relief.js";
+import { relief } from "./relief.js";
 import { t } from "./lang.js";
 
 const API = "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
@@ -24,7 +24,9 @@ const ANGLES = [
 
 let models;
 let script;
-const getModels = () => (models ||= load(t("/data/models.json", "/data/models-es.json")).catch((error) => { models = null; throw error; }));
+// What is known about the cars of a page comes written in it (tools/parts.mjs). The whole list is asked for only when someone brings in another one.
+const here = JSON.parse(document.querySelector("[data-models]")?.textContent || "{}");
+const getModels = (ids) => (ids?.every((id) => here[id]) ? Promise.resolve(here) : models ||= load(t("/data/models.json", "/data/models-es.json")).catch((error) => { models = null; throw error; }));
 const getScript = () => (script ||= new Promise((resolve, reject) => {
     const tag = document.createElement("script");
     tag.src = API;
@@ -57,7 +59,7 @@ function side(views, rise) {
 // inline: it is part of a page that scrolls. color: the one it comes in with, or nothing for its own. onLoad: how much of it has arrived, from 0 to 1.
 // posed: its picture is wanted first (images/pose).
 function viewer(model, frame, { inline = false, color = null, posed = false, onLoad = () => {} } = {}) {
-    if (model.relief) return relief(model, frame, { half, start: ANGLES[0].slice(1), onLoad });
+    if (model.relief) return relief(model, frame, { half, onLoad });
     let api;
     let late;
     let light;
@@ -290,9 +292,8 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
     let asked = 0;
     const rest = (view) => (home || view.frame.parentElement).focus({ preventScroll: true });
     const shown = () => views.filter((view) => !view.away); // on a phone, one of the two may be off the screen
-    // Photos with relief only swing. Under the hand they go the way it goes, and stop at the end.
-    const swings = () => views.every((view) => view.relief);
-    const kept = (turn) => (swings() ? clamp(turn, across - most, across + most) : turn);
+    // Photos on the platform stand still. With nothing else in the row there is nothing to draw again and again.
+    const still = () => views.every((view) => view.relief);
 
     const measure = () => side([...new Set([...views, ...mates()])], clamp(pose.rise, 0, 1.1));
     const put = (but) => shown().forEach((view) => {
@@ -305,6 +306,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
     function closer(times, spot) {
         const next = clamp((near?.zoom ?? pose.zoom) * times, 1.05 / Math.max(...views.map((view) => view.base)), 1.35);
         near = { zoom: next, spot: spot || near?.spot || [0, 0] };
+        begin();
     }
     function approach(part) {
         const zoom = mix(pose.zoom, near.zoom, part);
@@ -364,8 +366,14 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
         put(view);
     }
 
+    function begin() {
+        if (running || (still() && !near)) return;
+        running = true;
+        before = performance.now();
+        requestAnimationFrame(step);
+    }
     function step(now) {
-        if (!isOpen()) { running = false; return; }
+        if (!isOpen() || (still() && !near)) { running = false; return; }
         const past = Math.min(now - before, 60);
         before = now;
         const used = views.find((view) => view.box === document.activeElement || view.box === document.fullscreenElement);
@@ -442,7 +450,6 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
             trip = null;
             near = null;
             speed = 0;
-            if (swings()) pose.turn = nearest(pose.turn, across);
             moment = event.timeStamp;
             pad.classList.add("is-held");
         });
@@ -457,8 +464,7 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
             finger.x = event.clientX;
             finger.y = event.clientY;
             const pace = 3.6 / clamp(view.frame.clientWidth, 340, 900) / fingers.size;
-            pose.turn = kept(pose.turn - x * pace);
-            pose.rise = clamp(pose.rise + y * pace * 0.8, LOW, HIGH);
+            if (!view.relief) { pose.turn -= x * pace; pose.rise = clamp(pose.rise + y * pace * 0.8, LOW, HIGH); }
             if (old) { const now = spread(); if (now.gap > 10) closer(old.gap / now.gap, now.mid); }
             const time = Math.max(4, event.timeStamp - moment);
             moment = event.timeStamp;
@@ -499,7 +505,8 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
     // Which cars it turns. One that arrives later comes in as the others are at that moment.
     function seat(next) {
         if (guest && !next.includes(guest.view)) take();
-        next.filter((view) => !views.includes(view)).forEach(grip);
+        // A photo on the platform has nothing to be taken by, unless it is at full screen, where one comes closer to look at it.
+        next.filter((view) => !views.includes(view) && !(view.relief && inline)).forEach(grip);
         views = next;
         if (guest) views.forEach((view) => view.frame.classList.add("is-lent"));
         if (!views.length) { near = null; held = false; return; }
@@ -510,13 +517,14 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
     return {
         seat,
         get spins() { return spins; },
-        begin() { if (running) return; running = true; before = performance.now(); requestAnimationFrame(step); },
+        begin,
         // stay: a car takes the place of its picture, and what stands still goes on standing for a moment, so that the change is not seen. home: the same, back where the pictures were taken.
         stay() { if (!speed) since = performance.now() - REST + SETTLE; },
         home() { Object.assign(pose, { turn: across, rise, zoom: 1, aside: [0, 0, 0] }); speed = 0; trip = null; near = null; since = performance.now() - REST + SETTLE; measure(); put(); },
         // Whatever was going on ends here: another car takes its place.
         rest() { if (guest) take(); near = null; held = false; },
         go(index, time = 1300) {
+            if (still()) { this.home(); return; }
             const [, turn, height] = ANGLES[index];
             const way = Math.atan2(Math.sin(turn - pose.turn), Math.cos(turn - pose.turn));
             speed = 0;
@@ -527,7 +535,8 @@ function motion(list, { home, isOpen, onSpin, onMesh = () => {}, waits = () => f
         key(name) {
             const turns = { ArrowLeft: [-0.14, 0], ArrowRight: [0.14, 0], ArrowUp: [0, 0.07], ArrowDown: [0, -0.07] }[name];
             if (name === "Tab") { tabbed = performance.now(); return false; }
-            if (turns) { trip = null; pose.turn = kept((swings() ? nearest(pose.turn, across) : pose.turn) + turns[0]); pose.rise = clamp(pose.rise + turns[1], LOW, HIGH); if (turns[0]) sense = Math.sign(turns[0]); measure(); put(); } else if (name === "+" || name === "-") closer(name === "+" ? 0.88 : 1.14); else return false;
+            if (turns && still()) return false;
+            if (turns) { trip = null; pose.turn += turns[0]; pose.rise = clamp(pose.rise + turns[1], LOW, HIGH); if (turns[0]) sense = Math.sign(turns[0]); measure(); put(); } else if (name === "+" || name === "-") closer(name === "+" ? 0.88 : 1.14); else return false;
             since = performance.now();
             return true;
         },

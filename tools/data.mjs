@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { readSpecs, metric } from "../js/specs.js";
 import { SHAPE, FROM_IMAGE, styles } from "./shapes.mjs";
 import { photoOf, cutOf, carUrl, esc } from "./parts.mjs";
-import { es, t } from "../js/lang.js";
+import { es, t, worth } from "../js/lang.js";
 import { inSpanish } from "./spec-es.mjs";
 import { SHADES } from "../js/colors.js";
 import { SURFACES } from "../js/finish.js";
@@ -48,7 +48,7 @@ export const pictures = json("content/pictures.json");
 const rideModels = json("content/ride-models.json");
 export const models = { ...json("content/models.json"), ...rideModels };
 export const studio = json("content/studio.json");
-// Photos with relief, for what has no 3D model (js/relief.js): where each one was taken from, in meters from the ground under the middle of the vehicle, and where its picture and its depth are.
+// The photos that stand on the platform, for what has no 3D model (js/relief.js): where each one was taken from, in meters from the ground under the middle of the vehicle, and where the edges of its picture are.
 export const reliefs = json("content/reliefs.json");
 // The pictures without a background, by the name of their file.
 const cuts = new Set(fs.readdirSync(path.join(root, "images/studio")));
@@ -72,6 +72,17 @@ const LAND = Object.fromEntries(Object.entries({
 export const brands = Object.entries(content.brands).map(([slug, text]) => ({ slug, key: slug.replace(/-/g, ""), name: text.name, land: LAND[slug], text }));
 brands.forEach((brand) => { if (!brand.land) throw new Error(`${brand.slug}: no country in LAND`); });
 
+// What each car costs in Spain, for the Spanish pages: the mean value of the Treasury for one that is less than a year old, taxes included, with the version it belongs to.
+// "other" marks the ones whose version there has another engine than the one of our figures: how much more or less power, or only that it is another.
+export const spain = json("content/spain-prices.json");
+// What kind of car each one is, who it suits and who it does not: written by hand, one pair [English, Spanish] per sentence.
+const notes = json("content/car-notes.json");
+const written = (id) => {
+    const own = notes[id];
+    if (!own || own.yes.length < 2 || own.no.length < 2) throw new Error(`${id}: its texts are missing in content/car-notes.json`);
+    const say = ([english, spanish]) => t(english, spanish);
+    return { say: say(own.say), yes: own.yes.map(say), no: own.no.map(say) };
+};
 export const cars = brands.flatMap((brand) => {
     const entry = raw[brand.key];
     if (!entry) throw new Error(`No data for ${brand.slug}`);
@@ -88,14 +99,17 @@ export const cars = brands.flatMap((brand) => {
         if (car.range !== null && !car.test) throw new Error(`${car.id}: the range does not say its test (EPA, WLTP or CLTC)`);
         car.styles = styles(car);
         if (es) inSpanish(car);
+        const here = spain.cars[car.id];
+        if (es && here) car.eur = here.eur;
         if (models[car.id]) car.turn = 1;
         else if (reliefs[car.id]) car.relief = 1;
         if (studio[car.id] === null) car.front = 1; // its picture for the lists is its photo cut out, so there is none from the side
         // Only the build needs these, so they stay out of data/cars.json.
-        Object.defineProperty(car, "notes", { value: { model: name, sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint } });
+        Object.defineProperty(car, "notes", { value: { model: name, sources: (spec.source || "").split(/\s+/).filter(Boolean), converted: spec.converted, sprint: spec.sprint, spain: here, text: written(`${brand.key}.${id}`) } });
         return car;
     });
 });
+Object.keys(spain.cars).forEach((id) => { if (!cars.some((car) => car.id === id)) throw new Error(`${id}: in content/spain-prices.json, but not among the cars`); });
 export const byId = Object.fromEntries(cars.map((car) => [car.id, car]));
 if (new Set(cars.map((car) => car.page)).size !== cars.length) throw new Error("Two cars share a page address");
 export const car = (id) => { if (!byId[id]) throw new Error(`No car ${id}`); return byId[id]; };
@@ -105,7 +119,7 @@ export const LICENCE = {
     Unsplash: "https://unsplash.com/license", CC0: "https://creativecommons.org/publicdomain/zero/1.0/", "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/", "CC BY-SA 2.0 de": "https://creativecommons.org/licenses/by-sa/2.0/de/", "CC BY-SA 2.0 fr": "https://creativecommons.org/licenses/by-sa/2.0/fr/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
 };
 for (const entry of cars) {
     const credit = credits[entry.id];
@@ -138,10 +152,14 @@ export const pictured = (entry) => esc(credits[entry.id].shows || entry.name);
 export const signed = ({ by, licence, page: href }) => `<a href="${esc(href)}" translate="no">${esc(by)}</a> (<a href="${LICENCE[licence]}">${licence === "Public domain" ? t("public domain", "dominio público") : licence}</a>)`;
 export const source = (entry) => signed(credits[entry.id]);
 
+// In Spanish, a list with prices in euros and in dollars says which one is the cheapest among the ones in euros.
+export const sameMoney = (list) => (es && list.some((entry) => entry.eur) ? list.filter((entry) => entry.eur) : list);
 export const pick = (key, list) => {
-    const known = list.filter((entry) => entry[key] !== null);
-    if (known.length < 2) return null;
-    return known.reduce((best, entry) => ((metric(key).better === "low" ? entry[key] < best[key] : entry[key] > best[key]) ? entry : best));
+    const value = key === "price" ? worth : (entry) => entry[key];
+    const all = list.filter((entry) => value(entry) !== null);
+    if (all.length < 2) return null;
+    const known = key === "price" ? sameMoney(all) : all;
+    return known.reduce((best, entry) => ((metric(key).better === "low" ? value(entry) < value(best) : value(entry) > value(best)) ? entry : best));
 };
 
 // Pairs with a page of their own: the rival each brand page names, and the ones people ask about most.
@@ -157,6 +175,8 @@ const key = (list) => list.map((entry) => entry.id).sort().join("+");
 export const pairs = [...samples, ...brands.map((brand) => brand.text.versus.map((name) => named(name, brand)))].filter((pair, index, all) => all.findIndex((other) => key(other) === key(pair)) === index);
 const pairAddress = new Map(pairs.map((pair) => [key(pair), `/compare/${pair.map((entry) => entry.page.replace("/", "-")).join("-vs-")}/`]));
 export const pairUrl = (pair) => pairAddress.get(key(pair));
+// The motorcycles add theirs (tools/rides.mjs).
+export const giveAddress = (pair) => { const address = `/compare/${pair.map((entry) => entry.page.replace("/", "-")).join("-vs-")}/`; if (pairAddress.has(key(pair))) throw new Error(`Twice the same comparison: ${key(pair)}`); pairAddress.set(key(pair), address); };
 // The twelve the comparison page offers to start with. In Spanish, more of the cars sold in Spain and Latin America; every one has its own page.
 export const starters = es ? [["seat.leon", "skoda.octavia"], ["peugeot.208", "renault.clio"], ["renault.captur", "peugeot.2008"], ["volkswagen.golf", "mazda.mazda3"], ["toyota.rav4", "honda.crv"], ["hyundai.tucson", "kia.sportage"], ["tesla.model_3", "bmw.i4"], ["byd.seal", "tesla.model_3"], ["audi.a4", "mercedes.c_class"], ["bmw.x5", "mercedes.gle"], ["porsche.911", "chevrolet.corvette"], ["ford.mustang", "chevrolet.camaro"]].map((pair) => pair.map(car)) : samples.slice(0, 12);
 if (starters.some((pair) => !pairUrl(pair))) throw new Error("A starting comparison has no page of its own");

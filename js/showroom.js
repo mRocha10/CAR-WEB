@@ -17,9 +17,11 @@ let inView = false;
 let begun = false;
 let timer = 0;
 let order = []; // the cars in 3D, the last one seen at the end
+const NEAR = touch.matches ? 1 : 2; // the photos that wait ready at each side of the one on screen. The rest are not asked for yet
+const near = () => cars.forEach((car, i) => { car.near ||= Math.abs(i - now) <= NEAR; car.bay.classList.toggle("is-far", !car.near); });
 
 const say = (car, text) => { car.note.textContent = text; };
-const label = (car, text) => { const place = $("[data-label]", car.larger); if (place) place.textContent = text; }; // a photo with relief always says the same
+const label = (car, text) => { const place = $("[data-label]", car.larger); if (place) place.textContent = text; }; // a photo on the platform always says the same
 const line = (car, part) => { if (part === null) car.link.style.removeProperty("--load"); else car.link.style.setProperty("--load", Math.max(START, part).toFixed(3)); };
 // seat: where its 3D model goes. A car without one stays as a photo.
 const cars = $$(".bay", track).map((bay, i) => {
@@ -57,7 +59,7 @@ async function bring(car) {
         return;
     }
     const { posed } = car.seat;
-    car.tail.textContent = t("Drag it to turn it.", car.seat.model?.kind === "bike" ? "Arrástrala para girarla." : "Arrástralo para girarlo.");
+    car.tail.textContent = car.seat.model?.relief ? "" : t("Drag it to turn it.", car.seat.model?.kind === "bike" ? "Arrástrala para girarla." : "Arrástralo para girarlo.");
     car.engine = motion([car.seat.view], { inline: true, posed, isOpen: () => isOpen(car), onMesh, onSpin: (on) => car.seat.spinning(on) });
     label(car, t("Enlarge", "Ampliar"));
     say(car, "");
@@ -97,6 +99,7 @@ function pick(to, wait = 700) { // the 3D starts to load once the photo has fade
     if (to === now || !cars[to]) return;
     cars[now].engine?.rest();
     now = to;
+    near();
     cars.forEach((car, i) => {
         car.bay.classList.toggle("is-on", i === now);
         car.bay.inert = i !== now;
@@ -134,10 +137,13 @@ links.forEach((link, i) => {
         event.preventDefault();
         pick(i);
     });
+    link.addEventListener("pointerdown", () => { cars[i].near = true; near(); });
     // A mouse that stops over a car is probably about to pick it.
     let soon = 0;
     link.addEventListener("pointerenter", (event) => {
         if (event.pointerType !== "mouse") return;
+        cars[i].near = true;
+        near();
         soon = setTimeout(() => {
             if (!begun || cars[i].state || cars[now].state === "loading") return;
             cars.forEach((other) => { if (other.state === "loading") drop(other); });
@@ -177,6 +183,7 @@ window.addEventListener("resize", () => { clearTimeout(fits); fits = setTimeout(
 
 /* The start. The first photo comes before anything else, and then its car on the platform. */
 cars.forEach((car, i) => { car.bay.classList.toggle("is-on", i === 0); car.bay.inert = i !== 0; });
+near();
 garage.classList.add("is-live");
 reach();
 if (window.location.hash) pick(cars.findIndex((car) => `#${car.bay.id}` === window.location.hash));

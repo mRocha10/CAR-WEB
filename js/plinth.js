@@ -10,7 +10,7 @@ const DEEP = 0.042; // how thick the platform is
 const VERTEX = "attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }";
 const FRAGMENT = `precision highp float;
 uniform vec2 size; uniform vec3 eye, right, up, ahead; uniform float lens, azimuth, wide, high, R;
-uniform float alone; // 1 for a photo with relief, which covers what is behind it by itself
+uniform float alone; // 1 for a photo on the platform, which covers what is behind it by itself
 uniform float two; // 1 for what stands on two wheels: a motorcycle, or an e-scooter if it is as high as it is long
 uniform vec4 spot[16]; // the lamps as the eye sees them, four places along each: two in front, two behind
 uniform vec3 nose, tail; uniform float lamps; // where the lamps are, and how much of their light is on
@@ -237,7 +237,7 @@ function plinth(frame, model) {
             const thick = grain(frame, 1.6e6);
             const [w, h] = [Math.round(frame.clientWidth * thick), Math.round(frame.clientHeight * thick)];
             const light = shining();
-            const now = [...eye, ...target].map((value) => value.toFixed(5)).join() + model.size + w + "x" + h + light.toFixed(3);
+            const now = [...eye, ...target, lens].map((value) => value.toFixed(5)).join() + model.size + w + "x" + h + light.toFixed(3);
             if (now === drawn || !w || !h || !works) return;
             if (!at) prepare();
             if (!at) return;

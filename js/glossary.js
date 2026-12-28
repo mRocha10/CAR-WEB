@@ -17,7 +17,6 @@ function sift() {
     count.textContent = found.size === 1 ? t("1 term", "1 término") : t(`${found.size} terms`, `${found.size} términos`);
     $("[data-terms-none]").hidden = found.size > 0;
 }
-$("[data-terms-tools]").hidden = false;
 input.addEventListener("input", sift);
 const asked = new URLSearchParams(window.location.search).get("q");
 if (asked) { input.value = asked; sift(); }

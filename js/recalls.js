@@ -1,5 +1,6 @@
 // Recall campaigns of the American safety agency (NHTSA), as data/recalls/<brand>.json keeps them. Shared by the build and the browser.
 // Each one is [number, date, what it is about, model years, what happens, what it can cause, 1 when the car should not be driven].
+// In English they carry the text of the agency. In Spanish, one sentence of ours (content/es/recalls.json, which the build puts in data/recalls/es/) and the link to the official text.
 import { es, t } from "./lang.js";
 import { icon } from "./icons.js";
 
@@ -19,6 +20,11 @@ function years(list) {
 }
 const safe = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const official = (number) => `https://www.nhtsa.gov/recalls?nhtsaId=${number}`;
-const recall = ([number, date, about, list, what, risk, park]) => `<details class="recall"><summary><span class="recall__what"><b>${ABOUT[about]}</b><small>${t("Model years", "Años de modelo")} ${years(list)}</small></span>${park ? `<em>${t("Do not drive it", "No conducirlo")}</em>` : ""}<time datetime="${date}">${day(date)}</time>${icon.plus}</summary><div class="fold">${es ? "<p>Texto oficial, en inglés:</p>" : ""}<div lang="en"><p>${safe(what)}</p>${risk ? `<p>${safe(risk)}</p>` : ""}</div><p><a class="more" href="${official(number)}" rel="nofollow">${t("Campaign", "Campaña")} ${number}${icon.arrow}</a></p></div></details>`;
+const recall = ([number, date, about, list, what, risk, park]) => {
+    const when = `${list.length > 1 ? t("Model years", "Años de modelo") : t("Model year", "Año de modelo")} ${years(list)}`;
+    const head = es ? `<b>${safe(what)}</b><small>${ABOUT[about]}. ${when}</small>` : `<b>${ABOUT[about]}</b><small>${when}</small>`;
+    const text = es ? (risk ? `<p>${safe(risk)}</p>` : "") : `<div><p>${safe(what)}</p>${risk ? `<p>${safe(risk)}</p>` : ""}</div>`;
+    return `<details class="recall"><summary><span class="recall__what">${head}</span>${park ? `<em>${t("Do not drive it", "No conducirlo")}</em>` : ""}<time datetime="${date}">${day(date)}</time>${icon.plus}</summary><div class="fold">${text}<p><a class="more" href="${official(number)}" rel="nofollow">${t(`Campaign ${number}`, `Campaña ${number}, en inglés`)}${icon.arrow}</a></p></div></details>`;
+};
 
 export { ABOUT, recall, years, day };

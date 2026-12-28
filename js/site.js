@@ -2,8 +2,8 @@
 import { thumb, carUrl } from "./photo.js";
 import { icon } from "./icons.js";
 import { show } from "./specs.js";
-import { search, plain, styleOf } from "./search.js";
-import { es, t } from "./lang.js";
+import { search, near, plain, styleOf } from "./search.js";
+import { es, t, span } from "./lang.js";
 import { place } from "./paths.js";
 import { flow, appear, calm } from "./flow.js";
 import { watch } from "./draw.js";
@@ -147,7 +147,7 @@ async function fill(text) {
         const kindOf = (car) => car.kind || "car";
         const free = cars.filter((car) => !taken.includes(car.id) && (!onPick || query || kindOf(car) === pickKind));
         const carHit = (car) => {
-            const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${styleOf(car)}, ${show("price", car)}</small></span>`;
+            const inner = `<div class="hit__photo">${thumb(car)}</div><span>${onPick && !query ? car.model : car.name}<small>${styleOf(car)}${car.years ? `, ${span(car.years)}` : car.price === null ? "" : `, ${show("price", car)}`}</small></span>`;
             return onPick ? `<button class="hit" type="button" role="option" data-car="${car.id}">${inner}</button>` : `<a class="hit" role="option" href="${carUrl(car)}">${inner}${icon.arrow}</a>`;
         };
         // Every result has its picture: the logo of a brand, the car of a body style, the two cars of a comparison.
@@ -156,8 +156,12 @@ async function fill(text) {
         const of = (kind) => pages.filter((entry) => entry[0] === kind);
         let html;
         if (query) {
-            const items = [...pages.map((entry) => [entry[0], entry[1], entry[3] || "", pageHit(entry)]), ...free.map((car) => [{ bike: "Motorcycle", scooter: "E-scooter" }[car.kind] || "Car", car.name, `${car.engine} ${styleOf(car)} ${car.styles.join(" ")} ${car.fuel} ${car.kind ? t("motorcycle motorbike", car.kind === "bike" ? "moto motocicleta" : "patinete vmp") : ""}`, carHit(car)])];
+            const items = [...pages.map((entry) => [entry[0], entry[1], entry[3] || "", pageHit(entry)]), ...free.map((car) => [{ bike: "Motorcycle", scooter: "E-scooter" }[car.kind] || "Car", car.name, `${car.engine} ${styleOf(car)} ${car.styles.join(" ")} ${car.fuel} ${car.kind ? t("motorcycle motorbike", car.kind === "bike" ? "moto motocicleta" : "patinete vmp") : ""} ${car.years?.[0] < 1996 ? "classic vintage old motorcycles clasica clasicas antigua antiguas historica motos" : ""}`, carHit(car)])];
             html = search(text, items).slice(0, 40).join("");
+            if (!html) {
+                const close = near(text, items);
+                if (close.length) html = `<p class="sheet__none">${t("We do not have", "No tenemos")} "${text.trim().replace(/[<>&"]/g, "")}". ${t("The closest:", "Lo más parecido:")}</p>${close.join("")}`;
+            }
         } else {
             const lately = readSeen().map((id) => free.find((car) => car.id === id)).filter(Boolean);
             const again = lately.length ? `<h3>${t("Seen lately", "Vistos hace poco")}</h3>${lately.slice(0, onPick ? 4 : 3).map(carHit).join("")}` : "";

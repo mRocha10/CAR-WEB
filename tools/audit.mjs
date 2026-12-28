@@ -58,8 +58,8 @@ for (const file of pages) {
         if (crossing.length) say(`${crossing.length} links go to the other language, first ${crossing[0][1]}`);
     }
     if (lang === "es" && name !== "es/creditos/index.html") {
-        // The recalls are quoted as their agency wrote them, in English, and marked as such. The names of the authors are theirs too.
-        const words = text.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<div lang="en">[\s\S]*?<\/div>/g, "").replace(/<(\w+)[^>]* translate="no">[\s\S]*?<\/\1>/g, "").replace(/\bmiles de\b/g, "").replace(/<[^>]*?(?:alt|aria-label|placeholder)="([^"]*)"[^>]*>/g, " $1 | ").replace(/<[^>]+>/g, " | ").replace(NAMES, "");
+        // The names of the authors stay as they are.
+        const words = text.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<(\w+)[^>]* translate="no">[\s\S]*?<\/\1>/g, "").replace(/\b(miles de|de miles|hay miles)\b/gi, "").replace(/<[^>]*?(?:alt|aria-label|placeholder)="([^"]*)"[^>]*>/g, " $1 | ").replace(/<[^>]+>/g, " | ").replace(NAMES, "");
         const left = words.split("|").find((part) => ENGLISH.test(part));
         if (left) say(`English left: ${left.trim().slice(0, 90)}`);
     }
@@ -89,10 +89,10 @@ for (const file of pages) {
 pages.filter((file) => !linked.has(file) && !html[file].includes('http-equiv="refresh"') && path.basename(file) !== "404.html").forEach((file) => issues.push(`${path.relative(root, file)}: nothing links here`));
 
 // The cars on their platforms while the viewer loads: two pictures of each model.
-// The photos with relief: the picture in two sizes and its depth.
+// The photos that stand on the platform, in two sizes.
 const flat = JSON.parse(fs.readFileSync(path.join(root, "content/reliefs.json"), "utf8"));
-for (const id of Object.keys(flat)) for (const size of ["", "-small", "-deep"]) if (!fs.existsSync(path.join(root, `images/relief/${id.replace(".", "-")}${size}.webp`))) issues.push(`content/reliefs.json: ${id} has no images/relief/${id.replace(".", "-")}${size}.webp`);
-for (const name of fs.readdirSync(path.join(root, "images/relief"))) if (!flat[name.replace(/(-small|-deep)?\.webp$/, "").replace("-", ".")]) issues.push(`images/relief/${name}: nobody uses it`);
+for (const id of Object.keys(flat)) for (const size of ["", "-small"]) if (!fs.existsSync(path.join(root, `images/relief/${id.replace(".", "-")}${size}.webp`))) issues.push(`content/reliefs.json: ${id} has no images/relief/${id.replace(".", "-")}${size}.webp`);
+for (const name of fs.readdirSync(path.join(root, "images/relief"))) if (!flat[name.replace(/(-small)?\.webp$/, "").replace("-", ".")]) issues.push(`images/relief/${name}: nobody uses it`);
 for (const car of Object.keys(JSON.parse(fs.readFileSync(path.join(root, "content/pose.json"), "utf8")))) for (const size of ["", "-small"]) if (!fs.existsSync(path.join(root, `images/pose/${car.replace(".", "-")}${size}.avif`))) issues.push(`content/pose.json: missing picture of ${car}${size}`);
 // The lamps of the cars in 3D: each one needs its picture.
 for (const car of Object.keys(JSON.parse(fs.readFileSync(path.join(root, "content/lamps.json"), "utf8")))) if (!fs.existsSync(path.join(root, `images/lamps/${car.replace(".", "-")}.webp`))) issues.push(`content/lamps.json: no picture of the lamps of ${car}`);

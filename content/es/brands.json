@@ -428,7 +428,7 @@
   ]
  },
  "byd": {
-  "lead": "Un fabricante de baterías que aprendió a hacer coches. Todos los de aquí menos uno son eléctricos. Van desde los {Seagull price} del {Seagull low price} hasta los {Tang price} del Tang, y recorren de {Seagull range} a {Han range} en la prueba europea.",
+  "lead": "Un fabricante de baterías que aprendió a hacer coches. Todos los de aquí menos uno son eléctricos. Van del pequeño Seagull al Tang, un SUV grande de {Tang price}, y recorren de {Seagull range} a {Han range} en la prueba europea.",
   "yes": [
    "Puedes cargar en casa o en el trabajo y quieres mucho coche eléctrico por tu dinero.",
    "BYD tiene concesionario y almacén de recambios en tu país, no solo un importador.",
@@ -1035,7 +1035,7 @@
    ],
    [
     "El que tiene carácter",
-    "El Tank 300 es cuadrado, alto y hecho para salirse de la carretera, con {Tank 300 hp}. Gasta {Tank 300 mpg} de media. Un Jeep Wrangler tiene más potencia y más historial, a un precio parecido: {jeep/Wrangler price}."
+    "El Tank 300 es cuadrado, alto y hecho para salirse de la carretera, con {Tank 300 hp}. Gasta {Tank 300 mpg} de media. Un Jeep Wrangler tiene más potencia y más historial, pero en España cuesta {jeep/Wrangler price}."
    ],
    [
     "El eléctrico",
@@ -1273,7 +1273,7 @@
    ],
    [
     "¿Cuál es el Jeep más barato?",
-    "El {Compass low price}, desde {Compass price}. El Renegade es más pequeño, pero en nuestra tabla cuesta más, porque su precio es el de su último año en Estados Unidos. También es el más lento de aquí, con {Renegade sec} hasta 96 km/h."
+    "El {Compass low price}, desde {Compass price}. El Renegade es más pequeño y en nuestra tabla cuesta casi lo mismo, {Renegade price}. También es el más lento de aquí, con {Renegade sec} hasta 96 km/h."
    ],
    [
     "¿Qué reviso en un Wrangler usado?",
@@ -1661,7 +1661,7 @@
   ]
  },
  "mazda": {
-  "lead": "Precios normales, un interior que parece de una categoría superior y una dirección en la que alguien puso cariño. Todos menos el CX-9 cuestan {MX-5 Miata price} o menos.",
+  "lead": "Precios normales, un interior que parece de una categoría superior y una dirección en la que alguien puso cariño. El {Mazda3 low price} empieza en {Mazda3 price} y el CX-5 en {CX-5 price}.",
   "yes": [
    "Quieres un coche normal que dé gusto conducir y en el que dé gusto ir sentado.",
    "Estás mirando una marca de lujo y te gustaría gastar menos.",
@@ -1840,7 +1840,7 @@
   "know": [
    [
     "Qué tamaño",
-    "El Cooper es la idea original: tres puertas y {Cooper cargo} de maletero. El Countryman es el familiar, con {Countryman cargo} y plazas traseras de verdad, por {Countryman vs Cooper price} más. El doble de maletero por alrededor de un 60 por ciento más de dinero."
+    "El Cooper es la idea original: tres puertas y {Cooper cargo} de maletero. El Countryman es el familiar, con {Countryman cargo} y plazas traseras de verdad, por {Countryman vs Cooper price} más. El doble de maletero por algo más de medio Cooper de diferencia."
    ],
    [
     "El Clubman ya solo es usado",
@@ -2207,7 +2207,7 @@
   ]
  },
  "porsche": {
-  "lead": "Deportivos que se pueden usar a diario, y dos SUV que los pagan. El {Macan low price} es la puerta de entrada, por {Macan price}. Las opciones suben el precio enseguida, así que lee la lista dos veces.",
+  "lead": "Deportivos que se pueden usar a diario, y dos SUV que los pagan. El {718 Boxster low price} es la puerta de entrada, por {718 Boxster price}, y el Macan cuesta {Macan price}. Las opciones suben el precio enseguida, así que lee la lista dos veces.",
   "yes": [
    "Quieres un solo coche para el fin de semana y para el lunes.",
    "Vas a elegir las opciones con una calculadora al lado.",
@@ -2580,7 +2580,7 @@
   ]
  },
  "suzuki": {
-  "lead": "Coches ligeros y sencillos que gastan poco. El Swift se queda en {Swift mpg}. El {Jimny low price} es un todoterreno de verdad con tamaño de juguete, y hay cola para comprar uno usado.",
+  "lead": "Coches ligeros y sencillos que gastan poco. El Swift se queda en {Swift mpg}. El Jimny es un todoterreno de verdad con tamaño de juguete, y hay cola para comprar uno usado.",
   "yes": [
    "Quieres facturas bajas: gasolina, neumáticos y seguro.",
    "Vives al final de un camino de barro y un todoterreno grande no cabe.",
@@ -2800,7 +2800,7 @@
   ]
  },
  "volvo": {
-  "lead": "Coches tranquilos, con asientos excelentes y una larga trayectoria en seguridad. El {XC40 low price} abre la gama por {XC40 price}. Nadie compra un Volvo para ganar en los semáforos, aunque el eléctrico EX30 ganaría.",
+  "lead": "Coches tranquilos, con asientos excelentes y una larga trayectoria en seguridad. El {EX30 low price} abre la gama por {EX30 price}. Nadie compra un Volvo para ganar en los semáforos, aunque este eléctrico ganaría.",
   "yes": [
    "Haces viajes largos y te duele la espalda.",
    "La seguridad está entre lo primero de tu lista.",

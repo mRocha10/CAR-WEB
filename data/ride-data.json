@@ -27,7 +27,7 @@
   "eur": 5499,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/mt-125"
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-mt-125/"
   ]
  },
  {
@@ -61,7 +61,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/mt-07",
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-mt-07-pure-2023/",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -95,7 +95,7 @@
   "usd": 10899,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/mt-09",
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-mt-09-2024/",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -107,7 +107,7 @@
   "styles": [
    "sport"
   ],
-  "version": "Yamaha R7 2022-2025",
+  "version": "Yamaha R7 2026",
   "cc": 689,
   "cyl": 2,
   "layout": "line",
@@ -124,12 +124,12 @@
    705,
    1160
   ],
-  "eur": 9799,
+  "eur": 10499,
   "usd": 9399,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/yzf-r7",
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-r7/",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -162,7 +162,7 @@
   "usd": 12499,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/r9",
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-r9/",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -230,7 +230,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/tenere-700",
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-tenere-700/",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -251,7 +251,7 @@
   "nm": 93,
   "gears": 6,
   "final": "chain",
-  "kg": 219,
+  "kg": 212,
   "seat": 845,
   "tank": 19,
   "size": [
@@ -264,7 +264,7 @@
   "usd": 12599,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/tracer-9",
+   "https://www.1000ps.com/en-us/model/10357/yamaha-tracer-9/2025",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -287,7 +287,7 @@
   "gears": 6,
   "final": "chain",
   "kg": 186,
-  "seat": 815,
+  "seat": 835,
   "tank": 14,
   "size": [
    2075,
@@ -300,7 +300,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/xsr700",
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-xsr700-2022/",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -331,7 +331,7 @@
   "eur": 3599,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/nmax-125"
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-nmax-125-tech-max/"
   ]
  },
  {
@@ -362,7 +362,7 @@
   "usd": 6399,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/xmax-300",
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-xmax-300/",
    "https://www.yamahamotorsports.com/"
   ]
  },
@@ -394,7 +394,7 @@
   "eur": 14299,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/yamaha/tmax"
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-tmax-tech-max/"
   ]
  },
  {
@@ -421,12 +421,12 @@
    820,
    1055
   ],
-  "l100": 2.1,
+  "l100": 2.2,
   "top": 105,
   "eur": 5050,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/cb125r"
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cb125r/"
   ]
  },
  {
@@ -460,7 +460,7 @@
   "usd": 5899,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/cb500-hornet",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cb500-hornet/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -495,7 +495,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/honda/cb650r",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cb650r-2024/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -516,7 +516,7 @@
   "nm": 75,
   "gears": 6,
   "final": "chain",
-  "kg": 196,
+  "kg": 192,
   "seat": 795,
   "tank": 15.2,
   "size": [
@@ -531,7 +531,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/honda/cb750-hornet",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cb750-hornet/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -563,7 +563,7 @@
   "usd": 11499,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/cbr600rr",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cbr600rr/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -596,7 +596,7 @@
   "usd": 28999,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/cbr1000rr-r-fireblade",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cbr1000rr-r-fireblade-sp-hrc/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -629,7 +629,7 @@
   "usd": 15199,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/africa-twin",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-crf1150l-africa-twin/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -665,7 +665,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/honda/transalp-750",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-xl750-transalp-2025/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -683,7 +683,7 @@
   "cyl": 2,
   "layout": "line",
   "cool": "liquid",
-  "kw": 42.51,
+  "kw": 43.1,
   "nm": 69,
   "gears": 6,
   "final": "chain",
@@ -701,7 +701,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/honda/nc750x",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-nc750x/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -734,7 +734,7 @@
   "eur": 41750,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/gold-wing-tour"
+   "https://www.motorbikemag.es/ficha-tecnica/honda-gold-wing-tour/"
   ]
  },
  {
@@ -766,7 +766,7 @@
   "usd": 6799,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/cmx500-rebel",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-rebel-500/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -779,7 +779,7 @@
    "classic",
    "scooter"
   ],
-  "version": "Honda Super Cub C125 2025-2026",
+  "version": "Honda Super Cub C125 2026",
   "cc": 124,
   "cyl": 1,
   "cool": "air",
@@ -797,11 +797,11 @@
   ],
   "l100": 1.5,
   "top": 95,
-  "eur": 4150,
+  "eur": 4110,
   "usd": 3899,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/super-cub-c125",
+   "https://www.motorbikemag.es/ficha-tecnica/honda-super-cub-c125/",
    "https://www.webbikeworld.com/honda-motorcycles/"
   ]
  },
@@ -833,7 +833,7 @@
   "eur": 4190,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/sh125i"
+   "https://www.motorbikemag.es/ficha-tecnica/honda-sh125i/"
   ]
  },
  {
@@ -864,7 +864,7 @@
   "eur": 3810,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/pcx125"
+   "https://www.motorbikemag.es/ficha-tecnica/honda-pcx125/"
   ]
  },
  {
@@ -875,7 +875,7 @@
   "styles": [
    "scooter"
   ],
-  "version": "Honda Forza 350 2025-2026",
+  "version": "Honda Forza 350 2026",
   "cc": 330,
   "cyl": 1,
   "cool": "liquid",
@@ -891,10 +891,10 @@
    1360
   ],
   "l100": 3.4,
-  "eur": 6550,
+  "eur": 6500,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/honda/forza-350"
+   "https://www.motorbikemag.es/ficha-tecnica/honda-forza-350/"
   ]
  },
  {
@@ -911,7 +911,7 @@
   "cyl": 2,
   "layout": "line",
   "cool": "liquid",
-  "kw": 42.51,
+  "kw": 43.1,
   "nm": 69,
   "final": "chain",
   "kg": 237,
@@ -928,7 +928,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/honda/x-adv"
+   "https://www.motorbikemag.es/ficha-tecnica/honda-x-adv/"
   ]
  },
  {
@@ -939,7 +939,7 @@
   "styles": [
    "sport"
   ],
-  "version": "Kawasaki Ninja 500 2026",
+  "version": "Kawasaki Ninja 500 2025",
   "cc": 451,
   "cyl": 2,
   "layout": "line",
@@ -956,11 +956,11 @@
    730,
    1120
   ],
-  "eur": 6375,
+  "eur": 6775,
   "usd": 5899,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/kawasaki/ninja-500",
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-ninja-500-2024/",
    "https://www.kawasaki.com/en-us/"
   ]
  },
@@ -993,7 +993,7 @@
   "usd": 11599,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/kawasaki/ninja-zx-6r",
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-ninja-zx-6r-2024/",
    "https://www.kawasaki.com/en-us/"
   ]
  },
@@ -1022,12 +1022,12 @@
    775,
    1080
   ],
-  "eur": 6250,
+  "eur": 7750,
   "usd": 7899,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/kawasaki/z650",
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-z650-2023/",
    "https://www.kawasaki.com/en-us/"
   ]
  },
@@ -1060,7 +1060,7 @@
   "usd": 10199,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/kawasaki/z900",
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-z900/",
    "https://www.kawasaki.com/en-us/"
   ]
  },
@@ -1094,7 +1094,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/kawasaki/versys-650",
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-versys-650-2023/",
    "https://www.kawasaki.com/en-us/"
   ]
  },
@@ -1106,7 +1106,7 @@
   "styles": [
    "cruiser"
   ],
-  "version": "Kawasaki Vulcan S 2026",
+  "version": "Kawasaki Vulcan S 2024",
   "cc": 649,
   "cyl": 2,
   "layout": "line",
@@ -1123,12 +1123,12 @@
    880,
    1100
   ],
-  "eur": 7960,
+  "eur": 8450,
   "usd": 8099,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/kawasaki/vulcan-s",
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-vulcan-s-2023/",
    "https://www.kawasaki.com/en-us/"
   ]
  },
@@ -1149,7 +1149,7 @@
   "nm": 62.9,
   "gears": 5,
   "final": "chain",
-  "kg": 221,
+  "kg": 226,
   "seat": 790,
   "tank": 15,
   "size": [
@@ -1157,12 +1157,12 @@
    790,
    1075
   ],
-  "eur": 11200,
+  "eur": 10475,
   "usd": 10999,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/kawasaki/w800",
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-w800-2023/",
    "https://www.kawasaki.com/en-us/"
   ]
  },
@@ -1174,7 +1174,7 @@
   "styles": [
    "naked"
   ],
-  "version": "Suzuki SV650 2021-2025",
+  "version": "Suzuki SV650 2025",
   "cc": 645,
   "cyl": 2,
   "layout": "v",
@@ -1192,12 +1192,12 @@
    1090
   ],
   "l100": 4.1,
-  "eur": 7969,
+  "eur": 6750,
   "usd": 8149,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/suzuki/sv650-2021",
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-sv650-2023/",
    "https://suzukicycles.com/"
   ]
  },
@@ -1209,7 +1209,7 @@
   "styles": [
    "naked"
   ],
-  "version": "Suzuki GSX-8S 2026-2027",
+  "version": "Suzuki GSX-8S 2026",
   "cc": 776,
   "cyl": 2,
   "layout": "line",
@@ -1227,12 +1227,12 @@
    1105
   ],
   "l100": 4.2,
-  "eur": 7499,
+  "eur": 7999,
   "usd": 9249,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/suzuki/gsx-8s",
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-gsx-8s-2023/",
    "https://suzukicycles.com/"
   ]
  },
@@ -1244,7 +1244,7 @@
   "styles": [
    "adventure"
   ],
-  "version": "Suzuki V-Strom 800DE 2025-2027",
+  "version": "Suzuki V-Strom 800DE 2025",
   "cc": 776,
   "cyl": 2,
   "layout": "line",
@@ -1262,12 +1262,12 @@
    1310
   ],
   "l100": 4.4,
-  "eur": 8999,
+  "eur": 11499,
   "usd": 11799,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/suzuki/v-strom-800de",
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-v-strom-800de-2023/",
    "https://suzukicycles.com/"
   ]
  },
@@ -1301,7 +1301,7 @@
   "usd": 17939,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/suzuki/gsx-r1000r",
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-gsx-r1000r/",
    "https://suzukicycles.com/"
   ]
  },
@@ -1332,11 +1332,11 @@
    1165
   ],
   "l100": 6.7,
-  "eur": 22875,
+  "eur": 21990,
   "usd": 19699,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/suzuki/hayabusa",
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-hayabusa-2021/",
    "https://suzukicycles.com/"
   ]
  },
@@ -1348,7 +1348,7 @@
   "styles": [
    "scooter"
   ],
-  "version": "Suzuki Burgman 400 2026-2027",
+  "version": "Suzuki Burgman 400 2026",
   "cc": 400,
   "cyl": 1,
   "cool": "liquid",
@@ -1363,11 +1363,11 @@
    1350
   ],
   "l100": 4,
-  "eur": 6999,
+  "eur": 7949,
   "usd": 8949,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/suzuki/burgman-400",
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-burgman-400/",
    "https://suzukicycles.com/"
   ]
  },
@@ -1401,7 +1401,7 @@
   "usd": 20395,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/bmw/r-1300-gs",
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-r-1300-gs-2024/",
    "https://www.press.bmwgroup.com/usa/article/detail/T0459007EN_US/bmw-motorrad-usa-2027-model-year-update"
   ]
  },
@@ -1413,7 +1413,7 @@
   "styles": [
    "sport"
   ],
-  "version": "BMW S 1000 RR 2025-2027",
+  "version": "BMW S 1000 RR 2027",
   "cc": 999,
   "cyl": 4,
   "layout": "line",
@@ -1432,11 +1432,11 @@
   ],
   "l100": 6.4,
   "top": 303,
-  "eur": 24530,
+  "eur": 24430,
   "usd": 19975,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/bmw/s-1000-rr",
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-s-1000-rr/",
    "https://www.press.bmwgroup.com/usa/article/detail/T0459007EN_US/bmw-motorrad-usa-2027-model-year-update"
   ]
  },
@@ -1471,7 +1471,7 @@
   "usd": 17245,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/bmw/r-12-ninet",
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-r-12-ninet-2024/",
    "https://www.1000ps.com/en-us/model/11910/bmw-r-12-ninet/2025",
    "https://www.press.bmwgroup.com/usa/article/detail/T0459007EN_US/bmw-motorrad-usa-2027-model-year-update"
   ]
@@ -1484,7 +1484,7 @@
   "styles": [
    "cruiser"
   ],
-  "version": "BMW R 18 2025-2027",
+  "version": "BMW R 18 2025",
   "cc": 1802,
   "cyl": 2,
   "layout": "boxer",
@@ -1502,11 +1502,11 @@
   ],
   "l100": 5.6,
   "top": 180,
-  "eur": 19990,
+  "eur": 23560,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/bmw/r-18"
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-r-18/"
   ]
  },
  {
@@ -1524,8 +1524,8 @@
   "kw": 25.01,
   "nm": 35,
   "final": "belt",
-  "kg": 219,
-  "seat": 765,
+  "kg": 214,
+  "seat": 775,
   "tank": 12.8,
   "size": [
    2200,
@@ -1534,10 +1534,10 @@
   ],
   "l100": 3.6,
   "top": 129,
-  "eur": 8940,
+  "eur": 9477,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/bmw/c-400-gt"
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-c-400-gt/"
   ]
  },
  {
@@ -1567,7 +1567,7 @@
   "eur": 12260,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/bmw/ce-04"
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-ce-04/"
   ]
  },
  {
@@ -1601,7 +1601,7 @@
   "usd": 12995,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/ducati/monster",
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-monster-890/",
    "https://www.ducati.com/us/en/bikes"
   ]
  },
@@ -1626,7 +1626,7 @@
   "kg": 170,
   "dry": true,
   "seat": 795,
-  "tank": 13.5,
+  "tank": 14.5,
   "size": [
    null,
    null,
@@ -1638,7 +1638,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/ducati/scrambler-icon",
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-scrambler-icon-2023/",
    "https://www.ducati.com/us/en/bikes"
   ]
  },
@@ -1673,7 +1673,7 @@
   "usd": 19995,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/ducati/multistrada-v4",
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-multistrada-v4/",
    "https://www.ducati.com/us/en/bikes"
   ]
  },
@@ -1707,7 +1707,7 @@
   "usd": 18995,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/ducati/desertx",
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-desertx/",
    "https://www.ducati.com/us/en/bikes"
   ]
  },
@@ -1743,7 +1743,7 @@
   "usd": 27995,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/ducati/diavel-v4",
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-diavel-v4-s/",
    "https://www.ducati.com/us/en/bikes"
   ]
  },
@@ -1779,7 +1779,7 @@
   "usd": 24995,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/ducati/streetfighter-v4",
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-streetfighter-v4-s/",
    "https://www.ducati.com/us/en/bikes"
   ]
  },
@@ -1791,7 +1791,7 @@
   "styles": [
    "sport"
   ],
-  "version": "Ducati Panigale V4 2027",
+  "version": "Ducati Panigale V4 2025",
   "cc": 1103,
   "cyl": 4,
   "layout": "v",
@@ -1810,11 +1810,11 @@
    null
   ],
   "l100": 6.5,
-  "eur": 33490,
+  "eur": 31590,
   "usd": 27795,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/ducati/panigale-v4",
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-panigale-v4-2025/",
    "https://www.ducati.com/us/en/bikes"
   ]
  },
@@ -1842,11 +1842,11 @@
    null,
    null
   ],
-  "eur": 5499,
+  "eur": 6099,
   "usd": 5499,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/ktm/390-duke",
+   "https://www.motorbikemag.es/ficha-tecnica/ktm-390-duke/",
    "https://www.ktm.com/en-us.html"
   ]
  },
@@ -1859,7 +1859,7 @@
    "naked",
    "sport"
   ],
-  "version": "KTM 1390 Super Duke R 2027",
+  "version": "KTM 1390 Super Duke R 2026",
   "cc": 1350,
   "cyl": 2,
   "layout": "v",
@@ -1878,10 +1878,10 @@
    null
   ],
   "l100": 5.9,
-  "eur": 21999,
+  "eur": 22499,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/ktm/1390-super-duke-r"
+   "https://www.motorbikemag.es/ficha-tecnica/ktm-1390-super-duke-r-2024/"
   ]
  },
  {
@@ -1893,7 +1893,7 @@
    "classic",
    "naked"
   ],
-  "version": "Triumph Speed 400 2025-2027",
+  "version": "Triumph Speed 400 2027",
   "cc": 398,
   "cyl": 1,
   "cool": "liquid",
@@ -1909,11 +1909,11 @@
    795,
    1075
   ],
-  "eur": 5045,
+  "eur": 5745,
   "usd": 5495,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/triumph/speed-400",
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-speed-400-2024/",
    "https://www.triumphmotorcycles.com/"
   ]
  },
@@ -1943,11 +1943,11 @@
    1088
   ],
   "l100": 4.9,
-  "eur": 8295,
+  "eur": 8895,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/triumph/trident-660"
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-trident-660/"
   ]
  },
  {
@@ -1959,7 +1959,7 @@
    "naked",
    "sport"
   ],
-  "version": "Triumph Street Triple 765 RS 2025-2026",
+  "version": "Triumph Street Triple 765 RS 2026",
   "cc": 765,
   "cyl": 3,
   "layout": "line",
@@ -1977,10 +1977,10 @@
    1064
   ],
   "l100": 5.4,
-  "eur": 12595,
+  "eur": 13895,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/triumph/street-triple-765-rs"
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-street-triple-rs-2023/"
   ]
  },
  {
@@ -2014,7 +2014,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/triumph/bonneville-t120",
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-bonneville-t120/",
    "https://www.triumphmotorcycles.com/"
   ]
  },
@@ -2027,17 +2027,17 @@
    "adventure",
    "touring"
   ],
-  "version": "Triumph Tiger 900 GT 2027",
+  "version": "Triumph Tiger 900 GT 2026",
   "cc": 888,
   "cyl": 3,
   "layout": "line",
   "cool": "liquid",
   "kw": 80.17,
-  "nm": 93,
+  "nm": 90,
   "gears": 6,
   "final": "chain",
   "kg": 219,
-  "seat": 860,
+  "seat": 820,
   "tank": 20,
   "size": [
    2258,
@@ -2045,11 +2045,11 @@
    1410
   ],
   "l100": 4.7,
-  "eur": 14895,
+  "eur": 14395,
   "usd": 15195,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/triumph/tiger-900-gt",
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-tiger-900-gt-2024/",
    "https://www.triumphmotorcycles.com/"
   ]
  },
@@ -2083,7 +2083,7 @@
   "eur": 26895,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/triumph/rocket-3-storm-r"
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-rocket-3-storm-r-2024/"
   ]
  },
  {
@@ -2116,7 +2116,7 @@
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/harley-davidson/nightster",
+   "https://www.motorbikemag.es/ficha-tecnica/harley-davidson-nightster-2023/",
    "https://www.harley-davidson.com/us/en/motorcycles/index.html"
   ]
  },
@@ -2145,10 +2145,10 @@
    840,
    null
   ],
-  "l100": 5.1,
+  "l100": 4.8,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/harley-davidson/sportster-s"
+   "https://www.motorbikemag.es/ficha-tecnica/harley-davidson-sportster-s/"
   ]
  },
  {
@@ -2181,7 +2181,7 @@
   "usd": 21999,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/harley-davidson/fat-boy",
+   "https://www.motorbikemag.es/ficha-tecnica/harley-davidson-fat-boy-114-2023/",
    "https://www.harley-davidson.com/us/en/motorcycles/index.html"
   ]
  },
@@ -2215,7 +2215,7 @@
   "usd": 24999,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/harley-davidson/street-glide",
+   "https://www.motorbikemag.es/ficha-tecnica/harley-davidson-street-glide-2024/",
    "https://www.harley-davidson.com/us/en/motorcycles/index.html"
   ]
  },
@@ -2228,7 +2228,7 @@
    "adventure",
    "touring"
   ],
-  "version": "Harley-Davidson Pan America 1250 2021-2022",
+  "version": "Harley-Davidson Pan America 1250 Special 2026",
   "cc": 1252,
   "cyl": 2,
   "layout": "v",
@@ -2237,8 +2237,8 @@
   "nm": 128,
   "gears": 6,
   "final": "chain",
-  "kg": 262,
-  "seat": 890,
+  "kg": 258,
+  "seat": 850,
   "tank": 21.2,
   "size": [
    2270,
@@ -2246,11 +2246,11 @@
    null
   ],
   "l100": 5.5,
-  "eur": 18100,
+  "eur": 22400,
   "usd": 19999,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/harley-davidson/pan-america",
+   "https://www.motorbikemag.es/ficha-tecnica/harley-davidson-pan-america-1250-special-2023/",
    "https://www.harley-davidson.com/us/en/motorcycles/index.html"
   ]
  },
@@ -2284,7 +2284,7 @@
   "usd": 4999,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/royal-enfield/classic-350",
+   "https://www.motorbikemag.es/ficha-tecnica/royal-enfield-classic-350/",
    "https://www.royalenfield.com/us/en/"
   ]
  },
@@ -2317,7 +2317,7 @@
   "usd": 5999,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/royal-enfield/himalayan",
+   "https://www.motorbikemag.es/ficha-tecnica/royal-enfield-himalayan-450-2024/",
    "https://www.royalenfield.com/us/en/"
   ]
  },
@@ -2350,7 +2350,7 @@
   "usd": 6149,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/royal-enfield/interceptor-650",
+   "https://www.motorbikemag.es/ficha-tecnica/royal-enfield-interceptor-650-lightning-2023/",
    "https://www.royalenfield.com/us/en/"
   ]
  },
@@ -2372,8 +2372,8 @@
   "nm": 52.3,
   "gears": 6,
   "final": "chain",
-  "kg": 212,
-  "seat": 820,
+  "kg": 217,
+  "seat": 805,
   "tank": 12.5,
   "size": [
    2119,
@@ -2385,7 +2385,7 @@
   "usd": 6349,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/royal-enfield/continental-gt-650",
+   "https://www.motorbikemag.es/ficha-tecnica/royal-enfield-continental-gt-650-2023/",
    "https://www.royalenfield.com/us/en/"
   ]
  },
@@ -2414,11 +2414,11 @@
    745,
    null
   ],
-  "eur": 12350,
+  "eur": 12310,
   "usd": 11749,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/aprilia/rs-660",
+   "https://www.motorbikemag.es/ficha-tecnica/aprilia-rs-660/",
    "https://www.1000ps.com/en-us/model/9956/aprilia-rs-660/2025"
   ]
  },
@@ -2430,7 +2430,7 @@
   "styles": [
    "adventure"
   ],
-  "version": "Aprilia Tuareg 660 2025-2027",
+  "version": "Aprilia Tuareg 660 2025",
   "cc": 660,
   "cyl": 2,
   "layout": "line",
@@ -2447,13 +2447,15 @@
    null,
    null
   ],
-  "eur": 12300,
+  "eur": 12250,
   "usd": 12499,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/aprilia/tuareg-660"
-  ]
+   "https://www.1000ps.com/en-us/model/9967/aprilia-tuareg-660/2025",
+   "https://www.motorbikemag.es/ficha-tecnica/aprilia-tuareg-660-2022/"
+  ],
+  "l100": 4
  },
  {
   "id": "aprilia.rsv4",
@@ -2481,10 +2483,10 @@
    1150
   ],
   "l100": 6.67,
-  "eur": 23150,
+  "eur": 23100,
   "licence": "A",
   "sources": [
-   "https://www.motofichas.com/marcas/aprilia/rsv4",
+   "https://www.motorbikemag.es/ficha-tecnica/aprilia-rsv4-2021/",
    "https://www.1000ps.com/en-us/model/10662/aprilia-rsv4-1100/2025"
   ]
  },
@@ -2515,7 +2517,7 @@
   "eur": 5400,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/vespa/primavera-125",
+   "https://www.motorbikemag.es/ficha-tecnica/vespa-primavera-125/",
    "https://www.1000ps.com/en-us/model/10744/vespa-primavera-125"
   ]
  },
@@ -2544,10 +2546,10 @@
    null
   ],
   "l100": 3.2,
-  "eur": 7300,
+  "eur": 7250,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/vespa/gts-310",
+   "https://www.motorbikemag.es/ficha-tecnica/vespa-gts-310/",
    "https://www.1000ps.com/en-us/model/12748/vespa-gts-310-super/2025"
   ]
  },
@@ -2579,12 +2581,12 @@
    null
   ],
   "l100": 4.9,
-  "eur": 9449,
+  "eur": 8699,
   "usd": 9990,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/moto-guzzi/v7",
+   "https://www.motorbikemag.es/ficha-tecnica/moto-guzzi-v7-stone-2022/",
    "https://www.gatewaycycles.com/search/inventory/Brand/Moto%20Guzzi"
   ]
  },
@@ -2597,7 +2599,7 @@
    "adventure",
    "classic"
   ],
-  "version": "Moto Guzzi V85 TT 2024-2026",
+  "version": "Moto Guzzi V85 TT 2024",
   "cc": 853,
   "cyl": 2,
   "layout": "v",
@@ -2615,12 +2617,12 @@
    null
   ],
   "l100": 4.9,
-  "eur": 12600,
+  "eur": 14050,
   "usd": 12790,
   "licence": "A",
   "limited": true,
   "sources": [
-   "https://www.motofichas.com/marcas/moto-guzzi/v85-tt",
+   "https://www.motorbikemag.es/ficha-tecnica/moto-guzzi-v85-tt-2024/",
    "https://www.gatewaycycles.com/search/inventory/Brand/Moto%20Guzzi"
   ]
  },
@@ -2651,10 +2653,10 @@
    null
   ],
   "l100": 3.4,
-  "eur": 5799,
+  "eur": 6399,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/husqvarna/svartpilen-401"
+   "https://www.motorbikemag.es/ficha-tecnica/husqvarna-svartpilen-401-2024/"
   ]
  },
  {
@@ -2666,7 +2668,7 @@
    "naked",
    "classic"
   ],
-  "version": "Husqvarna Vitpilen 401 2024",
+  "version": "Husqvarna Vitpilen 401 2025",
   "cc": 398,
   "cyl": 1,
   "cool": "liquid",
@@ -2684,10 +2686,10 @@
    null
   ],
   "l100": 3.4,
-  "eur": 5799,
+  "eur": 6299,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/husqvarna/vitpilen-401"
+   "https://www.motorbikemag.es/ficha-tecnica/husqvarna-vitpilen-401-2024/"
   ]
  },
  {
@@ -2699,28 +2701,28 @@
    "adventure",
    "touring"
   ],
-  "version": "Benelli TRK 502 2021-2024",
+  "version": "Benelli TRK 502 2025",
   "cc": 500,
   "cyl": 2,
   "layout": "line",
   "cool": "liquid",
   "kw": 35.01,
-  "nm": 45,
+  "nm": 46,
   "gears": 6,
   "final": "chain",
   "kg": 235,
-  "seat": 840,
+  "seat": 835,
   "tank": 20,
   "size": [
    2200,
    915,
    1490
   ],
-  "l100": 3.9,
-  "eur": 4990,
+  "l100": 4.4,
+  "eur": 5990,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/benelli/trk-502"
+   "https://www.motorbikemag.es/ficha-tecnica/benelli-trk-502-2023/"
   ]
  },
  {
@@ -2732,11 +2734,10 @@
    "scooter",
    "electric"
   ],
-  "version": "Silence S01 2020",
-  "kw": 6.84,
-  "kg": 111,
-  "dry": true,
-  "seat": 790,
+  "version": "Silence S01 Connected 2026",
+  "kw": 9,
+  "kg": 152,
+  "seat": 805,
   "size": [
    2026,
    722,
@@ -2745,11 +2746,12 @@
   "range": 133,
   "pack": 5.6,
   "ev": true,
-  "eur": 3990,
+  "eur": 4190,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/silence/s01"
-  ]
+   "https://www.silence.eco/es/productos/s01"
+  ],
+  "top": 110
  },
  {
   "id": "zero.dsrx",
@@ -2822,7 +2824,7 @@
    "scooter",
    "adventure"
   ],
-  "version": "Peugeot XP400 GT 2026",
+  "version": "Peugeot XP400 2026",
   "cc": 399,
   "cyl": 1,
   "cool": "liquid",
@@ -2837,11 +2839,13 @@
    870,
    1190
   ],
-  "eur": 5299,
+  "eur": 4999,
   "licence": "A2",
   "sources": [
-   "https://www.motofichas.com/marcas/peugeot/xp400-gt"
-  ]
+   "https://www.motorbikemag.es/ficha-tecnica/peugeot-xp400/"
+  ],
+  "l100": 3.8,
+  "top": 137
  },
  {
   "id": "kymco.agility",
@@ -2859,17 +2863,17 @@
   "nm": 9.5,
   "kg": 131,
   "dry": true,
-  "seat": 790,
+  "seat": 820,
   "tank": 7,
   "size": [
    2050,
    735,
    1210
   ],
-  "eur": 2349,
+  "eur": 2199,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/kymco/agility-city-125"
+   "https://www.motorbikemag.es/ficha-tecnica/kymco-agility-city-125-2021/"
   ]
  },
  {
@@ -2887,19 +2891,20 @@
   "kw": 8.1,
   "final": "belt",
   "kg": 128,
-  "seat": 787,
+  "seat": 790,
   "tank": 6,
   "size": [
    1945,
    690,
    null
   ],
-  "eur": 3050,
+  "eur": 2700,
   "licence": "A1",
   "sources": [
-   "https://www.motofichas.com/marcas/piaggio/liberty-125",
+   "https://www.motorbikemag.es/ficha-tecnica/piaggio-liberty-125-s/",
    "https://www.1000ps.com/en-us/model/10629/piaggio-liberty-125/2025"
-  ]
+  ],
+  "l100": 2.5
  },
  {
   "id": "piaggio.mp3",
@@ -2928,7 +2933,7310 @@
   "eur": 10499,
   "licence": "B",
   "sources": [
-   "https://www.motofichas.com/marcas/piaggio/mp3-400"
+   "https://www.motorbikemag.es/ficha-tecnica/piaggio-mp3-400-2023/"
   ]
+ },
+ {
+  "id": "honda.cb1000hornet",
+  "brand": "Honda",
+  "model": "CB1000 Hornet SP",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Honda CB1000 Hornet SP 2025",
+  "cc": 1000,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 114.0,
+  "nm": 107,
+  "gears": 6,
+  "final": "chain",
+  "kg": 212,
+  "seat": 809,
+  "tank": 17,
+  "size": [
+   2140,
+   790,
+   1085
+  ],
+  "l100": 5.9,
+  "eur": 13290,
+  "usd": 10999,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cb1000-hornet-sp/",
+   "https://powersports.honda.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cbr650r",
+  "brand": "Honda",
+  "model": "CBR650R",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Honda CBR650R 2026",
+  "cc": 649,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 70,
+  "nm": 63,
+  "gears": 6,
+  "final": "chain",
+  "kg": 209,
+  "seat": 810,
+  "tank": 15.4,
+  "size": [
+   2120,
+   750,
+   1145
+  ],
+  "l100": 4.9,
+  "eur": 10575,
+  "usd": 9199,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cbr650r-2024/",
+   "https://powersports.honda.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cbr500r",
+  "brand": "Honda",
+  "model": "CBR500R",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Honda CBR500R 2026",
+  "cc": 471,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 34.57,
+  "nm": 43,
+  "gears": 6,
+  "final": "chain",
+  "kg": 191,
+  "seat": 785,
+  "tank": 17.1,
+  "size": [
+   2080,
+   760,
+   1145
+  ],
+  "l100": 3.5,
+  "top": 176,
+  "eur": 7475,
+  "usd": 6399,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cbr500r/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-honda-cbr500r"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.nx500",
+  "brand": "Honda",
+  "model": "NX500",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Honda NX500 2026",
+  "cc": 471,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 34.57,
+  "nm": 43,
+  "gears": 6,
+  "final": "chain",
+  "kg": 196,
+  "seat": 830,
+  "tank": 17.5,
+  "l100": 3.6,
+  "top": 165,
+  "eur": 6450,
+  "usd": 6899,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-nx500/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-honda-nx500"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.gb350",
+  "brand": "Honda",
+  "model": "GB350S",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Honda GB350S 2025",
+  "cc": 348,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 15.45,
+  "nm": 29,
+  "gears": 5,
+  "final": "chain",
+  "kg": 178,
+  "seat": 800,
+  "tank": 15,
+  "size": [
+   2175,
+   790,
+   1100
+  ],
+  "l100": 2.5,
+  "top": 114,
+  "eur": 4590,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-gb350s/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cb1000f",
+  "brand": "Honda",
+  "model": "CB1000F",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Honda CB1000F 2026",
+  "cc": 1000,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 89.73,
+  "nm": 103,
+  "gears": 6,
+  "final": "chain",
+  "kg": 214,
+  "seat": 795,
+  "tank": 16,
+  "size": [
+   2135,
+   835,
+   1125
+  ],
+  "l100": 5.6,
+  "top": 230,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cb1000f/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.nt1100",
+  "brand": "Honda",
+  "model": "NT1100",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "Honda NT1100 2027",
+  "cc": 1084,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 75.02,
+  "nm": 112,
+  "gears": 6,
+  "final": "chain",
+  "kg": 238,
+  "seat": 820,
+  "tank": 20.4,
+  "size": [
+   2240,
+   860,
+   1340
+  ],
+  "l100": 5,
+  "top": 200,
+  "eur": 15700,
+  "usd": 11999,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-nt1100/",
+   "https://powersports.honda.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.rebel1100",
+  "brand": "Honda",
+  "model": "Rebel 1100",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Honda CMX1100 Rebel 2027",
+  "cc": 1084,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 63.99,
+  "nm": 98,
+  "gears": 6,
+  "final": "chain",
+  "kg": 226,
+  "seat": 710,
+  "tank": 13.6,
+  "size": [
+   2240,
+   850,
+   1125
+  ],
+  "l100": 4.9,
+  "eur": 11550,
+  "usd": 9699,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cmx1100-rebel/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-honda-rebel-1100"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.crf300l",
+  "brand": "Honda",
+  "model": "CRF300L",
+  "shape": "off-road",
+  "styles": [
+   "off-road"
+  ],
+  "version": "Honda CRF300L 2025",
+  "cc": 286,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 19.86,
+  "nm": 26.6,
+  "gears": 6,
+  "final": "chain",
+  "kg": 142,
+  "seat": 880,
+  "tank": 7.8,
+  "size": [
+   2230,
+   820,
+   1200
+  ],
+  "l100": 3.1,
+  "eur": 6050,
+  "usd": 5749,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-crf300l/",
+   "https://www.totalmotorcycle.com/motorcycles/2025/2025-honda-crf300l"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.dax125",
+  "brand": "Honda",
+  "model": "Dax 125",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Honda Dax 125 2026",
+  "cc": 124,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 6.8,
+  "nm": 10.8,
+  "gears": 4,
+  "final": "chain",
+  "kg": 107,
+  "seat": 775,
+  "tank": 3.8,
+  "size": [
+   null,
+   760,
+   1020
+  ],
+  "l100": 1.48,
+  "top": 90,
+  "eur": 4420,
+  "usd": 4199,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-dax-125/",
+   "https://powersports.honda.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.grom",
+  "brand": "Honda",
+  "model": "MSX125 Grom",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Honda MSX125 Grom 2026",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 7.1,
+  "nm": 10.5,
+  "gears": 5,
+  "final": "chain",
+  "kg": 103,
+  "seat": 761,
+  "tank": 6,
+  "size": [
+   1760,
+   720,
+   1015
+  ],
+  "l100": 1.5,
+  "top": 94,
+  "eur": 4200,
+  "usd": 3599,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-msx125-grom/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-honda-grom"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.adv350",
+  "brand": "Honda",
+  "model": "ADV350",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Honda ADV350 2026",
+  "cc": 330,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 21.39,
+  "nm": 31.5,
+  "final": "belt",
+  "kg": 186,
+  "seat": 795,
+  "tank": 11.7,
+  "size": [
+   2200,
+   895,
+   1295
+  ],
+  "l100": 3.4,
+  "top": 133,
+  "eur": 6740,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-adv350/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.forza750",
+  "brand": "Honda",
+  "model": "Forza 750",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Honda Forza 750 2027",
+  "cc": 745,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 42.91,
+  "nm": 69,
+  "final": "chain",
+  "kg": 236,
+  "seat": 790,
+  "tank": 13.2,
+  "size": [
+   2200,
+   790,
+   1480
+  ],
+  "l100": 3.6,
+  "eur": 12490,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-forza-750/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cl500",
+  "brand": "Honda",
+  "model": "CL500",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Honda CL500 2025",
+  "cc": 471,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 34.57,
+  "nm": 43.3,
+  "gears": 6,
+  "final": "chain",
+  "kg": 192,
+  "seat": 790,
+  "tank": 12,
+  "size": [
+   2175,
+   830,
+   1135
+  ],
+  "l100": 3.6,
+  "eur": 6050,
+  "usd": 6999,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/honda-cl500/",
+   "https://powersports.honda.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.mt10",
+  "brand": "Yamaha",
+  "model": "MT-10",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Yamaha MT-10 2024",
+  "cc": 998,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 122.02,
+  "nm": 112,
+  "gears": 6,
+  "final": "chain",
+  "kg": 212,
+  "seat": 835,
+  "tank": 17,
+  "size": [
+   2100,
+   800,
+   1165
+  ],
+  "l100": 6.83,
+  "eur": 17999,
+  "usd": 14999,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-mt-10-2022/",
+   "https://www.yamahamotorsports.com/",
+   "https://bikez.com/motorcycles/yamaha_mt-10_2018.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.mt03",
+  "brand": "Yamaha",
+  "model": "MT-03",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Yamaha MT-03 2027",
+  "cc": 321,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 30.89,
+  "nm": 29.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 168,
+  "seat": 780,
+  "tank": 14,
+  "size": [
+   2090,
+   745,
+   1070
+  ],
+  "l100": 4.1,
+  "top": 180,
+  "eur": 6499,
+  "usd": 4999,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-mt-03-2022/",
+   "https://www.yamahamotorsports.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.xsr900",
+  "brand": "Yamaha",
+  "model": "XSR900",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Yamaha XSR900 2027",
+  "cc": 889,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 87.52,
+  "nm": 93,
+  "gears": 6,
+  "final": "chain",
+  "kg": 193,
+  "seat": 810,
+  "tank": 14,
+  "size": [
+   2155,
+   860,
+   1155
+  ],
+  "l100": 5,
+  "eur": 12299,
+  "usd": 10599,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-xsr900/",
+   "https://www.yamahamotorsports.com/",
+   "https://bikez.com/motorcycles/yamaha_xsr900_2018.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.xsr125",
+  "brand": "Yamaha",
+  "model": "XSR125",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Yamaha XSR125 2026",
+  "cc": 124,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 11.03,
+  "nm": 11.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 140,
+  "seat": 815,
+  "tank": 10,
+  "size": [
+   1960,
+   800,
+   1065
+  ],
+  "l100": 2.1,
+  "eur": 5099,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-xsr125-2023/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.r3",
+  "brand": "Yamaha",
+  "model": "YZF-R3",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Yamaha R3 2024",
+  "cc": 321,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 30.89,
+  "nm": 29.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 169,
+  "seat": 780,
+  "tank": 14,
+  "size": [
+   2090,
+   730,
+   1140
+  ],
+  "l100": 4.1,
+  "eur": 6799,
+  "usd": 5499,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-r3-2022/",
+   "https://www.yamahamotorsports.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.r125",
+  "brand": "Yamaha",
+  "model": "R125",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Yamaha R125 2026",
+  "cc": 124.7,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 11.03,
+  "nm": 11.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 144,
+  "seat": 825,
+  "tank": 11,
+  "size": [
+   1990,
+   715,
+   1145
+  ],
+  "l100": 2.1,
+  "eur": 5899,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-r125-2023/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.tricity",
+  "brand": "Yamaha",
+  "model": "Tricity 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Yamaha Tricity 125 2025",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 9.0,
+  "nm": 11.2,
+  "final": "belt",
+  "kg": 168,
+  "seat": 785,
+  "tank": 7.2,
+  "size": [
+   1995,
+   750,
+   1215
+  ],
+  "l100": 2.3,
+  "eur": 5299,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/yamaha-tricity-125-2022/",
+   "https://bikez.com/motorcycles/yamaha_tricity_2015.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.z900rs",
+  "brand": "Kawasaki",
+  "model": "Z900RS",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Kawasaki Z900RS / SE 2026",
+  "cc": 948,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 85.32,
+  "nm": 98,
+  "gears": 6,
+  "final": "chain",
+  "kg": 215,
+  "seat": 835,
+  "tank": 17,
+  "size": [
+   2100,
+   865,
+   1150
+  ],
+  "l100": 5,
+  "eur": 14300,
+  "usd": 12899,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-z900rs/",
+   "https://www.kawasaki.com/en-us/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.zx10r",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-10R",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Kawasaki ZX-10R / ZX-10RR 2026",
+  "cc": 998,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 147.06,
+  "nm": 110,
+  "gears": 6,
+  "final": "chain",
+  "kg": 207,
+  "seat": 835,
+  "tank": 17,
+  "size": [
+   2085,
+   750,
+   1180
+  ],
+  "l100": 6.2,
+  "eur": 20150,
+  "usd": 17999,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-zx-10r-zx-10rr/",
+   "https://www.kawasaki.com/en-us/",
+   "https://bikez.com/motorcycles/kawasaki_ninja_zx-10rr_2018.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.zx4rr",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-4RR",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Kawasaki Ninja ZX-4RR 2025",
+  "cc": 399,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 56.63,
+  "nm": 39,
+  "gears": 6,
+  "final": "chain",
+  "kg": 189,
+  "seat": 800,
+  "tank": 15,
+  "size": [
+   1990,
+   765,
+   1110
+  ],
+  "eur": 10300,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-ninja-zx-4rr-2024/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.h2",
+  "brand": "Kawasaki",
+  "model": "Ninja H2",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Kawasaki Ninja H2 / Carbon 2027",
+  "cc": 998,
+  "cyl": 4,
+  "cool": "liquid",
+  "boost": "supercharged",
+  "kw": 147.1,
+  "nm": 141.7,
+  "gears": 6,
+  "final": "chain",
+  "kg": 238,
+  "seat": 825,
+  "tank": 17,
+  "size": [
+   2085,
+   770,
+   1125
+  ],
+  "l100": 5.9,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/kawasaki-ninja-h2-carbon/",
+   "https://bikez.com/motorcycles/kawasaki_ninja_h2_2016.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.gsxs1000",
+  "brand": "Suzuki",
+  "model": "GSX-S1000",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Suzuki GSX-S1000 2025",
+  "cc": 999,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 111.8,
+  "nm": 106,
+  "gears": 6,
+  "final": "chain",
+  "kg": 214,
+  "seat": 810,
+  "tank": 19,
+  "size": [
+   2115,
+   810,
+   1080
+  ],
+  "l100": 6.1,
+  "eur": 13499,
+  "usd": 10798,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-gsx-s1000/",
+   "https://powersportsbusiness.com/",
+   "https://bikez.com/motorcycles/suzuki_gsx-s1000_2016.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.gsx8r",
+  "brand": "Suzuki",
+  "model": "GSX-8R",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Suzuki GSX-8R 2026",
+  "cc": 776,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 61.05,
+  "nm": 78,
+  "gears": 6,
+  "final": "chain",
+  "kg": 205,
+  "seat": 810,
+  "tank": 14,
+  "size": [
+   2115,
+   770,
+   1135
+  ],
+  "l100": 4.2,
+  "eur": 9299,
+  "usd": 9199,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-gsx-8r-2024/",
+   "https://powersportsbusiness.com/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.vstrom650",
+  "brand": "Suzuki",
+  "model": "V-Strom 650",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Suzuki V-Strom 650 2024",
+  "cc": 645,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 51.48,
+  "nm": 62,
+  "gears": 6,
+  "final": "chain",
+  "kg": 214,
+  "seat": 835,
+  "tank": 20,
+  "size": [
+   2275,
+   835,
+   1405
+  ],
+  "l100": 4.2,
+  "eur": 8575,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/suzuki-v-strom-650-2022/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.f900r",
+  "brand": "BMW",
+  "model": "F 900 R",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "BMW F 900 R 2027",
+  "cc": 895,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 77.23,
+  "nm": 93,
+  "gears": 6,
+  "final": "chain",
+  "kg": 211,
+  "seat": 815,
+  "tank": 13,
+  "size": [
+   2140,
+   818,
+   1130
+  ],
+  "l100": 4.2,
+  "top": 201,
+  "eur": 9960,
+  "usd": 10495,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-f-900-r/",
+   "https://www.bmwmotorcycles.com/en/home.html"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.s1000r",
+  "brand": "BMW",
+  "model": "S 1000 R",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "BMW S 1000 R 2027",
+  "cc": 999,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 125.04,
+  "nm": 114,
+  "gears": 6,
+  "final": "chain",
+  "kg": 199,
+  "seat": 830,
+  "tank": 16.5,
+  "size": [
+   2085,
+   812,
+   1051
+  ],
+  "l100": 6.2,
+  "top": 200,
+  "eur": 19310,
+  "usd": 15475,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-s-1000-r/",
+   "https://www.bmwmotorcycles.com/en/home.html"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.s1000xr",
+  "brand": "BMW",
+  "model": "S 1000 XR",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "BMW S 1000 XR 2026",
+  "cc": 999,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 125.04,
+  "nm": 114,
+  "gears": 6,
+  "final": "chain",
+  "kg": 227,
+  "seat": 850,
+  "tank": 20,
+  "size": [
+   2156,
+   850,
+   1460
+  ],
+  "l100": 6.2,
+  "top": 250,
+  "eur": 21780,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-s-1000-xr-2024/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.k1600gt",
+  "brand": "BMW",
+  "model": "K 1600 GT",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "BMW K 1600 GT 2027",
+  "cc": 1649,
+  "cyl": 6,
+  "cool": "oil+liquid",
+  "kw": 117.68,
+  "nm": 180,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 334,
+  "seat": 810,
+  "tank": 26.5,
+  "size": [
+   2324,
+   1000,
+   1440
+  ],
+  "l100": 5.9,
+  "top": 200,
+  "eur": 31620,
+  "usd": 25745,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-k-1600-gt-2023/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-bmw-k1600gt"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.c400x",
+  "brand": "BMW",
+  "model": "C 400 X",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "BMW C 400 X 2026",
+  "cc": 350,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 25.01,
+  "nm": 35,
+  "final": "belt",
+  "kg": 208,
+  "seat": 775,
+  "tank": 12.8,
+  "size": [
+   2200,
+   837,
+   1327
+  ],
+  "l100": 3.6,
+  "top": 129,
+  "eur": 7960,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-c-400-x/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.m1000rr",
+  "brand": "BMW",
+  "model": "M 1000 RR",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "BMW M 1000 RR 2027",
+  "cc": 999,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 160.34,
+  "nm": 113,
+  "gears": 6,
+  "final": "chain",
+  "kg": 194,
+  "seat": 865,
+  "tank": 16.5,
+  "size": [
+   2085,
+   899,
+   1228
+  ],
+  "l100": 6.5,
+  "top": 314,
+  "eur": 42220,
+  "usd": 42390,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-m-1000-rr/",
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-bmw-m1000rr"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.m1000r",
+  "brand": "BMW",
+  "model": "M 1000 R",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "BMW M 1000 R 2027",
+  "cc": 999,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 154.46,
+  "nm": 113,
+  "gears": 6,
+  "final": "chain",
+  "kg": 199,
+  "seat": 830,
+  "tank": 16.5,
+  "size": [
+   2085,
+   null,
+   1176
+  ],
+  "l100": 6.4,
+  "top": 280,
+  "eur": 26700,
+  "usd": 22695,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-m-1000-r/",
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-bmw-m1000r"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.hypermotard698",
+  "brand": "Ducati",
+  "model": "Hypermotard 698 Mono",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Ducati Hypermotard 698 Mono 2027",
+  "cc": 659,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 57.0,
+  "nm": 62.76,
+  "gears": 6,
+  "final": "chain",
+  "kg": 151,
+  "dry": true,
+  "seat": 904,
+  "tank": 12,
+  "l100": 4.8,
+  "eur": 13990,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/ducati-hypermotard-698-mono-2024/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ktm.790adventure",
+  "brand": "KTM",
+  "model": "790 Adventure",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "KTM 790 Adventure 2025",
+  "cc": 799,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 69.87,
+  "nm": 87,
+  "gears": 6,
+  "final": "chain",
+  "kg": 203,
+  "dry": true,
+  "seat": 840,
+  "tank": 20,
+  "l100": 4.3,
+  "eur": 11299,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/ktm-790-adventure/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ktm.790duke",
+  "brand": "KTM",
+  "model": "790 Duke",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "KTM 790 Duke 2027",
+  "cc": 799,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 69.87,
+  "nm": 87,
+  "gears": 6,
+  "final": "chain",
+  "kg": 167,
+  "dry": true,
+  "seat": 825,
+  "tank": 13.5,
+  "eur": 8799,
+  "usd": 9799,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/ktm-790-duke/",
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-ktm-790-duke"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.scrambler400",
+  "brand": "Triumph",
+  "model": "Scrambler 400 X",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Triumph Scrambler 400 X 2027",
+  "cc": 398.15,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 29.42,
+  "nm": 37.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 179,
+  "seat": 835,
+  "tank": 13,
+  "size": [
+   2117,
+   901,
+   1169
+  ],
+  "l100": 3.5,
+  "eur": 6445,
+  "usd": 5895,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-scrambler-400x-2024/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-triumph-scrambler-400x"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.scrambler1200",
+  "brand": "Triumph",
+  "model": "Scrambler 1200 XE",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Triumph Scrambler 1200 XE 2026",
+  "cc": 1200,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 66.2,
+  "nm": 110,
+  "gears": 6,
+  "final": "chain",
+  "kg": 227,
+  "seat": 870,
+  "tank": 16,
+  "size": [
+   2325,
+   905,
+   1250
+  ],
+  "l100": 4.7,
+  "eur": 16995,
+  "usd": 16895,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-scrambler-1200-xe/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-triumph-scrambler-1200xe"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.scrambler900",
+  "brand": "Triumph",
+  "model": "Scrambler 900",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Triumph Scrambler 900 2026",
+  "cc": 900,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 47.81,
+  "nm": 80,
+  "gears": 5,
+  "final": "chain",
+  "kg": 221,
+  "seat": 790,
+  "tank": 12,
+  "l100": 4,
+  "eur": 11995,
+  "usd": 12395,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-scrambler-900/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-triumph-scrambler-900",
+   "https://bikez.com/motorcycles/triumph_scrambler_900_2024.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.speedtwin900",
+  "brand": "Triumph",
+  "model": "Speed Twin 900",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Triumph Speed Twin 900 2025",
+  "cc": 900,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 47.81,
+  "nm": 80,
+  "gears": 5,
+  "final": "chain",
+  "kg": 216,
+  "seat": 780,
+  "tank": 12,
+  "size": [
+   2090,
+   777,
+   1115
+  ],
+  "l100": 4,
+  "eur": 10195,
+  "usd": 9995,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-speed-twin-900/",
+   "https://www.totalmotorcycle.com/motorcycles/2025/2025-triumph-speed-twin-900"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.speedtriple1200",
+  "brand": "Triumph",
+  "model": "Speed Triple 1200 RX",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Triumph Speed Triple 1200 RX 2025",
+  "cc": 1160,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 134.6,
+  "nm": 128,
+  "gears": 6,
+  "final": "chain",
+  "kg": 199,
+  "seat": 830,
+  "tank": 15.5,
+  "size": [
+   2090,
+   810,
+   null
+  ],
+  "l100": 5.5,
+  "eur": 22995,
+  "usd": 21495,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-speed-triple-1200-rx/",
+   "https://www.totalmotorcycle.com/motorcycles/2025/2025-triumph-speed-triple-1200rx"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.tiger1200",
+  "brand": "Triumph",
+  "model": "Tiger 1200 Rally Pro",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Triumph Tiger 1200 Rally Pro 2024",
+  "cc": 1160,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 110.33,
+  "nm": 130,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 249,
+  "seat": 875,
+  "tank": 20,
+  "size": [
+   null,
+   984,
+   1487
+  ],
+  "l100": 5.1,
+  "eur": 23995,
+  "usd": 23995,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-tiger-1200-rally-pro-2024/",
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-triumph-tiger-1200-rally-pro"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.tigersport660",
+  "brand": "Triumph",
+  "model": "Tiger Sport 660",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "Triumph Tiger Sport 660 2026",
+  "cc": 660,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 69.87,
+  "nm": 68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 211,
+  "seat": 835,
+  "tank": 18.6,
+  "size": [
+   2069,
+   828,
+   1312
+  ],
+  "l100": 4.9,
+  "eur": 9995,
+  "usd": 9145,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-tiger-sport-660/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-triumph-tiger-sport-660"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.bobber",
+  "brand": "Triumph",
+  "model": "Bonneville Bobber",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser",
+   "classic"
+  ],
+  "version": "Triumph Bonneville Bobber 2026",
+  "cc": 1200,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 57.37,
+  "nm": 106,
+  "gears": 6,
+  "final": "chain",
+  "kg": 251,
+  "seat": 690,
+  "tank": 14,
+  "size": [
+   2225,
+   800,
+   1055
+  ],
+  "l100": 4.4,
+  "eur": 16695,
+  "usd": 14795,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-bonneville-bobber/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-triumph-bonneville-bobber"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.speedmaster",
+  "brand": "Triumph",
+  "model": "Bonneville Speedmaster",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser",
+   "classic"
+  ],
+  "version": "Triumph Bonneville Speedmaster 2026",
+  "cc": 1200,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 57.37,
+  "nm": 106,
+  "gears": 6,
+  "final": "chain",
+  "kg": 263,
+  "seat": 705,
+  "tank": 14,
+  "size": [
+   2220,
+   910,
+   1055
+  ],
+  "l100": 4.4,
+  "eur": 16695,
+  "usd": 14795,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/triumph-bonneville-speedmaster/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-triumph-bonneville-speedmaster"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.breakout",
+  "brand": "Harley-Davidson",
+  "model": "Breakout",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Harley-Davidson Breakout 2026",
+  "cc": 1923,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "oil",
+  "kw": 75.76,
+  "nm": 168,
+  "gears": 6,
+  "final": "belt",
+  "kg": 309,
+  "seat": 665,
+  "tank": 18.9,
+  "size": [
+   2375,
+   940,
+   null
+  ],
+  "l100": 5.6,
+  "eur": 32700,
+  "usd": 21999,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/harley-davidson-breakout-2023/",
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-harley-davidson-breakout",
+   "https://bikez.com/motorcycles/harley-davidson_breakout_117_2024.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.roadglide",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide",
+  "shape": "touring",
+  "styles": [
+   "touring",
+   "cruiser"
+  ],
+  "version": "Harley-Davidson Road Glide 2027",
+  "cc": 1923,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "oil+liquid",
+  "kw": 78,
+  "nm": 176,
+  "gears": 6,
+  "final": "belt",
+  "kg": 380,
+  "seat": 675,
+  "tank": 22.7,
+  "size": [
+   2410,
+   945,
+   1315
+  ],
+  "usd": 25999,
+  "licence": "A",
+  "sources": [
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-harley-davidson-road-glide",
+   "https://bikez.com/motorcycles/harley-davidson_road_glide_2024.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "royalenfield.meteor350",
+  "brand": "Royal Enfield",
+  "model": "Meteor 350",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser",
+   "classic"
+  ],
+  "version": "Royal Enfield Meteor 350 2024",
+  "cc": 349,
+  "cyl": 1,
+  "cool": "oil",
+  "kw": 14.86,
+  "nm": 27,
+  "gears": 5,
+  "final": "chain",
+  "kg": 191,
+  "seat": 765,
+  "tank": 15,
+  "size": [
+   2140,
+   845,
+   1140
+  ],
+  "l100": 2.8,
+  "eur": 4387,
+  "usd": 4699,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/royal-enfield-meteor-350-2021/",
+   "https://www.totalmotorcycle.com/motorcycles/2025/2025-royal-enfield-meteor-350",
+   "https://bikez.com/motorcycles/enfield_meteor_350_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "royalenfield.supermeteor",
+  "brand": "Royal Enfield",
+  "model": "Super Meteor 650",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Royal Enfield Super Meteor 650 2023",
+  "cc": 648,
+  "cyl": 2,
+  "cool": "oil",
+  "kw": 34.6,
+  "nm": 52.3,
+  "gears": 6,
+  "final": "chain",
+  "kg": 241,
+  "seat": 740,
+  "tank": 15.7,
+  "size": [
+   2260,
+   890,
+   1155
+  ],
+  "eur": 7447,
+  "usd": 6999,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/royal-enfield-super-meteor-650-2023/",
+   "https://www.totalmotorcycle.com/motorcycles/2025/2025-royal-enfield-super-meteor-650",
+   "https://bikez.com/motorcycles/enfield_super_meteor_650_2024.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "royalenfield.guerrilla",
+  "brand": "Royal Enfield",
+  "model": "Guerrilla 450",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Royal Enfield Guerrilla 450 2026",
+  "cc": 452,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 29.42,
+  "nm": 40,
+  "gears": 6,
+  "final": "chain",
+  "kg": 184,
+  "seat": 780,
+  "tank": 11,
+  "size": [
+   2145,
+   855,
+   1095
+  ],
+  "l100": 3.39,
+  "eur": 5387,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/royal-enfield-guerrilla-450/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "aprilia.tuonov4",
+  "brand": "Aprilia",
+  "model": "Tuono V4",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Aprilia Tuono V4 1100 / Factory 2026",
+  "cc": 1099,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 132.39,
+  "nm": 121,
+  "gears": 6,
+  "final": "chain",
+  "kg": 211,
+  "seat": 836,
+  "tank": 18,
+  "size": [
+   2070,
+   830,
+   null
+  ],
+  "l100": 7.2,
+  "eur": 19150,
+  "usd": 16199,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/aprilia-tuono-v4-1100-factory/",
+   "https://www.totalmotorcycle.com/motorcycles/2025/2025-aprilia-tuono-v4"
+  ],
+  "new": 1
+ },
+ {
+  "id": "aprilia.rs457",
+  "brand": "Aprilia",
+  "model": "RS 457",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "Aprilia RS 457 2024",
+  "cc": 457,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 35.01,
+  "nm": 43.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 175,
+  "seat": 800,
+  "tank": 13,
+  "eur": 7250,
+  "usd": 6599,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/aprilia-rs-457-2024/",
+   "https://www.totalmotorcycle.com/motorcycles/2026/2026-aprilia-rs457",
+   "https://bikez.com/motorcycles/aprilia_rs_457_2025.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "aprilia.srgt",
+  "brand": "Aprilia",
+  "model": "SR GT 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Aprilia SR GT 125 2024",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 11.03,
+  "nm": 12,
+  "final": "belt",
+  "kg": 144,
+  "tank": 9,
+  "size": [
+   1920,
+   765,
+   null
+  ],
+  "l100": 2.5,
+  "eur": 3350,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/aprilia-sr-gt-125-2022/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motoguzzi.v100",
+  "brand": "Moto Guzzi",
+  "model": "V100 Mandello",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "Moto Guzzi V100 Mandello 2026",
+  "cc": 1042,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 84.58,
+  "nm": 105,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 233,
+  "seat": 815,
+  "tank": 17.5,
+  "l100": 4.7,
+  "eur": 16350,
+  "usd": 15990,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/moto-guzzi-v100-mandello-2022/",
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-motoguzzi-v100-mandello"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motoguzzi.stelvio",
+  "brand": "Moto Guzzi",
+  "model": "Stelvio",
+  "shape": "adventure",
+  "styles": [
+   "adventure"
+  ],
+  "version": "Moto Guzzi Stelvio 2025",
+  "cc": 1042,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 84.58,
+  "nm": 105,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 246,
+  "seat": 830,
+  "tank": 21,
+  "l100": 5.1,
+  "eur": 17150,
+  "usd": 16990,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/moto-guzzi-stelvio-2024/",
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-motoguzzi-stelvio"
+  ],
+  "new": 1
+ },
+ {
+  "id": "husqvarna.svartpilen801",
+  "brand": "Husqvarna",
+  "model": "Svartpilen 801",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "Husqvarna Svartpilen 801 2024",
+  "cc": 799,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 75.76,
+  "gears": 6,
+  "final": "chain",
+  "kg": 181,
+  "dry": true,
+  "seat": 820,
+  "tank": 14,
+  "l100": 4.5,
+  "eur": 11949,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/husqvarna-svartpilen-801-2024/",
+   "https://bikez.com/motorcycles/husqvarna_svartpilen_801_2024.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "indian.scout101",
+  "brand": "Indian",
+  "model": "101 Scout",
+  "shape": "cruiser",
+  "styles": [
+   "cruiser"
+  ],
+  "version": "Indian 101 Scout 2027",
+  "cc": 1250,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 82.77,
+  "nm": 111,
+  "gears": 6,
+  "final": "belt",
+  "kg": 249,
+  "seat": 654,
+  "tank": 13,
+  "size": [
+   2206,
+   956,
+   1258
+  ],
+  "usd": 16999,
+  "licence": "A",
+  "sources": [
+   "https://www.totalmotorcycle.com/motorcycles/2027/2027-indian-101-scout",
+   "https://bikez.com/motorcycles/indian_101_scout_2025.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mvagusta.f3",
+  "brand": "MV Agusta",
+  "model": "F3 R",
+  "shape": "sport",
+  "styles": [
+   "sport"
+  ],
+  "version": "MV Agusta F3 R 2026",
+  "cc": 798,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 108.12,
+  "nm": 88,
+  "gears": 6,
+  "final": "chain",
+  "kg": 192.5,
+  "seat": 830,
+  "tank": 16.5,
+  "size": [
+   2030,
+   730,
+   null
+  ],
+  "l100": 5.7,
+  "top": 240,
+  "eur": 16000,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/mv-agusta-f3-r/",
+   "https://bikez.com/motorcycles/mv_agusta_f3_r_2024.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mvagusta.dragster",
+  "brand": "MV Agusta",
+  "model": "Dragster 800",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "MV Agusta Dragster 800 Rosso 2021",
+  "cc": 798,
+  "cyl": 3,
+  "cool": "oil+liquid",
+  "kw": 82,
+  "nm": 85,
+  "gears": 6,
+  "final": "chain",
+  "kg": 175,
+  "dry": true,
+  "seat": 845,
+  "tank": 16.5,
+  "size": [
+   2035,
+   935,
+   null
+  ],
+  "l100": 5.9,
+  "was": [
+   14900,
+   2021
+  ],
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/mv-agusta-dragster-800-rosso-2021/",
+   "https://bikez.com/motorcycles/mv_agusta_dragster_800_rr_2021.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mvagusta.superveloce",
+  "brand": "MV Agusta",
+  "model": "Superveloce 800",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "sport"
+  ],
+  "version": "MV Agusta Superveloce 2022",
+  "cc": 798,
+  "cyl": 3,
+  "cool": "oil+liquid",
+  "kw": 108,
+  "nm": 88,
+  "gears": 6,
+  "final": "chain",
+  "kg": 173,
+  "dry": true,
+  "seat": 830,
+  "tank": 16.5,
+  "size": [
+   2015,
+   760,
+   null
+  ],
+  "l100": 6.1,
+  "top": 240,
+  "was": [
+   23765,
+   2022
+  ],
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/mv-agusta-superveloce-2021/",
+   "https://bikez.com/motorcycles/mv_agusta_superveloce_800_2022.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mvagusta.turismo",
+  "brand": "MV Agusta",
+  "model": "Turismo Veloce",
+  "shape": "touring",
+  "styles": [
+   "touring"
+  ],
+  "version": "MV Agusta Turismo Veloce 800 Lusso 2021",
+  "cc": 798,
+  "cyl": 3,
+  "cool": "oil+liquid",
+  "kw": 81,
+  "nm": 80,
+  "gears": 6,
+  "final": "chain",
+  "kg": 191,
+  "dry": true,
+  "seat": 830,
+  "tank": 21.5,
+  "size": [
+   2125,
+   910,
+   null
+  ],
+  "was": [
+   19500,
+   2021
+  ],
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/mv-agusta-turismo-veloce-800-lusso-2021/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "cfmoto.700clx",
+  "brand": "CFMoto",
+  "model": "700 CL-X Heritage",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "naked"
+  ],
+  "version": "CFMoto 700 CL-X Heritage 2024",
+  "cc": 693,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 54.28,
+  "nm": 68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 196,
+  "seat": 800,
+  "tank": 13.5,
+  "size": [
+   2106,
+   862,
+   1200
+  ],
+  "eur": 5999,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/cfmoto-700-cl-x-heritage-2021/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "sym.fiddle",
+  "brand": "SYM",
+  "model": "Fiddle 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "SYM Fiddle 125 2025",
+  "cc": 124.6,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 8.4,
+  "nm": 10.3,
+  "final": "belt",
+  "kg": 123,
+  "seat": 780,
+  "tank": 6.2,
+  "size": [
+   1880,
+   675,
+   1115
+  ],
+  "eur": 2799,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/sym-fiddle-125-2021/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "sym.maxsym",
+  "brand": "SYM",
+  "model": "Maxsym TL 508",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "SYM Maxsym TL 508 2025",
+  "cc": 508,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 33.47,
+  "nm": 49.9,
+  "final": "chain",
+  "kg": 214.5,
+  "seat": 795,
+  "tank": 12.5,
+  "size": [
+   2215,
+   800,
+   1442
+  ],
+  "top": 139,
+  "eur": 8999,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/sym-maxsym-tl-508-2022/",
+   "https://bikez.com/motorcycles/sym_maxsym_tl_508_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kymco.ak550",
+  "brand": "Kymco",
+  "model": "AK 550 Premium",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Kymco AK 550 Premium 2024",
+  "cc": 550,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 37.0,
+  "nm": 52.3,
+  "final": "belt",
+  "kg": 238,
+  "seat": 785,
+  "tank": 14.7,
+  "size": [
+   2220,
+   795,
+   1494
+  ],
+  "top": 160,
+  "eur": 11999,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/kymco-ak-550-premium-2024/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "piaggio.medley",
+  "brand": "Piaggio",
+  "model": "Medley 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Piaggio Medley 125 / S 2024",
+  "cc": 124.5,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 10.81,
+  "nm": 11.5,
+  "final": "belt",
+  "kg": 138,
+  "seat": 799,
+  "tank": 7,
+  "size": [
+   2020,
+   705,
+   1170
+  ],
+  "l100": 2.4,
+  "eur": 3550,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/piaggio-medley-125-s-2021/",
+   "https://bikez.com/motorcycles/piaggio_medley_125_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "peugeot.django",
+  "brand": "Peugeot",
+  "model": "Django 125",
+  "shape": "scooter",
+  "styles": [
+   "scooter"
+  ],
+  "version": "Peugeot Django 125 2024",
+  "cc": 124.6,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 7.5,
+  "nm": 8.9,
+  "final": "belt",
+  "kg": 129,
+  "dry": true,
+  "seat": 770,
+  "tank": 8.5,
+  "size": [
+   1925,
+   710,
+   1190
+  ],
+  "eur": 2999,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/peugeot-django-125/",
+   "https://bikez.com/motorcycles/peugeot_django_125_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "vespa.elettrica",
+  "brand": "Vespa",
+  "model": "Elettrica",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "electric"
+  ],
+  "version": "Vespa Elettrica 2020",
+  "ev": true,
+  "kw": 4,
+  "kg": 130,
+  "size": [
+   1870,
+   735,
+   null
+  ],
+  "top": 45,
+  "was": [
+   6390,
+   2018
+  ],
+  "licence": "AM",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/vespa-elettrica-2017/",
+   "https://bikez.com/motorcycles/vespa_elettrica_2020.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "benelli.leoncino",
+  "brand": "Benelli",
+  "model": "Leoncino 500",
+  "shape": "naked",
+  "styles": [
+   "naked"
+  ],
+  "version": "Benelli Leoncino 500 2025",
+  "cc": 500,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 35.01,
+  "nm": 46,
+  "gears": 6,
+  "final": "chain",
+  "kg": 207,
+  "seat": 815,
+  "tank": 12.7,
+  "size": [
+   2160,
+   875,
+   1160
+  ],
+  "l100": 4.2,
+  "eur": 5490,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/benelli-leoncino-500-2023/",
+   "https://bikez.com/motorcycles/benelli_leoncino_500_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "benelli.imperiale",
+  "brand": "Benelli",
+  "model": "Imperiale 400",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Benelli Imperiale 400 2025",
+  "cc": 374,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 15.45,
+  "nm": 29,
+  "gears": 5,
+  "final": "chain",
+  "kg": 205,
+  "seat": 780,
+  "tank": 12,
+  "size": [
+   2170,
+   820,
+   1120
+  ],
+  "l100": 3.1,
+  "eur": 3990,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/benelli-imperiale-400-2021/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "fantic.caballero",
+  "brand": "Fantic",
+  "model": "Caballero 500",
+  "shape": "classic",
+  "styles": [
+   "classic"
+  ],
+  "version": "Fantic Caballero Deluxe 500 2023",
+  "cc": 449,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 29.42,
+  "nm": 43,
+  "gears": 6,
+  "final": "chain",
+  "kg": 150,
+  "dry": true,
+  "seat": 845,
+  "l100": 4.2,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/fantic-caballero-deluxe-500-2023/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bimota.kb4",
+  "brand": "Bimota",
+  "model": "KB4 RC",
+  "shape": "classic",
+  "styles": [
+   "classic",
+   "sport"
+  ],
+  "version": "Bimota KB4 RC 2023",
+  "cc": 1043,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 104.44,
+  "nm": 111,
+  "gears": 6,
+  "final": "chain",
+  "kg": 187,
+  "dry": true,
+  "seat": 810,
+  "tank": 19,
+  "size": [
+   2210,
+   765,
+   1165
+  ],
+  "eur": 39300,
+  "licence": "A",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/bimota-kb4-rc-2023/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "supersoco.tc",
+  "brand": "Super Soco",
+  "model": "TC",
+  "shape": "electric",
+  "styles": [
+   "electric",
+   "classic"
+  ],
+  "version": "Super Soco TC 2022",
+  "ev": true,
+  "kw": 1.9,
+  "kg": 72,
+  "seat": 770,
+  "size": [
+   1924,
+   710,
+   1098
+  ],
+  "top": 45,
+  "pack": 1.8,
+  "range": 49,
+  "test": "UE",
+  "was": [
+   2989,
+   2022
+  ],
+  "licence": "AM",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/super-soco-tc-125-2022/",
+   "https://bikez.com/motorcycles/super_soco_tc_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "lambretta.vspecial",
+  "brand": "Lambretta",
+  "model": "V125 Special",
+  "shape": "scooter",
+  "styles": [
+   "scooter",
+   "classic"
+  ],
+  "version": "Lambretta V125 Special Flex 2024",
+  "cc": 124.7,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 8.38,
+  "nm": 10.3,
+  "final": "belt",
+  "kg": 86.2,
+  "dry": true,
+  "seat": 770,
+  "tank": 6.5,
+  "size": [
+   1900,
+   690,
+   1130
+  ],
+  "l100": 2.5,
+  "eur": 3499,
+  "licence": "A1",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/lambretta-v125-special-2021/",
+   "https://bikez.com/motorcycles/lambretta_v125_special_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "gasgas.sm700",
+  "brand": "GasGas",
+  "model": "SM 700",
+  "shape": "off-road",
+  "styles": [
+   "off-road",
+   "naked"
+  ],
+  "version": "GasGas SM 700 2024",
+  "cc": 692.7,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 54.43,
+  "nm": 73.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 148.5,
+  "dry": true,
+  "seat": 898,
+  "tank": 13.5,
+  "l100": 4.1,
+  "eur": 10949,
+  "licence": "A",
+  "limited": true,
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/gasgas-sm-700-2022/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "gasgas.ec250f",
+  "brand": "GasGas",
+  "model": "EC 250F",
+  "shape": "off-road",
+  "styles": [
+   "off-road"
+  ],
+  "version": "GasGas EC 250F 2025",
+  "cc": 249.9,
+  "cyl": 1,
+  "cool": "liquid",
+  "gears": 6,
+  "final": "chain",
+  "kg": 109.5,
+  "dry": true,
+  "seat": 956,
+  "tank": 9,
+  "eur": 10669,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/gasgas-ec-250f/",
+   "https://bikez.com/motorcycles/gas_gas_ec_250f_2024.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "gasgas.txtracing",
+  "brand": "GasGas",
+  "model": "TXT Racing",
+  "shape": "off-road",
+  "styles": [
+   "off-road"
+  ],
+  "version": "GasGas TXT Racing 2024",
+  "cyl": 1,
+  "cool": "liquid",
+  "stroke": 2,
+  "gears": 6,
+  "final": "chain",
+  "kg": 66.7,
+  "dry": true,
+  "seat": 630,
+  "eur": 7499,
+  "licence": "A2",
+  "sources": [
+   "https://www.motorbikemag.es/ficha-tecnica/gasgas-txt-racing-2024/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cb750four",
+  "brand": "Honda",
+  "model": "CB750 Four",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1969,
+   1978
+  ],
+  "version": "Honda CB750 Four 1969",
+  "cc": 736,
+  "cyl": 4,
+  "cool": "air",
+  "kw": 50.01,
+  "nm": 60,
+  "gears": 5,
+  "final": "chain",
+  "kg": 233,
+  "seat": 790,
+  "tank": 19,
+  "size": [
+   2200,
+   890,
+   1100
+  ],
+  "l100": 6.86,
+  "top": 201,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cb750_1969.php",
+   "https://en.wikipedia.org/wiki/Honda_CB750_and_CR750"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cb400four",
+  "brand": "Honda",
+  "model": "CB400 Four",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1975,
+   1977
+  ],
+  "version": "Honda CB400 Four 1975",
+  "cc": 408,
+  "cyl": 4,
+  "cool": "air",
+  "kw": 27.21,
+  "gears": 6,
+  "final": "chain",
+  "kg": 184,
+  "tank": 14,
+  "top": 158,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cb_400_f_1975.php",
+   "https://en.wikipedia.org/wiki/Honda_CB400F"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cx500turbo",
+  "brand": "Honda",
+  "model": "CX500 Turbo",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1981,
+   1983
+  ],
+  "version": "Honda CX500 Turbo 1982",
+  "cc": 497,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "boost": "turbo",
+  "kw": 60.31,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 263,
+  "tank": 20,
+  "top": 200,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cx_500_turbo_1982.php",
+   "https://en.wikipedia.org/wiki/Honda_CX_series"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cb900f",
+  "brand": "Honda",
+  "model": "CB900F Bol d’Or",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1979,
+   1983
+  ],
+  "version": "Honda CB900F Bol d’Or 1979",
+  "cc": 901,
+  "cyl": 4,
+  "cool": "air",
+  "kw": 69.87,
+  "gears": 5,
+  "final": "chain",
+  "kg": 260,
+  "tank": 20,
+  "top": 213,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cb_900_f_bol_d_or_1979.php",
+   "https://en.wikipedia.org/wiki/Honda_CB900F"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.fireblade92",
+  "brand": "Honda",
+  "model": "CBR900RR Fireblade",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1992,
+   2003
+  ],
+  "version": "Honda CBR900RR Fireblade 1992",
+  "cc": 893,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 91.2,
+  "gears": 6,
+  "final": "chain",
+  "kg": 206,
+  "tank": 18,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cbr_900_rr_1992.php",
+   "https://en.wikipedia.org/wiki/Honda_CBR900RR"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.rc30",
+  "brand": "Honda",
+  "model": "VFR750R (RC30)",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1987,
+   1990
+  ],
+  "version": "Honda VFR750R (RC30) 1988",
+  "cc": 748,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 82.38,
+  "gears": 6,
+  "final": "chain",
+  "kg": 210,
+  "tank": 18,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_vfr_750_r-rc_30_1988.php",
+   "https://en.wikipedia.org/wiki/Honda_VFR750R"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.vfr800",
+  "brand": "Honda",
+  "model": "VFR800",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1998,
+   2001
+  ],
+  "version": "Honda VFR800 1999",
+  "cc": 781,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "nm": 75,
+  "gears": 6,
+  "final": "chain",
+  "kg": 238,
+  "seat": 805,
+  "tank": 21,
+  "l100": 7.1,
+  "top": 231,
+  "sources": [
+   "https://bikez.com/motorcycles/honda_vfr_800_1999.php",
+   "https://en.wikipedia.org/wiki/Honda_VFR800"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.blackbird",
+  "brand": "Honda",
+  "model": "CBR1100XX Super Blackbird",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1996,
+   2007
+  ],
+  "version": "Honda CBR1100XX Super Blackbird 1997",
+  "cc": 1137,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 122.31,
+  "nm": 126,
+  "gears": 6,
+  "final": "chain",
+  "kg": 253,
+  "seat": 800,
+  "tank": 22,
+  "l100": 7.2,
+  "top": 285,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cbr_1100_xx_super_blackbird_1999.php",
+   "https://en.wikipedia.org/wiki/Honda_Blackbird"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.hornet600",
+  "brand": "Honda",
+  "model": "CB600F Hornet",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1998,
+   2013
+  ],
+  "version": "Honda CB600F Hornet 2005",
+  "cc": 599,
+  "cyl": 4,
+  "cool": "liquid",
+  "gears": 6,
+  "final": "chain",
+  "tank": 17,
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cb_600_f_hornet_2008.php",
+   "https://en.wikipedia.org/wiki/Honda_CB600F"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.africatwin750",
+  "brand": "Honda",
+  "model": "XRV750 Africa Twin",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   1990,
+   2003
+  ],
+  "version": "Honda XRV750 Africa Twin 2000",
+  "cc": 742,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 44.13,
+  "nm": 63,
+  "gears": 5,
+  "final": "chain",
+  "kg": 208,
+  "dry": true,
+  "seat": 860,
+  "tank": 23,
+  "top": 175,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_xrv_africa_twin_2000.php",
+   "https://en.wikipedia.org/wiki/Honda_Africa_Twin"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.nsr125",
+  "brand": "Honda",
+  "model": "NSR125",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1988,
+   2001
+  ],
+  "version": "Honda NSR125 1999",
+  "cc": 124.8,
+  "cyl": 1,
+  "cool": "liquid",
+  "stroke": 2,
+  "kw": 10.89,
+  "gears": 6,
+  "final": "chain",
+  "kg": 132,
+  "dry": true,
+  "tank": 13,
+  "top": 125,
+  "licence": "A1",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_nsr_125_1999.php",
+   "https://en.wikipedia.org/wiki/Honda_NSR125"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.c70",
+  "brand": "Honda",
+  "model": "Super Cub C70",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1969,
+   null
+  ],
+  "version": "Honda Super Cub C70 1970",
+  "cc": 72,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 4.63,
+  "gears": 3,
+  "final": "chain",
+  "kg": 82,
+  "dry": true,
+  "l100": 2,
+  "top": 80,
+  "licence": "A1",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_c_70_1970.php",
+   "https://en.wikipedia.org/wiki/Honda_Super_Cub"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cb77",
+  "brand": "Honda",
+  "model": "CB77 Super Hawk",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1961,
+   1967
+  ],
+  "version": "Honda CB77 Super Hawk 1964",
+  "cc": 305,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 20.96,
+  "gears": 4,
+  "final": "chain",
+  "kg": 159,
+  "dry": true,
+  "seat": 760,
+  "tank": 14,
+  "top": 152.9,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cb77_1964.php",
+   "https://en.wikipedia.org/wiki/Honda_Super_Hawk"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.goldwing1100",
+  "brand": "Honda",
+  "model": "Gold Wing GL1100",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1980,
+   1983
+  ],
+  "version": "Honda Gold Wing GL1100 1982",
+  "cc": 1084,
+  "cyl": 4,
+  "layout": "boxer",
+  "cool": "liquid",
+  "kw": 61.05,
+  "nm": 88,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 272,
+  "dry": true,
+  "seat": 795,
+  "tank": 19,
+  "l100": 6,
+  "top": 192,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_gl_1100_gold_wing_1982.php",
+   "https://en.wikipedia.org/wiki/Honda_Gold_Wing"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.transalp600",
+  "brand": "Honda",
+  "model": "XL600V Transalp",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   1987,
+   2000
+  ],
+  "version": "Honda XL600V Transalp 1994",
+  "cc": 583,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 36.78,
+  "nm": 52,
+  "gears": 5,
+  "final": "chain",
+  "kg": 183,
+  "dry": true,
+  "seat": 850,
+  "tank": 18,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/honda_xl_600_v_transalp_1994.php",
+   "https://en.wikipedia.org/wiki/Honda_Transalp"
+  ],
+  "new": 1
+ },
+ {
+  "id": "honda.cbr600f",
+  "brand": "Honda",
+  "model": "CBR600F",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2001,
+   2006
+  ],
+  "version": "Honda CBR600F 2004",
+  "cc": 599,
+  "cyl": 4,
+  "cool": "liquid",
+  "gears": 6,
+  "final": "chain",
+  "seat": 805,
+  "tank": 18.16,
+  "sources": [
+   "https://bikez.com/motorcycles/honda_cbr_600_f4i_2004.php",
+   "https://en.wikipedia.org/wiki/Honda_CBR600F"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.rd350",
+  "brand": "Yamaha",
+  "model": "RD350",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1973,
+   1975
+  ],
+  "version": "Yamaha RD350 1973",
+  "cc": 347,
+  "cyl": 2,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 28.68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 162,
+  "tank": 16,
+  "top": 170,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_rd_350_5-speed_1973.php",
+   "https://en.wikipedia.org/wiki/Yamaha_RD350"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.xt500",
+  "brand": "Yamaha",
+  "model": "XT500",
+  "shape": "off-road",
+  "styles": [],
+  "years": [
+   1976,
+   1989
+  ],
+  "version": "Yamaha XT500 1986",
+  "cc": 499,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 19.86,
+  "gears": 5,
+  "final": "chain",
+  "kg": 155,
+  "seat": 830,
+  "tank": 9,
+  "top": 132,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_xt_500_1986.php",
+   "https://en.wikipedia.org/wiki/Yamaha_XT_500"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.sr500",
+  "brand": "Yamaha",
+  "model": "SR500",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1978,
+   1999
+  ],
+  "version": "Yamaha SR500 1985",
+  "cc": 499,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 25.01,
+  "nm": 36.3,
+  "gears": 5,
+  "final": "chain",
+  "kg": 167,
+  "seat": 810,
+  "tank": 12,
+  "top": 161,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_sr_500_1985.php",
+   "https://en.wikipedia.org/wiki/Yamaha_SR400_&_SR500"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.r198",
+  "brand": "Yamaha",
+  "model": "YZF-R1 (1998)",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1998,
+   1999
+  ],
+  "version": "Yamaha YZF-R1 1999",
+  "cc": 998,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 110.33,
+  "nm": 108,
+  "gears": 6,
+  "final": "chain",
+  "kg": 205,
+  "seat": 820,
+  "tank": 18,
+  "l100": 6.3,
+  "top": 269,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_yzf-r1_1999.php",
+   "https://en.wikipedia.org/wiki/Yamaha_YZF-R1"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.r6",
+  "brand": "Yamaha",
+  "model": "YZF-R6",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1999,
+   2020
+  ],
+  "version": "Yamaha YZF-R6 2006",
+  "cc": 599,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 96.5,
+  "nm": 68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 161,
+  "dry": true,
+  "seat": 850,
+  "tank": 17.5,
+  "size": [
+   2040,
+   700,
+   1100
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_yzf-r6_2006.php",
+   "https://en.wikipedia.org/wiki/Yamaha_YZF-R6"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.fzr1000",
+  "brand": "Yamaha",
+  "model": "FZR1000",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1987,
+   1995
+  ],
+  "version": "Yamaha FZR1000 1991",
+  "cc": 1002,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 106.65,
+  "nm": 106.9,
+  "gears": 5,
+  "final": "chain",
+  "kg": 236,
+  "seat": 770,
+  "tank": 19,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_fzr_1000_1991.php",
+   "https://en.wikipedia.org/wiki/Yamaha_FZR1000"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.tenere600",
+  "brand": "Yamaha",
+  "model": "XT600Z Ténéré",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   1983,
+   1991
+  ],
+  "version": "Yamaha XT600Z Ténéré 1985",
+  "cc": 595,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 33.83,
+  "gears": 5,
+  "final": "chain",
+  "kg": 177,
+  "tank": 23,
+  "top": 150,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_xt_600_tenere_1985.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.xs650",
+  "brand": "Yamaha",
+  "model": "XS650",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1969,
+   1985
+  ],
+  "version": "Yamaha XS650 1977",
+  "cc": 654,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 36.78,
+  "gears": 5,
+  "final": "chain",
+  "kg": 227,
+  "tank": 15,
+  "top": 181,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_xs_650_1977.php",
+   "https://en.wikipedia.org/wiki/Yamaha_XS_650"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.fazer600",
+  "brand": "Yamaha",
+  "model": "FZS600 Fazer",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1998,
+   2004
+  ],
+  "version": "Yamaha FZS600 Fazer 2002",
+  "cc": 599,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 69.87,
+  "nm": 61.2,
+  "gears": 6,
+  "final": "chain",
+  "kg": 189,
+  "dry": true,
+  "seat": 790,
+  "tank": 18,
+  "size": [
+   2080,
+   710,
+   1180
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_fzs_600_fazer_2002.php",
+   "https://en.wikipedia.org/wiki/Yamaha_FZS600_Fazer"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.rd500",
+  "brand": "Yamaha",
+  "model": "RD500LC",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1984,
+   1986
+  ],
+  "version": "Yamaha RD500LC 1985",
+  "cc": 499,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "stroke": 2,
+  "kw": 64.72,
+  "nm": 65.4,
+  "gears": 6,
+  "final": "chain",
+  "kg": 205,
+  "tank": 22,
+  "top": 223,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_rd_500_lc_1985.php",
+   "https://en.wikipedia.org/wiki/Yamaha_RD500LC"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.tdm900",
+  "brand": "Yamaha",
+  "model": "TDM900",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   2002,
+   2011
+  ],
+  "version": "Yamaha TDM900 2003",
+  "cc": 897,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 62.52,
+  "nm": 88.8,
+  "gears": 6,
+  "final": "chain",
+  "kg": 190,
+  "dry": true,
+  "seat": 825,
+  "tank": 20,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_tdm_900_2003.php",
+   "https://en.wikipedia.org/wiki/Yamaha_TDM850"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.mt01",
+  "brand": "Yamaha",
+  "model": "MT-01",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   2005,
+   2012
+  ],
+  "version": "Yamaha MT-01 2006",
+  "cc": 1670,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 65.39,
+  "nm": 150.1,
+  "gears": 5,
+  "final": "chain",
+  "kg": 240,
+  "dry": true,
+  "seat": 825,
+  "tank": 15,
+  "size": [
+   2185,
+   790,
+   1160
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_mt-01_2006.php",
+   "https://en.wikipedia.org/wiki/Yamaha_MT-01"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.tmax500",
+  "brand": "Yamaha",
+  "model": "TMAX 500",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   2001,
+   2011
+  ],
+  "version": "Yamaha TMAX 500 2008",
+  "cc": 499,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 31.99,
+  "nm": 45,
+  "final": "belt",
+  "kg": 203,
+  "dry": true,
+  "seat": 800,
+  "tank": 15,
+  "size": [
+   2195,
+   775,
+   1445
+  ],
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_tmax_2008.php",
+   "https://en.wikipedia.org/wiki/Yamaha_TMAX"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.dt1",
+  "brand": "Yamaha",
+  "model": "DT-1",
+  "shape": "off-road",
+  "styles": [],
+  "years": [
+   1968,
+   null
+  ],
+  "version": "Yamaha DT-1 1968",
+  "cc": 246,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 13.61,
+  "gears": 5,
+  "final": "chain",
+  "kg": 123,
+  "dry": true,
+  "tank": 9.5,
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Yamaha_DT"
+  ],
+  "new": 1
+ },
+ {
+  "id": "yamaha.tracer7",
+  "brand": "Yamaha",
+  "model": "Tracer 700",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   2016,
+   2020
+  ],
+  "version": "Yamaha Tracer 700 2018",
+  "cc": 689,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 54.28,
+  "nm": 68,
+  "gears": 6,
+  "final": "chain",
+  "kg": 196,
+  "seat": 835,
+  "tank": 17,
+  "size": [
+   2138,
+   806,
+   1270
+  ],
+  "l100": 4.3,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/yamaha_tracer_700_2018.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.z1",
+  "brand": "Kawasaki",
+  "model": "Z1 900",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1972,
+   1975
+  ],
+  "version": "Kawasaki Z1 900 1973",
+  "cc": 903,
+  "cyl": 4,
+  "cool": "air",
+  "kw": 60.31,
+  "nm": 73.5,
+  "gears": 5,
+  "final": "chain",
+  "kg": 247,
+  "tank": 18,
+  "top": 211,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_900_z_1_super_4_1973.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_Z1"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.h2mach",
+  "brand": "Kawasaki",
+  "model": "H2 Mach IV",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1971,
+   1975
+  ],
+  "version": "Kawasaki H2 Mach IV 1974",
+  "cc": 748,
+  "cyl": 2,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 54.43,
+  "nm": 77.4,
+  "gears": 5,
+  "final": "chain",
+  "kg": 210,
+  "seat": 800,
+  "tank": 17,
+  "top": 203,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_750_h_2_mach_iv_1974.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_H2_Mach_IV"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.gpz900r",
+  "brand": "Kawasaki",
+  "model": "GPZ900R",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1984,
+   2003
+  ],
+  "version": "Kawasaki GPZ900R 1985",
+  "cc": 908,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 84.58,
+  "gears": 6,
+  "final": "chain",
+  "kg": 257,
+  "seat": 780,
+  "tank": 22,
+  "top": 243,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_gpz_900_r_1985.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_GPZ900R"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.zxr750",
+  "brand": "Kawasaki",
+  "model": "ZXR750",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1989,
+   1995
+  ],
+  "version": "Kawasaki ZXR750 1991",
+  "cc": 749,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 89.0,
+  "gears": 6,
+  "final": "chain",
+  "kg": 220,
+  "tank": 18,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_zxr_750_r_1991.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-7R"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.klr650",
+  "brand": "Kawasaki",
+  "model": "KLR650",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   1987,
+   2018
+  ],
+  "version": "Kawasaki KLR650 2010",
+  "cc": 651,
+  "cyl": 1,
+  "cool": "liquid",
+  "gears": 5,
+  "final": "chain",
+  "kg": 196,
+  "seat": 889,
+  "tank": 23.08,
+  "size": [
+   2296,
+   960,
+   1349
+  ],
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_klr_650_2010.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_KLR650"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.er6n",
+  "brand": "Kawasaki",
+  "model": "ER-6n",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   2006,
+   2016
+  ],
+  "version": "Kawasaki ER-6n 2009",
+  "cc": 649,
+  "cyl": 2,
+  "cool": "liquid",
+  "nm": 65.8,
+  "gears": 6,
+  "final": "chain",
+  "kg": 200.5,
+  "dry": true,
+  "seat": 785,
+  "tank": 15.51,
+  "size": [
+   2101,
+   759,
+   1100
+  ],
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_er-6n_2009.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_Ninja_650R"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.z750",
+  "brand": "Kawasaki",
+  "model": "Z750",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   2004,
+   2012
+  ],
+  "version": "Kawasaki Z750 2008",
+  "cc": 748,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 77.7,
+  "nm": 78,
+  "gears": 6,
+  "final": "chain",
+  "kg": 207,
+  "dry": true,
+  "seat": 815,
+  "tank": 18.5,
+  "size": [
+   2085,
+   805,
+   1100
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_z750_2008.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_Z750"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.w650",
+  "brand": "Kawasaki",
+  "model": "W650",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1999,
+   2007
+  ],
+  "version": "Kawasaki W650 2001",
+  "cc": 676,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 36.78,
+  "nm": 56,
+  "gears": 5,
+  "final": "chain",
+  "kg": 196,
+  "dry": true,
+  "seat": 800,
+  "tank": 15,
+  "top": 178,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_w_650_2001.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_W650"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.gpz500",
+  "brand": "Kawasaki",
+  "model": "GPZ500S",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1987,
+   2009
+  ],
+  "version": "Kawasaki GPZ500S 1987",
+  "cc": 499,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 44.13,
+  "gears": 6,
+  "final": "chain",
+  "kg": 196,
+  "tank": 18,
+  "top": 195,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_gpz_500_s_1987.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_Ninja_500R"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.ninja1000sx",
+  "brand": "Kawasaki",
+  "model": "Ninja 1000SX",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   2020,
+   2024
+  ],
+  "version": "Kawasaki Ninja 1000SX 2022",
+  "cc": 1043,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 104.44,
+  "nm": 111,
+  "gears": 6,
+  "final": "chain",
+  "kg": 235,
+  "seat": 820,
+  "tank": 19,
+  "size": [
+   2100,
+   825,
+   1190
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_ninja_1000sx_2022.php",
+   "https://en.wikipedia.org/wiki/Kawasaki_Ninja_1000"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kawasaki.versys1000",
+  "brand": "Kawasaki",
+  "model": "Versys 1000",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   2012,
+   2024
+  ],
+  "version": "Kawasaki Versys 1000 2012",
+  "cc": 1043,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 85.61,
+  "nm": 102,
+  "gears": 6,
+  "final": "chain",
+  "kg": 239,
+  "dry": true,
+  "seat": 845,
+  "tank": 21,
+  "size": [
+   2235,
+   900,
+   1405
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/kawasaki_versys_1000_2012.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.gt750",
+  "brand": "Suzuki",
+  "model": "GT750",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1971,
+   1977
+  ],
+  "version": "Suzuki GT750 1971",
+  "cc": 739,
+  "cyl": 2,
+  "cool": "liquid",
+  "stroke": 2,
+  "kw": 49.94,
+  "gears": 5,
+  "final": "chain",
+  "kg": 226,
+  "tank": 17,
+  "top": 177,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_gt_750_j_1971.php",
+   "https://en.wikipedia.org/wiki/Suzuki_GT750"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.katana1981",
+  "brand": "Suzuki",
+  "model": "GSX1100S Katana",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1981,
+   null
+  ],
+  "version": "Suzuki GSX1100S Katana 1982",
+  "cc": 1074,
+  "cyl": 4,
+  "cool": "air",
+  "kw": 73.55,
+  "gears": 5,
+  "final": "chain",
+  "kg": 272,
+  "tank": 21,
+  "top": 228,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_gsx_1100_s_katana_1982.php",
+   "https://en.wikipedia.org/wiki/Suzuki_Katana"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.gsxr750",
+  "brand": "Suzuki",
+  "model": "GSX-R750",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1985,
+   1987
+  ],
+  "version": "Suzuki GSX-R750 1991",
+  "cc": 749,
+  "cyl": 4,
+  "cool": "oil",
+  "kw": 85.32,
+  "gears": 6,
+  "final": "chain",
+  "kg": 234,
+  "tank": 21,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_gsx-r_750_1991.php",
+   "https://en.wikipedia.org/wiki/Suzuki_GSX-R750"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.rg500",
+  "brand": "Suzuki",
+  "model": "RG500 Gamma",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1985,
+   1989
+  ],
+  "version": "Suzuki RG500 Gamma 1986",
+  "cc": 498,
+  "cyl": 4,
+  "layout": "square",
+  "cool": "liquid",
+  "stroke": 2,
+  "kw": 69.87,
+  "gears": 6,
+  "final": "chain",
+  "kg": 181,
+  "tank": 22,
+  "top": 228,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_rg_500_gamma_1986.php",
+   "https://en.wikipedia.org/wiki/Suzuki_RG500"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.drbig",
+  "brand": "Suzuki",
+  "model": "DR800S Big",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   1990,
+   1999
+  ],
+  "version": "Suzuki DR800S Big 1991",
+  "cc": 779,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 36.78,
+  "gears": 5,
+  "final": "chain",
+  "kg": 222,
+  "tank": 24,
+  "top": 163,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_dr_big_800_s_1991.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.bandit1200",
+  "brand": "Suzuki",
+  "model": "GSF1200 Bandit",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1996,
+   2006
+  ],
+  "version": "Suzuki GSF1200 Bandit 2002",
+  "cc": 1157,
+  "cyl": 4,
+  "cool": "oil",
+  "gears": 5,
+  "final": "chain",
+  "kg": 220,
+  "dry": true,
+  "seat": 790,
+  "tank": 20,
+  "size": [
+   2070,
+   765,
+   1220
+  ],
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_gsf_1200_s_bandit_2002.php",
+   "https://en.wikipedia.org/wiki/Suzuki_Bandit_series"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.gs500",
+  "brand": "Suzuki",
+  "model": "GS500",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1989,
+   2012
+  ],
+  "version": "Suzuki GS500 1995",
+  "cc": 487,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 33.1,
+  "nm": 39,
+  "gears": 6,
+  "final": "chain",
+  "kg": 169,
+  "dry": true,
+  "seat": 790,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_gs_500_e_1995.php",
+   "https://en.wikipedia.org/wiki/Suzuki_GS500"
+  ],
+  "new": 1
+ },
+ {
+  "id": "suzuki.katana",
+  "brand": "Suzuki",
+  "model": "Katana",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   2019,
+   2025
+  ],
+  "version": "Suzuki Katana 2023",
+  "cc": 999,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 108.12,
+  "nm": 106,
+  "gears": 6,
+  "final": "chain",
+  "kg": 215,
+  "seat": 825,
+  "tank": 12,
+  "size": [
+   2130,
+   835,
+   1110
+  ],
+  "l100": 6.1,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/suzuki_katana_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r32",
+  "brand": "BMW",
+  "model": "R 32",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1923,
+   1926
+  ],
+  "version": "BMW R 32 1923",
+  "cc": 494,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 6.33,
+  "gears": 3,
+  "final": "shaft",
+  "kg": 122,
+  "tank": 14,
+  "size": [
+   2100,
+   800,
+   950
+  ],
+  "l100": 3,
+  "top": 95,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r32_1923.php",
+   "https://en.wikipedia.org/wiki/BMW_R32"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r75-5",
+  "brand": "BMW",
+  "model": "R 75/5",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1969,
+   1973
+  ],
+  "version": "BMW R 75/5 1972",
+  "cc": 745,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 36.78,
+  "gears": 4,
+  "final": "shaft",
+  "kg": 227,
+  "tank": 24,
+  "top": 175,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_75-5_1972.php",
+   "https://en.wikipedia.org/wiki/BMW_/5_motorcycles"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.k100rs",
+  "brand": "BMW",
+  "model": "K 100 RS",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1983,
+   1992
+  ],
+  "version": "BMW K 100 RS 1984",
+  "cc": 987,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 66.2,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 260,
+  "tank": 22,
+  "top": 222,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_k_100_rs_1984.php",
+   "https://en.wikipedia.org/wiki/BMW_K100"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.k1",
+  "brand": "BMW",
+  "model": "K 1",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1988,
+   1993
+  ],
+  "version": "BMW K 1 1991",
+  "cc": 987,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 73.55,
+  "nm": 100,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 264,
+  "seat": 780,
+  "tank": 22,
+  "top": 235,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_k_1_1991.php",
+   "https://en.wikipedia.org/wiki/BMW_K1"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r1200c",
+  "brand": "BMW",
+  "model": "R 1200 C",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   1997,
+   2004
+  ],
+  "version": "BMW R 1200 C 1998",
+  "cc": 1170,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "oil",
+  "kw": 44.87,
+  "nm": 98,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 239,
+  "dry": true,
+  "seat": 740,
+  "tank": 17,
+  "top": 170,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_1200_c_1998.php",
+   "https://en.wikipedia.org/wiki/BMW_R1200C"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r1150gs",
+  "brand": "BMW",
+  "model": "R 1150 GS",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   1999,
+   2004
+  ],
+  "version": "BMW R 1150 GS 2001",
+  "cc": 1130,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "oil",
+  "kw": 62.52,
+  "nm": 98,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 267,
+  "seat": 840,
+  "tank": 22,
+  "top": 194,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_1150_gs_2001.php",
+   "https://en.wikipedia.org/wiki/BMW_R1150GS"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r1200gs",
+  "brand": "BMW",
+  "model": "R 1200 GS",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   2004,
+   2019
+  ],
+  "version": "BMW R 1200 GS 2008",
+  "cc": 1170,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "oil",
+  "kw": 75.98,
+  "nm": 115,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 229,
+  "seat": 850,
+  "tank": 20,
+  "size": [
+   2210,
+   935,
+   null
+  ],
+  "l100": 4.3,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_1200_gs_2008.php",
+   "https://en.wikipedia.org/wiki/BMW_R1200GS"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r100rs",
+  "brand": "BMW",
+  "model": "R 100 RS",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1976,
+   1992
+  ],
+  "version": "BMW R 100 RS 1977",
+  "cc": 979,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 51.48,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 247,
+  "tank": 24,
+  "top": 193,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_100_rs_1977.php",
+   "https://en.wikipedia.org/wiki/BMW_R100"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r90s",
+  "brand": "BMW",
+  "model": "R 90 S",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1973,
+   1976
+  ],
+  "version": "BMW R 90 S 1974",
+  "cc": 898,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 49.28,
+  "nm": 76,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 232,
+  "seat": 820,
+  "tank": 24,
+  "top": 196,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_90_s_1974.php",
+   "https://en.wikipedia.org/wiki/BMW_R90S"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r80gs",
+  "brand": "BMW",
+  "model": "R 80 G/S",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   1980,
+   1987
+  ],
+  "version": "BMW R 80 G/S 1981",
+  "cc": 797,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 36.78,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 196,
+  "seat": 860,
+  "tank": 19.5,
+  "top": 173,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_80_gs_1981.php",
+   "https://en.wikipedia.org/wiki/BMW_R80G/S"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r60",
+  "brand": "BMW",
+  "model": "R 60/2",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1960,
+   1969
+  ],
+  "version": "BMW R 60/2 1965",
+  "cc": 594,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 22.14,
+  "gears": 4,
+  "final": "shaft",
+  "kg": 195,
+  "dry": true,
+  "tank": 17,
+  "size": [
+   2125,
+   660,
+   980
+  ],
+  "top": 145,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_60_2_1965.php",
+   "https://en.wikipedia.org/wiki/BMW_R60/2"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.r1250rt",
+  "brand": "BMW",
+  "model": "R 1250 RT",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   2019,
+   2024
+  ],
+  "version": "BMW R 1250 RT 2024",
+  "cc": 1254,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "liquid",
+  "kw": 100.03,
+  "nm": 143,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 279,
+  "seat": 805,
+  "tank": 25,
+  "size": [
+   2222,
+   985,
+   1460
+  ],
+  "l100": 4.75,
+  "top": 200,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_r_1250_rt_2022.php",
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-r-1250-rt-2023/"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.g310gs",
+  "brand": "BMW",
+  "model": "G 310 GS",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   2017,
+   2025
+  ],
+  "version": "BMW G 310 GS 2024",
+  "cc": 313,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 25.01,
+  "nm": 28,
+  "gears": 6,
+  "final": "chain",
+  "kg": 169.5,
+  "seat": 835,
+  "tank": 11.5,
+  "size": [
+   2075,
+   880,
+   1230
+  ],
+  "l100": 3.5,
+  "top": 143,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_g_310_gs_2022.php",
+   "https://www.motorbikemag.es/ficha-tecnica/bmw-g-310-gs-2023/",
+   "https://en.wikipedia.org/wiki/BMW_G_310_GS"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bmw.f800gs",
+  "brand": "BMW",
+  "model": "F 800 GS",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   2008,
+   2019
+  ],
+  "version": "BMW F 800 GS 2013",
+  "cc": 798,
+  "cyl": 2,
+  "cool": "liquid",
+  "kw": 62.52,
+  "nm": 83,
+  "gears": 6,
+  "final": "chain",
+  "kg": 214,
+  "seat": 880,
+  "tank": 16,
+  "size": [
+   2319,
+   945,
+   1351
+  ],
+  "l100": 3.79,
+  "top": 200,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/bmw_f_800_gs_2013.php",
+   "https://en.wikipedia.org/wiki/BMW_F_series_parallel-twin"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.916",
+  "brand": "Ducati",
+  "model": "916",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1994,
+   1998
+  ],
+  "version": "Ducati 916 1994",
+  "cc": 916,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 83.85,
+  "gears": 6,
+  "final": "chain",
+  "kg": 195,
+  "dry": true,
+  "seat": 790,
+  "tank": 17,
+  "top": 257,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_916_strada_1994.php",
+   "https://en.wikipedia.org/wiki/Ducati_916"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.monster900",
+  "brand": "Ducati",
+  "model": "Monster 900",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1993,
+   2002
+  ],
+  "version": "Ducati Monster 900 1994",
+  "cc": 904,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 58.84,
+  "gears": 6,
+  "final": "chain",
+  "kg": 185,
+  "dry": true,
+  "seat": 770,
+  "tank": 18,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_m_900_monster_1994.php",
+   "https://en.wikipedia.org/wiki/Ducati_Monster"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.999",
+  "brand": "Ducati",
+  "model": "999",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2003,
+   2006
+  ],
+  "version": "Ducati 999 2005",
+  "cc": 999,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 110.33,
+  "nm": 119,
+  "gears": 6,
+  "final": "chain",
+  "kg": 181,
+  "dry": true,
+  "seat": 780,
+  "tank": 15.5,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_999_r_2005.php",
+   "https://en.wikipedia.org/wiki/Ducati_999"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.1098",
+  "brand": "Ducati",
+  "model": "1098",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2007,
+   2009
+  ],
+  "version": "Ducati 1098 2007",
+  "cc": 1099,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 117.68,
+  "nm": 122.6,
+  "gears": 6,
+  "final": "chain",
+  "kg": 173,
+  "dry": true,
+  "seat": 820,
+  "tank": 15.5,
+  "top": 279,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_superbike_1098_2007.php",
+   "https://en.wikipedia.org/wiki/Ducati_1098"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.888",
+  "brand": "Ducati",
+  "model": "888",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1991,
+   1994
+  ],
+  "version": "Ducati 888 1993",
+  "cc": 888,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 70.09,
+  "nm": 77.5,
+  "gears": 6,
+  "final": "chain",
+  "kg": 202,
+  "dry": true,
+  "seat": 780,
+  "tank": 22,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_888_strada_1993.php",
+   "https://en.wikipedia.org/wiki/Ducati_888"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.750ss",
+  "brand": "Ducati",
+  "model": "750 SS",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1973,
+   1977
+  ],
+  "version": "Ducati 750 SS 1974",
+  "cc": 748,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 53.69,
+  "gears": 5,
+  "final": "chain",
+  "kg": 202,
+  "tank": 18,
+  "top": 217,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_750_ss_1974.php",
+   "https://it.wikipedia.org/wiki/Ducati_750_SS"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.scrambler250",
+  "brand": "Ducati",
+  "model": "Scrambler 250",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1962,
+   1974
+  ],
+  "version": "Ducati Scrambler 250 1973",
+  "cc": 248,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 13.24,
+  "gears": 5,
+  "final": "chain",
+  "kg": 138,
+  "tank": 11,
+  "top": 125,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_250_scrambler_1973.php",
+   "https://en.wikipedia.org/wiki/Ducati_Scrambler_(original)"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.desmosedici",
+  "brand": "Ducati",
+  "model": "Desmosedici RR",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2007,
+   2008
+  ],
+  "version": "Ducati Desmosedici RR 2008",
+  "cc": 989,
+  "cyl": 4,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 145.11,
+  "nm": 116,
+  "gears": 6,
+  "final": "chain",
+  "kg": 171,
+  "dry": true,
+  "seat": 830,
+  "tank": 15,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_desmosedici_rr_2008.php",
+   "https://en.wikipedia.org/wiki/Ducati_Desmosedici_RR"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.750sport",
+  "brand": "Ducati",
+  "model": "750 Sport",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1972,
+   1974
+  ],
+  "version": "Ducati 750 Sport 1973",
+  "cc": 748,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 50.31,
+  "gears": 5,
+  "final": "chain",
+  "kg": 192,
+  "dry": true,
+  "top": 196,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_750_s_sport_1973.php",
+   "https://it.wikipedia.org/wiki/Ducati_750_Sport"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.streetfighterv2",
+  "brand": "Ducati",
+  "model": "Streetfighter V2",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   2022,
+   2024
+  ],
+  "version": "Ducati Streetfighter V2 2023",
+  "cc": 955,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 112.46,
+  "nm": 101.4,
+  "gears": 6,
+  "final": "chain",
+  "kg": 200,
+  "seat": 845,
+  "tank": 17,
+  "l100": 6,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_streetfighter_v2_2023.php",
+   "https://en.wikipedia.org/wiki/Ducati_Streetfighter"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.multistrada950",
+  "brand": "Ducati",
+  "model": "Multistrada 950 S",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   2017,
+   2021
+  ],
+  "version": "Ducati Multistrada 950 S 2021",
+  "cc": 937,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 83.11,
+  "nm": 96.2,
+  "gears": 6,
+  "final": "chain",
+  "kg": 230,
+  "seat": 840,
+  "tank": 20,
+  "size": [
+   2200,
+   null,
+   null
+  ],
+  "l100": 5.5,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_multistrada_950_s_2021.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ducati.xdiavel",
+  "brand": "Ducati",
+  "model": "XDiavel S",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   2016,
+   2024
+  ],
+  "version": "Ducati XDiavel S 2023",
+  "cc": 1262,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 117.68,
+  "nm": 127,
+  "gears": 6,
+  "final": "belt",
+  "kg": 249,
+  "seat": 755,
+  "tank": 18,
+  "l100": 5.5,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ducati_xdiavel_s_2023.php",
+   "https://en.wikipedia.org/wiki/Ducati_Diavel"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ktm.990adventure",
+  "brand": "KTM",
+  "model": "990 Adventure",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   2006,
+   2013
+  ],
+  "version": "KTM 990 Adventure 2011",
+  "cc": 999,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 78,
+  "nm": 100,
+  "gears": 6,
+  "final": "chain",
+  "kg": 209,
+  "dry": true,
+  "seat": 860,
+  "tank": 19.5,
+  "top": 198,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ktm_990_adventure_r_2011.php",
+   "https://en.wikipedia.org/wiki/KTM_990_Adventure"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ktm.1290superadventure",
+  "brand": "KTM",
+  "model": "1290 Super Adventure R",
+  "shape": "adventure",
+  "styles": [],
+  "years": [
+   2017,
+   2024
+  ],
+  "version": "KTM 1290 Super Adventure R 2018",
+  "cc": 1301,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 117.68,
+  "nm": 140,
+  "gears": 6,
+  "final": "chain",
+  "kg": 217,
+  "dry": true,
+  "seat": 890,
+  "tank": 23,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ktm_1290_super_adventure_r_2018.php",
+   "https://en.wikipedia.org/wiki/KTM_1290_Super_Adventure"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ktm.rc390",
+  "brand": "KTM",
+  "model": "RC 390",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2014,
+   2021
+  ],
+  "version": "KTM RC 390 2022",
+  "cc": 373.2,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 32.36,
+  "nm": 37,
+  "gears": 6,
+  "final": "chain",
+  "kg": 155,
+  "dry": true,
+  "seat": 824,
+  "tank": 13.7,
+  "l100": 3.46,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/ktm_rc_390_2022.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.bonneville59",
+  "brand": "Triumph",
+  "model": "Bonneville T120 (1959)",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1959,
+   1975
+  ],
+  "version": "Triumph Bonneville T120 1959",
+  "cc": 649,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 33.83,
+  "gears": 4,
+  "final": "chain",
+  "kg": 183,
+  "dry": true,
+  "seat": 770,
+  "tank": 15.14,
+  "top": 185,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/triumph_t120_bonneville_1959.php",
+   "https://en.wikipedia.org/wiki/Triumph_Bonneville_T120"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.speedtwin1956",
+  "brand": "Triumph",
+  "model": "5T Speed Twin",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1938,
+   1966
+  ],
+  "version": "Triumph 5T Speed Twin 1956",
+  "cc": 498,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 20.15,
+  "gears": 4,
+  "final": "chain",
+  "kg": 166,
+  "dry": true,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/triumph_speed_twin_5t_1956.php",
+   "https://en.wikipedia.org/wiki/Triumph_Speed_Twin"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.trident750",
+  "brand": "Triumph",
+  "model": "T150 Trident",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1968,
+   1975
+  ],
+  "version": "Triumph T150 Trident 1973",
+  "cc": 740,
+  "cyl": 3,
+  "cool": "air",
+  "kw": 43.25,
+  "gears": 4,
+  "final": "chain",
+  "kg": 212,
+  "dry": true,
+  "seat": 805,
+  "tank": 19,
+  "top": 194,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/triumph_t_150_v_trident_750_1973.php",
+   "https://en.wikipedia.org/wiki/BSA_Rocket_3/Triumph_Trident"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.trident900",
+  "brand": "Triumph",
+  "model": "Trident 900",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   1991,
+   1998
+  ],
+  "version": "Triumph Trident 900 1995",
+  "cc": 885,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 72.08,
+  "nm": 81.4,
+  "gears": 6,
+  "final": "chain",
+  "kg": 212,
+  "dry": true,
+  "seat": 775,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/triumph_trident_900_1995.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.speedtriple1050",
+  "brand": "Triumph",
+  "model": "Speed Triple 1050",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   2005,
+   2015
+  ],
+  "version": "Triumph Speed Triple 1050 2008",
+  "cc": 1050,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 96.35,
+  "gears": 6,
+  "final": "chain",
+  "kg": 188.7,
+  "dry": true,
+  "seat": 815,
+  "tank": 17.78,
+  "size": [
+   2116,
+   780,
+   1250
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/triumph_speed_triple_2008.php",
+   "https://en.wikipedia.org/wiki/Triumph_Speed_Triple"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.daytona675",
+  "brand": "Triumph",
+  "model": "Daytona 675",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2006,
+   2018
+  ],
+  "version": "Triumph Daytona 675 2008",
+  "cc": 675,
+  "cyl": 3,
+  "cool": "liquid",
+  "kw": 91.94,
+  "nm": 72,
+  "gears": 6,
+  "final": "chain",
+  "kg": 164.7,
+  "dry": true,
+  "seat": 825,
+  "tank": 17.41,
+  "size": [
+   2010,
+   710,
+   1109
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/triumph_daytona_675_2008.php",
+   "https://en.wikipedia.org/wiki/Triumph_Daytona_675"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.hurricane",
+  "brand": "Triumph",
+  "model": "X-75 Hurricane",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   1972,
+   1973
+  ],
+  "version": "Triumph X-75 Hurricane 1973",
+  "cc": 740,
+  "cyl": 3,
+  "cool": "air",
+  "kw": 43.25,
+  "final": "chain",
+  "licence": "A",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Triumph_X-75_Hurricane"
+  ],
+  "new": 1
+ },
+ {
+  "id": "triumph.thruxton900",
+  "brand": "Triumph",
+  "model": "Thruxton 900",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   2004,
+   2015
+  ],
+  "version": "Triumph Thruxton 900 2012",
+  "cc": 865,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 50.75,
+  "nm": 69,
+  "gears": 5,
+  "final": "chain",
+  "kg": 230,
+  "seat": 820,
+  "tank": 16,
+  "size": [
+   2150,
+   830,
+   1095
+  ],
+  "l100": 5.47,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/triumph_thruxton_2012.php",
+   "https://en.wikipedia.org/wiki/Triumph_Thruxton"
+  ],
+  "new": 1
+ },
+ {
+  "id": "norton.commando",
+  "brand": "Norton",
+  "model": "Commando 750",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1967,
+   1977
+  ],
+  "version": "Norton Commando 750 1970",
+  "cc": 745,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 43.25,
+  "gears": 4,
+  "final": "chain",
+  "kg": 195,
+  "tank": 10,
+  "top": 170,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/norton_commando_750_1970.php",
+   "https://en.wikipedia.org/wiki/Norton_Commando"
+  ],
+  "new": 1
+ },
+ {
+  "id": "norton.manx",
+  "brand": "Norton",
+  "model": "Manx",
+  "shape": "race",
+  "styles": [],
+  "years": [
+   1946,
+   1962
+  ],
+  "version": "Norton Manx 1958",
+  "cc": 499,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 35.08,
+  "gears": 4,
+  "final": "chain",
+  "kg": 140,
+  "dry": true,
+  "top": 209,
+  "sources": [
+   "https://bikez.com/motorcycles/norton_manx_1958.php",
+   "https://en.wikipedia.org/wiki/Norton_Manx"
+  ],
+  "new": 1
+ },
+ {
+  "id": "norton.dominator",
+  "brand": "Norton",
+  "model": "Dominator 99",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1956,
+   1962
+  ],
+  "version": "Norton Dominator 99 1961",
+  "cc": 596,
+  "cyl": 2,
+  "cool": "air",
+  "gears": 4,
+  "final": "chain",
+  "kg": 179,
+  "dry": true,
+  "seat": 787,
+  "tank": 16,
+  "top": 163,
+  "sources": [
+   "https://bikez.com/motorcycles/norton_dominator_99ss_1961.php",
+   "https://en.wikipedia.org/wiki/Norton_Dominator"
+  ],
+  "new": 1
+ },
+ {
+  "id": "norton.commando961",
+  "brand": "Norton",
+  "model": "Commando 961",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   2010,
+   null
+  ],
+  "version": "Norton Commando 961 2012",
+  "cc": 961,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 58.84,
+  "nm": 90,
+  "gears": 5,
+  "final": "chain",
+  "kg": 188,
+  "dry": true,
+  "seat": 813,
+  "tank": 17,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/norton_commando_961_sport_2012.php",
+   "https://en.wikipedia.org/wiki/Norton_Motorcycle_Company"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bsa.goldstar",
+  "brand": "BSA",
+  "model": "Gold Star",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1938,
+   1963
+  ],
+  "version": "BSA Gold Star 1962",
+  "cc": 348,
+  "cyl": 1,
+  "cool": "air",
+  "gears": 4,
+  "final": "chain",
+  "kg": 172,
+  "dry": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/BSA_Gold_Star"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bsa.bantam",
+  "brand": "BSA",
+  "model": "Bantam",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1948,
+   1971
+  ],
+  "version": "BSA Bantam 1960",
+  "cc": 175,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 5.52,
+  "gears": 3,
+  "final": "chain",
+  "kg": 89,
+  "dry": true,
+  "tank": 9,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/bsa_bantam_d7_1960.php",
+   "https://en.wikipedia.org/wiki/BSA_Bantam"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bsa.rocketgoldstar",
+  "brand": "BSA",
+  "model": "A10 Super Rocket",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1957,
+   1963
+  ],
+  "version": "BSA A10 Super Rocket 1957",
+  "cc": 646,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 32.07,
+  "gears": 4,
+  "final": "chain",
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/BSA_Super_Rocket"
+  ],
+  "new": 1
+ },
+ {
+  "id": "vincent.blackshadow",
+  "brand": "Vincent",
+  "model": "Black Shadow",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1948,
+   1955
+  ],
+  "version": "Vincent Black Shadow 1953",
+  "cc": 998,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 41.04,
+  "gears": 4,
+  "final": "chain",
+  "kg": 208,
+  "dry": true,
+  "seat": 813,
+  "tank": 17,
+  "top": 201,
+  "licence": "A",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vincent_Black_Shadow"
+  ],
+  "new": 1
+ },
+ {
+  "id": "brough.ss100",
+  "brand": "Brough Superior",
+  "model": "SS100",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1924,
+   1940
+  ],
+  "version": "Brough Superior SS100 1924",
+  "cc": 998,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "gears": 3,
+  "final": "chain",
+  "tank": 18,
+  "top": 160,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Brough_Superior_SS100"
+  ],
+  "new": 1
+ },
+ {
+  "id": "royalenfield.bullet",
+  "brand": "Royal Enfield",
+  "model": "Bullet 350",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1932,
+   "now"
+  ],
+  "version": "Royal Enfield Bullet 350 1977",
+  "cc": 346,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 15.45,
+  "gears": 4,
+  "final": "chain",
+  "kg": 170,
+  "tank": 15,
+  "top": 110,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/enfield_350_bullet_1977.php",
+   "https://en.wikipedia.org/wiki/Royal_Enfield_Bullet"
+  ],
+  "new": 1
+ },
+ {
+  "id": "velocette.venom",
+  "brand": "Velocette",
+  "model": "Venom",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1955,
+   1970
+  ],
+  "version": "Velocette Venom 1960",
+  "cc": 499,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 25.37,
+  "gears": 4,
+  "final": "chain",
+  "kg": 177,
+  "dry": true,
+  "tank": 13.6,
+  "top": 161,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/velocette_venom_1960.php",
+   "https://en.wikipedia.org/wiki/Velocette_Venom"
+  ],
+  "new": 1
+ },
+ {
+  "id": "ariel.squarefour",
+  "brand": "Ariel",
+  "model": "Square Four",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1931,
+   1959
+  ],
+  "version": "Ariel Square Four 1934",
+  "cc": 601,
+  "cyl": 4,
+  "layout": "square",
+  "cool": "air",
+  "kw": 16.92,
+  "gears": 4,
+  "final": "chain",
+  "kg": 168,
+  "dry": true,
+  "tank": 13.25,
+  "top": 140,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/ariel_4f_square_four_600_1934.php",
+   "https://en.wikipedia.org/wiki/Ariel_Square_Four"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motoguzzi.v7sport",
+  "brand": "Moto Guzzi",
+  "model": "V7 Sport",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1971,
+   1974
+  ],
+  "version": "Moto Guzzi V7 Sport 1972",
+  "cc": 748,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 45.6,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 220,
+  "tank": 19,
+  "top": 206,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/moto_guzzi_v7_750_sport_1972.php",
+   "https://en.wikipedia.org/wiki/Moto_Guzzi_V7_Sport"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motoguzzi.lemans",
+  "brand": "Moto Guzzi",
+  "model": "850 Le Mans",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1976,
+   1992
+  ],
+  "version": "Moto Guzzi 850 Le Mans 1976",
+  "cc": 844,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 51.48,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 225,
+  "tank": 22.5,
+  "top": 203,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/moto_guzzi_850_le_mans_1976.php",
+   "https://en.wikipedia.org/wiki/Moto_Guzzi_Le_Mans"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motoguzzi.falcone",
+  "brand": "Moto Guzzi",
+  "model": "Falcone",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1950,
+   1967
+  ],
+  "version": "Moto Guzzi Falcone 1950",
+  "cc": 498,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 16.92,
+  "gears": 4,
+  "final": "chain",
+  "kg": 170,
+  "dry": true,
+  "tank": 17,
+  "top": 135,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/moto_guzzi_falcone_sport_1950.php",
+   "https://it.wikipedia.org/wiki/Moto_Guzzi_Falcone"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motoguzzi.galletto",
+  "brand": "Moto Guzzi",
+  "model": "Galletto",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   1950,
+   1966
+  ],
+  "version": "Moto Guzzi Galletto 1950",
+  "cc": 160,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 4.71,
+  "gears": 3,
+  "final": "chain",
+  "licence": "A2",
+  "sources": [
+   "https://it.wikipedia.org/wiki/Moto_Guzzi_Galletto"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motoguzzi.v9",
+  "brand": "Moto Guzzi",
+  "model": "V9 Bobber",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   2016,
+   2024
+  ],
+  "version": "Moto Guzzi V9 Bobber 2023",
+  "cc": 853,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 47.81,
+  "nm": 73,
+  "gears": 6,
+  "final": "shaft",
+  "kg": 210,
+  "seat": 785,
+  "tank": 15,
+  "size": [
+   2185,
+   840,
+   1160
+  ],
+  "l100": 4.9,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/moto_guzzi_v9_bobber_2023.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mvagusta.750s",
+  "brand": "MV Agusta",
+  "model": "750 S",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1970,
+   1975
+  ],
+  "version": "MV Agusta 750 S 1974",
+  "cc": 743,
+  "cyl": 4,
+  "cool": "air",
+  "kw": 52.96,
+  "gears": 5,
+  "final": "shaft",
+  "kg": 240,
+  "tank": 24,
+  "top": 220,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/mv_agusta_750_s_1974.php",
+   "https://it.wikipedia.org/wiki/MV_Agusta_750"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mvagusta.f4",
+  "brand": "MV Agusta",
+  "model": "F4 1000",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1999,
+   2018
+  ],
+  "version": "MV Agusta F4 1000 2006",
+  "cc": 998,
+  "cyl": 4,
+  "cool": "liquid",
+  "kw": 120.33,
+  "nm": 109,
+  "gears": 6,
+  "final": "chain",
+  "kg": 191,
+  "dry": true,
+  "tank": 17.41,
+  "size": [
+   2007,
+   null,
+   null
+  ],
+  "top": 282.8,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/mv_agusta_f4_1000_s_2006.php",
+   "https://en.wikipedia.org/wiki/MV_Agusta_F4_series"
+  ],
+  "new": 1
+ },
+ {
+  "id": "laverda.750sfc",
+  "brand": "Laverda",
+  "model": "750 SFC",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1971,
+   1975
+  ],
+  "version": "Laverda 750 SFC 1972",
+  "cc": 744,
+  "cyl": 2,
+  "cool": "air",
+  "kw": 51.48,
+  "gears": 5,
+  "final": "chain",
+  "kg": 226,
+  "tank": 19,
+  "top": 204,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/laverda_750_sfc_1972.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "laverda.jota",
+  "brand": "Laverda",
+  "model": "Jota",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1976,
+   1982
+  ],
+  "version": "Laverda Jota 1980",
+  "cc": 980,
+  "cyl": 3,
+  "cool": "air",
+  "kw": 62.52,
+  "gears": 5,
+  "final": "chain",
+  "kg": 258,
+  "tank": 20.5,
+  "top": 210,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/laverda_1000_jota_1980.php",
+   "https://en.wikipedia.org/wiki/Laverda_Jota"
+  ],
+  "new": 1
+ },
+ {
+  "id": "benelli.750sei",
+  "brand": "Benelli",
+  "model": "750 Sei",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1973,
+   1978
+  ],
+  "version": "Benelli 750 Sei 1976",
+  "cc": 747,
+  "cyl": 6,
+  "cool": "air",
+  "kw": 56.71,
+  "gears": 5,
+  "final": "chain",
+  "kg": 255,
+  "tank": 22,
+  "top": 200,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/benelli_750_sei_1976.php",
+   "https://en.wikipedia.org/wiki/Benelli_Sei"
+  ],
+  "new": 1
+ },
+ {
+  "id": "gilera.saturno",
+  "brand": "Gilera",
+  "model": "Saturno",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1946,
+   1958
+  ],
+  "version": "Gilera Saturno 1947",
+  "cc": 498.8,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 13.24,
+  "gears": 4,
+  "final": "chain",
+  "kg": 168,
+  "dry": true,
+  "tank": 14,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/gilera_saturno_turismo_1947.php",
+   "https://it.wikipedia.org/wiki/Gilera_Saturno"
+  ],
+  "new": 1
+ },
+ {
+  "id": "gilera.runner",
+  "brand": "Gilera",
+  "model": "Runner",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   1997,
+   2020
+  ],
+  "version": "Gilera Runner 2005",
+  "cc": 49.3,
+  "cyl": 1,
+  "cool": "liquid",
+  "stroke": 2,
+  "final": "belt",
+  "kg": 89,
+  "dry": true,
+  "seat": 780,
+  "tank": 12,
+  "size": [
+   1830,
+   715,
+   null
+  ],
+  "licence": "AM",
+  "sources": [
+   "https://bikez.com/motorcycles/gilera_runner_sp_50_2005.php",
+   "https://en.wikipedia.org/wiki/Gilera_Runner"
+  ],
+  "new": 1
+ },
+ {
+  "id": "aprilia.rs250",
+  "brand": "Aprilia",
+  "model": "RS 250",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1994,
+   2003
+  ],
+  "version": "Aprilia RS 250 1998",
+  "cc": 249.3,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "stroke": 2,
+  "kw": 45.38,
+  "nm": 40,
+  "gears": 6,
+  "final": "chain",
+  "kg": 167,
+  "seat": 810,
+  "tank": 19,
+  "size": [
+   1975,
+   690,
+   1180
+  ],
+  "top": 210,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/aprilia_rs_250_1998.php",
+   "https://en.wikipedia.org/wiki/Aprilia_RS250"
+  ],
+  "new": 1
+ },
+ {
+  "id": "aprilia.rsv1000",
+  "brand": "Aprilia",
+  "model": "RSV 1000 R",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2004,
+   2010
+  ],
+  "version": "Aprilia RSV 1000 R 2007",
+  "cc": 997.6,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "oil",
+  "kw": 105.18,
+  "nm": 101,
+  "gears": 6,
+  "final": "chain",
+  "kg": 189,
+  "dry": true,
+  "seat": 810,
+  "tank": 18,
+  "size": [
+   2035,
+   730,
+   1130
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/aprilia_rsv_1000r_2007.php",
+   "https://en.wikipedia.org/wiki/Aprilia_RSV_1000_R"
+  ],
+  "new": 1
+ },
+ {
+  "id": "aprilia.rs125",
+  "brand": "Aprilia",
+  "model": "RS 125",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1992,
+   2010
+  ],
+  "version": "Aprilia RS 125 2008",
+  "cc": 124.8,
+  "cyl": 1,
+  "cool": "liquid",
+  "stroke": 2,
+  "kw": 21.04,
+  "nm": 17,
+  "gears": 6,
+  "final": "chain",
+  "kg": 137,
+  "seat": 805,
+  "tank": 14,
+  "size": [
+   1955,
+   720,
+   1100
+  ],
+  "top": 135,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/aprilia_rs_125_2008.php",
+   "https://en.wikipedia.org/wiki/Aprilia_RS125"
+  ],
+  "new": 1
+ },
+ {
+  "id": "cagiva.mito",
+  "brand": "Cagiva",
+  "model": "Mito 125",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1989,
+   2012
+  ],
+  "version": "Cagiva Mito 125 2008",
+  "cc": 124.6,
+  "cyl": 1,
+  "cool": "liquid",
+  "stroke": 2,
+  "kw": 8.9,
+  "gears": 6,
+  "final": "chain",
+  "kg": 129,
+  "dry": true,
+  "tank": 14,
+  "size": [
+   1980,
+   760,
+   null
+  ],
+  "licence": "A1",
+  "sources": [
+   "https://bikez.com/motorcycles/cagiva_mito_sp525_2008.php",
+   "https://en.wikipedia.org/wiki/Cagiva_Mito"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bimota.db1",
+  "brand": "Bimota",
+  "model": "DB1",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1985,
+   1990
+  ],
+  "version": "Bimota DB1 1985",
+  "cc": 750,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 46.26,
+  "gears": 5,
+  "final": "chain",
+  "kg": 161,
+  "dry": true,
+  "licence": "A",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bimota_DB1"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bimota.tesi1d",
+  "brand": "Bimota",
+  "model": "Tesi 1D",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1990,
+   1994
+  ],
+  "version": "Bimota Tesi 1D 1990",
+  "cc": 904,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 87.23,
+  "gears": 6,
+  "final": "chain",
+  "kg": 188,
+  "dry": true,
+  "licence": "A",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bimota_Tesi"
+  ],
+  "new": 1
+ },
+ {
+  "id": "morini.35",
+  "brand": "Moto Morini",
+  "model": "3½",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1973,
+   1983
+  ],
+  "version": "Moto Morini 3½ 1983",
+  "cc": 344,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 19.86,
+  "gears": 6,
+  "final": "chain",
+  "kg": 160,
+  "tank": 13,
+  "top": 155,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/moto_morini_3_1-2_s_1983.php",
+   "https://it.wikipedia.org/wiki/Moto_Morini_3½"
+  ],
+  "new": 1
+ },
+ {
+  "id": "energica.ribelle",
+  "brand": "Energica",
+  "model": "Eva Ribelle",
+  "shape": "electric",
+  "styles": [],
+  "years": [
+   2020,
+   2024
+  ],
+  "version": "Energica Eva Ribelle 2022",
+  "ev": true,
+  "kw": 126,
+  "nm": 215,
+  "final": "chain",
+  "kg": 260,
+  "seat": 790,
+  "size": [
+   2140,
+   870,
+   1152
+  ],
+  "top": 200,
+  "pack": 21.5,
+  "range": 246,
+  "test": "UE",
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/energica_eva_ribelle_2022.php",
+   "https://en.wikipedia.org/wiki/Energica_Motor_Company"
+  ],
+  "new": 1
+ },
+ {
+  "id": "vespa.vespa125",
+  "brand": "Vespa",
+  "model": "125 (1948)",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   1948,
+   null
+  ],
+  "version": "Vespa 125 1948",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 3,
+  "licence": "A1",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vespa"
+  ],
+  "new": 1
+ },
+ {
+  "id": "vespa.gs150",
+  "brand": "Vespa",
+  "model": "150 GS",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   1955,
+   1961
+  ],
+  "version": "Vespa 150 GS 1955",
+  "cc": 146,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 4,
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vespa"
+  ],
+  "new": 1
+ },
+ {
+  "id": "vespa.primaveraet3",
+  "brand": "Vespa",
+  "model": "125 Primavera ET3",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   1976,
+   1983
+  ],
+  "version": "Vespa 125 Primavera ET3 1976",
+  "cc": 121,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 4,
+  "licence": "A1",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vespa"
+  ],
+  "new": 1
+ },
+ {
+  "id": "vespa.px",
+  "brand": "Vespa",
+  "model": "PX 150",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   1977,
+   2017
+  ],
+  "version": "Vespa PX 150 2015",
+  "cc": 150,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 4,
+  "kg": 106,
+  "seat": 810,
+  "tank": 8,
+  "size": [
+   1810,
+   740,
+   null
+  ],
+  "top": 87,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/vespa_px_150_2015.php",
+   "https://en.wikipedia.org/wiki/Vespa_PX"
+  ],
+  "new": 1
+ },
+ {
+  "id": "lambretta.ld",
+  "brand": "Lambretta",
+  "model": "LD 150",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   1951,
+   1958
+  ],
+  "version": "Lambretta LD 150 1955",
+  "cc": 148,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 4.41,
+  "gears": 3,
+  "kg": 88,
+  "dry": true,
+  "top": 78.9,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/lambretta_ld_150_series_1_1955.php",
+   "https://en.wikipedia.org/wiki/Lambretta"
+  ],
+  "new": 1
+ },
+ {
+  "id": "piaggio.ciao",
+  "brand": "Piaggio",
+  "model": "Ciao",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1967,
+   2006
+  ],
+  "version": "Piaggio Ciao 2006",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "final": "belt",
+  "kg": 40,
+  "dry": true,
+  "tank": 2.8,
+  "size": [
+   1630,
+   null,
+   null
+  ],
+  "licence": "AM",
+  "sources": [
+   "https://bikez.com/motorcycles/piaggio_ciao_2006.php",
+   "https://en.wikipedia.org/wiki/Piaggio_Ciao"
+  ],
+  "new": 1
+ },
+ {
+  "id": "piaggio.zip",
+  "brand": "Piaggio",
+  "model": "Zip 50",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1992,
+   2024
+  ],
+  "version": "Piaggio Zip 50 2008",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "air",
+  "kg": 88,
+  "licence": "AM",
+  "sources": [
+   "https://bikez.com/motorcycles/piaggio_zip_50_2008.php",
+   "https://en.wikipedia.org/wiki/Piaggio_Zip",
+   "https://it.wikipedia.org/wiki/Piaggio_Zip"
+  ],
+  "new": 1
+ },
+ {
+  "id": "piaggio.beverly",
+  "brand": "Piaggio",
+  "model": "Beverly 350",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   2011,
+   2020
+  ],
+  "version": "Piaggio Beverly 350 2020",
+  "cc": 350,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 22.21,
+  "nm": 29,
+  "final": "belt",
+  "kg": 191,
+  "seat": 790,
+  "tank": 12.5,
+  "size": [
+   2190,
+   780,
+   null
+  ],
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/piaggio_beverly_350_abs_asr_2020.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kymco.superdink",
+  "brand": "Kymco",
+  "model": "Super Dink 300i",
+  "shape": "scooter",
+  "styles": [],
+  "years": [
+   2009,
+   2017
+  ],
+  "version": "Kymco Super Dink 300i 2012",
+  "cc": 299,
+  "cyl": 1,
+  "cool": "liquid",
+  "kw": 21.7,
+  "final": "belt",
+  "kg": 166,
+  "dry": true,
+  "seat": 775,
+  "tank": 12.6,
+  "size": [
+   2200,
+   810,
+   1150
+  ],
+  "top": 144.8,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/kymco_downtown_300i_2012.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motovespa.vespino",
+  "brand": "Vespino",
+  "model": "GL",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1968,
+   2000
+  ],
+  "version": "Vespino GL 1968",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 1.62,
+  "l100": 1.6,
+  "licence": "AM",
+  "sources": [
+   "https://es.wikipedia.org/wiki/Motovespa_Vespino"
+  ],
+  "new": 1
+ },
+ {
+  "id": "derbi.antorcha",
+  "brand": "Derbi",
+  "model": "Antorcha",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1965,
+   1980
+  ],
+  "version": "Derbi Antorcha 1965",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 3,
+  "licence": "AM",
+  "sources": [
+   "https://es.wikipedia.org/wiki/Derbi_Antorcha"
+  ],
+  "new": 1
+ },
+ {
+  "id": "derbi.senda",
+  "brand": "Derbi",
+  "model": "Senda 50",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1994,
+   2020
+  ],
+  "version": "Derbi Senda 50 2003",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "liquid",
+  "stroke": 2,
+  "gears": 6,
+  "final": "chain",
+  "tank": 7,
+  "licence": "AM",
+  "sources": [
+   "https://bikez.com/motorcycles/derbi_senda_r_2003.php",
+   "https://en.wikipedia.org/wiki/Derbi_Senda"
+  ],
+  "new": 1
+ },
+ {
+  "id": "motobecane.mobylette",
+  "brand": "Motobécane",
+  "model": "Mobylette",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1949,
+   1997
+  ],
+  "version": "Motobécane Mobylette 1949",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "licence": "AM",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mobylette"
+  ],
+  "new": 1
+ },
+ {
+  "id": "velosolex.3800",
+  "brand": "VéloSoleX",
+  "model": "3800",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1966,
+   1988
+  ],
+  "version": "VéloSoleX 3800 1966",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "licence": "AM",
+  "sources": [
+   "https://en.wikipedia.org/wiki/VéloSoleX"
+  ],
+  "new": 1
+ },
+ {
+  "id": "puch.maxi",
+  "brand": "Puch",
+  "model": "Maxi",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1969,
+   1995
+  ],
+  "version": "Puch Maxi 1969",
+  "cc": 48.8,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 0.88,
+  "gears": 1,
+  "tank": 3.2,
+  "licence": "AM",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Puch_Maxi"
+  ],
+  "new": 1
+ },
+ {
+  "id": "nsu.quickly",
+  "brand": "NSU",
+  "model": "Quickly",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1953,
+   1968
+  ],
+  "version": "NSU Quickly 1953",
+  "cc": 49,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 2,
+  "top": 50,
+  "licence": "A1",
+  "sources": [
+   "https://en.wikipedia.org/wiki/NSU_Quickly"
+  ],
+  "new": 1
+ },
+ {
+  "id": "simson.schwalbe",
+  "brand": "Simson",
+  "model": "Schwalbe",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1964,
+   1986
+  ],
+  "version": "Simson Schwalbe 1964",
+  "cc": 49.6,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 2.65,
+  "gears": 3,
+  "final": "chain",
+  "top": 60,
+  "licence": "A1",
+  "sources": [
+   "https://de.wikipedia.org/wiki/Simson_Schwalbe"
+  ],
+  "new": 1
+ },
+ {
+  "id": "simson.s51",
+  "brand": "Simson",
+  "model": "S 51",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1980,
+   1990
+  ],
+  "version": "Simson S 51 1980",
+  "cc": 49.8,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 2.72,
+  "gears": 4,
+  "final": "chain",
+  "kg": 78.5,
+  "dry": true,
+  "tank": 8.7,
+  "top": 60,
+  "licence": "A1",
+  "sources": [
+   "https://bikez.com/motorcycles/simson_s51_b1-4_1980.php",
+   "https://de.wikipedia.org/wiki/Simson_S_51"
+  ],
+  "new": 1
+ },
+ {
+  "id": "kreidler.florett",
+  "brand": "Kreidler",
+  "model": "Florett RS",
+  "shape": "moped",
+  "styles": [],
+  "years": [
+   1957,
+   1982
+  ],
+  "version": "Kreidler Florett RS 1969",
+  "cc": 50,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 3.9,
+  "gears": 5,
+  "final": "chain",
+  "kg": 59,
+  "dry": true,
+  "licence": "A1",
+  "sources": [
+   "https://bikez.com/motorcycles/kreidler_florett_rs_1969.php",
+   "https://de.wikipedia.org/wiki/Kreidler"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bultaco.metralla",
+  "brand": "Bultaco",
+  "model": "Metralla",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   1962,
+   1979
+  ],
+  "version": "Bultaco Metralla 1964",
+  "cc": 200,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "final": "chain",
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/bultaco_metralla_1964.php",
+   "https://en.wikipedia.org/wiki/Bultaco"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bultaco.sherpat",
+  "brand": "Bultaco",
+  "model": "Sherpa T",
+  "shape": "off-road",
+  "styles": [],
+  "years": [
+   1965,
+   1983
+  ],
+  "version": "Bultaco Sherpa T 1965",
+  "cc": 244,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 5,
+  "final": "chain",
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bultaco"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bultaco.pursang",
+  "brand": "Bultaco",
+  "model": "Pursang",
+  "shape": "off-road",
+  "styles": [],
+  "years": [
+   1965,
+   1983
+  ],
+  "version": "Bultaco Pursang 1965",
+  "cc": 244,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 5,
+  "final": "chain",
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bultaco"
+  ],
+  "new": 1
+ },
+ {
+  "id": "montesa.impala",
+  "brand": "Montesa",
+  "model": "Impala",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1962,
+   null
+  ],
+  "version": "Montesa Impala 1963",
+  "cc": 175,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 13.24,
+  "gears": 4,
+  "final": "chain",
+  "kg": 100,
+  "tank": 9,
+  "l100": 5,
+  "top": 131,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/montesa_impala_175_sport_1963.php",
+   "https://en.wikipedia.org/wiki/Montesa_Honda"
+  ],
+  "new": 1
+ },
+ {
+  "id": "montesa.brio",
+  "brand": "Montesa",
+  "model": "Brío 81",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1956,
+   null
+  ],
+  "version": "Montesa Brío 81 1960",
+  "cc": 125,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 7.36,
+  "gears": 4,
+  "final": "chain",
+  "licence": "A1",
+  "sources": [
+   "https://bikez.com/motorcycles/montesa_brio_110_1960.php",
+   "https://en.wikipedia.org/wiki/Montesa_Honda"
+  ],
+  "new": 1
+ },
+ {
+  "id": "sanglas.400",
+  "brand": "Sanglas",
+  "model": "400",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1964,
+   1982
+  ],
+  "version": "Sanglas 400 1975",
+  "cc": 422,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 18.39,
+  "gears": 4,
+  "final": "chain",
+  "kg": 184,
+  "tank": 15,
+  "top": 130,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/sanglas_400_e_1975.php",
+   "https://en.wikipedia.org/wiki/Sanglas",
+   "https://es.wikipedia.org/wiki/Sanglas"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.wla",
+  "brand": "Harley-Davidson",
+  "model": "WLA",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1940,
+   1952
+  ],
+  "version": "Harley-Davidson WLA 1940",
+  "cc": 740,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 18.61,
+  "gears": 3,
+  "final": "chain",
+  "kg": 245,
+  "dry": true,
+  "tank": 12.8,
+  "top": 121,
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Harley-Davidson_WLA"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.knucklehead",
+  "brand": "Harley-Davidson",
+  "model": "Knucklehead FL",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   1936,
+   1947
+  ],
+  "version": "Harley-Davidson Knucklehead FL 1948",
+  "cc": 1207,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 35.82,
+  "gears": 3,
+  "final": "chain",
+  "kg": 250,
+  "dry": true,
+  "tank": 14.19,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/harley-davidson_el_1948.php",
+   "https://en.wikipedia.org/wiki/Harley-Davidson_Knucklehead_engine"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.vrod",
+  "brand": "Harley-Davidson",
+  "model": "V-Rod",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   2002,
+   2017
+  ],
+  "version": "Harley-Davidson V-Rod 2002",
+  "cc": 1130,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 84.58,
+  "nm": 88,
+  "gears": 5,
+  "final": "belt",
+  "kg": 270.4,
+  "dry": true,
+  "seat": 660,
+  "tank": 14,
+  "size": [
+   2376,
+   null,
+   null
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/harley-davidson_vrsca_v-rod_2002.php",
+   "https://en.wikipedia.org/wiki/Harley-Davidson_VRSC"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.xr750",
+  "brand": "Harley-Davidson",
+  "model": "XR-750",
+  "shape": "race",
+  "styles": [],
+  "years": [
+   1970,
+   null
+  ],
+  "version": "Harley-Davidson XR-750 1970",
+  "cc": 750,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Harley-Davidson_XR-750",
+   "https://en.wikipedia.org/wiki/Harley-Davidson_XR-750"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.iron883",
+  "brand": "Harley-Davidson",
+  "model": "Iron 883",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   2009,
+   2022
+  ],
+  "version": "Harley-Davidson Iron 883 2021",
+  "cc": 883,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 37.51,
+  "nm": 73,
+  "gears": 6,
+  "final": "belt",
+  "kg": 256,
+  "seat": 653,
+  "tank": 12.5,
+  "size": [
+   2185,
+   null,
+   null
+  ],
+  "l100": 4.61,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/harley-davidson_iron_883_2021.php",
+   "https://en.wikipedia.org/wiki/Harley-Davidson_Sportster"
+  ],
+  "new": 1
+ },
+ {
+  "id": "harley.roadking",
+  "brand": "Harley-Davidson",
+  "model": "Road King",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1994,
+   2022
+  ],
+  "version": "Harley-Davidson Road King 2022",
+  "cc": 1746,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "oil",
+  "kw": 65.46,
+  "nm": 150.5,
+  "gears": 6,
+  "final": "belt",
+  "kg": 375.6,
+  "seat": 668,
+  "tank": 22.71,
+  "size": [
+   2450,
+   null,
+   null
+  ],
+  "l100": 5.47,
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/harley-davidson_road_king_2022.php"
+  ],
+  "new": 1
+ },
+ {
+  "id": "indian.four",
+  "brand": "Indian",
+  "model": "Four",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1928,
+   1942
+  ],
+  "version": "Indian Four 1939",
+  "cc": 1265,
+  "cyl": 4,
+  "cool": "air",
+  "top": 153,
+  "sources": [
+   "https://bikez.com/motorcycles/indian_402_1939.php",
+   "https://en.wikipedia.org/wiki/Indian_Four"
+  ],
+  "new": 1
+ },
+ {
+  "id": "indian.chief1940",
+  "brand": "Indian",
+  "model": "Chief",
+  "shape": "cruiser",
+  "styles": [],
+  "years": [
+   1922,
+   1953
+  ],
+  "version": "Indian Chief 1947",
+  "cc": 1210,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "gears": 3,
+  "final": "chain",
+  "sources": [
+   "https://bikez.com/motorcycles/indian_chief_1947.php",
+   "https://en.wikipedia.org/wiki/Indian_Chief_(motorcycle)"
+  ],
+  "new": 1
+ },
+ {
+  "id": "indian.ftr",
+  "brand": "Indian",
+  "model": "FTR 1200 S",
+  "shape": "naked",
+  "styles": [],
+  "years": [
+   2019,
+   2025
+  ],
+  "version": "Indian FTR 1200 S 2020",
+  "cc": 1203,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 90.47,
+  "nm": 117.9,
+  "gears": 6,
+  "final": "chain",
+  "kg": 235,
+  "seat": 840,
+  "tank": 12.9,
+  "size": [
+   2286,
+   850,
+   1297
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/indian_ftr_1200_s_2020.php",
+   "https://en.wikipedia.org/wiki/Indian_FTR"
+  ],
+  "new": 1
+ },
+ {
+  "id": "buell.xb9r",
+  "brand": "Buell",
+  "model": "XB9R Firebolt",
+  "shape": "sport",
+  "styles": [],
+  "years": [
+   2002,
+   null
+  ],
+  "version": "Buell XB9R Firebolt 2007",
+  "cc": 983.3,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "air",
+  "kw": 67.67,
+  "nm": 94.9,
+  "gears": 5,
+  "final": "belt",
+  "kg": 174.6,
+  "dry": true,
+  "tank": 14.45,
+  "size": [
+   1935,
+   716,
+   null
+  ],
+  "licence": "A",
+  "sources": [
+   "https://bikez.com/motorcycles/buell_firebolt_xb9r_2007.php",
+   "https://en.wikipedia.org/wiki/Buell_Motorcycle_Company"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mz.es250",
+  "brand": "MZ",
+  "model": "ES 250/2",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1967,
+   1973
+  ],
+  "version": "MZ ES 250/2 1968",
+  "cc": 250,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 12.87,
+  "gears": 4,
+  "final": "chain",
+  "kg": 162,
+  "dry": true,
+  "tank": 15,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/mz_es_250_1968.php",
+   "https://de.wikipedia.org/wiki/MZ_ES"
+  ],
+  "new": 1
+ },
+ {
+  "id": "mz.etz250",
+  "brand": "MZ",
+  "model": "ETZ 250",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1981,
+   1989
+  ],
+  "version": "MZ ETZ 250 1981",
+  "cc": 243,
+  "cyl": 1,
+  "cool": "air",
+  "stroke": 2,
+  "gears": 5,
+  "final": "chain",
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/MZ_Motorrad-_und_Zweiradwerk",
+   "https://de.wikipedia.org/wiki/MZ_ETZ_250/251/301"
+  ],
+  "new": 1
+ },
+ {
+  "id": "jawa.350ohv",
+  "brand": "Jawa",
+  "model": "350",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1954,
+   null
+  ],
+  "version": "Jawa 350 1970",
+  "cc": 343,
+  "cyl": 2,
+  "cool": "air",
+  "stroke": 2,
+  "kw": 13.24,
+  "gears": 4,
+  "final": "chain",
+  "kg": 155,
+  "tank": 13.5,
+  "top": 120,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/jawa_350_1970.php",
+   "https://en.wikipedia.org/wiki/Jawa_350"
+  ],
+  "new": 1
+ },
+ {
+  "id": "dnepr.mt",
+  "brand": "Dnepr",
+  "model": "MT",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1967,
+   null
+  ],
+  "version": "Dnepr MT 1991",
+  "cc": 650,
+  "cyl": 2,
+  "layout": "boxer",
+  "cool": "air",
+  "kw": 23.54,
+  "gears": 4,
+  "final": "shaft",
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/dnepr_mt-11_1991.php",
+   "https://en.wikipedia.org/wiki/Dnepr_(motorcycle)",
+   "https://de.wikipedia.org/wiki/Dnepr_(Motorradmarke)"
+  ],
+  "new": 1
+ },
+ {
+  "id": "nsu.max",
+  "brand": "NSU",
+  "model": "Max",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1952,
+   1963
+  ],
+  "version": "NSU Max 1956",
+  "cc": 247,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 12.5,
+  "gears": 4,
+  "final": "chain",
+  "kg": 155,
+  "dry": true,
+  "size": [
+   2030,
+   670,
+   990
+  ],
+  "top": 126,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/nsu_max_1956.php",
+   "https://de.wikipedia.org/wiki/NSU_Max"
+  ],
+  "new": 1
+ },
+ {
+  "id": "hercules.w2000",
+  "brand": "Hercules",
+  "model": "W 2000",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1974,
+   1977
+  ],
+  "version": "Hercules W 2000 1975",
+  "cc": 294,
+  "cyl": 1,
+  "layout": "wankel",
+  "cool": "air",
+  "kw": 19.86,
+  "gears": 6,
+  "final": "chain",
+  "kg": 176,
+  "seat": 762,
+  "tank": 16.5,
+  "top": 148,
+  "licence": "A2",
+  "sources": [
+   "https://bikez.com/motorcycles/hercules_w_2000_1975.php",
+   "https://en.wikipedia.org/wiki/Hercules_W-2000"
+  ],
+  "new": 1
+ },
+ {
+  "id": "megola.sport",
+  "brand": "Megola",
+  "model": "Touring",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1921,
+   1925
+  ],
+  "version": "Megola Touring 1921",
+  "cc": 640,
+  "cyl": 5,
+  "layout": "radial",
+  "cool": "air",
+  "kw": 10.44,
+  "gears": 0,
+  "top": 85,
+  "licence": "A2",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Megola"
+  ],
+  "new": 1
+ },
+ {
+  "id": "bohmerland.b350",
+  "brand": "Böhmerland",
+  "model": "350",
+  "shape": "touring",
+  "styles": [],
+  "years": [
+   1924,
+   1939
+  ],
+  "version": "Böhmerland 350 1924",
+  "cc": 350,
+  "cyl": 1,
+  "cool": "air",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Böhmerland_(motorcycle)"
+  ],
+  "new": 1
+ },
+ {
+  "id": "daimler.reitwagen",
+  "brand": "Daimler",
+  "model": "Reitwagen",
+  "shape": "classic",
+  "styles": [],
+  "years": [
+   1885,
+   1885
+  ],
+  "version": "Daimler Reitwagen 1885",
+  "cc": 264,
+  "cyl": 1,
+  "cool": "air",
+  "kw": 0.37,
+  "gears": 1,
+  "final": "belt",
+  "kg": 90,
+  "dry": true,
+  "top": 11,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Daimler_Reitwagen"
+  ],
+  "new": 1
+ },
+ {
+  "id": "britten.v1000",
+  "brand": "Britten",
+  "model": "V1000",
+  "shape": "race",
+  "styles": [],
+  "years": [
+   1991,
+   1998
+  ],
+  "version": "Britten V1000 1993",
+  "cc": 999,
+  "cyl": 2,
+  "layout": "v",
+  "cool": "liquid",
+  "kw": 122.09,
+  "gears": 5,
+  "final": "chain",
+  "kg": 138,
+  "tank": 24,
+  "top": 303,
+  "sources": [
+   "https://bikez.com/motorcycles/britten_v1000_1993.php",
+   "https://en.wikipedia.org/wiki/Britten_V1000"
+  ],
+  "new": 1
  }
 ]

@@ -1,12 +1,12 @@
 // Where one vehicle stands among those of its kind: a strip for each figure, with a dot for every rival. Used by the page of a car and by the one of a motorcycle.
 import { metric, show } from "../js/specs.js";
-import { es } from "../js/lang.js";
+import { es, worth } from "../js/lang.js";
 import { esc } from "./parts.mjs";
 
 export const ordinal = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
 // "The 4th roomiest" in English, "el 4.º con más maletero" and "la 4.ª más barata" in Spanish.
 export const place = (n, word, she) => (es ? (n === 1 ? `${she ? "la" : "el"} ${word}` : `${she ? "la" : "el"} ${n}.${she ? "ª" : "º"} ${word}`) : n === 1 ? `the ${word}` : `the ${ordinal(n)} ${word}`);
-const value = (entry, key) => (key === "price" && es && entry.eur ? entry.eur : entry[key] ?? null);
+const value = (entry, key) => (key === "price" ? worth(entry) : entry[key] ?? null);
 
 // ranks: [key, label, word, topic, log, low, text]. group: { name, list }. poolOf(key) gives another group for a figure that needs it.
 export function standing(car, group, ranks, poolOf = () => null) {

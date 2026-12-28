@@ -22,7 +22,6 @@ function draw() {
     NAMES.forEach((name) => chips(name).forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset[name] === choice[name]))));
 }
 
-$("[data-reach-tools]").hidden = false;
 NAMES.forEach((name) => chips(name).forEach((chip) => chip.addEventListener("click", () => {
     choice[name] = chip.dataset[name];
     flow(() => lines.map((line) => line.node), draw);

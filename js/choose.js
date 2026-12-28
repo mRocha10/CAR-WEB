@@ -69,7 +69,6 @@ function keep() {
 form.addEventListener("submit", (event) => event.preventDefault());
 form.addEventListener("change", (event) => { answers[event.target.name] = event.target.value; keep(); draw(); });
 $("[data-choose-reset]").addEventListener("click", () => { Object.keys(answers).forEach((key) => { answers[key] = undefined; }); keep(); draw(); });
-$$("[data-choose-live]").forEach((node) => { node.hidden = false; });
 draw({ fresh: true });
 getAll().then((all) => { vehicles = all; draw({ fresh: true }); }).catch(() => { /* Without the list it answers all the same, without examples. */ });
 

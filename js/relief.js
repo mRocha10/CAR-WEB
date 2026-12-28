@@ -1,174 +1,115 @@
-// Vehicles with no 3D model to be had: their own photo, without its background and with the depth of each of its points, on the same platform as the rest.
-// It is a photo with relief, not a model: nobody knows how the other side looks. So it does not go all the way round. It swings to both sides of where the photo was taken, as far as it holds.
-// Everything is measured in lengths of the vehicle, as in js/plinth.js, and relief() answers to the same names as viewer() in js/turntable.js, so the same hand turns both.
-import { plinth, grain } from "./plinth.js";
+// Vehicles with no 3D model to be had: their own photo, without its background, on the same platform as the rest.
+// It is a photo, not a model: nobody knows how the other side looks. So it stands still and it is never bent: it goes on the platform just as it was taken.
+// The platform is seen from the side the photographer stood on, and the photo is put with its wheels where the wheels of a vehicle of its size would be.
+// Everything is measured in lengths of the vehicle, as in js/plinth.js, and relief() answers to the same names as viewer() in js/turntable.js, so both can share a page.
+import { plinth } from "./plinth.js";
+import { calm } from "./flow.js";
 
-const SWING = 2; // how many times it comes and goes in what a model takes to go round
-const LOW = 0.16; // how far down and up it can be seen from, from where the photo was taken, in radians
-const HIGH = 0.15;
-const NEAR = 1.9; // how far away the eye stands. The photo may have been taken from much further, or from closer, which bends its lines: a very close one says how near it has to stay.
-const FAR = 3;
-
-const VERTEX = `#version 300 es
-precision highp float;
-in vec2 at; uniform sampler2D deep; uniform vec4 box; uniform vec2 span, lens; uniform vec3 from, right0, up0, ahead0, eye, right, up, ahead; out vec2 uv;
-void main() {
-    uv = at;
-    vec3 point = from + mix(span.x, span.y, texture(deep, at).r) * (ahead0 + mix(box.x, box.y, at.x) * right0 + mix(box.w, box.z, at.y) * up0) - eye;
-    float w = dot(point, ahead);
-    gl_Position = vec4(dot(point, right) / lens.x, dot(point, up) / lens.y, (w * 1.1 - .55) * .8, w);
-}`;
-// Its colors first where it is solid, and after them its edges and its glass, which let what is behind show through.
-const FRAGMENT = `#version 300 es
-precision highp float;
-in vec2 uv; uniform sampler2D skin; uniform float solid, light; out vec4 color;
-void main() { vec4 seen = texture(skin, uv); if (solid > .5 ? seen.a < .55 : (seen.a >= .55 || seen.a < .01)) discard; color = vec4(seen.rgb * light, seen.a); }`;
+// How far the eye that sees the platform stands, and between which heights, in radians: about the same for all, whatever the photo did.
+const [NEAR, FAR] = [1.9, 3];
+const [LOW, HIGH] = [0.07, 0.2];
+// Two points of the ground, more or less under the wheels.
+const WHEELS = [[-0.33, 0, 0], [0.33, 0, 0]];
 
 const less = (a, b) => a.map((value, axis) => value - b[axis]);
+const dot = (a, b) => a.reduce((sum, value, axis) => sum + value * b[axis], 0);
 const long = (a) => Math.hypot(...a);
-// What an eye sees to its right, above it and ahead.
-const looks = (eye, target) => {
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+// Where the wheels fall in what an eye sees: the point between them, and from one to the other. As far to the right and up as it is ahead.
+function wheels(eye, target) {
     const way = less(target, eye);
     const ahead = way.map((value) => value / long(way));
     const flat = Math.hypot(ahead[0], ahead[1]) || 1e-6;
     const right = [ahead[1] / flat, -ahead[0] / flat, 0];
-    return { ahead, right, up: [right[1] * ahead[2], -right[0] * ahead[2], right[0] * ahead[1] - right[1] * ahead[0]] };
-};
-const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-const image = async (src) => { const one = new Image(); one.decoding = "async"; one.src = src; await one.decode(); return one; };
+    const up = [right[1] * ahead[2], -right[0] * ahead[2], right[0] * ahead[1] - right[1] * ahead[0]];
+    const [a, b] = WHEELS.map((point) => { const to = less(point, eye); return [dot(to, right) / dot(to, ahead), dot(to, up) / dot(to, ahead)]; });
+    return { middle: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], way: less(b, a) };
+}
 
-// start: the angle the rest of the vehicles start from, which here is where the photo was taken. half: of the lens.
-function relief(model, frame, { half, start: first, onLoad = () => {} }) {
+// half: of the lens.
+function relief(model, frame, { half, onLoad = () => {} }) {
     const own = model.relief;
+    const [left, right, bottom, top] = own.box; // the edges of the photo, as its photographer saw them
     const floor = plinth(frame, model);
-    const canvas = document.createElement("canvas");
-    canvas.className = "turn__relief";
-    canvas.setAttribute("aria-hidden", "true");
-    frame.append(canvas);
-    const file = `/images/relief/${model.id.replace(".", "-")}`;
-    // Where the photo was taken from, with the origin on the ground, and how it looked from there at the middle of the vehicle.
-    const middle = [0, 0, model.high / 2];
-    const taken = looks(own.eye, middle);
-    const away = less(own.eye, middle);
-    const [azimuth, height, distance] = [Math.atan2(away[1], away[0]), Math.asin(away[2] / long(away)), clamp(long(away), own.near || NEAR, FAR)];
-    const [left, right] = own.swing.map((value) => (value * Math.PI) / 180);
-    const level = height + clamp(first[1] - height, -LOW, LOW); // the platform is seen from as high as the others, as far as the photo allows
-    let gl = null;
-    let at = null;
-    let count = 0;
+    const photo = new Image();
+    Object.assign(photo, { className: "turn__relief", alt: "", decoding: "async" });
+    if (own.light) photo.style.filter = `brightness(${own.light})`;
+    photo.style.width = "0";
+    frame.append(photo);
+    // Where the photo was taken from, with the origin on the ground, and where the platform is seen from.
+    const aim = [0, 0, own.aim ?? model.high / 2]; // what the photographer was looking at
+    const taken = own.feet ? { middle: [(own.feet[0] + own.feet[2]) / 2, (own.feet[1] + own.feet[3]) / 2], way: [own.feet[2] - own.feet[0], own.feet[3] - own.feet[1]] } : wheels(own.eye, aim); // where the wheels are in the photo
+    const away = less(own.eye, aim);
+    const [side, rise, distance] = [Math.atan2(away[1], away[0]), clamp(Math.asin(away[2] / long(away)), LOW, HIGH), clamp(long(away), NEAR, FAR)];
+    const stood = [Math.cos(side) * Math.cos(rise), Math.sin(side) * Math.cos(rise), Math.sin(rise)].map((value) => value * distance);
+    // As big as something that far away looks. A photo taken from very close makes what is in front huge: that one goes a little smaller, so it takes the room its vehicle would.
+    const [across, along] = [Math.abs(Math.sin(side)), Math.abs(Math.cos(side))];
+    const room = (across + along * model.wide) * (model.high + (along + across * model.wide) * 0.15);
+    const taking = (right - left) * (top - bottom) * long(away) ** 2;
+    const size = (long(away) / distance) * Math.min(1, Math.sqrt(room / taking));
     let over = false;
-    let drawn = "";
     let last = null;
+    let waited = null; // the same photo, by itself, which was there before the platform
 
-    const compile = (kind, source) => { const shader = gl.createShader(kind); gl.shaderSource(shader, source); gl.compileShader(shader); return shader; };
-    // smooth: a color picture, which is also seen smaller than it is.
-    const texture = (unit, picture, smooth) => {
-        gl.activeTexture(gl.TEXTURE0 + unit);
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, smooth);
-        gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
-        if (smooth) gl.generateMipmap(gl.TEXTURE_2D);
-        const fine = smooth && gl.getExtension("EXT_texture_filter_anisotropic");
-        if (fine) gl.texParameterf(gl.TEXTURE_2D, fine.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-        [[gl.TEXTURE_MIN_FILTER, smooth ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([what, how]) => gl.texParameteri(gl.TEXTURE_2D, what, how));
-    };
-    // A net of small triangles over the photo, each corner as far away as the photo says.
-    function net(columns, rows) {
-        const corners = new Float32Array((columns + 1) * (rows + 1) * 2);
-        const faces = new Uint32Array(columns * rows * 6);
-        let next = 0;
-        for (let y = 0; y <= rows; y += 1) for (let x = 0; x <= columns; x += 1) { corners[next] = x / columns; corners[next + 1] = y / rows; next += 2; }
-        next = 0;
-        for (let y = 0; y < rows; y += 1) for (let x = 0; x < columns; x += 1) { const one = y * (columns + 1) + x; const under = one + columns + 1; faces.set([one, one + 1, under, one + 1, under + 1, under], next); next += 6; }
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, faces, gl.STATIC_DRAW);
-        return faces.length;
+    // It goes to its place while the platform comes into view, and the two photos move as one, so nobody sees two. Everything in points of the screen, from the middle of the first one.
+    function land() {
+        const old = waited;
+        waited = null;
+        if (over || !last || !own.cut || calm.matches || !old?.naturalWidth) return;
+        const [from, box] = [old, frame].map((node) => node.getBoundingClientRect());
+        const wide = Math.min(from.width, (from.height * old.naturalWidth) / old.naturalHeight); // of the picture itself: it leaves a margin at the sides, or above and below
+        const [width, height] = [photo.offsetWidth, photo.offsetHeight];
+        if (!wide || !width) return;
+        const scale = from.width / old.offsetWidth;
+        const part = (own.cut[2] * wide) / width;
+        const middle = new DOMMatrix([1, 0, 0, 1, from.x + from.width / 2 - box.x, from.y + from.height / 2 - box.y]);
+        const start = middle.multiply(new DOMMatrix([part, 0, 0, part, own.cut[0] * wide - (width * part) / 2, own.cut[1] * wide - (height * part) / 2]));
+        const end = new DOMMatrix(photo.style.transform);
+        const goes = middle.inverse().multiply(end).multiply(start.inverse()).multiply(middle); // what the first one does to end where the second does
+        const time = { duration: 1000, easing: "cubic-bezier(.23, 1, .32, 1)" };
+        old.animate([{ transform: `scale(${scale})` }, { transform: `${goes} scale(${scale})` }], time);
+        photo.animate([{ transform: `${start}` }, { transform: `${end}` }], time);
     }
-    function prepare(skin, deep) {
-        gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
-        if (!gl) throw new Error("no WebGL 2");
-        const program = gl.createProgram();
-        gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
-        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
-        gl.linkProgram(program);
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("no relief");
-        gl.useProgram(program);
-        at = Object.fromEntries(["skin", "deep", "box", "span", "lens", "from", "right0", "up0", "ahead0", "eye", "right", "up", "ahead", "solid", "light"].map((name) => [name, gl.getUniformLocation(program, name)]));
-        texture(0, skin, true);
-        texture(1, deep, false);
-        gl.uniform1i(at.skin, 0);
-        gl.uniform1i(at.deep, 1);
-        gl.uniform4f(at.box, ...own.box);
-        gl.uniform2f(at.span, ...own.deep);
-        gl.uniform1f(at.light, own.light || 1);
-        [["from", own.eye], ["right0", taken.right], ["up0", taken.up], ["ahead0", taken.ahead]].forEach(([name, value]) => gl.uniform3f(at[name], ...value));
-        const columns = frame.clientWidth < 520 ? 300 : 420;
-        count = net(columns, Math.round((columns * skin.naturalHeight) / skin.naturalWidth));
-        const corner = gl.getAttribLocation(program, "at");
-        gl.enableVertexAttribArray(corner);
-        gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-        gl.enable(gl.DEPTH_TEST);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        gl.clearColor(0, 0, 0, 0);
-    }
+
     function draw(eye, target, lens) {
-        if (!count || gl.isContextLost()) return;
-        const thick = grain(frame, window.innerWidth < 760 ? 2.2e6 : 3e6);
-        const [w, h] = [Math.round(frame.clientWidth * thick), Math.round(frame.clientHeight * thick)];
-        const now = [...eye, ...target, lens].map((value) => value.toFixed(5)).join() + w + "x" + h;
-        if (now === drawn || !w || !h) return;
-        drawn = now;
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-        const seen = looks(eye, target);
-        gl.uniform2f(at.lens, (lens * w) / h, lens);
-        gl.uniform3f(at.eye, eye[0], eye[1], eye[2] + model.high / 2); // from the ground
-        ["right", "up", "ahead"].forEach((name) => gl.uniform3f(at[name], ...seen[name]));
-        gl.depthMask(true);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.uniform1f(at.solid, 1);
-        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
-        gl.depthMask(false);
-        gl.uniform1f(at.solid, 0);
-        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
+        const seen = wheels([eye[0], eye[1], eye[2] + model.high / 2], [target[0], target[1], target[2] + model.high / 2]);
+        const unit = frame.clientHeight / (2 * lens);
+        // Both wheels on the ground: seen from another height, the line between them has another slope.
+        const lean = ((seen.way[1] - size * taken.way[1]) * taken.way[0]) / (taken.way[0] ** 2 + 0.003);
+        const x = seen.middle[0] + size * (left - taken.middle[0]);
+        const y = seen.middle[1] + size * (top - taken.middle[1]) + lean * (left - taken.middle[0]);
+        Object.assign(photo.style, {
+            width: `${(right - left) * size * unit}px`, height: `${(top - bottom) * size * unit}px`,
+            transform: `matrix(1, ${-lean / size}, 0, 1, ${frame.clientWidth / 2 + x * unit}, ${frame.clientHeight / 2 - y * unit})`
+        });
     }
-    // From how high it is seen when the rest are seen from there.
-    const above = (rise) => clamp(level + (rise - first[1]) * 0.5, height - LOW, height + HIGH);
-    // Where the rest would be at that angle, and where this one is instead.
-    function place({ turn, rise, far, target }) {
-        last = { turn, rise, far, target };
-        const side = azimuth + (left + right) / 2 + ((right - left) / 2) * Math.sin(SWING * (turn - first[0]));
-        const up = above(rise);
-        const eye = [Math.cos(side) * Math.cos(up), Math.sin(side) * Math.cos(up), Math.sin(up)].map((value, axis) => value * distance + target[axis]);
+    // turn and target are where the others are seen from and what they look at. This one only comes closer: the eye stays where it is and looks at that point of the picture.
+    function place({ turn, far, target }) {
+        last = { turn, far, target };
+        const aside = target[1] * Math.cos(turn) - target[0] * Math.sin(turn);
+        const spot = [-Math.sin(side) * aside, Math.cos(side) * aside, target[2]];
         const lens = (half * far) / distance;
-        if (frame.classList.contains("is-lit")) floor.draw(eye, target, lens);
-        draw(eye, target, lens);
+        if (frame.classList.contains("is-lit")) floor.draw(stood, spot, lens);
+        draw(stood, spot, lens);
     }
-    const again = () => { if (last) { drawn = ""; place(last); } };
     const nothing = () => {};
     const it = {
-        model, frame, away: false, place, above, relief: true,
-        lit: () => floor.built().then((can) => { if (can && !over) { frame.classList.add("is-lit"); again(); } }),
+        model, frame, away: false, place, above: () => rise, relief: true,
+        after(old) { waited = old; requestAnimationFrame(land); }, // old: the photo that was in its place. By the next frame this one has its size
+        lit: () => floor.built().then((can) => { if (can && !over) { frame.classList.add("is-lit"); if (last) place(last); } }),
         async start() {
             onLoad(0.15);
-            const small = frame.clientWidth * (window.devicePixelRatio || 1) < 900 ? "-small" : "";
-            const [skin, deep] = await Promise.all([image(`${file}${small}.webp`), image(`${file}-deep.webp`)]);
+            photo.src = `/images/relief/${model.id.replace(".", "-")}${frame.clientWidth * (window.devicePixelRatio || 1) < 900 ? "-small" : ""}.webp`;
+            await photo.decode();
             if (over) return;
             onLoad(0.8);
-            prepare(skin, deep);
             await it.lit();
         },
         quiet: async () => {}, pose: async () => false, read: async () => null, mesh: async () => null,
         stand: nothing, hold: nothing, shine: nothing, touched: nothing, wake: nothing, plain: nothing, dress: nothing, bare: nothing, hush: nothing,
-        gone() { over = true; count = 0; floor.gone(); gl?.getExtension("WEBGL_lose_context")?.loseContext(); }
+        gone() { over = true; floor.gone(); }
     };
     return it;
 }
-// Of all the turns that show it from the same side, the one that goes on the way the hand does. And how far the hand can take it.
-const nearest = (turn, start) => start + Math.asin(Math.sin(SWING * (turn - start))) / SWING;
-const most = Math.PI / 2 / SWING;
 
-export { relief, nearest, most };
+export { relief };

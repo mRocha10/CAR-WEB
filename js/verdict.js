@@ -28,7 +28,8 @@ function sentences(group) {
     const word = { price: t("price", "precio"), sec: t("pace", "aceleración"), fuel: fuel === "range" ? t("range", "autonomía") : t("economy", "consumo"), cargo: t("space", "maletero"), hp: t("power", "potencia"), top: t("top speed", "velocidad"), lbs: t("weight", "peso") };
     const measured = list(lead.four.filter((key) => (key === "fuel" ? fuel : both(key))).map((key) => word[key]));
     const wins = lead.wins[lead.index];
-    if (es) say.push(`En ${measured}, ${lead.index === null ? `quedan ${level(group)}` : `${the(group[lead.index])} <b>${group[lead.index].name}</b> gana en ${wins === lead.total ? "las" : `${count[wins]} de las`} ${count[lead.total]}`}.`);
+    if (!measured) say.push(t("We do not have the same figures for all of them, so nobody wins here.", "No tenemos las mismas cifras de todos, así que aquí no gana nadie."));
+    else if (es) say.push(`En ${measured}, ${lead.index === null ? `quedan ${level(group)}` : `${the(group[lead.index])} <b>${group[lead.index].name}</b> gana en ${wins === lead.total ? "las" : `${count[wins]} de las`} ${count[lead.total]}`}.`);
     else say.push(lead.index === null
         ? `On ${measured}, they come out level.`
         : `On ${measured}, the <b>${group[lead.index].name}</b> leads on ${wins === lead.total ? `all ${count[wins]}` : `${count[wins]} of the ${count[lead.total]}`}.`);
@@ -90,7 +91,8 @@ function reasons(group) {
 
 const choose = (group) => `<div class="choose" style="--cars:${group.length}">${reasons(group).map((say, index) => `<div><h3>${whole(`${t("Choose the", `Elige ${the(group[index])}`)} ${group[index].name} ${t("if", "si")}`)}</h3><ul>${say.map((text) => `<li>${whole(text)}</li>`).join("")}</ul></div>`).join("")}</div>`;
 
-function bars(group) {
+// only: the figures to show, when not all of them.
+function bars(group, only = null) {
     const fuel = economyKey(group);
     const keys = METRICS.filter((entry) => !entry.kinds || (group.some(isRide) && group.every((car) => car.hp >= 3))).map((entry) => entry.key).filter((key) => (["mpg", "mpge", "range"].includes(key) ? key === fuel : true));
     const row = (key) => {
@@ -108,8 +110,8 @@ function bars(group) {
     const why = lone ? t("Economy or range<small>", "Consumo o autonomía<small>") : tests(group) ? t("Electric range<small>Different tests", "Autonomía eléctrica<small>Pruebas distintas") : economyKey(known) ? `${metric(economyKey(known)).label}<small>` : t("Economy<small>Different units", "Consumo<small>Unidades distintas");
     const mixed = known.length ? `<div class="bar"><h3>${why}</small></h3><ul>${group.map((car) => `<li><span>${car.name}</span>${known.includes(car) ? `<div class="bar__track"><b>${economy(car)}</b></div>` : `<span class="bar__none">${t("Not listed", "Sin dato")}</span>`}</li>`).join("")}</ul></div>` : "";
     // A figure nobody in the group has says nothing.
-    const html = keys.filter((key) => group.some((car) => figure(key, car, group) !== null)).map(row);
-    if (!fuel) html.splice(5, 0, mixed);
+    const html = keys.filter((key) => (!only || only.includes(key)) && group.some((car) => figure(key, car, group) !== null)).map(row);
+    if (!fuel && !only) html.splice(5, 0, mixed);
     return `<div class="bars">${html.join("")}</div>`;
 }
 
@@ -167,10 +169,28 @@ const sizeText = (car) => (!car.L ? t("Not listed", "Sin dato") : !car.W || !car
 const liters = (value) => `${number(units.liters(value))} litros`;
 const cargoText = (car) => (car.cargo === null ? t("Not listed", "Sin dato") : es ? (car.cargo3 !== null ? `${liters(car.cargo)} con la tercera fila plegada, ${liters(car.cargo3)} con todas las plazas en uso` : `${liters(car.cargo)}${car.bed ? " en la caja" : ""}`) : car.cargo3 !== null ? `${car.cargo} cu ft with the third row folded, ${car.cargo3} cu ft with every seat up` : `${car.cargo} cu ft${car.bed ? " in the bed" : ""}`);
 
+// Motorcycles and e-scooters fit in any garage. What matters is how much they take up and how high the seat is.
+const BIG = [["L", t("Length", "Largo")], ["seat", t("Seat height", "Altura del asiento")], ["H", t("Height", "Alto")], ["W", t("Width", "Ancho")]];
+function big(group) {
+    const known = BIG.filter(([key]) => group.filter((car) => car[key]).length > 1).slice(0, 3);
+    if (!known.length) return "";
+    return `<section class="section" id="fits"><div class="wrap"><div class="section__head section__head--split"><h2>${t("How big they are", "Cómo son de grandes")}</h2><p class="lead">${t("A longer one takes up more when you park, and a lower seat makes it easier to put your feet down.", "Una más larga ocupa más al aparcar, y con el asiento más bajo llegas mejor al suelo.")}</p></div><div class="panel"><div class="sizes sizes--own" style="--sizes:${known.length}">${known.map(([key, label]) => {
+        const top = Math.max(...group.map((car) => car[key] || 0));
+        return `<div class="size"><h3>${label}</h3><ul>${group.map((car) => `<li><span>${car.name}</span><i style="--v:${((car[key] || 0) / top).toFixed(4)}"></i><b>${car[key] ? (key === "seat" ? seatText(car) : inches(car[key])) : t("Not listed", "Sin dato")}</b></li>`).join("")}</ul></div>`;
+    }).join("")}</div></div></div></section>`;
+}
+
+// In Spanish, where the prices come from: euros when every one has a price in Spain, and dollars for all of them when one does not.
+const said = (group) => {
+    if (!es || group.every(isRide)) return "";
+    const without = group.filter((car) => !car.eur && car.price !== null);
+    if (without.length) return without.length < group.length ? ` Los precios salen en dólares porque ${list(without.map((car) => `${the(car)} ${car.name}`))} no ${without.length > 1 ? "tienen" : "tiene"} precio en España.` : " Los precios son de lista en Estados Unidos, en dólares.";
+    return ` El precio de los coches es el valor medio que da Hacienda en 2026 a uno con menos de un año, con impuestos: la tarifa de uno nuevo suele ser más alta. Basado en datos de la <a href="https://www.boe.es">Agencia Estatal Boletín Oficial del Estado</a>.`;
+};
 // Everything under the photos.
 const results = (group, garage = GARAGE) => `<section class="section" id="which"><div class="wrap"><div class="section__head"><h2>${t("Which one is for you", "Cuál es para ti")}</h2><div class="said">${sentences(group).map((text) => `<p>${whole(text)}</p>`).join("")}</div></div>${choose(group)}</div></section>
 <section class="section" id="figures"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Figure by figure", "Cifra a cifra")}</h2><p class="lead">${t("The better figure is in green. When there is no green, they are level or cannot be ranked.", "La mejor cifra va en verde. Si no hay verde, están empatados o no se pueden comparar.")}</p></div>${bars(group)}</div></section>
-<section class="section" id="fits"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Will it fit in your garage?", "¿Cabe en tu garaje?")}</h2><p class="lead">${t("Measure yours from wall to wall and up to the open door. Widths do not count the mirrors, and you still need room to get out.", "Mide el tuyo de pared a pared y hasta la puerta abierta. El ancho no cuenta los retrovisores, y necesitas sitio para salir.")}</p></div><div class="panel">${garageForm(garage)}<div data-sizes aria-live="polite">${sizes(group, garage)}</div></div></div></section>
-<section class="section" id="details"><div class="wrap"><div class="section__head"><h2>${t("Everything else", "Todo lo demás")}</h2></div>${details(group)}<p class="note" style="margin-top:1.25rem">${group.some(isRide) ? t("Figures are a guide. Weights are ready to ride unless the page of the model says otherwise. They change with year, market and version, so confirm them with the maker or dealer. The page of each one lists where its figures come from.", "Las cifras son orientativas. El peso es con todo lleno, salvo que la ficha diga otra cosa. Cambian con el año, el país y la versión: confírmalas con la marca. La página de cada modelo enlaza de dónde salen.") : t("Figures are a guide and include past models. Cargo is with the rear seats up and any third row folded. They change with year, market and trim, so confirm them with the manufacturer or dealer. Each car's page lists where its figures come from.", "Las cifras son orientativas e incluyen modelos de otros años. El maletero se mide con los asientos traseros puestos y la tercera fila plegada. Cambian con el año, el país y el acabado: confírmalas con la marca. La página de cada coche enlaza de dónde salen.")}</p></div></section>`;
+${group.every(isRide) ? big(group) : `<section class="section" id="fits"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Will it fit in your garage?", "¿Cabe en tu garaje?")}</h2><p class="lead">${t("Measure yours from wall to wall and up to the open door. Widths do not count the mirrors, and you still need room to get out.", "Mide el tuyo de pared a pared y hasta la puerta abierta. El ancho no cuenta los retrovisores, y necesitas sitio para salir.")}</p></div><div class="panel">${garageForm(garage)}<div data-sizes aria-live="polite">${sizes(group, garage)}</div></div></div></section>`}
+<section class="section" id="details"><div class="wrap"><div class="section__head"><h2>${t("Everything else", "Todo lo demás")}</h2></div>${details(group)}<p class="note" style="margin-top:1.25rem">${group.some(isRide) ? t("Figures are a guide. Weights are ready to ride unless the page of the model says otherwise. They change with year, market and version, so confirm them with the maker or dealer. The page of each one lists where its figures come from.", "Las cifras son orientativas. El peso es con todo lleno, salvo que la ficha diga otra cosa. Cambian con el año, el país y la versión: confírmalas con la marca. La página de cada modelo enlaza de dónde salen.") : t("Figures are a guide and include past models. Cargo is with the rear seats up and any third row folded. They change with year, market and trim, so confirm them with the manufacturer or dealer. Each car's page lists where its figures come from.", "Las cifras son orientativas e incluyen modelos de otros años. El maletero se mide con los asientos traseros puestos y la tercera fila plegada. Cambian con el año, el país y el acabado: confírmalas con la marca. La página de cada coche enlaza de dónde salen.")}${said(group)}</p></div></section>`;
 
-export { dollars, whole, sentences, reasons, choose, bars, fit, sizes, garageForm, GARAGE, LIMITS, details, sizeText, cargoText, seatText, she, the, ofThe, results };
+export { dollars, whole, sentences, reasons, choose, bars, fit, sizes, garageForm, GARAGE, LIMITS, details, sizeText, cargoText, seatText, she, the, ofThe, results, big };

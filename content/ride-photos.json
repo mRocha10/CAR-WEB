@@ -1,90 +1,2576 @@
 {
- "yamaha.mt125": {"by": "Cjp24", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-125_(1).jpg", "title": "Yamaha MT-125 (1)"},
- "yamaha.mt07": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_MT-07_Y-AMT.jpg", "title": "2025 Yamaha MT-07 Y-AMT", "shows": ["MT-07 with the Y-AMT automatic gearbox", "MT-07 con el cambio automático Y-AMT"]},
- "yamaha.mt09": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg", "title": "2024 Yamaha MT-09"},
- "yamaha.r7": {"by": "Alexandre Prevot from Nancy, France", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R7_(55048319395).jpg", "title": "Yamaha YZF-R7 (55048319395)"},
- "yamaha.r9": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_YZF-R9.jpg", "title": "2025 Yamaha YZF-R9"},
- "yamaha.r1": {"by": "Daniel Hartwig from San Mateo, CA, USA", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Quail_Motorcycle_Gathering_2015_(17132911274).jpg", "title": "Quail Motorcycle Gathering 2015 (17132911274)", "shows": ["2015 YZF-R1", "YZF-R1 de 2015"]},
- "yamaha.tenere700": {"by": "Wikisympathisant", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:06-2024_Yamaha_Rally_Tenere_700_side.jpg", "title": "06-2024 Yamaha Rally Tenere 700 side", "shows": ["Ténéré 700 Rally", "Ténéré 700 Rally"]},
- "yamaha.tracer9": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2026_Yamaha_Tracer_9_GT.jpg", "title": "2026 Yamaha Tracer 9 GT", "shows": ["Tracer 9 GT", "Tracer 9 GT"]},
- "yamaha.xsr700": {"by": "Txemari. (Navarra). from Navarra, España", "licence": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XSR._(52881728143-resized).jpg", "title": "Yamaha XSR. (52881728143-resized)"},
- "yamaha.nmax125": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_NMAX_155_Standard.jpg", "title": "2025 Yamaha NMAX 155 Standard", "shows": ["NMAX 155, its twin with a bigger engine", "NMAX 155, su gemela con más motor"]},
- "yamaha.xmax300": {"by": "HC Lin", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XMAX_right_side_and_Saisiyat_Museum,_Miao-Li_County_20220602.jpg", "title": "Yamaha XMAX right side and Saisiyat Museum, Miao-Li County 20220602", "shows": ["2022 XMAX 300", "XMAX 300 de 2022"]},
- "yamaha.tmax": {"by": "Corvettec6r", "licence": "CC BY 4.0", "page": "https://commons.wikimedia.org/w/index.php?curid=168421788", "title": "2025 Yamaha TMAX 560"},
- "honda.cb125r": {"by": "Luenibaer", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_CB125R.jpg", "title": "Honda CB125R"},
- "honda.cb500hornet": {"by": "MotorideSA", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_CB500_Hornet_2026.jpg", "title": "Honda CB500 Hornet 2026"},
- "honda.cb650r": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_CB650R_E-Clutch.jpg", "title": "2023 Honda CB650R E-Clutch"},
- "honda.cb750hornet": {"by": "802xr", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_CB750_Hornet_2027.jpg", "title": "Honda CB750 Hornet 2027"},
- "honda.cbr600rr": {"by": "Aethonatic", "licence": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR600RR_(VX24_USM)_-_25_April_2026.jpg", "title": "Honda CBR600RR (VX24 USM) - 25 April 2026"},
- "honda.fireblade": {"by": "TheMalsa", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR1000_RR_SP.jpg", "title": "Honda CBR1000 RR SP", "shows": ["2014 CBR1000RR Fireblade SP", "CBR1000RR Fireblade SP de 2014"]},
- "honda.africatwin": {"by": "Rainmaker47", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_crf1000_africa_twin_tokyo.JPG", "title": "Honda crf1000 africa twin tokyo", "shows": ["earlier CRF1000L Africa Twin", "Africa Twin CRF1000L, la anterior"]},
- "honda.transalp": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_XL750_Transalp.jpg", "title": "2023 Honda XL750 Transalp"},
- "honda.nc750x": {"by": "AndreasMacher", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_NC750XD_RH09.jpg", "title": "Honda NC750XD RH09"},
- "honda.goldwing": {"by": "Tarrakaner", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_Gold_Wing_GL_1800_(SC79_-_2018).jpg", "title": "Honda Gold Wing GL 1800 (SC79 - 2018)", "shows": ["2018 Gold Wing", "Gold Wing de 2018"]},
- "honda.rebel500": {"by": "Luchs Later", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_Portray.jpg", "title": "Honda CMX500 Rebel Portray"},
- "honda.supercub": {"by": "Chanokchon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2026_Honda_C125_ABS.jpg", "title": "2026 Honda C125 ABS"},
- "honda.sh125": {"by": "Wertywert73", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_SH_125_JF41_.jpg", "title": "Honda SH 125 JF41 ", "shows": ["earlier SH125i", "SH125i anterior"]},
- "honda.pcx125": {"by": "GT1976", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2017-09-12_(109)_Honda_PCX_at_Bahnhof_St._P%C3%B6lten,_Austria.jpg", "title": "2017-09-12 (109) Honda PCX at Bahnhof St. Pölten, Austria", "shows": ["2017 PCX125", "PCX125 de 2017"]},
- "honda.forza350": {"by": "Forza13e", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:HONDA_FORZA_MF13.jpg", "title": "HONDA FORZA MF13", "shows": ["Forza 300, the model before it", "Forza 300, el modelo anterior"]},
- "honda.xadv": {"by": "Corvettec6r", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Honda_X-ADV_In_Solofra.jpg", "title": "Honda X-ADV In Solofra"},
- "kawasaki.ninja500": {"by": "サフィル", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_400_KRT_SlantView.jpg", "title": "Kawasaki Ninja 400 KRT SlantView", "shows": ["Ninja 400, the model before it", "Ninja 400, el modelo anterior"]},
- "kawasaki.zx6r": {"by": "Thesupermat", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-6R_-_2018_-_Mondial_de_l%27Automobile_de_Paris_2018_-_003.jpg", "title": "Kawasaki Ninja ZX-6R - 2018 - Mondial de l'Automobile de Paris 2018 - 003", "shows": ["2018 Ninja ZX-6R", "Ninja ZX-6R de 2018"]},
- "kawasaki.z650": {"by": "Gamemaster669", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z650_schwarz_2020.jpg", "title": "Kawasaki Z650 schwarz 2020", "shows": ["2020 Z650", "Z650 de 2020"]},
- "kawasaki.z900": {"by": "T.doi.z900", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:KawasakiZ900.jpg", "title": "KawasakiZ900"},
- "kawasaki.versys650": {"by": "Patryk Duszkiewicz", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rzesz%C3%B3w_(WSPiA)_-_X_Podkarpackie_M%C5%82odzie%C5%BCowe_%C5%9Awi%C4%99to_Bezpiecze%C5%84stwa_25.jpg", "title": "Rzeszów (WSPiA) - X Podkarpackie Młodzieżowe Święto Bezpieczeństwa 25", "shows": ["Versys 650 from before 2022", "Versys 650 anterior a 2022"]},
- "kawasaki.vulcans": {"by": "Wikithulhu", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:KawasakiVulcanS2020.jpg", "title": "KawasakiVulcanS2020", "shows": ["2020 Vulcan S", "Vulcan S de 2020"]},
- "kawasaki.w800": {"by": "Cjp24", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_W800_(1).jpg", "title": "Kawasaki W800 (1)", "shows": ["earlier W800", "W800 anterior"]},
- "suzuki.sv650": {"by": "Tokumeigakarinoaoshima", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Osaka_Motor_Show_2015_(130)_-_Suzuki_SV650A.JPG", "title": "Osaka Motor Show 2015 (130) - Suzuki SV650A", "shows": ["2015 SV650", "SV650 de 2015"]},
- "suzuki.gsx8s": {"by": "Matti Blume", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-8S,_Auto_2024,_Zurich_(PANA0820).jpg", "title": "Suzuki GSX-8S, Auto 2024, Zurich (PANA0820)"},
- "suzuki.vstrom800": {"by": "GIM - Giri in Moto", "licence": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(3).jpg", "title": "Suzuki V-Strom 800DE (3)"},
- "suzuki.gsxr1000": {"by": "Thesupermat", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Suzuki_-_GSX-R_1000_-_008.jpg", "title": "Paris - Salon de la moto 2011 - Suzuki - GSX-R 1000 - 008", "shows": ["2011 GSX-R1000", "GSX-R1000 de 2011"]},
- "suzuki.hayabusa": {"by": "George E. Koronaios", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Hayabusa_in_Athens_on_10-28-2023.jpg", "title": "Suzuki Hayabusa in Athens on 10-28-2023", "shows": ["second-generation Hayabusa", "Hayabusa de segunda generación"]},
- "suzuki.burgman400": {"by": "Sharon Hahn Darlin", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lisbon,_Portugal_(Sharon_Hahn_Darlin)_mota.jpg", "title": "Lisbon, Portugal (Sharon Hahn Darlin) mota", "shows": ["earlier Burgman 400", "Burgman 400 anterior"]},
- "bmw.r1300gs": {"by": "Alexander Migl", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:BMW_R1300GS_IMG_6328.jpg", "title": "BMW R1300GS IMG 6328"},
- "bmw.s1000rr": {"by": "Wikisympathisant", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2022-05_BMW_M_Motorrad_S1000RR.jpg", "title": "2022-05 BMW M Motorrad S1000RR"},
- "bmw.r12ninet": {"by": "George E. Koronaios", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:BMW_R_nine_T_in_Athens_on_10-28-2023.jpg", "title": "BMW R nine T in Athens on 10-28-2023", "shows": ["R nineT, the model before it", "R nineT, el modelo anterior"]},
- "bmw.r18": {"by": "Joergens.mi", "licence": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:BMW_R18_First_Edition_jm135871.jpg", "title": "BMW R18 First Edition jm135871", "shows": ["R 18 First Edition", "R 18 First Edition"]},
- "bmw.c400gt": {"by": "Kaule79", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:BMW_C_400_GT_-_Javagr%C3%BCn_metallic.jpg", "title": "BMW C 400 GT - Javagrün metallic"},
- "bmw.ce04": {"by": "User \"Romiman\"", "licence": "CC BY-SA 3.0 de", "page": "https://commons.wikimedia.org/wiki/File:BMW_CE_04.jpeg", "title": "BMW CE 04"},
- "ducati.monster": {"by": "Nicholas Gemini", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ducati_Monster_in_2024.jpg", "title": "Ducati Monster in 2024", "shows": ["2024 Monster", "Monster de 2024"]},
- "ducati.scrambler": {"by": "Frank Schwichtenberg", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Ducati_Scrambler_Icon_803_CC_%E2%80%93_Hamburger_Motorrad_Tage_2015_01.jpg", "title": "Ducati Scrambler Icon 803 CC – Hamburger Motorrad Tage 2015 01", "shows": ["2015 Scrambler", "Scrambler de 2015"]},
- "ducati.multistrada": {"by": "Thesupermat", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_1260_Pikes_Peak_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg", "title": "Ducati Multistrada 1260 Pikes Peak - Mondial de l'Automobile de Paris 2018 - 001", "shows": ["Multistrada 1260 Pikes Peak", "Multistrada 1260 Pikes Peak"]},
- "ducati.desertx": {"by": "Artem Lepesin", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ducati_DesertX_in_Barcelona.jpg", "title": "Ducati DesertX in Barcelona"},
- "ducati.diavelv4": {"by": "Auge=mit", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ducati_Diavel_02_noBG.jpg", "title": "Ducati Diavel 02 noBG", "shows": ["Diavel 1260, the model before it", "Diavel 1260, el modelo anterior"]},
- "ducati.streetfighter": {"by": "crudmucosa", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Ducati_Streetfighter_V4_Lamborghini_Made_to_Match_(53520068054).jpg", "title": "Ducati Streetfighter V4 Lamborghini Made to Match (53520068054)", "shows": ["Streetfighter V4 Lamborghini edition", "Streetfighter V4 edición Lamborghini"]},
- "ducati.panigalev4": {"by": "Earthshaker13", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ducati_Panigale_V4R_at_EICMA_-_left_view.jpg", "title": "Ducati Panigale V4R at EICMA - left view", "shows": ["Panigale V4 R", "Panigale V4 R"]},
- "ktm.390duke": {"by": "Riottoso", "licence": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:KTM_Duke_390_my_2021.jpeg", "title": "KTM Duke 390 my 2021", "shows": ["2021 390 Duke", "390 Duke de 2021"]},
- "ktm.superduke": {"by": "Cjp24", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R,_right_view.jpg", "title": "KTM 1290 Super Duke R, right view", "shows": ["1290 Super Duke R, the model before it", "1290 Super Duke R, el modelo anterior"]},
- "triumph.speed400": {"by": "Corvettec6r", "licence": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_400.jpg", "title": "Triumph Speed 400"},
- "triumph.trident660": {"by": "Highbrow", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Triumph_Trident_660_Silver_Ice_Diablo_Red.jpg", "title": "Triumph Trident 660 Silver Ice Diablo Red"},
- "triumph.streettriple": {"by": "Darktiger0512", "licence": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Triumph_Street_Triple_765_RS_(2022).jpg", "title": "Triumph Street Triple 765 RS (2022)", "shows": ["2022 Street Triple 765 RS", "Street Triple 765 RS de 2022"]},
- "triumph.bonneville": {"by": "Addvisor", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Triumph_Bonneville_(CH)_01.jpg", "title": "Triumph Bonneville (CH) 01", "shows": ["earlier Bonneville", "Bonneville anterior"]},
- "triumph.tiger900": {"by": "Corvettec6r", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900.jpg", "title": "Triumph Tiger 900"},
- "triumph.rocket3": {"by": "Cjp24", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Triumph_Rocket_3R_(1).jpg", "title": "Triumph Rocket 3R (1)", "shows": ["Rocket 3 R", "Rocket 3 R"]},
- "harley.nightster": {"by": "Chris Woodrich", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Nightster_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg", "title": "Harley-Davidson Nightster parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02"},
- "harley.sportsters": {"by": "Bengt Nyman from Vaxholm, Sweden", "licence": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:NZ7_0026_(52366690383).jpg", "title": "NZ7 0026 (52366690383)"},
- "harley.fatboy": {"by": "Nitot", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg", "title": "Harley Davidson Fat Boy 2018 FLFBS", "shows": ["2018 Fat Boy", "Fat Boy de 2018"]},
- "harley.streetglide": {"by": "Chris Woodrich", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02_02.jpg", "title": "Harley-Davidson Street Glide parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02 02"},
- "harley.panamerica": {"by": "Frank Schwichtenberg", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Hamburg_Harley_Days_2022_06.jpg", "title": "Hamburg Harley Days 2022 06", "shows": ["2022 Pan America of the Hamburg fire service", "Pan America de 2022 de los bomberos de Hamburgo"]},
- "royalenfield.classic350": {"by": "Samihasib", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350_(2017_Model_Year).jpg", "title": "Royal Enfield Classic 350 (2017 Model Year)", "shows": ["2017 Classic 350", "Classic 350 de 2017"]},
- "royalenfield.himalayan": {"by": "Rouv1505", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Royal-Enfield-Himalayan-450.jpg", "title": "Royal-Enfield-Himalayan-450"},
- "royalenfield.interceptor": {"by": "Cjp24", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Interceptor_(1).jpg", "title": "Royal Enfield Interceptor (1)"},
- "royalenfield.continental": {"by": "Kiranpawar3210", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Continental_GT_650.jpg", "title": "Royal Enfield Continental GT 650"},
- "aprilia.rs660": {"by": "Cjp24", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aprilia_RS_660_(1).jpg", "title": "Aprilia RS 660 (1)"},
- "aprilia.tuareg": {"by": "Makoia", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuareg_660_(bearb_Sp).jpg", "title": "Aprilia Tuareg 660 (bearb Sp)"},
- "aprilia.rsv4": {"by": "Retired electrician", "licence": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Aprilia_RSV4,_June_2025_01.jpg", "title": "Moscow, Aprilia RSV4, June 2025 01"},
- "vespa.primavera": {"by": "Wikisympathisant", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:08-2024_Vespa_Primavera_Alter-Markt_Potsdam.jpg", "title": "08-2024 Vespa Primavera Alter-Markt Potsdam"},
- "vespa.gts": {"by": "George E. Koronaios", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Vespa_Gts_Super_300_Red_in_Athens_on_11-1-2023.jpg", "title": "Vespa Gts Super 300 Red in Athens on 11-1-2023", "shows": ["GTS 300, the model before it", "GTS 300, el modelo anterior"]},
- "motoguzzi.v7": {"by": "Luca Boldrini", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V7_III_Stone.jpg", "title": "Moto Guzzi V7 III Stone", "shows": ["V7 III Stone, the model before it", "V7 III Stone, el modelo anterior"]},
- "motoguzzi.v85": {"by": "Limorias", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V85_Atacama_Gray.jpg", "title": "Moto Guzzi V85 Atacama Gray"},
- "husqvarna.svartpilen": {"by": "Cjp24", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Husqvarna_Svartpilen_125_(1).jpg", "title": "Husqvarna Svartpilen 125 (1)", "shows": ["Svartpilen 125, its small sister", "Svartpilen 125, su hermana pequeña"]},
- "husqvarna.vitpilen": {"by": "Chris Olszewski", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Husqvarna_Vitpilen_401_in_Brisbane.jpg", "title": "Husqvarna Vitpilen 401 in Brisbane", "shows": ["previous Vitpilen 401", "Vitpilen 401 anterior"]},
- "benelli.trk502": {"by": "RL GNZLZ", "licence": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_502X.jpg", "title": "Benelli TRK 502X", "shows": ["TRK 502 X", "TRK 502 X"]},
- "silence.s01": {"by": "INES136", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:S01_negra.jpg", "title": "S01 negra"},
- "zero.dsrx": {"by": "Matti Blume", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Zero_DSRX,_BAS_24,_Brussels_(P1170324-RR).jpg", "title": "Zero DSRX, BAS 24, Brussels (P1170324-RR)"},
- "livewire.one": {"by": "Auge=mit", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_LiveWire_right_noBG.jpg", "title": "Harley Davidson LiveWire right noBG", "shows": ["Harley-Davidson LiveWire, its first name", "Harley-Davidson LiveWire, su primer nombre"]},
- "peugeot.xp400": {"by": "MotorideSA", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Peugeot_XP400_LIP_Limited_Edition.jpg", "title": "Peugeot XP400 LIP Limited Edition", "shows": ["XP400 LIP special edition", "XP400, edición especial LIP"]},
- "kymco.agility": {"by": "GT1976", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2017-09-19_(236)_Kymco_scooter_at_Bahnhof_Neumarkt_an_der_Ybbs-Karlsbach.jpg", "title": "2017-09-19 (236) Kymco scooter at Bahnhof Neumarkt an der Ybbs-Karlsbach", "shows": ["2017 Agility City", "Agility City de 2017"]},
- "piaggio.liberty": {"by": "Wikisympathisant", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Barcelona_Piaggio_Liberty-S_2023-08.jpg", "title": "Barcelona Piaggio Liberty-S 2023-08", "shows": ["Liberty S", "Liberty S"]},
- "piaggio.mp3": {"by": "Corvettec6r", "licence": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Piaggio_MP3_530_HPE_in_Avellino.jpg", "title": "Piaggio MP3 530 HPE in Avellino", "shows": ["MP3 530 HPE", "MP3 530 HPE"]}
+  "yamaha.mt125": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-125_(1).jpg",
+    "title": "Yamaha MT-125 (1)"
+  },
+  "yamaha.mt07": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_MT-07_Y-AMT.jpg",
+    "title": "2025 Yamaha MT-07 Y-AMT",
+    "shows": [
+      "MT-07 with the Y-AMT automatic gearbox",
+      "MT-07 con el cambio automático Y-AMT"
+    ]
+  },
+  "yamaha.mt09": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg",
+    "title": "2024 Yamaha MT-09"
+  },
+  "yamaha.r7": {
+    "by": "Alexandre Prevot",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R7_(55048319395).jpg",
+    "title": "Yamaha YZF-R7 (55048319395)"
+  },
+  "yamaha.r9": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_YZF-R9.jpg",
+    "title": "2025 Yamaha YZF-R9"
+  },
+  "yamaha.r1": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Quail_Motorcycle_Gathering_2015_(17132911274).jpg",
+    "title": "Quail Motorcycle Gathering 2015 (17132911274)",
+    "shows": [
+      "2015 YZF-R1",
+      "YZF-R1 de 2015"
+    ]
+  },
+  "yamaha.tenere700": {
+    "by": "Wikisympathisant",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:06-2024_Yamaha_Rally_Tenere_700_side.jpg",
+    "title": "06-2024 Yamaha Rally Tenere 700 side",
+    "shows": [
+      "Ténéré 700 Rally",
+      "Ténéré 700 Rally"
+    ]
+  },
+  "yamaha.tracer9": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2026_Yamaha_Tracer_9_GT.jpg",
+    "title": "2026 Yamaha Tracer 9 GT",
+    "shows": [
+      "Tracer 9 GT",
+      "Tracer 9 GT"
+    ]
+  },
+  "yamaha.xsr700": {
+    "by": "Txemari",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XSR._(52881728143-resized).jpg",
+    "title": "Yamaha XSR. (52881728143-resized)"
+  },
+  "yamaha.nmax125": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_NMAX_155_Standard.jpg",
+    "title": "2025 Yamaha NMAX 155 Standard",
+    "shows": [
+      "NMAX 155, its twin with a bigger engine",
+      "NMAX 155, su gemela con más motor"
+    ]
+  },
+  "yamaha.xmax300": {
+    "by": "HC Lin",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XMAX_right_side_and_Saisiyat_Museum,_Miao-Li_County_20220602.jpg",
+    "title": "Yamaha XMAX right side and Saisiyat Museum, Miao-Li County 20220602",
+    "shows": [
+      "2022 XMAX 300",
+      "XMAX 300 de 2022"
+    ]
+  },
+  "yamaha.tmax": {
+    "by": "Corvettec6r",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=168421788",
+    "title": "2025 Yamaha TMAX 560"
+  },
+  "honda.cb125r": {
+    "by": "Luenibaer",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB125R.jpg",
+    "title": "Honda CB125R"
+  },
+  "honda.cb500hornet": {
+    "by": "MotorideSA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB500_Hornet_2026.jpg",
+    "title": "Honda CB500 Hornet 2026"
+  },
+  "honda.cb650r": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_CB650R_E-Clutch.jpg",
+    "title": "2023 Honda CB650R E-Clutch"
+  },
+  "honda.cb750hornet": {
+    "by": "802xr",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB750_Hornet_2027.jpg",
+    "title": "Honda CB750 Hornet 2027"
+  },
+  "honda.cbr600rr": {
+    "by": "Aethonatic",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR600RR_(VX24_USM)_-_25_April_2026.jpg",
+    "title": "Honda CBR600RR (VX24 USM) - 25 April 2026"
+  },
+  "honda.fireblade": {
+    "by": "TheMalsa",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR1000_RR_SP.jpg",
+    "title": "Honda CBR1000 RR SP",
+    "shows": [
+      "2014 CBR1000RR Fireblade SP",
+      "CBR1000RR Fireblade SP de 2014"
+    ]
+  },
+  "honda.africatwin": {
+    "by": "Rainmaker47",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_crf1000_africa_twin_tokyo.JPG",
+    "title": "Honda crf1000 africa twin tokyo",
+    "shows": [
+      "earlier CRF1000L Africa Twin",
+      "Africa Twin CRF1000L, la anterior"
+    ]
+  },
+  "honda.transalp": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_XL750_Transalp.jpg",
+    "title": "2023 Honda XL750 Transalp"
+  },
+  "honda.nc750x": {
+    "by": "AndreasMacher",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_NC750XD_RH09.jpg",
+    "title": "Honda NC750XD RH09"
+  },
+  "honda.goldwing": {
+    "by": "Tarrakaner",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_Gold_Wing_GL_1800_(SC79_-_2018).jpg",
+    "title": "Honda Gold Wing GL 1800 (SC79 - 2018)",
+    "shows": [
+      "2018 Gold Wing",
+      "Gold Wing de 2018"
+    ]
+  },
+  "honda.rebel500": {
+    "by": "Luchs Later",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_Portray.jpg",
+    "title": "Honda CMX500 Rebel Portray"
+  },
+  "honda.supercub": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2026_Honda_C125_ABS.jpg",
+    "title": "2026 Honda C125 ABS"
+  },
+  "honda.sh125": {
+    "by": "Wertywert73",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_SH_125_JF41_.jpg",
+    "title": "Honda SH 125 JF41 ",
+    "shows": [
+      "earlier SH125i",
+      "SH125i anterior"
+    ]
+  },
+  "honda.pcx125": {
+    "by": "GT1976",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2017-09-12_(109)_Honda_PCX_at_Bahnhof_St._P%C3%B6lten,_Austria.jpg",
+    "title": "2017-09-12 (109) Honda PCX at Bahnhof St. Pölten, Austria",
+    "shows": [
+      "2017 PCX125",
+      "PCX125 de 2017"
+    ]
+  },
+  "honda.forza350": {
+    "by": "Forza13e",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:HONDA_FORZA_MF13.jpg",
+    "title": "HONDA FORZA MF13",
+    "shows": [
+      "Forza 300, the model before it",
+      "Forza 300, el modelo anterior"
+    ]
+  },
+  "honda.xadv": {
+    "by": "Corvettec6r",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_X-ADV_In_Solofra.jpg",
+    "title": "Honda X-ADV In Solofra"
+  },
+  "kawasaki.ninja500": {
+    "by": "サフィル",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_400_KRT_SlantView.jpg",
+    "title": "Kawasaki Ninja 400 KRT SlantView",
+    "shows": [
+      "Ninja 400, the model before it",
+      "Ninja 400, el modelo anterior"
+    ]
+  },
+  "kawasaki.zx6r": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-6R_-_2018_-_Mondial_de_l%27Automobile_de_Paris_2018_-_003.jpg",
+    "title": "Kawasaki Ninja ZX-6R - 2018 - Mondial de l'Automobile de Paris 2018 - 003",
+    "shows": [
+      "2018 Ninja ZX-6R",
+      "Ninja ZX-6R de 2018"
+    ]
+  },
+  "kawasaki.z650": {
+    "by": "Gamemaster669",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z650_schwarz_2020.jpg",
+    "title": "Kawasaki Z650 schwarz 2020",
+    "shows": [
+      "2020 Z650",
+      "Z650 de 2020"
+    ]
+  },
+  "kawasaki.z900": {
+    "by": "T.doi.z900",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KawasakiZ900.jpg",
+    "title": "KawasakiZ900"
+  },
+  "kawasaki.versys650": {
+    "by": "Patryk Duszkiewicz",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rzesz%C3%B3w_(WSPiA)_-_X_Podkarpackie_M%C5%82odzie%C5%BCowe_%C5%9Awi%C4%99to_Bezpiecze%C5%84stwa_25.jpg",
+    "title": "Rzeszów (WSPiA) - X Podkarpackie Młodzieżowe Święto Bezpieczeństwa 25",
+    "shows": [
+      "Versys 650 from before 2022",
+      "Versys 650 anterior a 2022"
+    ]
+  },
+  "kawasaki.vulcans": {
+    "by": "Wikithulhu",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KawasakiVulcanS2020.jpg",
+    "title": "KawasakiVulcanS2020",
+    "shows": [
+      "2020 Vulcan S",
+      "Vulcan S de 2020"
+    ]
+  },
+  "kawasaki.w800": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_W800_(1).jpg",
+    "title": "Kawasaki W800 (1)",
+    "shows": [
+      "earlier W800",
+      "W800 anterior"
+    ]
+  },
+  "suzuki.sv650": {
+    "by": "Tokumeigakarinoaoshima",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Osaka_Motor_Show_2015_(130)_-_Suzuki_SV650A.JPG",
+    "title": "Osaka Motor Show 2015 (130) - Suzuki SV650A",
+    "shows": [
+      "2015 SV650",
+      "SV650 de 2015"
+    ]
+  },
+  "suzuki.gsx8s": {
+    "by": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-8S,_Auto_2024,_Zurich_(PANA0820).jpg",
+    "title": "Suzuki GSX-8S, Auto 2024, Zurich (PANA0820)"
+  },
+  "suzuki.vstrom800": {
+    "by": "GIM - Giri in Moto",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(3).jpg",
+    "title": "Suzuki V-Strom 800DE (3)"
+  },
+  "suzuki.gsxr1000": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Suzuki_-_GSX-R_1000_-_008.jpg",
+    "title": "Paris - Salon de la moto 2011 - Suzuki - GSX-R 1000 - 008",
+    "shows": [
+      "2011 GSX-R1000",
+      "GSX-R1000 de 2011"
+    ]
+  },
+  "suzuki.hayabusa": {
+    "by": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Hayabusa_in_Athens_on_10-28-2023.jpg",
+    "title": "Suzuki Hayabusa in Athens on 10-28-2023",
+    "shows": [
+      "second-generation Hayabusa",
+      "Hayabusa de segunda generación"
+    ]
+  },
+  "suzuki.burgman400": {
+    "by": "Sharon Hahn Darlin",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lisbon,_Portugal_(Sharon_Hahn_Darlin)_mota.jpg",
+    "title": "Lisbon, Portugal (Sharon Hahn Darlin) mota",
+    "shows": [
+      "earlier Burgman 400",
+      "Burgman 400 anterior"
+    ]
+  },
+  "bmw.r1300gs": {
+    "by": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R1300GS_IMG_6328.jpg",
+    "title": "BMW R1300GS IMG 6328"
+  },
+  "bmw.s1000rr": {
+    "by": "Wikisympathisant",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-05_BMW_M_Motorrad_S1000RR.jpg",
+    "title": "2022-05 BMW M Motorrad S1000RR"
+  },
+  "bmw.r12ninet": {
+    "by": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R_nine_T_in_Athens_on_10-28-2023.jpg",
+    "title": "BMW R nine T in Athens on 10-28-2023",
+    "shows": [
+      "R nineT, the model before it",
+      "R nineT, el modelo anterior"
+    ]
+  },
+  "bmw.r18": {
+    "by": "Joergens.mi",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R18_First_Edition_jm135871.jpg",
+    "title": "BMW R18 First Edition jm135871",
+    "shows": [
+      "R 18 First Edition",
+      "R 18 First Edition"
+    ]
+  },
+  "bmw.c400gt": {
+    "by": "Kaule79",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_C_400_GT_-_Javagr%C3%BCn_metallic.jpg",
+    "title": "BMW C 400 GT - Javagrün metallic"
+  },
+  "bmw.ce04": {
+    "by": "User \"Romiman\"",
+    "licence": "CC BY-SA 3.0 de",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_CE_04.jpeg",
+    "title": "BMW CE 04"
+  },
+  "ducati.monster": {
+    "by": "Nicholas Gemini",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Monster_in_2024.jpg",
+    "title": "Ducati Monster in 2024",
+    "shows": [
+      "2024 Monster",
+      "Monster de 2024"
+    ]
+  },
+  "ducati.scrambler": {
+    "by": "Frank Schwichtenberg",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Scrambler_Icon_803_CC_%E2%80%93_Hamburger_Motorrad_Tage_2015_01.jpg",
+    "title": "Ducati Scrambler Icon 803 CC – Hamburger Motorrad Tage 2015 01",
+    "shows": [
+      "2015 Scrambler",
+      "Scrambler de 2015"
+    ]
+  },
+  "ducati.multistrada": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_1260_Pikes_Peak_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg",
+    "title": "Ducati Multistrada 1260 Pikes Peak - Mondial de l'Automobile de Paris 2018 - 001",
+    "shows": [
+      "Multistrada 1260 Pikes Peak",
+      "Multistrada 1260 Pikes Peak"
+    ]
+  },
+  "ducati.desertx": {
+    "by": "Artem Lepesin",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_DesertX_in_Barcelona.jpg",
+    "title": "Ducati DesertX in Barcelona"
+  },
+  "ducati.diavelv4": {
+    "by": "Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Diavel_02_noBG.jpg",
+    "title": "Ducati Diavel 02 noBG",
+    "shows": [
+      "Diavel 1260, the model before it",
+      "Diavel 1260, el modelo anterior"
+    ]
+  },
+  "ducati.streetfighter": {
+    "by": "crudmucosa",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Streetfighter_V4_Lamborghini_Made_to_Match_(53520068054).jpg",
+    "title": "Ducati Streetfighter V4 Lamborghini Made to Match (53520068054)",
+    "shows": [
+      "Streetfighter V4 Lamborghini edition",
+      "Streetfighter V4 edición Lamborghini"
+    ]
+  },
+  "ducati.panigalev4": {
+    "by": "Earthshaker13",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Panigale_V4R_at_EICMA_-_left_view.jpg",
+    "title": "Ducati Panigale V4R at EICMA - left view",
+    "shows": [
+      "Panigale V4 R",
+      "Panigale V4 R"
+    ]
+  },
+  "ktm.390duke": {
+    "by": "Riottoso",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:KTM_Duke_390_my_2021.jpeg",
+    "title": "KTM Duke 390 my 2021",
+    "shows": [
+      "2021 390 Duke",
+      "390 Duke de 2021"
+    ]
+  },
+  "ktm.superduke": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R,_right_view.jpg",
+    "title": "KTM 1290 Super Duke R, right view",
+    "shows": [
+      "1290 Super Duke R, the model before it",
+      "1290 Super Duke R, el modelo anterior"
+    ]
+  },
+  "triumph.speed400": {
+    "by": "Corvettec6r",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_400.jpg",
+    "title": "Triumph Speed 400"
+  },
+  "triumph.trident660": {
+    "by": "Highbrow",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Trident_660_Silver_Ice_Diablo_Red.jpg",
+    "title": "Triumph Trident 660 Silver Ice Diablo Red"
+  },
+  "triumph.streettriple": {
+    "by": "Darktiger0512",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Street_Triple_765_RS_(2022).jpg",
+    "title": "Triumph Street Triple 765 RS (2022)",
+    "shows": [
+      "2022 Street Triple 765 RS",
+      "Street Triple 765 RS de 2022"
+    ]
+  },
+  "triumph.bonneville": {
+    "by": "Addvisor",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Bonneville_(CH)_01.jpg",
+    "title": "Triumph Bonneville (CH) 01",
+    "shows": [
+      "earlier Bonneville",
+      "Bonneville anterior"
+    ]
+  },
+  "triumph.tiger900": {
+    "by": "Corvettec6r",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900.jpg",
+    "title": "Triumph Tiger 900"
+  },
+  "triumph.rocket3": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Rocket_3R_(1).jpg",
+    "title": "Triumph Rocket 3R (1)",
+    "shows": [
+      "Rocket 3 R",
+      "Rocket 3 R"
+    ]
+  },
+  "harley.nightster": {
+    "by": "Chris Woodrich",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Nightster_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg",
+    "title": "Harley-Davidson Nightster parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02"
+  },
+  "harley.sportsters": {
+    "by": "Bengt Nyman",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:NZ7_0026_(52366690383).jpg",
+    "title": "NZ7 0026 (52366690383)"
+  },
+  "harley.fatboy": {
+    "by": "Nitot",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg",
+    "title": "Harley Davidson Fat Boy 2018 FLFBS",
+    "shows": [
+      "2018 Fat Boy",
+      "Fat Boy de 2018"
+    ]
+  },
+  "harley.streetglide": {
+    "by": "Chris Woodrich",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02_02.jpg",
+    "title": "Harley-Davidson Street Glide parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02 02"
+  },
+  "harley.panamerica": {
+    "by": "Frank Schwichtenberg",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hamburg_Harley_Days_2022_06.jpg",
+    "title": "Hamburg Harley Days 2022 06",
+    "shows": [
+      "2022 Pan America of the Hamburg fire service",
+      "Pan America de 2022 de los bomberos de Hamburgo"
+    ]
+  },
+  "royalenfield.classic350": {
+    "by": "Samihasib",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350_(2017_Model_Year).jpg",
+    "title": "Royal Enfield Classic 350 (2017 Model Year)",
+    "shows": [
+      "2017 Classic 350",
+      "Classic 350 de 2017"
+    ]
+  },
+  "royalenfield.himalayan": {
+    "by": "Rouv1505",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal-Enfield-Himalayan-450.jpg",
+    "title": "Royal-Enfield-Himalayan-450"
+  },
+  "royalenfield.interceptor": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Interceptor_(1).jpg",
+    "title": "Royal Enfield Interceptor (1)"
+  },
+  "royalenfield.continental": {
+    "by": "Kiranpawar3210",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Continental_GT_650.jpg",
+    "title": "Royal Enfield Continental GT 650"
+  },
+  "aprilia.rs660": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aprilia_RS_660_(1).jpg",
+    "title": "Aprilia RS 660 (1)"
+  },
+  "aprilia.tuareg": {
+    "by": "Makoia",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuareg_660_(bearb_Sp).jpg",
+    "title": "Aprilia Tuareg 660 (bearb Sp)"
+  },
+  "aprilia.rsv4": {
+    "by": "Retired electrician",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Aprilia_RSV4,_June_2025_01.jpg",
+    "title": "Moscow, Aprilia RSV4, June 2025 01"
+  },
+  "vespa.primavera": {
+    "by": "Wikisympathisant",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:08-2024_Vespa_Primavera_Alter-Markt_Potsdam.jpg",
+    "title": "08-2024 Vespa Primavera Alter-Markt Potsdam"
+  },
+  "vespa.gts": {
+    "by": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vespa_Gts_Super_300_Red_in_Athens_on_11-1-2023.jpg",
+    "title": "Vespa Gts Super 300 Red in Athens on 11-1-2023",
+    "shows": [
+      "GTS 300, the model before it",
+      "GTS 300, el modelo anterior"
+    ]
+  },
+  "motoguzzi.v7": {
+    "by": "Luca Boldrini",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V7_III_Stone.jpg",
+    "title": "Moto Guzzi V7 III Stone",
+    "shows": [
+      "V7 III Stone, the model before it",
+      "V7 III Stone, el modelo anterior"
+    ]
+  },
+  "motoguzzi.v85": {
+    "by": "Limorias",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V85_Atacama_Gray.jpg",
+    "title": "Moto Guzzi V85 Atacama Gray"
+  },
+  "husqvarna.svartpilen": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Husqvarna_Svartpilen_125_(1).jpg",
+    "title": "Husqvarna Svartpilen 125 (1)",
+    "shows": [
+      "Svartpilen 125, its small sister",
+      "Svartpilen 125, su hermana pequeña"
+    ]
+  },
+  "husqvarna.vitpilen": {
+    "by": "Chris Olszewski",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Husqvarna_Vitpilen_401_in_Brisbane.jpg",
+    "title": "Husqvarna Vitpilen 401 in Brisbane",
+    "shows": [
+      "previous Vitpilen 401",
+      "Vitpilen 401 anterior"
+    ]
+  },
+  "benelli.trk502": {
+    "by": "RL GNZLZ",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_502X.jpg",
+    "title": "Benelli TRK 502X",
+    "shows": [
+      "TRK 502 X",
+      "TRK 502 X"
+    ]
+  },
+  "silence.s01": {
+    "by": "INES136",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:S01_negra.jpg",
+    "title": "S01 negra"
+  },
+  "zero.dsrx": {
+    "by": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Zero_DSRX,_BAS_24,_Brussels_(P1170324-RR).jpg",
+    "title": "Zero DSRX, BAS 24, Brussels (P1170324-RR)"
+  },
+  "livewire.one": {
+    "by": "Auge=mit",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_LiveWire_right_noBG.jpg",
+    "title": "Harley Davidson LiveWire right noBG",
+    "shows": [
+      "Harley-Davidson LiveWire, its first name",
+      "Harley-Davidson LiveWire, su primer nombre"
+    ]
+  },
+  "peugeot.xp400": {
+    "by": "MotorideSA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peugeot_XP400_LIP_Limited_Edition.jpg",
+    "title": "Peugeot XP400 LIP Limited Edition",
+    "shows": [
+      "XP400 LIP special edition",
+      "XP400, edición especial LIP"
+    ]
+  },
+  "kymco.agility": {
+    "by": "GT1976",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2017-09-19_(236)_Kymco_scooter_at_Bahnhof_Neumarkt_an_der_Ybbs-Karlsbach.jpg",
+    "title": "2017-09-19 (236) Kymco scooter at Bahnhof Neumarkt an der Ybbs-Karlsbach",
+    "shows": [
+      "2017 Agility City",
+      "Agility City de 2017"
+    ]
+  },
+  "piaggio.liberty": {
+    "by": "Wikisympathisant",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Barcelona_Piaggio_Liberty-S_2023-08.jpg",
+    "title": "Barcelona Piaggio Liberty-S 2023-08",
+    "shows": [
+      "Liberty S",
+      "Liberty S"
+    ]
+  },
+  "piaggio.mp3": {
+    "by": "Corvettec6r",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Piaggio_MP3_530_HPE_in_Avellino.jpg",
+    "title": "Piaggio MP3 530 HPE in Avellino",
+    "shows": [
+      "MP3 530 HPE",
+      "MP3 530 HPE"
+    ]
+  },
+  "honda.cb1000hornet": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Honda_CB1000_Hornet_SP.jpg",
+    "title": "2025 Honda CB1000 Hornet SP",
+    "shows": [
+      "2025 SP",
+      "SP de 2025"
+    ]
+  },
+  "honda.cbr650r": {
+    "by": "Nicholas Gemini",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Motodays_2019_51.jpg",
+    "title": "Motodays 2019 51",
+    "shows": [
+      "2019 CBR650R, the generation before",
+      "CBR650R de 2019, la generación anterior"
+    ]
+  },
+  "honda.cbr500r": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR_500_R,_white.jpg",
+    "title": "Honda CBR 500 R, white"
+  },
+  "honda.nx500": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_NX500.jpg",
+    "title": "2023 Honda NX500"
+  },
+  "honda.gb350": {
+    "by": "ADXTurbo66",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB350_H%E2%80%99ness.jpg",
+    "title": "Honda CB350 H’ness",
+    "shows": [
+      "H’ness CB350, the name it has in India",
+      "H’ness CB350, como se llama en la India"
+    ]
+  },
+  "honda.cb1000f": {
+    "by": "MotorideSA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB1000F.jpg",
+    "title": "Honda CB1000F"
+  },
+  "honda.nt1100": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Honda_NT1100.jpg",
+    "title": "2025 Honda NT1100"
+  },
+  "honda.rebel1100": {
+    "by": "802xr",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CMX1100_Rebel.jpg",
+    "title": "Honda CMX1100 Rebel"
+  },
+  "honda.crf300l": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Honda_CRF300L.jpg",
+    "title": "2024 Honda CRF300L"
+  },
+  "honda.dax125": {
+    "by": "Liauzh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:HondaDax125.jpg",
+    "title": "HondaDax125"
+  },
+  "honda.grom": {
+    "by": "ウェルワィ",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hondagrom.jpg",
+    "title": "Hondagrom"
+  },
+  "honda.adv350": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2022_Honda_ADV350.jpg",
+    "title": "2022 Honda ADV350"
+  },
+  "honda.forza750": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Honda_Forza_750.jpg",
+    "title": "2025 Honda Forza 750"
+  },
+  "honda.cl500": {
+    "by": "AVMOTO",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CL500.jpg",
+    "title": "Honda CL500"
+  },
+  "yamaha.mt10": {
+    "by": "Rikita",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-10.jpg",
+    "title": "Yamaha MT-10",
+    "shows": [
+      "MT-10 before the 2022 restyle",
+      "MT-10 anterior al cambio de 2022"
+    ]
+  },
+  "yamaha.mt03": {
+    "by": "Nicholas Gemini",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Motodays_2024_12.jpg",
+    "title": "Motodays 2024 12"
+  },
+  "yamaha.xsr900": {
+    "by": "AlbertoSossella",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XSR_900_2018.jpg",
+    "title": "Yamaha XSR 900 2018",
+    "shows": [
+      "2018 XSR900, the first generation",
+      "XSR900 de 2018, la primera generación"
+    ]
+  },
+  "yamaha.xsr125": {
+    "by": "Atirador",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yam_XSR_125_le.jpg",
+    "title": "Yam XSR 125 le"
+  },
+  "yamaha.r3": {
+    "by": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_YZF-R3.jpg",
+    "title": "2025 Yamaha YZF-R3",
+    "shows": [
+      "2025 R3",
+      "R3 de 2025"
+    ]
+  },
+  "yamaha.r125": {
+    "by": "AVMOTO",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R125_2025.jpg",
+    "title": "Yamaha YZF-R125 2025"
+  },
+  "yamaha.tricity": {
+    "by": "TAKA@P.P.R.S",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_43rd_Tokyo_Motor_Show_2013_PENTAX_K-3_182_(11248248825).jpg",
+    "title": "The 43rd Tokyo Motor Show 2013 PENTAX K-3 182 (11248248825)",
+    "shows": [
+      "first version of the Tricity, at its presentation",
+      "primera versión de la Tricity, en su presentación"
+    ]
+  },
+  "kawasaki.z900rs": {
+    "by": "Jeromepithon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Z900rsyb2024.jpg",
+    "title": "Z900rsyb2024"
+  },
+  "kawasaki.zx10r": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX10RR_-_2018_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg",
+    "title": "Kawasaki Ninja ZX10RR - 2018 - Mondial de l'Automobile de Paris 2018 - 001",
+    "shows": [
+      "2018 ZX-10RR",
+      "ZX-10RR de 2018"
+    ]
+  },
+  "kawasaki.zx4rr": {
+    "by": "Oq10pass",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-4R_SE_%2726_(1).jpg",
+    "title": "Kawasaki Ninja ZX-4R SE '26 (1)",
+    "shows": [
+      "2026 ZX-4R SE",
+      "ZX-4R SE de 2026"
+    ]
+  },
+  "kawasaki.h2": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2015_Kawasaki_Ninja_H2_(17568452590).jpg",
+    "title": "2015 Kawasaki Ninja H2 (17568452590)",
+    "shows": [
+      "2015 Ninja H2",
+      "Ninja H2 de 2015"
+    ]
+  },
+  "suzuki.gsxs1000": {
+    "by": "BDutch",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_gsxs1000.jpg",
+    "title": "Suzuki gsxs1000",
+    "shows": [
+      "first generation, before 2021",
+      "primera generación, anterior a 2021"
+    ]
+  },
+  "suzuki.gsx8r": {
+    "by": "PauleMeister",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-8R_mit_Heckumbau.jpg",
+    "title": "Suzuki GSX-8R mit Heckumbau",
+    "shows": [
+      "GSX-8R with a changed tail",
+      "GSX-8R con la trasera modificada"
+    ]
+  },
+  "suzuki.vstrom650": {
+    "by": "PekePON",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom650_ABS_right_side_2011_Tokyo_Motor_Show.jpg",
+    "title": "Suzuki V-Strom650 ABS right side 2011 Tokyo Motor Show",
+    "shows": [
+      "2011 V-Strom 650",
+      "V-Strom 650 de 2011"
+    ]
+  },
+  "bmw.f900r": {
+    "by": "Wiki LIC",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_F900R_(1crop).jpg",
+    "title": "BMW F900R (1crop)"
+  },
+  "bmw.s1000r": {
+    "by": "San Andreas / Auge=mit",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_S_1000_R_noBG.jpg",
+    "title": "BMW S 1000 R noBG"
+  },
+  "bmw.s1000xr": {
+    "by": "Spurzem",
+    "licence": "CC BY-SA 3.0 de",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_S_1000_XR,_li._Seite_(2024-05-04_Sp).JPG",
+    "title": "BMW S 1000 XR, li. Seite (2024-05-04 Sp)"
+  },
+  "bmw.k1600gt": {
+    "by": "Pierotreruote",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_K_1600_GT_Left_2.JPG",
+    "title": "BMW K 1600 GT Left 2",
+    "shows": [
+      "one of the first K 1600 GT",
+      "una de las primeras K 1600 GT"
+    ]
+  },
+  "bmw.c400x": {
+    "by": "Bayahusa",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bmw_c400x_grey.jpg",
+    "title": "Bmw c400x grey"
+  },
+  "bmw.m1000rr": {
+    "by": "Wikisympathisant",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-05_BMW_M_Motorrad_S1000RR.jpg",
+    "title": "2022-05 BMW M Motorrad S1000RR"
+  },
+  "bmw.m1000r": {
+    "by": "Wikisympathisant",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2024-06_BMW_M_Motorrad_S1000RR.jpg",
+    "title": "2024-06 BMW M Motorrad S1000RR"
+  },
+  "ducati.hypermotard698": {
+    "by": "Earthshaker13",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Hypermotard_698_Mono_RVE_at_EICMA_2023_-_right_view_-_2.jpg",
+    "title": "Ducati Hypermotard 698 Mono RVE at EICMA 2023 - right view - 2"
+  },
+  "ktm.790adventure": {
+    "by": "MDzakovic",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KTM_790_Adventure.jpg",
+    "title": "KTM 790 Adventure"
+  },
+  "ktm.790duke": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KTM_790_Duke_(1).jpg",
+    "title": "KTM 790 Duke (1)"
+  },
+  "triumph.scrambler400": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Scrambler_400_X,_M-M25.jpg",
+    "title": "Triumph Scrambler 400 X, M-M25"
+  },
+  "triumph.scrambler1200": {
+    "by": "Rouv1505",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph-Scrambler-1200XE_(MY24).jpg",
+    "title": "Triumph-Scrambler-1200XE (MY24)"
+  },
+  "triumph.scrambler900": {
+    "by": "Nicholas Gemini",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Motodays_2019_35.jpg",
+    "title": "Motodays 2019 35",
+    "shows": [
+      "2019 Street Scrambler",
+      "Street Scrambler de 2019"
+    ]
+  },
+  "triumph.speedtwin900": {
+    "by": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2016_Triumph_Street_Twin_in_Athens_on_9-21-2023.jpg",
+    "title": "2016 Triumph Street Twin in Athens on 9-21-2023",
+    "shows": [
+      "2016 Street Twin, its former name",
+      "Street Twin de 2016, su nombre anterior"
+    ]
+  },
+  "triumph.speedtriple1200": {
+    "by": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Triumph_Speed_Triple_RS_1160.jpg",
+    "title": "2021 Triumph Speed Triple RS 1160"
+  },
+  "triumph.tiger1200": {
+    "by": "Tasjamescullen",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Triumph_Tiger_1200_Rally_Pro.jpg",
+    "title": "2023 Triumph Tiger 1200 Rally Pro"
+  },
+  "triumph.tigersport660": {
+    "by": "Lamb Chop Rides",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tiger_sport_660_22.jpg",
+    "title": "Tiger sport 660 22"
+  },
+  "triumph.bobber": {
+    "by": "Dennis Bratland",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Bobber_2017_black_side.jpg",
+    "title": "Triumph Bobber 2017 black side",
+    "shows": [
+      "2017 Bobber",
+      "Bobber de 2017"
+    ]
+  },
+  "triumph.speedmaster": {
+    "by": "VSchagow",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023062204_Triumph_Speedmaster_Bonneville_rechts.jpg",
+    "title": "2023062204 Triumph Speedmaster Bonneville rechts"
+  },
+  "harley.breakout": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Harley-Davidson_Breakout_117_(1).jpg",
+    "title": "2024 Harley-Davidson Breakout 117 (1)"
+  },
+  "harley.roadglide": {
+    "by": "Chris Woodrich",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Road_Glide_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02_07.jpg",
+    "title": "Harley-Davidson Road Glide parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02 07"
+  },
+  "royalenfield.meteor350": {
+    "by": "UliBe43",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Meteor_2021-3.jpg",
+    "title": "Royal Enfield Meteor 2021-3"
+  },
+  "royalenfield.supermeteor": {
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Super_Meteor_650_(02).jpg",
+    "title": "Royal Enfield Super Meteor 650 (02)"
+  },
+  "royalenfield.guerrilla": {
+    "by": "Retired electrician",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Royal_Enfield_Guerrilla_450,_July_2026_02-1.jpg",
+    "title": "Moscow, Royal Enfield Guerrilla 450, July 2026 02-1"
+  },
+  "aprilia.tuonov4": {
+    "by": "DesmoV4",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuono_V4_Factory_2023.jpg",
+    "title": "Aprilia Tuono V4 Factory 2023"
+  },
+  "aprilia.rs457": {
+    "by": "802xr",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aprilia_RS_457_GP_Replica.jpg",
+    "title": "Aprilia RS 457 GP Replica"
+  },
+  "aprilia.srgt": {
+    "by": "802xr",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aprilia_SR_GT_125cc_2027.jpg",
+    "title": "Aprilia SR GT 125cc 2027"
+  },
+  "motoguzzi.v100": {
+    "by": "HerzoGuzzi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V100_Mandello_2023_right.jpg",
+    "title": "Moto Guzzi V100 Mandello 2023 right"
+  },
+  "motoguzzi.stelvio": {
+    "by": "CheminduCret",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Stelvio_2024_right.jpg",
+    "title": "Moto Guzzi Stelvio 2024 right"
+  },
+  "husqvarna.svartpilen801": {
+    "by": "Saggittarius A",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Husqvarna_Svartpilen_801_custom1_-_EICMA_2024.jpg",
+    "title": "Husqvarna Svartpilen 801 custom1 - EICMA 2024",
+    "shows": [
+      "Svartpilen 801 with changes by its owner",
+      "Svartpilen 801 modificada por su dueño"
+    ]
+  },
+  "indian.scout101": {
+    "by": "order_242",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_Scout_101_1928_(14744787028).jpg",
+    "title": "Indian Scout 101 1928 (14744787028)"
+  },
+  "mvagusta.f3": {
+    "by": "Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MV_Agusta_F3_noBG_01.jpg",
+    "title": "MV Agusta F3 noBG 01"
+  },
+  "mvagusta.dragster": {
+    "by": "Klaus Nahr / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_800_Dragster_RR_noBG.jpg",
+    "title": "MV Agusta Brutale 800 Dragster RR noBG",
+    "shows": [
+      "Brutale 800 Dragster RR",
+      "Brutale 800 Dragster RR"
+    ]
+  },
+  "mvagusta.superveloce": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Superveloce_(1).jpg",
+    "title": "MV Agusta Superveloce (1)"
+  },
+  "mvagusta.turismo": {
+    "by": "Andrew Napier",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Turismo_Veloce_(26435740491).jpg",
+    "title": "MV Agusta Turismo Veloce (26435740491)"
+  },
+  "cfmoto.700clx": {
+    "by": "Mr.choppers",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2022_CFMoto_700CL-X,_front_left.jpg",
+    "title": "2022 CFMoto 700CL-X, front left"
+  },
+  "sym.fiddle": {
+    "by": "GT1976",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2017-09-19_(324)_SYM_Fiddle_at_Bahnhof_Melk,_Austria.jpg",
+    "title": "2017-09-19 (324) SYM Fiddle at Bahnhof Melk, Austria"
+  },
+  "sym.maxsym": {
+    "by": "Maxmoto500cc",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:SYM_Maxsym_TL_500.jpg",
+    "title": "SYM Maxsym TL 500",
+    "shows": [
+      "Maxsym TL 500, the version before",
+      "Maxsym TL 500, la versión anterior"
+    ]
+  },
+  "kymco.ak550": {
+    "by": "Corvettec6r",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kymco_AK550_530cc_Super_Touring.jpg",
+    "title": "Kymco AK550 530cc Super Touring",
+    "shows": [
+      "first AK 550",
+      "primera AK 550"
+    ]
+  },
+  "piaggio.medley": {
+    "by": "MotorideSA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Piaggio_Medley_S_2026.jpg",
+    "title": "Piaggio Medley S 2026"
+  },
+  "peugeot.django": {
+    "by": "A1AA1A",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peugeot_Django.jpg",
+    "title": "Peugeot Django"
+  },
+  "vespa.elettrica": {
+    "by": "Triplecaña",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vespa_elettrica_2.jpg",
+    "title": "Vespa elettrica 2"
+  },
+  "benelli.leoncino": {
+    "by": "Valter Panaroni",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Leoncino_500.jpg",
+    "title": "Leoncino 500"
+  },
+  "benelli.imperiale": {
+    "by": "Mojmir Churavy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Motorcycle_Benelli_Imperiale_400_Tetin_Czech_Republic_2020.jpg",
+    "title": "Motorcycle Benelli Imperiale 400 Tetin Czech Republic 2020"
+  },
+  "fantic.caballero": {
+    "by": "AVMOTO",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fantic_Caballero_500_2025.jpg",
+    "title": "Fantic Caballero 500 2025"
+  },
+  "bimota.kb4": {
+    "by": "802xr",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bimota_KB4_RC.jpg",
+    "title": "Bimota KB4 RC"
+  },
+  "supersoco.tc": {
+    "by": "Crispy Culture",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:SuperSocoTcEco190643.jpg",
+    "title": "SuperSocoTcEco190643"
+  },
+  "lambretta.vspecial": {
+    "by": "Kenneth Lee",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Lambretta_V-Special.jpg",
+    "title": "2021 Lambretta V-Special"
+  },
+  "gasgas.sm700": {
+    "by": "Darktiger0512",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GasGas_SM_700.jpg",
+    "title": "GasGas SM 700"
+  },
+  "gasgas.ec250f": {
+    "by": "Kakoula10",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GasGas_EC250f_2024.jpg",
+    "title": "GasGas EC250f 2024"
+  },
+  "gasgas.txtracing": {
+    "by": "Peprovira",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gas_Gas_TXT_E4_125cc_2017_a.jpg",
+    "title": "Gas Gas TXT E4 125cc 2017 a",
+    "shows": [
+      "a TXT from an earlier year",
+      "una TXT de un año anterior"
+    ]
+  },
+  "honda.cb750four": {
+    "by": "mgaylard",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB750_KO_-_52709887951.jpg",
+    "title": "Honda CB750 KO - 52709887951"
+  },
+  "honda.cb400four": {
+    "by": "David",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB400_Four.jpg",
+    "title": "Honda CB400 Four"
+  },
+  "honda.cx500turbo": {
+    "by": "Rainmaker47",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CX500_Turbo_honda_collection_hall.JPG",
+    "title": "Honda CX500 Turbo honda collection hall"
+  },
+  "honda.cb900f": {
+    "by": "Andrzej Otrębski",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Trieste_Honda_CB900F.jpg",
+    "title": "Trieste Honda CB900F"
+  },
+  "honda.fireblade92": {
+    "by": "PekePON (talk)",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR900RR_Fireblade_1992,jpg.jpg",
+    "title": "Honda CBR900RR Fireblade 1992,jpg"
+  },
+  "honda.rc30": {
+    "by": "HONDA RC30",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:HondaVFR750R.jpg",
+    "title": "HondaVFR750R"
+  },
+  "honda.vfr800": {
+    "by": "Arrivisto",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:1999_Honda_VFR800Fi_fuel-injected_sports_tourer_with_gear-driven_cams.jpg",
+    "title": "1999 Honda VFR800Fi fuel-injected sports tourer with gear-driven cams"
+  },
+  "honda.blackbird": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR_1100_XX_(1).jpg",
+    "title": "Honda CBR 1100 XX (1)"
+  },
+  "honda.hornet600": {
+    "by": "Nogard13 (de.wikipedia)",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_Hornet_600_2005.jpg",
+    "title": "Honda Hornet 600 2005",
+    "shows": [
+      "2005 Hornet 600",
+      "Hornet 600 de 2005"
+    ]
+  },
+  "honda.africatwin750": {
+    "by": "order_242",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_XRV_750_Africa_Twin_2000_(14822413942).jpg",
+    "title": "Honda XRV 750 Africa Twin 2000 (14822413942)",
+    "shows": [
+      "2000 XRV750",
+      "XRV750 de 2000"
+    ]
+  },
+  "honda.nsr125": {
+    "by": "Raiser16",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%5E36669610154E5541484684A3FE04E626BC6B6CA2D353B4E583%5Epimgpsh_fullsize_distr.jpg",
+    "title": "^36669610154E5541484684A3FE04E626BC6B6CA2D353B4E583^pimgpsh fullsize distr"
+  },
+  "honda.c70": {
+    "by": "Billybong10",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:1972_Honda_C70.JPG",
+    "title": "1972 Honda C70"
+  },
+  "honda.cb77": {
+    "by": "SG2012",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CB77_Super_Hawk_(1964)_-_29086471981.jpg",
+    "title": "Honda CB77 Super Hawk (1964) - 29086471981"
+  },
+  "honda.goldwing1100": {
+    "by": "Hubbaz",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_Goldwing_GL_1100_SC02_hubbaz.JPG",
+    "title": "Honda Goldwing GL 1100 SC02 hubbaz"
+  },
+  "honda.transalp600": {
+    "by": "GT1976",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2017-09-12_(100)_Honda_Transalp_XL-600V_at_Park_and_Ride_Bahnhof_St._P%C3%B6lten.jpg",
+    "title": "2017-09-12 (100) Honda Transalp XL-600V at Park and Ride Bahnhof St. Pölten"
+  },
+  "honda.cbr600f": {
+    "by": "Nickispeaki",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honda_CBR_R_F4_IMG_1352_03.JPG",
+    "title": "Honda CBR R F4 IMG 1352 03",
+    "shows": [
+      "CBR600F4i",
+      "CBR600F4i"
+    ]
+  },
+  "yamaha.rd350": {
+    "by": "Nicholas Gemini",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Motodays_2015_106.JPG",
+    "title": "Motodays 2015 106"
+  },
+  "yamaha.xt500": {
+    "by": "JokielGram",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XT500_1U6_1986.jpg",
+    "title": "Yamaha XT500 1U6 1986",
+    "shows": [
+      "1986 XT500",
+      "XT500 de 1986"
+    ]
+  },
+  "yamaha.sr500": {
+    "by": "Clemenspool",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_SR_500_2.JPG",
+    "title": "Yamaha SR 500 2"
+  },
+  "yamaha.r198": {
+    "by": "Rainmaker47",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1998_Yamaha_YZF-R1_in_the_Yamaha_Communication_Plaza.JPG",
+    "title": "1998 Yamaha YZF-R1 in the Yamaha Communication Plaza"
+  },
+  "yamaha.r6": {
+    "by": "Dominic",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue_Yamaha_R6_side.jpg",
+    "title": "Blue Yamaha R6 side",
+    "shows": [
+      "R6 of the last series",
+      "R6 de la última serie"
+    ]
+  },
+  "yamaha.fzr1000": {
+    "by": "Kuro8124",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:YAMAHA_FZR1000_1991.JPG",
+    "title": "YAMAHA FZR1000 1991",
+    "shows": [
+      "1991 FZR1000",
+      "FZR1000 de 1991"
+    ]
+  },
+  "yamaha.tenere600": {
+    "by": "Alessadnro Mei",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tenere.jpg",
+    "title": "Tenere"
+  },
+  "yamaha.xs650": {
+    "by": "Rama",
+    "licence": "CC BY-SA 2.0 fr",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_img_2218.jpg",
+    "title": "Yamaha img 2218"
+  },
+  "yamaha.fazer600": {
+    "by": "Estrnc",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:FazerFZS600.jpg",
+    "title": "FazerFZS600"
+  },
+  "yamaha.rd500": {
+    "by": "SG2012",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_RD500LC_(1985).jpg",
+    "title": "Yamaha RD500LC (1985)",
+    "shows": [
+      "1985 RD500LC",
+      "RD500LC de 1985"
+    ]
+  },
+  "yamaha.tdm900": {
+    "by": "Teherauto",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_TDM900_2003_right_side_01.jpg",
+    "title": "Yamaha TDM900 2003 right side 01",
+    "shows": [
+      "2003 TDM900",
+      "TDM900 de 2003"
+    ]
+  },
+  "yamaha.mt01": {
+    "by": "Nitot",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-01_-_2006_model_-_front_right.jpg",
+    "title": "Yamaha MT-01 - 2006 model - front right",
+    "shows": [
+      "2006 MT-01",
+      "MT-01 de 2006"
+    ]
+  },
+  "yamaha.tmax500": {
+    "by": "Nguyen Hung Vu",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Motor_Show_2007_-_DSC_7248_-_Flickr_-_Nguyen_Vu_Hung_(vuhung).jpg",
+    "title": "Tokyo Motor Show 2007 - DSC 7248 - Flickr - Nguyen Vu Hung (vuhung)",
+    "shows": [
+      "2007 TMAX 500",
+      "TMAX 500 de 2007"
+    ]
+  },
+  "yamaha.dt1": {
+    "by": "Rainmaker47",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1968_Yamaha_DT-1.JPG",
+    "title": "1968 Yamaha DT-1"
+  },
+  "yamaha.tracer7": {
+    "by": "GT1976",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2017-06-19_Yamaha_700_Tracer,_Baujahr_2017,_blau_(01).jpg",
+    "title": "2017-06-19 Yamaha 700 Tracer, Baujahr 2017, blau (01)"
+  },
+  "kawasaki.z1": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z900_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg",
+    "title": "Kawasaki Z900 - Mondial de l'Automobile de Paris 2018 - 002"
+  },
+  "kawasaki.h2mach": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_Kawasaki_H2_748_cm3_-_1975_-_002.jpg",
+    "title": "Paris - Bonhams 2016 - Kawasaki H2 748 cm3 - 1975 - 002",
+    "shows": [
+      "1975 H2",
+      "H2 de 1975"
+    ]
+  },
+  "kawasaki.gpz900r": {
+    "by": "Tokumeigakarinoaoshima",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPz900R_Ninja_A2_used_in_Top_Gun%EF%BC%9AMaverick_(2).jpg",
+    "title": "Kawasaki GPz900R Ninja A2 used in Top Gun：Maverick (2)"
+  },
+  "kawasaki.zxr750": {
+    "by": "Kloonie",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZXR_750.jpeg",
+    "title": "Kawasaki ZXR 750"
+  },
+  "kawasaki.klr650": {
+    "by": "Carsamar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2009_black_Kawasaki_KLR_650.jpg",
+    "title": "2009 black Kawasaki KLR 650",
+    "shows": [
+      "2009 KLR650",
+      "KLR650 de 2009"
+    ]
+  },
+  "kawasaki.er6n": {
+    "by": "Wikisympathisant",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-08_Kawasaki_ER-6n_right,_Empuria_Brava,_North_of_spain.jpg",
+    "title": "2023-08 Kawasaki ER-6n right, Empuria Brava, North of spain"
+  },
+  "kawasaki.z750": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z750_(1).jpg",
+    "title": "Kawasaki Z750 (1)"
+  },
+  "kawasaki.w650": {
+    "by": "AlfvanBeem",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650.JPG",
+    "title": "Kawasaki W650"
+  },
+  "kawasaki.gpz500": {
+    "by": "Ashw GPZ",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GPZ_500_1987.jpg",
+    "title": "GPZ 500 1987",
+    "shows": [
+      "1987 GPZ500S",
+      "GPZ500S de 1987"
+    ]
+  },
+  "kawasaki.ninja1000sx": {
+    "by": "サフィル",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_1000SX_2020_SlantView.jpg",
+    "title": "Kawasaki Ninja 1000SX 2020 SlantView",
+    "shows": [
+      "2020 Ninja 1000SX",
+      "Ninja 1000SX de 2020"
+    ]
+  },
+  "kawasaki.versys1000": {
+    "by": "PekePON",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys1000_Metallic_Magnesium_Gray_right-side_2011_Tokyo_Motor_Show.jpg",
+    "title": "Kawasaki Versys1000 Metallic Magnesium Gray right-side 2011 Tokyo Motor Show",
+    "shows": [
+      "Versys 1000 at its presentation",
+      "Versys 1000 en su presentación"
+    ]
+  },
+  "suzuki.gt750": {
+    "by": "Rainmaker47",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1971_Suzuki_GT750_at_Suzuki_Plaza.jpg",
+    "title": "1971 Suzuki GT750 at Suzuki Plaza"
+  },
+  "suzuki.katana1981": {
+    "by": "Kernel2705",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Katana_GSX100_wiki.jpg",
+    "title": "Suzuki Katana GSX100 wiki"
+  },
+  "suzuki.gsxr750": {
+    "by": "Hyerestourisme",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gsx-R_750_1991.jpg",
+    "title": "Gsx-R 750 1991",
+    "shows": [
+      "1991 GSX-R750, the last oil-cooled one",
+      "GSX-R750 de 1991, la última refrigerada por aceite"
+    ]
+  },
+  "suzuki.rg500": {
+    "by": "Rikita",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_RG%CE%93500.jpg",
+    "title": "Suzuki RGΓ500"
+  },
+  "suzuki.drbig": {
+    "by": "Addvisor",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_DR_801_Big.JPG",
+    "title": "Suzuki DR 801 Big"
+  },
+  "suzuki.bandit1200": {
+    "by": "Reg Mckenna",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Bandit_1200S_side.jpg",
+    "title": "Suzuki Bandit 1200S side"
+  },
+  "suzuki.gs500": {
+    "by": "PierreSelim",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_-_GS500e.jpg",
+    "title": "Suzuki - GS500e"
+  },
+  "suzuki.katana": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Katana_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg",
+    "title": "Suzuki Katana - Mondial de l'Automobile de Paris 2018 - 001"
+  },
+  "bmw.r32": {
+    "by": "Stahlkocher / Auge=mit",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R32_vl_TCE_noBG.jpg",
+    "title": "BMW R32 vl TCE noBG"
+  },
+  "bmw.r75-5": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_BMW_R75_5_745_cm3_-_1973_-_001.jpg",
+    "title": "Paris - Bonhams 2016 - BMW R75 5 745 cm3 - 1973 - 001",
+    "shows": [
+      "1973 R 75/5",
+      "R 75/5 de 1973"
+    ]
+  },
+  "bmw.k100rs": {
+    "by": "Pzj70v",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bmw_k100rs_83y.JPG",
+    "title": "Bmw k100rs 83y",
+    "shows": [
+      "1983 K100 RS",
+      "K100 RS de 1983"
+    ]
+  },
+  "bmw.k1": {
+    "by": "Jill Frechie / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bike_K1_1991_noBG.jpg",
+    "title": "Bike K1 1991 noBG",
+    "shows": [
+      "1991 K 1",
+      "K 1 de 1991"
+    ]
+  },
+  "bmw.r1200c": {
+    "by": "DerCruiser",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R1200C_-_Cruiser.jpg",
+    "title": "BMW R1200C - Cruiser"
+  },
+  "bmw.r1150gs": {
+    "by": "biker germany",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R1150GS_Motorrad_Hannover.jpg",
+    "title": "BMW R1150GS Motorrad Hannover"
+  },
+  "bmw.r1200gs": {
+    "by": "Jostein Nymoen",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R1200GS_Adv_front_left.jpg",
+    "title": "BMW R1200GS Adv front left",
+    "shows": [
+      "R 1200 GS Adventure",
+      "R 1200 GS Adventure"
+    ]
+  },
+  "bmw.r100rs": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R100RS_and_helmet.jpg",
+    "title": "BMW R100RS and helmet"
+  },
+  "bmw.r90s": {
+    "by": "Lothar Spurzem",
+    "licence": "CC BY-SA 2.0 de",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R_90_S,_Bauzeit_1973-76_(2018-06-30_Sp).jpg",
+    "title": "BMW R 90 S, Bauzeit 1973-76 (2018-06-30 Sp)"
+  },
+  "bmw.r80gs": {
+    "by": "Mr.choppers",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1981_BMW_R80_GS_side.jpg",
+    "title": "1981 BMW R80 GS side",
+    "shows": [
+      "1981 R 80 G/S",
+      "R 80 G/S de 1981"
+    ]
+  },
+  "bmw.r60": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Quail_Motorcycle_Gathering_2015_(17729094936).jpg",
+    "title": "Quail Motorcycle Gathering 2015 (17729094936)"
+  },
+  "bmw.r1250rt": {
+    "by": "Bayahusa",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-09_R1250_RT_im_B%C3%B6hmerwald.jpg",
+    "title": "2022-09 R1250 RT im Böhmerwald",
+    "shows": [
+      "2022 R 1250 RT",
+      "R 1250 RT de 2022"
+    ]
+  },
+  "bmw.g310gs": {
+    "by": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_G_motorcycle_in_Athens_on_June_25,_2023.jpg",
+    "title": "BMW G motorcycle in Athens on June 25, 2023"
+  },
+  "bmw.f800gs": {
+    "by": "Amaury Laparra",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_F800GS_2013_-_Left_Side.jpg",
+    "title": "BMW F800GS 2013 - Left Side",
+    "shows": [
+      "2013 F 800 GS",
+      "F 800 GS de 2013"
+    ]
+  },
+  "ducati.916": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_Ducati_916_Senna_II_-_1997_-_002.jpg",
+    "title": "Paris - Bonhams 2016 - Ducati 916 Senna II - 1997 - 002",
+    "shows": [
+      "1997 916 Senna",
+      "916 Senna de 1997"
+    ]
+  },
+  "ducati.monster900": {
+    "by": "Chris Olszewski",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Monster_900_1994_at_QGOMA,_Brisbane,_01.jpg",
+    "title": "Ducati Monster 900 1994 at QGOMA, Brisbane, 01",
+    "shows": [
+      "1994 Monster 900",
+      "Monster 900 de 1994"
+    ]
+  },
+  "ducati.999": {
+    "by": "Guillaume Vachey",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Ducati_999R_sponsored_by_Fila_(47857632811).jpg",
+    "title": "A Ducati 999R sponsored by Fila (47857632811)",
+    "shows": [
+      "999R in the colors of Fila",
+      "999R con los colores de Fila"
+    ]
+  },
+  "ducati.1098": {
+    "by": "Fletcher6",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_1098.JPG",
+    "title": "Ducati 1098"
+  },
+  "ducati.888": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1993_Ducati_888,_parked.jpg",
+    "title": "1993 Ducati 888, parked",
+    "shows": [
+      "1993 888",
+      "888 de 1993"
+    ]
+  },
+  "ducati.750ss": {
+    "by": "MB-one / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_750_Super_Sport_Berlin_(1X7A3952)_noBG.jpg",
+    "title": "Ducati 750 Super Sport Berlin (1X7A3952) noBG"
+  },
+  "ducati.scrambler250": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_Ducati_250_Scrambler_-_1969_-_002.jpg",
+    "title": "Paris - Bonhams 2016 - Ducati 250 Scrambler - 1969 - 002",
+    "shows": [
+      "1969 Scrambler 250",
+      "Scrambler 250 de 1969"
+    ]
+  },
+  "ducati.desmosedici": {
+    "by": "Pierrecol",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Desmosedici_RR.jpg",
+    "title": "Ducati Desmosedici RR"
+  },
+  "ducati.750sport": {
+    "by": "Craig Howell",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_750_Sport_1973.jpg",
+    "title": "Ducati 750 Sport 1973",
+    "shows": [
+      "1973 750 Sport",
+      "750 Sport de 1973"
+    ]
+  },
+  "ducati.streetfighterv2": {
+    "by": "Dirk Ha Eh El",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Streetfighter_V2_Storm_Green.jpg",
+    "title": "Ducati Streetfighter V2 Storm Green"
+  },
+  "ducati.multistrada950": {
+    "by": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_950s_in_Athens_on_9-23-2023.jpg",
+    "title": "Ducati Multistrada 950s in Athens on 9-23-2023"
+  },
+  "ducati.xdiavel": {
+    "by": "Crisco 1492",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ducati_XDiavel,_Windsor,_Ontario,_2025-07-01.jpg",
+    "title": "Ducati XDiavel, Windsor, Ontario, 2025-07-01"
+  },
+  "ktm.990adventure": {
+    "by": "F Dekkers",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KTM_990_Adventure_R_2011(3872_x_2592).jpg",
+    "title": "KTM 990 Adventure R 2011(3872 x 2592)",
+    "shows": [
+      "2011 990 Adventure R",
+      "990 Adventure R de 2011"
+    ]
+  },
+  "ktm.1290superadventure": {
+    "by": "KTM AG",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Adventure_R.jpg",
+    "title": "KTM 1290 Super Adventure R"
+  },
+  "ktm.rc390": {
+    "by": "Andrew Pons",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:KTM_RC390_Photo-1449426468159-d96dbf08f19f_2015.jpg",
+    "title": "KTM RC390 Photo-1449426468159-d96dbf08f19f 2015",
+    "shows": [
+      "2015 RC 390",
+      "RC 390 de 2015"
+    ]
+  },
+  "triumph.bonneville59": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Quail_Motorcycle_Gathering_2015_(17728823276).jpg",
+    "title": "Quail Motorcycle Gathering 2015 (17728823276)"
+  },
+  "triumph.speedtwin1956": {
+    "by": "SG2012",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_5T_Speed_Twin_500cc_(1956)_-_15278620154.jpg",
+    "title": "Triumph 5T Speed Twin 500cc (1956) - 15278620154",
+    "shows": [
+      "1956 5T Speed Twin",
+      "5T Speed Twin de 1956"
+    ]
+  },
+  "triumph.trident750": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Trident_(5).jpg",
+    "title": "Triumph Trident (5)"
+  },
+  "triumph.trident900": {
+    "by": "Nimbus227",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Trident_900_right.jpg",
+    "title": "Triumph Trident 900 right"
+  },
+  "triumph.speedtriple1050": {
+    "by": "A1AA1A",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_Triple.jpg",
+    "title": "Triumph Speed Triple"
+  },
+  "triumph.daytona675": {
+    "by": "KarleHorn",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Daytona_675_(3).jpg",
+    "title": "Triumph Daytona 675 (3)"
+  },
+  "triumph.hurricane": {
+    "by": "SG2012",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_X-75_(1972)_-_9401747875.jpg",
+    "title": "Triumph X-75 (1972) - 9401747875"
+  },
+  "triumph.thruxton900": {
+    "by": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triumph_Thruxton_900_-_right_view.jpg",
+    "title": "Triumph Thruxton 900 - right view"
+  },
+  "norton.commando": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Norton_Commando_750_at_Quail_Motorcycle_Gathering_2015.jpg",
+    "title": "Norton Commando 750 at Quail Motorcycle Gathering 2015"
+  },
+  "norton.manx": {
+    "by": "Alf van Beem",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Norton_No66,_pic-004.JPG",
+    "title": "Norton No66, pic-004"
+  },
+  "norton.dominator": {
+    "by": "Ronald Saunders",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_NORTON_DOMINATOR_99._600_CC_TWIN_1960s_(1).jpg",
+    "title": "Flickr - ronsaunders47 - NORTON DOMINATOR 99. 600 CC TWIN 1960s (1)"
+  },
+  "norton.commando961": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Norton_Commando_(2)_at_Lick_Observatory.jpg",
+    "title": "Norton Commando (2) at Lick Observatory"
+  },
+  "bsa.goldstar": {
+    "by": "SG2012",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BSA_Gold_Star_350cc_(1959)_-_14689579766.jpg",
+    "title": "BSA Gold Star 350cc (1959) - 14689579766",
+    "shows": [
+      "1959 350 Gold Star",
+      "Gold Star 350 de 1959"
+    ]
+  },
+  "bsa.bantam": {
+    "by": "Ch vik",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BSA_Bantam.JPG",
+    "title": "BSA Bantam"
+  },
+  "bsa.rocketgoldstar": {
+    "by": "Ronald Saunders",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_B.S.A._A10_SUPER_ROCKET._650_TWIN_(1957-63)CLASSIC_BRITISH_IRON..jpg",
+    "title": "Flickr - ronsaunders47 - B.S.A. A10 SUPER ROCKET. 650 TWIN (1957-63)CLASSIC BRITISH IRON."
+  },
+  "vincent.blackshadow": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Quail_Motorcycle_Gathering_2015_(17134514003).jpg",
+    "title": "Quail Motorcycle Gathering 2015 (17134514003)"
+  },
+  "brough.ss100": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brough_Superior_SS_100_Alpine_GS_-_1927_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg",
+    "title": "Brough Superior SS 100 Alpine GS - 1927 - Mondial de l'Automobile de Paris 2018 - 001",
+    "shows": [
+      "1927 SS100 Alpine Grand Sports",
+      "SS100 Alpine Grand Sports de 1927"
+    ]
+  },
+  "royalenfield.bullet": {
+    "by": "Steve Glover",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_350cc_(1951).jpg",
+    "title": "Royal Enfield Bullet 350cc (1951)",
+    "shows": [
+      "1951 350 Bullet",
+      "Bullet 350 de 1951"
+    ]
+  },
+  "velocette.venom": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Velocette_Venom_Mark_2_Clubman_Veeline.jpg",
+    "title": "Velocette Venom Mark 2 Clubman Veeline",
+    "shows": [
+      "Venom Clubman Mk 2 with the Veeline fairing",
+      "Venom Clubman Mk 2 con el carenado Veeline"
+    ]
+  },
+  "ariel.squarefour": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_Ariel_Square_Four_601_cm3_-_1934_-_001.jpg",
+    "title": "Paris - Bonhams 2016 - Ariel Square Four 601 cm3 - 1934 - 001",
+    "shows": [
+      "1934 4F, 600 cc",
+      "4F de 1934, de 600 cc"
+    ]
+  },
+  "motoguzzi.v7sport": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_Moto_Guzzi_V7_sport_749_cm3_-_1971_-_001.jpg",
+    "title": "Paris - Bonhams 2016 - Moto Guzzi V7 sport 749 cm3 - 1971 - 001"
+  },
+  "motoguzzi.lemans": {
+    "by": "KarleHorn / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_850_LeMans_noBG.jpg",
+    "title": "Moto Guzzi 850 LeMans noBG"
+  },
+  "motoguzzi.falcone": {
+    "by": "Midnight bird",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Falcone_Sport_500.jpg",
+    "title": "Moto Guzzi Falcone Sport 500",
+    "shows": [
+      "Falcone Sport 500",
+      "Falcone Sport 500"
+    ]
+  },
+  "motoguzzi.galletto": {
+    "by": "Olinone",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Galletto_160cc_1951_(right_side).jpg",
+    "title": "Moto Guzzi Galletto 160cc 1951 (right side)",
+    "shows": [
+      "1951 Galletto 160",
+      "Galletto 160 de 1951"
+    ]
+  },
+  "motoguzzi.v9": {
+    "by": "Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V9_Bobber_left_noBG.jpg",
+    "title": "Moto Guzzi V9 Bobber left noBG",
+    "shows": [
+      "V9 Bobber",
+      "V9 Bobber"
+    ]
+  },
+  "mvagusta.750s": {
+    "by": "Klaus Nahr / Auge=mit",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MV_Agusta_750_S_1974_noBG.jpg",
+    "title": "MV Agusta 750 S 1974 noBG",
+    "shows": [
+      "1974 750 S",
+      "750 S de 1974"
+    ]
+  },
+  "mvagusta.f4": {
+    "by": "MVParker / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2006_MV_Agusta_F4_1000S_noBG.jpg",
+    "title": "2006 MV Agusta F4 1000S noBG",
+    "shows": [
+      "2006 F4 1000 S",
+      "F4 1000 S de 2006"
+    ]
+  },
+  "laverda.750sfc": {
+    "by": "Alfvanbeem / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1972_Laverda_750_SFC_1st_series_noBG.jpg",
+    "title": "1972 Laverda 750 SFC 1st series noBG",
+    "shows": [
+      "1972 750 SFC",
+      "750 SFC de 1972"
+    ]
+  },
+  "laverda.jota": {
+    "by": "Mr.choppers / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1976_Laverda_1000_Jota_noBG.jpg",
+    "title": "1976 Laverda 1000 Jota noBG"
+  },
+  "benelli.750sei": {
+    "by": "Thesupermat / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Benelli_750_SEI_1976_noBG.jpg",
+    "title": "Benelli 750 SEI 1976 noBG"
+  },
+  "gilera.saturno": {
+    "by": "Guzzista76",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gilera_Saturno.jpg",
+    "title": "Gilera Saturno"
+  },
+  "gilera.runner": {
+    "by": "Il cacciatore",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GileraRunnerFXR.jpg",
+    "title": "GileraRunnerFXR",
+    "shows": [
+      "Runner FXR",
+      "Runner FXR"
+    ]
+  },
+  "aprilia.rs250": {
+    "by": "Helfer1982",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aprilia_RS_250_LD01.jpg",
+    "title": "Aprilia RS 250 LD01"
+  },
+  "aprilia.rsv1000": {
+    "by": "Flone (it.wikipedia)",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aprilia_RSV1000R_2007.jpg",
+    "title": "Aprilia RSV1000R 2007",
+    "shows": [
+      "2007 RSV 1000 R",
+      "RSV 1000 R de 2007"
+    ]
+  },
+  "aprilia.rs125": {
+    "by": "アプ海苔",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2008%E5%B9%B4%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AERS125.JPG",
+    "title": "2008年モデルのRS125",
+    "shows": [
+      "2008 RS 125",
+      "RS 125 de 2008"
+    ]
+  },
+  "cagiva.mito": {
+    "by": "Klaus Nahr",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cagiva_Mito_SP525.jpg",
+    "title": "Cagiva Mito SP525",
+    "shows": [
+      "2008 Mito SP525",
+      "Mito SP525 de 2008"
+    ]
+  },
+  "bimota.db1": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2017_-_Bimota_748_cm3_DB1R1_-_1985_-_002.jpg",
+    "title": "Paris - Bonhams 2017 - Bimota 748 cm3 DB1R1 - 1985 - 002",
+    "shows": [
+      "DB1R",
+      "DB1R"
+    ]
+  },
+  "bimota.tesi1d": {
+    "by": "Matthb1395",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BIMOTA_TESI_1D_SR_(1992).jpg",
+    "title": "BIMOTA TESI 1D SR (1992)",
+    "shows": [
+      "1992 Tesi 1D SR",
+      "Tesi 1D SR de 1992"
+    ]
+  },
+  "morini.35": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_Moto_Morini_344_cm3_3%C2%BD_sport_-_1983_-_002.jpg",
+    "title": "Paris - Bonhams 2016 - Moto Morini 344 cm3 3½ sport - 1983 - 002",
+    "shows": [
+      "1983 3½ Sport",
+      "3½ Sport de 1983"
+    ]
+  },
+  "energica.ribelle": {
+    "by": "Jan Ainali",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Energica_Eva_Ribelle_RS_Fully_Charged_Europe_2022_02.JPG",
+    "title": "Energica Eva Ribelle RS Fully Charged Europe 2022 02",
+    "shows": [
+      "Eva Ribelle RS",
+      "Eva Ribelle RS"
+    ]
+  },
+  "vespa.vespa125": {
+    "by": "Yaniv Ben-Arie",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_Vespa.jpg",
+    "title": "Old Vespa",
+    "shows": [
+      "an old Vespa; we do not know its exact year",
+      "Vespa antigua, de año exacto desconocido"
+    ]
+  },
+  "vespa.gs150": {
+    "by": "ChiemseeMan",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Vespa_GS_3_150ccm_8PS_1960_1.jpg",
+    "title": "Vespa GS 3 150ccm 8PS 1960 1",
+    "shows": [
+      "1960 150 GS",
+      "150 GS de 1960"
+    ]
+  },
+  "vespa.primaveraet3": {
+    "by": "anonymous contributor from vespaforum.at",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vespa_125_Primavera_ET3_front.jpg",
+    "title": "Vespa 125 Primavera ET3 front"
+  },
+  "vespa.px": {
+    "by": "Samihasib",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vespa_PX150_(2017_Model).jpg",
+    "title": "Vespa PX150 (2017 Model)",
+    "shows": [
+      "2017 PX 150",
+      "PX 150 de 2017"
+    ]
+  },
+  "lambretta.ld": {
+    "by": "piero tasso",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lambretta_150_ld_(2).JPG",
+    "title": "Lambretta 150 ld (2)"
+  },
+  "piaggio.ciao": {
+    "by": "Scott Wylie",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Piaggio_Ciao_in_Sicily.jpg",
+    "title": "Piaggio Ciao in Sicily"
+  },
+  "piaggio.zip": {
+    "by": "Adrian Scottow",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Piaggio_Zip_50.jpg",
+    "title": "Piaggio Zip 50"
+  },
+  "piaggio.beverly": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Piaggio_-_Beverly_Sport_Touring_350_-_004.jpg",
+    "title": "Paris - Salon de la moto 2011 - Piaggio - Beverly Sport Touring 350 - 004",
+    "shows": [
+      "2011 Beverly Sport Touring 350",
+      "Beverly Sport Touring 350 de 2011"
+    ]
+  },
+  "kymco.superdink": {
+    "by": "Jhcbs1019",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kymco_Downtown_300i_(cropped).jpg",
+    "title": "Kymco Downtown 300i (cropped)",
+    "shows": [
+      "a Downtown 300i, its name outside Spain",
+      "una Downtown 300i, su nombre fuera de España"
+    ]
+  },
+  "motovespa.vespino": {
+    "by": "Txemari",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:VESPINO_GL_(1983).jpg",
+    "title": "VESPINO GL (1983)",
+    "shows": [
+      "1983 Vespino GL",
+      "Vespino GL de 1983"
+    ]
+  },
+  "derbi.antorcha": {
+    "by": "Montesita",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Derbi_Antorcha_49cc_ca_1965.jpg",
+    "title": "Derbi Antorcha 49cc ca 1965"
+  },
+  "derbi.senda": {
+    "by": "Peprovira",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Derbi_Senda_Xtreme_50_SM_2010.jpg",
+    "title": "Derbi Senda Xtreme 50 SM 2010",
+    "shows": [
+      "2010 Senda Xtreme 50 SM",
+      "Senda Xtreme 50 SM de 2010"
+    ]
+  },
+  "motobecane.mobylette": {
+    "by": "A1AA1A",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mobylette_ancienne.jpg",
+    "title": "Mobylette ancienne"
+  },
+  "velosolex.3800": {
+    "by": "Luis Miguel Bugallo Sánchez (Lmbuga)",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Solex_3800._Ano_1966-3.jpg",
+    "title": "Solex 3800. Ano 1966-3"
+  },
+  "puch.maxi": {
+    "by": "Christoph Waghubinger (Lewenstein)",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Puch_Supermaxi_in_Steyr_1.jpg",
+    "title": "Puch Supermaxi in Steyr 1",
+    "shows": [
+      "Supermaxi",
+      "Supermaxi"
+    ]
+  },
+  "nsu.quickly": {
+    "by": "Lothar Spurzem",
+    "licence": "CC BY-SA 2.0 de",
+    "page": "https://commons.wikimedia.org/wiki/File:NSU_Quickly-L,_1956-61_(2020-07-18_Sp).JPG",
+    "title": "NSU Quickly-L, 1956-61 (2020-07-18 Sp)"
+  },
+  "simson.schwalbe": {
+    "by": "Mau Spencer",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1978_Schwalbe_Simson_Scooter.jpg",
+    "title": "1978 Schwalbe Simson Scooter",
+    "shows": [
+      "1978 Schwalbe",
+      "Schwalbe de 1978"
+    ]
+  },
+  "simson.s51": {
+    "by": "Max schwalbe",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Simson_S_51_B1-3_von_1987_Bild1.jpg",
+    "title": "Simson S 51 B1-3 von 1987 Bild1",
+    "shows": [
+      "1987 S 51",
+      "S 51 de 1987"
+    ]
+  },
+  "kreidler.florett": {
+    "by": "Joost J. Bakker",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kreidler_Florett_Rs_Electronic_-_Flickr_-_Joost_J._Bakker_IJmuiden.jpg",
+    "title": "Kreidler Florett Rs Electronic - Flickr - Joost J. Bakker IJmuiden",
+    "shows": [
+      "Florett RS",
+      "Florett RS"
+    ]
+  },
+  "bultaco.metralla": {
+    "by": "Peprovira",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bultaco_Metralla_62_200cc_1962.JPG",
+    "title": "Bultaco Metralla 62 200cc 1962",
+    "shows": [
+      "1962 Metralla 62",
+      "Metralla 62, de 1962"
+    ]
+  },
+  "bultaco.sherpat": {
+    "by": "sylvainratton",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bultaco_Sherpa_T_250_1973.jpg",
+    "title": "Bultaco Sherpa T 250 1973",
+    "shows": [
+      "1973 Sherpa T 250",
+      "Sherpa T 250 de 1973"
+    ]
+  },
+  "bultaco.pursang": {
+    "by": "Ben Javelina",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bultaco_Pursang_MK4_250cc.jpg",
+    "title": "Bultaco Pursang MK4 250cc",
+    "shows": [
+      "Pursang Mk 4 250",
+      "Pursang Mk 4 250"
+    ]
+  },
+  "montesa.impala": {
+    "by": "HombreDHojalata",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Montesa_Impala_2,_IFEVI,_2014.jpg",
+    "title": "Montesa Impala 2, IFEVI, 2014",
+    "shows": [
+      "1982 Impala 2",
+      "Impala 2 de 1982"
+    ]
+  },
+  "montesa.brio": {
+    "by": "Montesita",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Montesa_Brio_81_1957_versi%C3%B3_%22Ciudad%22.jpg",
+    "title": "Montesa Brio 81 1957 versió \"Ciudad\"",
+    "shows": [
+      "1957 Brío 81",
+      "Brío 81 de 1957"
+    ]
+  },
+  "sanglas.400": {
+    "by": "Spanish Coches",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1972_Sanglas_400_(4654471778).jpg",
+    "title": "1972 Sanglas 400 (4654471778)",
+    "shows": [
+      "1972 Sanglas 400",
+      "Sanglas 400 de 1972"
+    ]
+  },
+  "harley.wla": {
+    "by": "Bratislavská župa / Auge=mit",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_WLA_US_Army_WWII_noBG.jpg",
+    "title": "Harley Davidson WLA US Army WWII noBG"
+  },
+  "harley.knucklehead": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_FL_Knucklehead_-_001.jpg",
+    "title": "Paris - Salon de la moto 2011 - Harley-Davidson - FL Knucklehead - 001"
+  },
+  "harley.vrod": {
+    "by": "Morio",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_V-Rod_front-right_Porsche_Museum.jpg",
+    "title": "Harley-Davidson V-Rod front-right Porsche Museum"
+  },
+  "harley.xr750": {
+    "by": "Dennis Bratland",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:H-D_XR750_Team_Latus_left.jpg",
+    "title": "H-D XR750 Team Latus left"
+  },
+  "harley.iron883": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_XL_883N_Iron_883_-_001.jpg",
+    "title": "Paris - Salon de la moto 2011 - Harley-Davidson - XL 883N Iron 883 - 001",
+    "shows": [
+      "2011 Iron 883",
+      "Iron 883 de 2011"
+    ]
+  },
+  "harley.roadking": {
+    "by": "Livioandronico2013",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Road_King_-_Lateral_view.jpg",
+    "title": "Harley-Davidson Road King - Lateral view",
+    "shows": [
+      "Road King Special",
+      "Road King Special"
+    ]
+  },
+  "indian.four": {
+    "by": "Daniel Hartwig",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Quail_Motorcycle_Gathering_2015_(17753434272).jpg",
+    "title": "Quail Motorcycle Gathering 2015 (17753434272)"
+  },
+  "indian.chief1940": {
+    "by": "Thomas Vogt",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_Big_Chief_(40985054024).jpg",
+    "title": "Indian Big Chief (40985054024)",
+    "shows": [
+      "Chief from the 1940s",
+      "Chief de los años cuarenta"
+    ]
+  },
+  "indian.ftr": {
+    "by": "2022mmbcu",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_FTR_1200.jpg",
+    "title": "Indian FTR 1200"
+  },
+  "buell.xb9r": {
+    "by": "Tanceymae",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2007_Buell_XB9R.jpg",
+    "title": "2007 Buell XB9R",
+    "shows": [
+      "2007 XB9R",
+      "XB9R de 2007"
+    ]
+  },
+  "mz.es250": {
+    "by": "Johannes Maximilian",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MZ_ES_250_2_2023_07_04_JM_(2).jpg",
+    "title": "MZ ES 250 2 2023 07 04 JM (2)"
+  },
+  "mz.etz250": {
+    "by": "Ch vik",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MZ_ETZ_250_(2).JPG",
+    "title": "MZ ETZ 250 (2)"
+  },
+  "jawa.350ohv": {
+    "by": "Ben Skála, Benfoto",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brno-Re-publika-v%C3%BDstava-v%C5%A1eho-mo%C5%BEn%C3%A9ho2018g.jpg",
+    "title": "Brno-Re-publika-výstava-všeho-možného2018g"
+  },
+  "dnepr.mt": {
+    "by": "photobeppus",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dnepr_with_sidecar_(11536692635).jpg",
+    "title": "Dnepr with sidecar (11536692635)",
+    "shows": [
+      "Dnepr with a sidecar",
+      "Dnepr con sidecar"
+    ]
+  },
+  "nsu.max": {
+    "by": "Lothar Spurzem",
+    "licence": "CC BY-SA 2.0 de",
+    "page": "https://commons.wikimedia.org/wiki/File:NSU_Max,_Bj._1956_(2014-09-13_7015).JPG",
+    "title": "NSU Max, Bj. 1956 (2014-09-13 7015)",
+    "shows": [
+      "1956 Max",
+      "Max de 1956"
+    ]
+  },
+  "hercules.w2000": {
+    "by": "W. Bulach",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:00_0211_Motorrad_mit_Wankelmotor.jpg",
+    "title": "00 0211 Motorrad mit Wankelmotor"
+  },
+  "megola.sport": {
+    "by": "Thesupermat",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:110_ans_de_l%27automobile_au_Grand_Palais_-_Megola_640cc_Touring_Model_-_1922_-_001.jpg",
+    "title": "110 ans de l'automobile au Grand Palais - Megola 640cc Touring Model - 1922 - 001",
+    "shows": [
+      "1922 Touring",
+      "Touring de 1922"
+    ]
+  },
+  "bohmerland.b350": {
+    "by": "Addvisor",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:B%C3%B6hmerland_350ccm_1937_noBG.jpg",
+    "title": "Böhmerland 350ccm 1937 noBG",
+    "shows": [
+      "1937 Böhmerland 350",
+      "Böhmerland 350 de 1937"
+    ]
+  },
+  "daimler.reitwagen": {
+    "by": "Morio",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Daimler_Reitwagen_front-right_Mercedes-Benz_Museum.jpg",
+    "title": "Daimler Reitwagen front-right Mercedes-Benz Museum",
+    "shows": [
+      "a replica of the original",
+      "una réplica de la original"
+    ]
+  },
+  "britten.v1000": {
+    "by": "Daderot",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Britten_V1000_motorcycle_(Factory_Bike_No_2),_by_Britten_Motorcycle_Co,_1992,carbon_fibre,_kevlar,_rubber,_steel,_aluminium,_titanium_-_Museum_of_New_Zealand_Te_Papa_Tongarewa_-_Wellington,_NZ_-_DSC09734.jpg",
+    "title": "Britten V1000 motorcycle (Factory Bike No 2), by Britten Motorcycle Co, 1992,carbon fibre, kevlar, rubber, steel, aluminium, titanium - Museum of New Zealand Te Papa Tongarewa - Wellington, NZ - DSC09734"
+  }
 }

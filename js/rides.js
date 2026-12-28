@@ -41,7 +41,6 @@ function draw() {
 }
 const change = () => flow(() => cards.map((card) => card.node), draw);
 
-$("[data-rides-tools]").hidden = false;
 draw();
 NAMES.forEach((name) => chips(name).forEach((chip) => chip.addEventListener("click", () => {
     choice[name] = chip.dataset[name];

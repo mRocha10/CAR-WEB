@@ -1,6 +1,6 @@
 // Reads the figures in data/car-data.json, and says how every figure of a car, a motorcycle or an e-scooter is written and ranked. Shared by the build and the comparison tool.
 
-import { es, t, number as say, dollars, euros, metric as units } from "./lang.js";
+import { es, t, number as say, dollars, euros, worth, metric as units, span } from "./lang.js";
 
 const number = (text) => {
     const match = String(text || "").replace(/(\d),(?=\d{3})/g, "$1").match(/\d+(\.\d+)?/);
@@ -48,8 +48,8 @@ const NONE = t("n/a", "sin dato");
 
 // What the comparison ranks, and which direction is better. "of" is for a figure that comes from others, and "kinds" for one that only means something when a motorcycle or a scooter is in the group.
 const METRICS = [
-    { key: "price", label: t("Starting price", "Precio de partida"), better: "low", show: dollars },
-    { key: "hp", label: t("Power", "Potencia"), better: "high", show: (v) => (v < 3 ? `${say(Math.round(v * 745.7 / 10) * 10)}\u00a0W` : es ? `${say(units.cv(v))}\u00a0CV` : `${say(Math.round(v))} hp`) },
+    { key: "price", label: t("Starting price", "Precio"), better: "low", show: dollars },
+    { key: "hp", label: t("Power", "Potencia"), better: "high", show: (v, car) => (v < 5 && car?.kind === "bike" ? (es ? `${say(v * 1.01387, 1)}\u00a0CV` : `${v.toFixed(1)} hp`) : v < 3 ? `${say(Math.round(v * 745.7 / 10) * 10)}\u00a0W` : es ? `${say(units.cv(v))}\u00a0CV` : `${say(Math.round(v))} hp`) },
     { key: "torque", label: t("Torque", "Par motor"), better: "high", show: (v) => (es ? `${say(units.nm(v))}\u00a0Nm` : `${say(Math.round(v))} lb-ft`) },
     { key: "ratio", kinds: true, label: t("Power for its weight", "Potencia para lo que pesa"), better: "high", per: t("Per 100 lb. ", "Por cada 100 kg. "), chart: (v) => (es ? `${say(v * 1.01387 / 0.453592, 1)}\u00a0CV` : `${v.toFixed(1)} hp`), of: (car) => (car.hp && car.lbs ? car.hp / car.lbs * 100 : null), show: (v) => (es ? `${say(v * 1.01387 / 0.453592, 1)}\u00a0CV por 100\u00a0kg` : `${v.toFixed(1)} hp per 100 lb`) },
     { key: "sec", label: SPRINT, better: "low", show: (v) => (es ? `${say(v, 1)}\u00a0s` : `${v.toFixed(1)} s`) },
@@ -65,7 +65,7 @@ const METRICS = [
 const metric = (key) => METRICS.find((entry) => entry.key === key);
 const isRide = (car) => Boolean(car.kind);
 const sameScale = (cars) => cars.every((car) => Boolean(car.dry) === Boolean(cars[0].dry));
-// A price in euros can only be ranked against another price in euros. With a car in the group, everything goes in dollars, as the cars do.
+// A price in euros can only be ranked against another price in euros. If one of the group has no price in Spain, all of them go in dollars.
 const inEuros = (group) => es && group.every((car) => car.eur);
 const figure = (key, car, group = [car]) => (key === "price" && inEuros(group) ? car.eur : metric(key)?.of ? metric(key).of(car) : car[key] ?? null);
 
@@ -84,7 +84,7 @@ function winners(key, cars) {
 }
 
 // group: the vehicles it is shown with, which decide the currency.
-const show = (key, car, group = [car]) => { const value = figure(key, car, group); return value === null ? NONE : key === "price" && inEuros(group) ? euros(value) : metric(key).show(value); };
+const show = (key, car, group = [car]) => { const value = figure(key, car, group); return value === null ? NONE : key === "price" && inEuros(group) ? euros(value) : metric(key).show(value, car); };
 
 // Economy in whichever unit the car has.
 const economy = (car) => (car.range !== null ? `${show("range", car)}${car.test ? ` (${car.test})` : ""}` : car.mpge !== null ? show("mpge", car) : car.mpg !== null ? show("mpg", car) : NONE);
@@ -114,13 +114,15 @@ function headline(cars) {
     const four = FOUR(cars);
     const keys = four.map((key) => (key === "fuel" ? fuel : key));
     return {
-        ...leader(keys, cars), four,
+        // Only the figures at least two of them have.
+        ...leader(keys.filter((key) => key && cars.filter((car) => figure(key, car, cars) !== null).length > 1), cars), four,
         facts: cars.map((car, index) => four.map((name, i) => ({
-            label: name === "fuel" ? economyLabel(car) : SHORT[name], text: name === "fuel" ? economy(car) : show(name, car, cars), best: Boolean(keys[i]) && winners(keys[i], cars).includes(index)
+            // One that is no longer sold has no price: its years say more.
+            ...(name === "price" && car.years && figure("price", car, cars) === null ? { label: t("Years", "Años"), text: span(car.years) } : { label: name === "fuel" ? economyLabel(car) : SHORT[name], text: name === "fuel" ? economy(car) : show(name, car, cars) }), best: Boolean(keys[i]) && winners(keys[i], cars).includes(index)
         })))
     };
 }
 
 const metres = (inches) => (es ? `${say(inches * 0.0254, 2)}\u00a0m` : `${(inches * 0.0254).toFixed(2)} m`);
 
-export { readSpecs, METRICS, metric, figure, isRide, sameScale, inEuros, winners, metres, show, economy, economyLabel, economyKey, leader, headline, SPRINT, NONE };
+export { readSpecs, METRICS, metric, figure, isRide, sameScale, inEuros, worth, winners, metres, show, economy, economyLabel, economyKey, leader, headline, SPRINT, NONE };

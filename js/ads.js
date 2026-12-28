@@ -26,4 +26,8 @@ if (!/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) {
         });
         start.observe(frame);
     });
+    // Google's code comes once the page is there to read, or on a phone it would take the line from the page itself.
+    const bring = () => document.head.append(Object.assign(document.createElement("script"), { async: true, crossOrigin: "anonymous", src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971438271362376" }));
+    const soon = () => (window.requestIdleCallback ? window.requestIdleCallback(bring, { timeout: 2000 }) : setTimeout(bring, 300));
+    if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });
 }
