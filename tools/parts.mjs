@@ -82,8 +82,11 @@ export const faqData = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map((entr
 
 // What is known about the 3D models of the vehicles on a page goes written at its foot, so nothing else has to come before the first one. build.mjs fills the list in. A page that only links to them (all the cars in 3D) asks for it when someone opens one.
 export const sent = {};
+const standing = (main) => [...new Set([...main.matchAll(/ data-(live|car|slot|turn)="([a-z0-9.,]+)"/gi)].flatMap((found) => found[2].split(",")))].filter((id) => sent[id]);
+// Whether Sketchfab's viewer can open on a page. Its terms forbid commercial use without written permission, so those pages never carry ads, not even the ones Google places by itself.
+const viewer = (main) => main.includes("sketchfab.com/") || standing(main).some((id) => sent[id].uid);
 const known = (main) => {
-    const ids = [...new Set([...main.matchAll(/ data-(live|car|slot|turn)="([a-z0-9.,]+)"/gi)].flatMap((found) => found[2].split(",")))].filter((id) => sent[id]);
+    const ids = standing(main);
     return ids.length && ids.length <= 60 ? `<script type="application/json" data-models>${JSON.stringify(Object.fromEntries(ids.map((id) => [id, sent[id]]))).replaceAll("<", "\\u003c")}</script>\n` : "";
 };
 
@@ -122,7 +125,7 @@ ${noindex ? "" : `<link rel="canonical" href="${url}">\n<link rel="alternate" hr
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 ${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : ""}<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-${head}${ads ? `<meta name="google-adsense-account" content="ca-pub-1971438271362376">\n<script defer src="${versioned("/js/ads.js")}"></script>\n` : ""}</head>
+${head}${ads ? `<meta name="google-adsense-account" content="ca-pub-1971438271362376">\n${viewer(main) ? "" : `<script defer src="${versioned("/js/ads.js")}"></script>\n`}` : ""}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 ${header(path)}
 <main id="main">

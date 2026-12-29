@@ -1,11 +1,9 @@
 // Fills the AdSense slots. Local previews never request ads.
 const SLOTS = {
-    home_primary: "4056839623",
     brands_directory: "1378705395",
     car_types_directory: "6439460380",
     components_directory: "1239104592",
-    blog_directory: "7612941250",
-    compare_results: "5126378717"
+    blog_directory: "7612941250"
 };
 
 if (!/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) {

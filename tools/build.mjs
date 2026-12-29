@@ -198,8 +198,6 @@ ${section(t("Or start with what you can spend.", "O empieza por lo que puedes ga
 <p class="map__note" data-map-note></p>
 </div></div></section>
 
-${ad("home_primary")}
-
 <section class="section surface"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Know what you are looking at.", "Aprende a mirar un coche.")}</h2><p class="lead">${t("Short guides for the checks that save the most money.", "Guías cortas con las comprobaciones que más dinero ahorran.")}</p></div><div class="guides guides--lead">${guideCard(guides[0])}<div class="guides__list">${guides.slice(1, 5).map((guide) => guideCard(guide)).join("")}</div></div><p class="mores">${more("/guides/", t(`All ${guides.length} guides`, `Las ${guides.length} guías`))}${more("/parts/", t("Engine, exterior and interior explained", "Motor, exterior e interior, explicados"))}</p></div></section>
 
 ${questions(homeFaq)}`
@@ -501,7 +499,6 @@ publish({
 <div class="wrap">${compareStage(usual)}</div></section>
 ${compareBar(usual)}
 <div data-results>${results(usual)}</div>
-${ad("compare_results")}
 ${section(t("Comparisons to start from", "Comparaciones para empezar"), `<div class="duels rail">${starters.map(duel).join("")}${RIDE_PAIRS.map(rideDuel).join("")}</div>`, { cls: "surface" })}
 ${section(t("Every comparison with its own page", "Todas las que tienen página"), `<div class="faq">${[[t("Motorcycles on sale", "Motos a la venta"), ridePairs.map((entry) => entry.pair).filter(([one]) => !one.years)], [t("Motorcycles from the past", "Motos de antes"), ridePairs.map((entry) => entry.pair).filter(([one]) => one.years)], [t("Cars", "Coches"), pairs]].map(([name, list]) => `<details><summary>${name} <small>${list.length}</small>${icon.plus}</summary><ul class="versus-list">${list.map((pair) => `<li><a href="${pairUrl(pair)}">${esc(pair[0].name)} <i>vs</i> ${esc(pair[1].name)}</a></li>`).join("")}</ul></details>`).join("")}</div>`, { id: "all" })}
 ${questions(compareFaq, t("How this works", "Cómo funciona"))}`

@@ -88,6 +88,10 @@ for (const file of pages) {
 }
 pages.filter((file) => !linked.has(file) && !html[file].includes('http-equiv="refresh"') && path.basename(file) !== "404.html").forEach((file) => issues.push(`${path.relative(root, file)}: nothing links here`));
 
+// No ads next to Sketchfab's viewer: its terms forbid commercial use without written permission.
+const turning = JSON.parse(fs.readFileSync(path.join(root, "data/models.json"), "utf8"));
+for (const file of pages.filter((file) => html[file].includes("/js/ads.js") || html[file].includes("data-ad-slot-key"))) if (html[file].includes("sketchfab.com/") || [...html[file].matchAll(/ data-(?:live|car|slot|turn)="([a-z0-9.,]+)"/gi)].some(([, ids]) => ids.split(",").some((id) => turning[id]?.uid))) issues.push(`${path.relative(root, file)}: ads on a page with the 3D viewer`);
+
 // The cars on their platforms while the viewer loads: two pictures of each model.
 // The photos that stand on the platform, in two sizes.
 const flat = JSON.parse(fs.readFileSync(path.join(root, "content/reliefs.json"), "utf8"));
