@@ -1273,7 +1273,7 @@
    ],
    [
     "¿Cuál es el Jeep más barato?",
-    "El {Compass low price}, desde {Compass price}. El Renegade es más pequeño y en nuestra tabla cuesta casi lo mismo, {Renegade price}. También es el más lento de aquí, con {Renegade sec} hasta 96 km/h."
+    "El {Renegade low price}, desde {Renegade price}, aunque también es el más lento de aquí, con {Renegade sec} hasta 96 km/h. El Compass es más grande y en nuestra tabla cuesta casi lo mismo, {Compass price}."
    ],
    [
     "¿Qué reviso en un Wrangler usado?",
@@ -1789,7 +1789,7 @@
    ],
    [
     "Los SUV",
-    "El GLE lleva el motor del Clase E y tiene {GLE cargo} de maletero, más del doble. Cuesta {GLE vs E-Class price} más y pesa {GLE lbs}. El Clase G es el cuadrado. Cuesta {G-Class price}, gasta {G-Class mpg} y puede cruzar casi cualquier terreno, aunque pocos dueños lo intentan."
+    "El GLE lleva el motor del Clase E y tiene {GLE cargo} de maletero, más del doble. Cuesta casi lo mismo y pesa {GLE lbs}. El Clase G es el cuadrado. Cuesta {G-Class price}, gasta {G-Class mpg} y puede cruzar casi cualquier terreno, aunque pocos dueños lo intentan."
    ],
    [
     "El eléctrico y el Maybach",
@@ -2496,7 +2496,7 @@
    ],
    [
     "Fabia, Kamiq, Karoq",
-    "El {Fabia low price} cuesta {Fabia price} y gasta {Fabia mpg} de media. El Kamiq es algo más largo y más alto, por {Kamiq vs Fabia price} más. El Karoq es el primero con maletero de familia, {Karoq cargo}, y lleva el motor de {Karoq hp} del Octavia."
+    "El {Fabia low price} cuesta {Fabia price} y gasta {Fabia mpg} de media. El Kamiq es algo más largo y más alto, por casi el mismo precio. El Karoq es el primero con maletero de familia, {Karoq cargo}, y lleva el motor de {Karoq hp} del Octavia."
    ],
    [
     "Un poco de historia",
@@ -2696,7 +2696,7 @@
   "know": [
    [
     "Camry o RAV4",
-    "El mismo motor y los mismos {Camry hp}. El Camry gasta {Camry mpg} de media y el RAV4, {RAV4 mpg}. El SUV cuesta {RAV4 vs Camry price} más y tiene más del doble de maletero. Esa es toda la decisión."
+    "El mismo motor y los mismos {Camry hp}. El Camry gasta {Camry mpg} de media y el RAV4, {RAV4 mpg}. En nuestras cifras el SUV cuesta {Camry vs RAV4 price} menos y tiene más del doble de maletero. Esa es toda la decisión."
    ],
    [
     "Gasolina o híbrido",

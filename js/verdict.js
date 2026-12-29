@@ -185,7 +185,8 @@ const said = (group) => {
     if (!es || group.every(isRide)) return "";
     const without = group.filter((car) => !car.eur && car.price !== null);
     if (without.length) return without.length < group.length ? ` Los precios salen en dólares porque ${list(without.map((car) => `${the(car)} ${car.name}`))} no ${without.length > 1 ? "tienen" : "tiene"} precio en España.` : " Los precios son de lista en Estados Unidos, en dólares.";
-    return ` El precio de los coches es el valor medio que da Hacienda en 2026 a uno con menos de un año, con impuestos: la tarifa de uno nuevo suele ser más alta. Basado en datos de la <a href="https://www.boe.es">Agencia Estatal Boletín Oficial del Estado</a>.`;
+    const before = group.filter((car) => car.eurYear);
+    return ` El precio de los coches es el valor medio que da Hacienda para 2027 a uno con menos de un año, con impuestos${before.length ? `, y el ${list(before.map((car) => `del ${car.name}`))}, el de ${before[0].eurYear}` : ""}: la tarifa de uno nuevo suele ser más alta. Basado en datos de la <a href="https://www.boe.es">Agencia Estatal Boletín Oficial del Estado</a>.`;
 };
 // Everything under the photos.
 const results = (group, garage = GARAGE) => `<section class="section" id="which"><div class="wrap"><div class="section__head"><h2>${t("Which one is for you", "Cuál es para ti")}</h2><div class="said">${sentences(group).map((text) => `<p>${whole(text)}</p>`).join("")}</div></div>${choose(group)}</div></section>

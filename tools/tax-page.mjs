@@ -1,7 +1,7 @@
 // The tax of a used vehicle in Spain: the official value of the year and what each region asks for. The rules are in js/tax.js and the prices in data/values/, one file for each brand (prueba/hacienda/empaca.py makes them from the order in the BOE).
 import { es, t, number, euros } from "../js/lang.js";
-import { YEAR, ORDER, REGIONS, BIKES, E_BIKES, DROP, CAMPER_DROP, percent, everywhere, official } from "../js/tax.js";
-import { json } from "./data.mjs";
+import { YEAR, ORDER, REGIONS, BIKES, E_BIKES, DROP, CAMPER_DROP, percent, everywhere, official, print } from "../js/tax.js";
+import { json, cars } from "./data.mjs";
 import { esc, crumbs, faqData, more } from "./parts.mjs";
 import { publish, section, questions, linkCards, steps, trimmed } from "./kit.mjs";
 
@@ -41,6 +41,16 @@ export function familyOf(car) {
     return found ? { slug, name: found } : null;
 }
 export const versionsOf = ({ slug, name }) => files[slug][name];
+// The versions whose price does not fit the others, for the calculator to warn about them: those of the cars with a page and the rest of the table. Each one as "brand:version".
+const oddOnes = () => {
+    const list = Object.entries(json("content/spain-odd.json")).filter(([slug]) => slug !== "about").flatMap(([slug, those]) => those.map(([name, fresh]) => [slug, name, fresh]));
+    cars.forEach((car) => { const own = ABSENT[car.id]?.odd; if (own) list.push(...own.map(([name, fresh]) => [SLUGS[car.slug] || car.slug, name, fresh])); });
+    return [...new Set(list.flatMap(([slug, name, fresh]) => {
+        const found = Object.values(files[slug] ||= json(`data/values/cars/${slug}.json`)).flat().filter((version) => version[0] === name && version[7] === fresh);
+        if (!found.length) throw new Error(`content/spain-odd.json: ${name} at ${fresh} is not in the table any more (${slug})`);
+        return found.map((version) => `${slug}:${print(version)}`);
+    }))].join(" ");
+};
 export function taxUrl(entry) {
     if (entry.kind === "bike") return entry.ev ? `${PATH}?kind=bike&amp;kw=0` : entry.cc ? `${PATH}?kind=bike&amp;cc=${Math.round(entry.cc)}` : null;
     const family = familyOf(entry);
@@ -64,7 +74,7 @@ const option = (value, label) => `<option value="${value}">${label}</option>`;
 const MONTHS = Array.from({ length: 12 }, (_, at) => new Intl.DateTimeFormat(t("en", "es"), { month: "long" }).format(new Date(2027, at, 15)));
 const years = Array.from({ length: 30 }, (_, at) => YEAR - at);
 const field = (label, hint, control, more = "") => `<label class="tax__field"${more}><span>${label}</span>${control}${hint ? `<small>${hint}</small>` : ""}</label>`;
-const box = `<form class="tax__form" data-tax data-values="${YEAR}" autocomplete="off">
+const box = `<form class="tax__form" data-tax data-values="${YEAR}" data-odd="${oddOnes()}" autocomplete="off">
 <div class="tax__pair" data-for="car camper">${field(t("Brand", "Marca"), "", `<select name="brand"><option value="">${t("Choose", "Elige")}</option></select>`)}${field(t("Model", "Modelo"), "", `<select name="model" disabled><option value="">${t("Model", "Modelo")}</option></select>`)}</div>
 <div class="tax__pair" data-for="bike" hidden>${field(t("Engine", "Motor"), "", `<select name="power"><option value="cc">${t("Gasoline", "De gasolina")}</option><option value="kw">${t("Electric", "Eléctrica")}</option></select>`)}${field(`<b data-size="cc">${t("Engine size, cc", "Cilindrada, en cc")}</b><b data-size="kw" hidden>${t("Power, kW", "Potencia, en kW")}</b>`, `<b data-size="cc">${t("Box P.1 of the papers.", "Casilla P.1 de los papeles.")}</b><b data-size="kw" hidden>${t("Box P.2 of the papers.", "Casilla P.2 de los papeles.")}</b>`, `<input name="size" type="number" inputmode="decimal" min="1" max="9000" step="any" placeholder="${t("e.g. 125", "p. ej. 125")}">`)}</div>
 <div class="tax__pair">${field(t("Registered in", "Matriculado en"), t("The first time: box B of the papers.", "La primera vez: casilla B del permiso."), `<select name="year"><option value="">${t("Year", "Año")}</option>${years.map((year) => option(year, year)).join("")}${option(YEAR - 30, t(`${YEAR - 30} or before`, `${YEAR - 30} o antes`))}</select>`)}${field(t("Month", "Mes"), t("It can change the result.", "Puede cambiar el resultado."), `<select name="month"><option value="">${t("I do not know", "No lo sé")}</option>${MONTHS.map((month, at) => option(at + 1, month)).join("")}</select>`)}</div>

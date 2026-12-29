@@ -1,6 +1,6 @@
 // The tax calculator: brand, model, version, date and region. The rules are in js/tax.js, and the prices of each brand are asked for when someone chooses it. The address keeps what is chosen, so a car page can link straight to its own.
 import { $, $$, load } from "./site.js";
-import { YEAR, REGIONS, DROP, CAMPER_DROP, age, bikePrice, official, tax, money, percent, everywhere } from "./tax.js";
+import { YEAR, REGIONS, DROP, CAMPER_DROP, age, bikePrice, official, tax, money, percent, everywhere, print } from "./tax.js";
 import { flow, appear, calm } from "./flow.js";
 import { es, t, number, euros } from "./lang.js";
 
@@ -37,8 +37,22 @@ let touched = false; // someone has said which label it has
 
 const files = {};
 const get = (file) => (files[file] ||= load(`/data/values/${file}.json`).catch((error) => { delete files[file]; throw error; }));
-// A short name for a version in the address.
-const print = (version) => { let sum = 7; for (const letter of version.join("|")) sum = (sum * 31 + letter.charCodeAt(0)) >>> 0; return sum.toString(36); };
+
+/* ---------- The prices of the order that do not fit ---------- */
+
+const ODD = new Set(form.dataset.odd.split(" "));
+const isOdd = (version) => kind === "car" && ODD.has(`${brand.value}:${print(version)}`);
+// The other versions with an engine like its own, sold in its years: between which prices they are. Only said when its price is clearly out of there.
+function odd(version) {
+    if (!isOdd(version)) return "";
+    const [, first, last, cc, fuel, cv, , fresh] = version;
+    const like = versions.filter((other) => other !== version && !isOdd(other) && other[4] === fuel && Math.abs(other[3] - cc) < 60 && Math.abs(other[5] - cv) <= Math.max(6, cv * 0.05) && other[1] <= (last || YEAR) + 2 && (other[2] || YEAR) >= first - 2).map((other) => other[7]);
+    const [low, high] = [Math.min(...like), Math.max(...like)];
+    const rest = like.length && (low > fresh * 1.2 || high < fresh / 1.2)
+        ? low === high ? t(`and the one with an engine like it, ${euros(low)}`, `y la que tiene un motor como el suyo, ${euros(low)}`) : t(`and the ones with an engine like it, from ${euros(low)} to ${euros(high)}`, `y las que tienen un motor como el suyo, de ${es ? number(low) : euros(low)} a ${euros(high)}`)
+        : t("far from the rest of the model", "muy lejos del resto del modelo");
+    return `<p class="tax__odd"><b>${t("This price does not fit the others.", "Este precio no cuadra con los demás.")}</b> ${t(`New, this version is down as ${euros(fresh)}, ${rest}. That is how the official table has it, and it may be a mistake. Ask the tax office of the region before you pay.`, `De nueva, esta versión sale a ${euros(fresh)}, ${rest}. Así viene en la tabla oficial, y puede ser una errata. Pregunta en la oficina tributaria de la comunidad antes de pagar.`)}</p>`;
+}
 
 /* ---------- What is chosen ---------- */
 
@@ -198,7 +212,7 @@ ${rule ? line(rule.fee === undefined ? t("Rate", "Tipo") : t("Fixed amount", "Cu
     ].filter(Boolean);
     const foot = place ? `<p class="tax__law">${place.term && !rule?.free ? `${place.own === false ? t(`You have ${place.term}, the national term, because the law of the region sets none of its own.`, `Tienes ${place.term}, el plazo estatal, porque la ley autonómica no fija otro.`) : t(`You have ${place.term} to pay.`, `Tienes ${place.term} para pagar.`)} ` : ""}${links(place)}</p>` : "";
     const lead = `${name}, ${years(gone.over)}. ${vehicle.paid > value ? t(`What counts is what you pay: ${euros(vehicle.paid)}.`, `Cuenta lo que pagas: ${euros(vehicle.paid)}.`) : t(`For the tax office it is worth ${euros(value)}.`, `Para Hacienda vale ${euros(value)}.`)}`;
-    return { html: `${head}${paper}${drop(vehicle, place, from, gone)}${notes.map((note) => `<p class="note">${note}</p>`).join("")}${foot}`, key: "sum", vehicle, lead, over: gone.over };
+    return { html: `${head}${kind === "car" ? odd(chosen) : ""}${paper}${drop(vehicle, place, from, gone)}${notes.map((note) => `<p class="note">${note}</p>`).join("")}${foot}`, key: "sum", vehicle, lead, over: gone.over };
 }
 const waiting = () => { const list = missing(); return `<p class="tax__wait">${list.length ? t(`Still to say: ${listed(list)}.`, `${list.length === 1 ? "Falta" : "Faltan"} ${listed(list)}.`) : t("Choose the version.", "Elige la versión.")}</p>`; };
 // Before the version is known: between which figures it will be.

@@ -73,6 +73,7 @@ export const brands = Object.entries(content.brands).map(([slug, text]) => ({ sl
 brands.forEach((brand) => { if (!brand.land) throw new Error(`${brand.slug}: no country in LAND`); });
 
 // What each car costs in Spain, for the Spanish pages: the mean value of the Treasury for one that is less than a year old, taxes included, with the version it belongs to.
+// They come from the order for the new year ("from"). The ones with a "year" keep the value of the order before it, because in the new table their version has no row of its own: it is lumped with dearer ones. "row" is the name each one has in its table.
 // "other" marks the ones whose version there has another engine than the one of our figures: how much more or less power, or only that it is another.
 export const spain = json("content/spain-prices.json");
 // What kind of car each one is, who it suits and who it does not: written by hand, one pair [English, Spanish] per sentence.
@@ -100,7 +101,7 @@ export const cars = brands.flatMap((brand) => {
         car.styles = styles(car);
         if (es) inSpanish(car);
         const here = spain.cars[car.id];
-        if (es && here) car.eur = here.eur;
+        if (es && here) { car.eur = here.eur; if (here.year) car.eurYear = here.year; }
         if (models[car.id]) car.turn = 1;
         else if (reliefs[car.id]) car.relief = 1;
         if (studio[car.id] === null) car.front = 1; // its picture for the lists is its photo cut out, so there is none from the side

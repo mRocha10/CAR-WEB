@@ -162,3 +162,5 @@ export function everywhere(vehicle, mine) {
     const most = Math.max(1, list[list.length - 1].sum.due);
     return `<ul>${list.map(({ region, sum }) => `<li${region.id === mine ? ' class="is-best"' : ""}><span>${region.name}${region.id === "navarra" ? " *" : ""}</span><div class="bar__track"><div class="bar__fill" style="--v:${(sum.due / most).toFixed(4)}"></div><b>${euros(sum.due)} <small>${sum.rule.fee === undefined ? percent(sum.rule.rate) : t("fixed", "cuota fija")}</small></b></div></li>`).join("")}</ul>`;
 }
+// A short name for a version of the table, for the address and for the list of the ones with an odd price.
+export const print = (version) => { let sum = 7; for (const letter of version.join("|")) sum = (sum * 31 + letter.charCodeAt(0)) >>> 0; return sum.toString(36); };

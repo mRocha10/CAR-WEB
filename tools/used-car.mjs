@@ -13,12 +13,22 @@ const LAST = YEAR - 1; // the newest one that can be bought used
 const OLDEST = YEAR - 13; // from here back the value does not go down any more
 const HOME = "madrid"; // what is shown before anyone chooses
 
+// The versions of this car whose price in the order does not fit the others: its own ones in spain-used.json and those of the rest of the table in spain-odd.json. The calculator warns about the same ones.
+const ODD = json("content/spain-odd.json");
+function oddOf(car, family) {
+    const rule = RULES[car.id] || {};
+    const only = rule.only && new RegExp(rule.only, "i"), skip = rule.skip && new RegExp(rule.skip, "i");
+    const has = ([name, fresh]) => versionsOf(family).some((version) => version[0] === name && version[7] === fresh);
+    (rule.odd || []).forEach((entry) => { if (!has(entry)) throw new Error(`content/spain-used.json: ${entry[0]} at ${entry[1]} is not in the table any more (${car.id})`); });
+    return [...(rule.odd || []), ...(ODD[family.slug] || []).filter((entry) => has(entry) && (!only || only.test(entry[0])) && (!skip || !skip.test(entry[0])))];
+}
+
 // Whether a version counts for this car, and the last year it was sold.
 function sellable(car, family) {
     const rule = RULES[car.id] || {};
     const only = rule.only && new RegExp(rule.only, "i"), skip = rule.skip && new RegExp(rule.skip, "i");
     const spans = (rule.spans || []).map(([name, end]) => [new RegExp(name, "i"), end]);
-    const odd = (rule.odd || []).map(([name, fresh]) => { if (!versionsOf(family).some((version) => version[0] === name && version[7] === fresh)) throw new Error(`content/spain-used.json: ${name} at ${fresh} is not in the table any more (${car.id})`); return `${name}|${fresh}`; });
+    const odd = oddOf(car, family).map(([name, fresh]) => `${name}|${fresh}`);
     const list = versionsOf(family).filter(([name, from, , , , , , fresh]) => from && !odd.includes(`${name}|${fresh}`) && (!only || only.test(name)) && (!skip || !skip.test(name)) && (!rule.since || from >= rule.since));
     if ((only || skip) && !list.length) throw new Error(`content/spain-used.json: nothing left in the table for ${car.id}`);
     return list.map((version) => {
@@ -92,11 +102,12 @@ export function usedSection(car) {
     const labels = zero || eco ? ` Donde la etiqueta cambia el impuesto, contamos ${[zero ? "con la 0 los que la tabla da como eléctricos o enchufables" : "", eco ? `con la ECO los que ${zero ? "" : "la tabla "}da como híbridos o de gas` : ""].filter(Boolean).join(" y ")}.` : "";
     const url = taxUrl(car);
     const rule = RULES[car.id] || {};
+    const odd = oddOf(car, familyOf(car));
     return `<section class="section" id="used"><div class="wrap"><div class="section__head section__head--split"><h2>Lo que vale para Hacienda</h2><p class="lead">No es el precio de mercado. Es la cifra sobre la que pagas el impuesto si lo compras usado a un particular, salvo que te cueste más.</p></div>
 <div class="worn" data-used='{"which":${JSON.stringify(which)},"sums":[${sums.join(",")}]}'>
 <div class="worn__top" data-js><div class="field"><label for="used-region">Tu comunidad</label><select id="used-region" autocomplete="off">${REGIONS.map((region) => `<option value="${region.id}" data-line="${esc(say(region))}"${region.id === HOME ? " selected" : ""}>${region.name}</option>`).join("")}</select></div><p data-used-line role="status">${say(home)}</p></div>
 <table><caption>${esc(car.name)} de segunda mano: valor de Hacienda e ITP de ${YEAR}, por año de matriculación</caption><thead><tr><th scope="col">Año</th><th scope="col">Valor de Hacienda</th><th scope="col">Impuesto<noscript> en ${home.name}</noscript></th></tr></thead>
 <tbody>${rows.map((row) => `<tr><th scope="row"><b>${row.year}</b>${row.before ? "<span> o antes</span>" : ""}<small>${percent(row.left)}</small></th><td><div class="worn__value"><span>${figures(row.value)}</span><span class="worn__plot" aria-hidden="true" style="--a:${at(row.value[1])};--b:${at(row.value[2])};--m:${at(row.value[0])}">${row.count > 1 ? "<i></i>" : ""}<b></b></span></div></td><td data-due>${figures(row.tax[HOME])}</td></tr>`).join("")}</tbody></table></div>
 <p class="mores">${button(url, "Calcula el de tu versión")}</p>
-<p class="note worn__note">${rows.some((row) => row.count > 1) ? "En grande, la versión del medio de las que hay en la tabla para ese año. Debajo, de la más barata a la más cara. " : ""}El porcentaje es lo que queda del valor de nuevo por su edad, contada hasta su aniversario de ${YEAR}: desde el día siguiente baja un escalón.${labels}${rule.note ? ` ${rule.note}` : rule.only ? " La tabla lo agrupa con otros modelos: aquí solo están sus versiones." : ""}${rule.odd ? ` La orden da a ${rule.odd.length > 1 ? "algunas versiones" : "una versión"} un precio que no cuadra con las demás (${esc(rule.odd[0][0])}, ${euros(rule.odd[0][1])} de nuevo). Aquí no ${rule.odd.length > 1 ? "las" : "la"} contamos; en la calculadora ${rule.odd.length > 1 ? "salen como están" : "sale como está"} en la orden.` : ""} Valores de la <a href="${ORDER.url}">${ORDER.name}</a>.${rule.renewed || rule.end || rule.spans ? " Hemos quitado las versiones que la tabla deja abiertas cuando ya no se vendían." : ""} Basado en datos de la <a href="https://www.boe.es">Agencia Estatal Boletín Oficial del Estado</a>.</p></div></section>`;
+<p class="note worn__note">${rows.some((row) => row.count > 1) ? "En grande, la versión del medio de las que hay en la tabla para ese año. Debajo, de la más barata a la más cara. " : ""}El porcentaje es lo que queda del valor de nuevo por su edad, contada hasta su aniversario de ${YEAR}: desde el día siguiente baja un escalón.${labels}${rule.note ? ` ${rule.note}` : rule.only ? " La tabla lo agrupa con otros modelos: aquí solo están sus versiones." : ""}${odd.length ? ` La orden da a ${odd.length > 1 ? "algunas versiones" : "una versión"} un precio que no cuadra con las demás (${esc(odd[0][0])}, ${euros(odd[0][1])} de nuevo). Aquí no ${odd.length > 1 ? "las" : "la"} contamos; en la calculadora ${odd.length > 1 ? "salen como están" : "sale como está"} en la orden, con un aviso.` : ""} Valores de la <a href="${ORDER.url}">${ORDER.name}</a>.${rule.renewed || rule.end || rule.spans ? " Hemos quitado las versiones que la tabla deja abiertas cuando ya no se vendían." : ""} Basado en datos de la <a href="https://www.boe.es">Agencia Estatal Boletín Oficial del Estado</a>.</p></div></section>`;
 }

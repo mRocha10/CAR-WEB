@@ -894,6 +894,7 @@ button.duel .photo { width: 100%; margin: 0; }
 .tax__lines > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .125rem 1rem; align-items: baseline; padding-block: .75rem; border-bottom: 1px solid var(--line); }
 .tax__lines dt small { display: block; font-size: .9063rem; color: var(--muted); }
 .tax__lines dd { font-weight: 620; white-space: nowrap; }
+.tax__odd { padding: .875rem 1.125rem; border: 1px solid var(--ink); border-radius: 14px; }
 .tax__tip { padding: .875rem 1.125rem; border-radius: 14px; background: var(--ground); font-weight: 540; }
 .tax__law { font-size: .9375rem; color: var(--muted); }
 .bars .bar--tax li { grid-template-columns: 12rem minmax(0, 1fr); }

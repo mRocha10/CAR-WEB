@@ -1,0 +1,57 @@
+{
+"about": "Versions of the Treasury table whose price does not fit the others with the same engine, printed like that in the order: far too low or too high. The calculator warns about them. The ones of a car with a page are in spain-used.json, under \"odd\". Found with prueba/hacienda/fichas/raros.mjs and raros2.mjs, and looked at one by one.",
+"audi": [
+  ["Q3 45 TFSI QUATTRO S TRONIC", 90400],
+  ["Q3 35 TDI QUATTRO 6 VEL", 79800],
+  ["Q3 35 TDI S TRONIC", 76700],
+  ["Q3 40 TDI QUATTRO S TRONIC", 84900]
+],
+"bmw": [
+  ["iX1 eDrive 30", 140600],
+  ["IX1 EDRIVE 30", 127400]
+],
+"mercedes": [
+  ["E 450 4MATIC Cabrio", 46900],
+  ["C 300 e Berlina", 97200]
+],
+"renault": [
+  ["GRAND ESPACE 2.0 DCI Privilege A", 16000]
+],
+"toyota": [
+  ["Land Cruiser UZJ 100 S.W", 18200],
+  ["Land Cruiser 250 2.8D VX", 24100],
+  ["AVENSIS Cross Sport 2.2 D-CAT Premium ADS", 10500],
+  ["AVENSIS Wagon 2.4 VVT-i Executive", 11700],
+  ["AVENSIS Wagon 2.0 Sol Aut", 12300],
+  ["RAV4 2.5l 220PH Style Plus Remolque", 24000],
+  ["PROACE City Verso EV Family Advance L1 50kWh", 22300],
+  ["RAV-4 4x2 Advance Aut", 19700],
+  ["COROLLA TS 180H FEEL!", 14700],
+  ["COROLLA SD 125H FEEL!", 14100],
+  ["PROACE EV Verso Family 75kWh Advance L1", 15900],
+  ["YARIS 1.8 VVT-iE Dual GRMN 3p", 12900],
+  ["COROLLA 1.8 VVTL-i Sport", 10700],
+  ["HIACE Combi 2.5 D-4D SWB DXL", 56700],
+  ["iQ2 -S 1.33 VVT-i S MultiDrive", 50900],
+  ["Aygo X Cross Like M/T", 67900],
+  ["Aygo X Cross 1.0 Undercover CVT", 42500],
+  ["COROLLA 2.0 D4-D Terra Wagon", 28300],
+  ["COROLLA Coupé 2.0 D4-D Terra", 32300],
+  ["COROLLA Station Wagon1.6 Terra", 25200],
+  ["YARIS 1.5 VVT-iE Feel! 5p", 30200],
+  ["AYGO 70 1.0 CITY 5P ConfortDrive", 19900],
+  ["AVENSIS 1.6 VVT-i Tempus", 19500],
+  ["AVENSIS Wagon 2.0 TDi Terra", 21400],
+  ["COROLLA 1.6 VVT-i Terra 3p / 5p", 24700],
+  ["AVENSIS Wagon 2.0 Sol", 26500],
+  ["PROACE CITY VERSO FAMILY L2 ACTIVE (7 plazas) 1.5D 8AT", 54200],
+  ["PROACE Verso Corta COMBI 6 1.5D 6MT", 44100]
+],
+"volkswagen": [
+  ["Golf Ready2Go 1.5 TSI 6 vel", 14600],
+  ["Golf Ready2Go 2.0 TDI 6 vel", 16200],
+  ["ID. 3 GTX Performance", 22400],
+  ["ID. 3 GTX", 21500],
+  ["T-5 TRANSPORTER 1.9 TDI", 75500]
+]
+}
