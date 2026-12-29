@@ -1417,6 +1417,39 @@ button.duel .photo { width: 100%; margin: 0; }
 }
 @media (max-width: 359px) { .worn small { white-space: normal; } }
 
+/* The certified e-scooters (tools/certificate-page.mjs): the search, the answer, the list brand by brand and the plate. */
+.vmp__ask { display: grid; gap: 1rem; margin-bottom: 1.75rem; }
+.vmp__ask .field { max-width: 40rem; }
+.vmp__ask .field > span { font-weight: 580; }
+.vmp__ask input { min-height: 60px; font-size: 1.125rem; }
+.vmp__say { max-width: 40rem; padding: 1.25rem 1.5rem 1.375rem; border-radius: var(--card); background: var(--surface); }
+.vmp { max-width: 56rem; }
+.vmp__all > summary { display: inline-flex; align-items: center; gap: .625rem; min-height: 48px; padding: 0 1.25rem; border: 1.5px solid var(--control); border-radius: 999px; font-weight: 560; cursor: pointer; list-style: none; }
+.vmp__all > summary::-webkit-details-marker { display: none; }
+.vmp__all > summary svg { transition: transform .3s var(--ease); }
+.vmp__all[open] > summary svg { transform: rotate(45deg); }
+.vmp__all > div { margin-top: 1.25rem; }
+.vmp__all.is-found > summary { display: none; }
+.vmp__list summary small { flex: none; }
+.vmp__say[hidden], .vmp__list details[hidden], .vmp__list li[hidden] { display: none; }
+.vmp__say h3 { font-size: 1.375rem; }
+.vmp__say p { margin-top: .375rem; }
+.vmp__list .note { margin-bottom: .75rem; }
+.vmp__list summary { min-height: 60px; }
+.vmp__list summary svg { margin-left: 0; }
+.vmp__list details > div { padding-bottom: 1.25rem; }
+.vmp__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1.5rem; align-items: baseline; padding-block: .625rem; border-top: 1px solid var(--line); }
+.vmp__list li b { font-weight: 540; overflow-wrap: anywhere; }
+.vmp__list li small { display: block; font-size: .9375rem; color: var(--muted); overflow-wrap: anywhere; }
+.vmp__codes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem .75rem; max-width: 11rem; }
+.vmp__codes i { font-style: normal; font-weight: 620; }
+.tag-plates { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; }
+.tag-plate { margin: 0; }
+.tag-plate svg { display: block; width: 100%; height: auto; }
+.tag-plate text { font-family: inherit; }
+.tag-plate figcaption { margin-top: .75rem; font-size: .9375rem; color: var(--muted); }
+@media (max-width: 900px) { .tag-plates { grid-template-columns: minmax(0, 1fr); } }
+
 /* The study of the table of 2027 (tools/study-page.mjs): what stands out, each trim on a line of prices, and who notices it. */
 .finds { display: grid; border-top: 1px solid var(--line); }
 .finds > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: .375rem 3rem; align-items: center; padding-block: clamp(1.125rem, 2vw, 1.625rem); border-bottom: 1px solid var(--line); }

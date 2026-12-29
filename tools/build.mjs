@@ -22,6 +22,7 @@ import { ridePages, rideDuel } from "./ride-pages.mjs";
 import { scooterPages, scooterModel, scooters, DROP } from "./scooter-pages.mjs";
 import { usedPages } from "./used-pages.mjs";
 import { taxPage } from "./tax-page.mjs";
+import { certificatePage } from "./certificate-page.mjs";
 import { studyPage } from "./study-page.mjs";
 import { learnPages, glossary } from "./learn-pages.mjs";
 import { homePage } from "./home-page.mjs";
@@ -643,6 +644,7 @@ ${roomed.length ? section(t("A whole brand in one room.", "Una marca entera en u
 
 ridePages();
 scooterPages();
+certificatePage();
 usedPages();
 taxPage();
 studyPage();
@@ -710,6 +712,7 @@ write(t("data/pages.json", "data/pages-es.json"), JSON.stringify([
     ["Page", t("Classic motorcycles", "Motos clásicas"), place("/motorcycles/classics/"), t("vintage old history antique century historic plates", "antigua antiguas historica historicas historia epoca siglo itv matricula moto"), snap(ride("honda.cb750four"))],
     ["Page", t("E-scooters", "Patinetes eléctricos"), place("/e-scooters/"), t("electric scooter xiaomi segway ninebot range", "patinete electrico vmp xiaomi segway ninebot cecotec smartgyro autonomia"), small("scooter-square")],
     ["Page", t("E-scooter law", "Normativa del patinete"), place("/e-scooters/law/"), t("rules helmet insurance sidewalk registration", "ley norma multa casco seguro acera matricula registro certificado vmp dgt"), small("scooter-parking")],
+    ["Page", t("E-scooter certificate", "Certificado del patinete"), place("/e-scooters/certificate/"), t("certified list dgt vmp spain can my scooter ride plate 2027", "certificado certificados listado lista dgt vmp puede circular mi patinete placa 22 enero 2027 homologado"), small("scooter-wall")],
     ["Page", t("Used vehicles", "Segunda mano"), place("/used/"), t("second hand papers history title transfer", "usado ocasion papeles historial informe transferencia itv"), small("odometer")],
     ["Page", t("Glossary", "Glosario"), place("/glossary/"), t("dictionary words terms meaning", "diccionario palabras terminos significado"), small("dash-keys")],
     ["Page", t("Cars in 3D", "Coches en 3D"), place("/cars/3d/"), t("3d view turn around rotate model 360", "3d vista girar rotar modelo 360 tres dimensiones"), shot(TURNED)],
@@ -731,6 +734,7 @@ write(t("data/menu.json", "data/menu-es.json"), JSON.stringify({
     bikes: { count: rides.length, past: retired.length, face: photoOf(ride("yamaha.mt07"), "card"), types: rideTypes.map((type) => ({ url: place(type.url), name: type.name, image: photoOf(type.face, "card"), count: t(`${type.list.length} motorcycles`, `${type.list.length} motos`) })), brands: rideMakers.filter((maker) => maker.now.length).map((maker) => ({ url: place(maker.url), name: maker.name })) },
     scooters: [
         way("/e-scooters/", small("scooter-square"), t("Compare e-scooters", "Comparar patinetes"), t(`${scooters.length} models, with the range they keep at full speed.`, `${scooters.length} modelos, con la autonomía que les queda a tope.`)),
+        way("/e-scooters/certificate/", small("scooter-wall"), t("Certificate in Spain", "¿Puede circular el tuyo?"), t("The official list, for January 22, 2027.", "El listado de la DGT, para el 22 de enero.")),
         way("/e-scooters/law/", small("scooter-parking"), t("The law", "Normativa"), t("Where you can ride, and what changed in 2026.", "Por dónde puedes ir, y qué cambió en 2026.")),
         way("/choose/?use=daily", small("scooter-city"), t("Is it for you?", "¿Es para ti?"), t("Six questions: e-scooter, 125 or car.", "Seis preguntas: patinete, 125 o coche."))
     ],

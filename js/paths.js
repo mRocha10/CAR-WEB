@@ -9,7 +9,7 @@ const WORDS = {
     "cars/types": { compact: "utilitarios", sedan: "sedanes", minivan: "monovolumenes", luxury: "lujo", sports: "deportivos", muscle: "muscle-cars", convertible: "descapotables", electric: "electricos" },
     motorcycles: { brands: "marcas", types: "tipos", licenses: "carnets", classics: "clasicas" },
     "motorcycles/types": { sport: "deportivas", adventure: "trail", touring: "turismo", cruiser: "custom", scooter: "scooters", "off-road": "campo", electric: "electricas" },
-    "e-scooters": { law: "normativa" },
+    "e-scooters": { law: "normativa", certificate: "certificado" },
     used: { checklist: "revision", recalls: "llamadas-a-revision", "spain-tax": "valor-hacienda-itp" },
     "used/spain-tax": { "study-2027": "estudio-2027" },
     parts: { engine: "motor" },
