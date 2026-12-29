@@ -20,7 +20,7 @@
 "audi.q4": {"eur": 51300, "name": "Q4 e-tron Advanced 50 quattro", "cv": 299, "row": "Q4 e-tron Advanced 50 e-tron quattro 82kWh", "year": 2026},
 "audi.q5": {"eur": 55100, "name": "Q5 S line 45 TFSI quattro", "cv": 265, "row": "Q5 2.0 S line 45 TFSI quattro S tronic", "year": 2026},
 "audi.r8": {"eur": 140000, "name": "R8 V10 RWD", "cv": 540, "row": "R8 COUPÉ V10 FSI RWD"},
-"audi.rs3": {"eur": 67700, "name": "RS 3 Sedán", "cv": 400, "row": "TT RS ROADSTER 2.5 TFSI QUATTRO AUT"},
+"audi.rs3": {"eur": 69100, "name": "RS 3 Sedán", "cv": 400, "row": "A3 SEDÁN RS3 TFSI QUATTRO S TRONIC"},
 "audi.rs6": {"eur": 125600, "name": "RS 6 Avant", "cv": 600, "row": "A6 4.0 RS 6 AVANT TFSI QUATTRO"},
 "audi.rs7": {"eur": 130800, "name": "RS 7 Sportback", "cv": 600, "row": "RS 7 SPORTBACK 4.0 TFSI QUATTRO TIPTRONIC"},
 "audi.rsq8": {"eur": 143700, "name": "RS Q8", "cv": 600, "row": "Q8 4.0 RS TFSI QUATTRO TIPTRONIC"},
