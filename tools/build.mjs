@@ -21,6 +21,7 @@ import { carPage } from "./car-page.mjs";
 import { ridePages, rideDuel } from "./ride-pages.mjs";
 import { scooterPages, scooterModel, scooters, DROP } from "./scooter-pages.mjs";
 import { usedPages } from "./used-pages.mjs";
+import { taxPage } from "./tax-page.mjs";
 import { learnPages, glossary } from "./learn-pages.mjs";
 import { homePage } from "./home-page.mjs";
 import { garage, inRelief } from "./garage.mjs";
@@ -645,6 +646,7 @@ ${roomed.length ? section(t("A whole brand in one room.", "Una marca entera en u
 ridePages();
 scooterPages();
 usedPages();
+taxPage();
 learnPages();
 homePage({ guides, guideCard, types: TYPES, turned });
 
@@ -701,6 +703,7 @@ write(t("data/pages.json", "data/pages-es.json"), JSON.stringify([
     ["Page", t("Compare", "Comparador"), place("/compare/"), t("comparison versus vs tool cars motorcycles", "comparar comparacion comparativa versus vs coches motos"), usual.map((entry, index) => shot(entry, index)).join()],
     ["Page", t("Find your car", "Busca tu coche"), place("/cars/find/"), t("cheap budget price monthly payment loan finder help choose family", "barato presupuesto precio cuota mensual prestamo financiar buscador ayuda elegir familia"), shot(first.found[0].car)],
     ["Page", t("Recalls by model and year", "Llamadas a revisión"), place("/used/recalls/"), t("recall defect safety free repair nhtsa takata", "llamada revision defecto fallo seguridad reparacion gratis dgt takata"), small("recall-workshop")],
+    ["Page", t("Used car tax in Spain", "Valor de Hacienda e impuesto (ITP)"), place("/used/spain-tax/"), t("itp transfer tax spain value hacienda calculator autonomous community", "itp impuesto transmisiones patrimoniales hacienda tablas valor venal fiscal calculadora calcular transferencia modelo 620 621 comunidad autocaravana"), small("dash-keys")],
     ["Page", t("Inspection checklist", "Lista de revisión de un usado"), place("/used/checklist/"), t("used second hand check inspect buy private seller", "segunda mano usado ocasion comprobar revisar comprar particular"), small("key-handover")],
     ["Page", t("Cars", "Coches"), place("/cars/"), t("car auto automobile", "coche auto automovil turismo"), shot(TURNED)],
     ["Page", t("Motorcycles", "Motos"), place("/motorcycles/"), t("motorbike bike", "moto motocicleta"), small("bike-gauges")],
@@ -735,6 +738,7 @@ write(t("data/menu.json", "data/menu-es.json"), JSON.stringify({
     used: [
         way("/used/checklist/", small("key-handover"), t("Inspection checklist", "Lista de revisión"), t("Point by point, with the reasons to walk away.", "Punto por punto, y cuándo dejarlo pasar.")),
         way("/used/recalls/", small("recall-workshop"), t("Recalls", "Llamadas a revisión"), t("Official ones, by model and year.", "Las oficiales, por modelo y año.")),
+        way("/used/spain-tax/", small("dash-keys"), t("Tax in Spain", "Hacienda e ITP"), t("Its official value and what you pay in each region.", "Su valor oficial y lo que pagas en tu comunidad.")),
         way("/used/", small("odometer"), t("Papers and scams", "Papeles y timos"), t("What to ask for before you pay.", "Qué pedir antes de pagar."))
     ],
     pairs: MENU_PAIRS.map((pair) => ({ url: place(pair[0].kind ? compareUrl(pair).replace(/&amp;/g, "&") : pairUrl(pair)), name: or(pair[0].name, pair[1].name), images: pair.map((entry, index) => snap(entry, index)) })),

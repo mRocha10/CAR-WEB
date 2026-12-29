@@ -9,6 +9,7 @@ import { compareUrl, models, root } from "./data.mjs";
 import { esc, icon, button, turner, enlarger, thumb, faces, photoOf, crumbs, scene, cutout, local, faqData, more, carUrl, cut } from "./parts.mjs";
 import { publish, section, verdicts, questions, close, linkCards, steps, title, trimmed } from "./kit.mjs";
 import { siteOf } from "./car-page.mjs";
+import { taxMore } from "./tax-page.mjs";
 
 import { ordinal, place, standing, strips } from "./strips.mjs";
 import { garage } from "./garage.mjs";
@@ -151,7 +152,7 @@ ${local({ name: entry.model, hop: family.length ? { label: t(`Go to another ${en
 <section class="section" id="rank"><div class="wrap">${staged ? `<p class="say">${esc(say(text.say))}</p><p class="lead">${esc(verdict(entry, ranks, group))}</p>` : `<p class="say">${esc(verdict(entry, ranks, group))}</p>`}
 <div class="rank__head"><h2>${t("Against the other", "Frente a las demás")} ${group.name}</h2><p class="muted">${t("Each dot is a motorcycle. Further right is better.", "Cada punto es una moto. Más a la derecha, mejor.")}</p></div>
 ${strips(entry, ranks)}</div></section>
-${section(t("Who it is for", "Para quién es"), `${verdicts(text.yes.map((item) => ({ text: say(item) })), t("Buy it if", "Cómprala si"), text.no.map((item) => ({ text: say(item) })), t("Look elsewhere if", "Mira otra si"))}<div class="licence"><b>${entry.licence}</b><p>${licenceSay(entry)} ${more("/motorcycles/licenses/", t("How licenses work", "Cómo van los carnets"))}</p></div>`, { cls: "surface", id: "who" })}
+${section(t("Who it is for", "Para quién es"), `${verdicts(text.yes.map((item) => ({ text: say(item) })), t("Buy it if", "Cómprala si"), text.no.map((item) => ({ text: say(item) })), t("Look elsewhere if", "Mira otra si"))}<div class="licence"><b>${entry.licence}</b><p>${licenceSay(entry)} ${more("/motorcycles/licenses/", t("How licenses work", "Cómo van los carnets"))}</p></div>${taxMore(entry) ? `<p class="mores">${taxMore(entry)}</p>` : ""}`, { cls: "surface", id: "who" })}
 <section class="section" id="specs"><div class="wrap"><div class="section__head"><h2>${t("All the figures", "Todas las cifras")}</h2></div><div class="specs">${specs(entry).map(([head, list]) => `<div><h3>${head}</h3><dl class="spec">${list.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl></div>`).join("")}</div></div></section>
 <section class="section surface" id="rivals"><div class="wrap"><div class="section__head section__head--split"><h2>${t("Look at these too", "Mira también estas")}</h2><p class="lead">${t(`The ones people weigh against it. What each one gives and takes against the ${esc(entry.model)}:`, `Las que más se comparan con ella. Qué da y qué quita cada una frente a la ${esc(entry.model)}:`)}</p></div><div class="duels rail">${near.map((other) => `<a class="duel" href="${compareUrl([entry, other])}"><div class="photo">${cut(other, { alt: esc(other.name), sizes: "(max-width: 760px) 92vw, 410px" })}</div><b>${esc(other.name)}</b><span>${against(entry, other)}</span><em class="more">${t("Compare the two", "Comparar las dos")}${icon.arrow}</em></a>`).join("")}</div></div></section>
 <section class="section"><div class="wrap">${sources(entry)}</div></section>
