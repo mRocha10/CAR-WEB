@@ -54,7 +54,7 @@ for (const file of pages) {
     if (!moved && !text.includes(`<html lang="${lang}"`)) say(`the page does not say it is in ${lang}`);
     if (!moved) {
         // Only the two language links may cross to the other language.
-        const crossing = [...text.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>/g)].filter(([tag, url]) => !tag.includes("data-language") && !/\.(css|js|webp|svg|jpg|png|ico|json)/.test(url) && url.startsWith("/es/") !== (lang === "es"));
+        const crossing = [...text.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>/g)].filter(([tag, url]) => !tag.includes("data-language") && !/\.(css|js|webp|svg|jpg|png|ico|json|zip)/.test(url) && url.startsWith("/es/") !== (lang === "es"));
         if (crossing.length) say(`${crossing.length} links go to the other language, first ${crossing[0][1]}`);
     }
     if (lang === "es" && name !== "es/creditos/index.html") {

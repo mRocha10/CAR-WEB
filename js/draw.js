@@ -2,7 +2,7 @@
 // Nothing waits without this file, with the motion of the system turned off, on paper, or in what was already on screen when the page opened.
 import { calm } from "./flow.js";
 
-const CHARTS = ".bar, .strip, .fits > li, .size, .measure, .cost__out, .reach li, .trip__rows li, .century, .lived, .worn tbody tr";
+const CHARTS = ".bar, .strip, .fits > li, .size, .measure, .cost__out, .reach li, .trip__rows li, .century, .lived, .worn tbody tr, .spread li";
 const LAST = 2200; // by then everything has arrived, in ms
 const runs = new WeakMap(); // what a chart does when it is reached, when it is not just its styles
 

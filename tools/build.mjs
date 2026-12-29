@@ -22,6 +22,7 @@ import { ridePages, rideDuel } from "./ride-pages.mjs";
 import { scooterPages, scooterModel, scooters, DROP } from "./scooter-pages.mjs";
 import { usedPages } from "./used-pages.mjs";
 import { taxPage } from "./tax-page.mjs";
+import { studyPage } from "./study-page.mjs";
 import { learnPages, glossary } from "./learn-pages.mjs";
 import { homePage } from "./home-page.mjs";
 import { garage, inRelief } from "./garage.mjs";
@@ -644,6 +645,7 @@ ridePages();
 scooterPages();
 usedPages();
 taxPage();
+studyPage();
 learnPages();
 homePage({ guides, guideCard, types: TYPES, turned });
 

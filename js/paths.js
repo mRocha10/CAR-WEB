@@ -11,6 +11,7 @@ const WORDS = {
     "motorcycles/types": { sport: "deportivas", adventure: "trail", touring: "turismo", cruiser: "custom", scooter: "scooters", "off-road": "campo", electric: "electricas" },
     "e-scooters": { law: "normativa" },
     used: { checklist: "revision", recalls: "llamadas-a-revision", "spain-tax": "valor-hacienda-itp" },
+    "used/spain-tax": { "study-2027": "estudio-2027" },
     parts: { engine: "motor" },
     guides: {
         "used-car-prepurchase-inspection-checklist": "revisar-un-coche-usado", "what-a-car-really-costs-per-month": "cuanto-cuesta-un-coche-al-mes", "epa-wltp-cltc-electric-range-explained": "autonomia-electrica-epa-wltp-cltc",

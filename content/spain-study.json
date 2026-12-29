@@ -1,0 +1,292 @@
+{
+ "about": "Study of the 2026 and 2027 tables of the tax office. Written by prueba/prensa/estudio.py: do not edit.",
+ "old": 61634,
+ "compared": 53424,
+ "merged": 10171,
+ "inside": 32378,
+ "top": 0.929,
+ "over10": 0.2022,
+ "down": 0.02,
+ "kept": 0.0176,
+ "every": 0.0268,
+ "examples": [
+  {
+   "car": "seat.ibiza",
+   "name": "SEAT Ibiza 1.0 TSI",
+   "year": 2021,
+   "over": 5,
+   "cc": 999,
+   "fiscal": 7.83,
+   "cv": 110,
+   "years": [
+    2021,
+    null
+   ],
+   "now": 18900,
+   "trims": [
+    [
+     "Style",
+     13600
+    ],
+    [
+     "Xcellence",
+     14900
+    ],
+    [
+     "Style Plus",
+     16900
+    ],
+    [
+     "Xcellence Plus",
+     18300
+    ]
+   ]
+  },
+  {
+   "name": "Honda Civic 1.0 VTEC Turbo",
+   "cv": 129,
+   "years": [
+    2017,
+    2022
+   ],
+   "now": 25000,
+   "trims": [
+    [
+     "S",
+     18300
+    ],
+    [
+     "Comfort",
+     19200
+    ],
+    [
+     "Comfort Navi",
+     19700
+    ],
+    [
+     "Elegance",
+     20800
+    ],
+    [
+     "Elegance Navi",
+     21400
+    ],
+    [
+     "Executive",
+     23600
+    ],
+    [
+     "Executive Premium",
+     24400
+    ]
+   ]
+  },
+  {
+   "name": "Dacia Duster 1.0 TCe 4x2",
+   "cv": 100,
+   "years": [
+    2020,
+    2025
+   ],
+   "now": 12700,
+   "trims": [
+    [
+     "Access",
+     9100
+    ],
+    [
+     "Essential",
+     10200
+    ],
+    [
+     "Comfort",
+     11400
+    ],
+    [
+     "Prestige",
+     12300
+    ]
+   ]
+  },
+  {
+   "name": "Renault Captur 0.9 TCe",
+   "cv": 90,
+   "years": [
+    2017,
+    2020
+   ],
+   "now": 15100,
+   "trims": [
+    [
+     "Life",
+     11400
+    ],
+    [
+     "Intens",
+     13000
+    ],
+    [
+     "Zen",
+     14000
+    ],
+    [
+     "X-Mod",
+     14900
+    ]
+   ]
+  },
+  {
+   "name": "Skoda Fabia 1.2 TSI",
+   "cv": 90,
+   "years": [
+    2015,
+    2018
+   ],
+   "now": 14300,
+   "trims": [
+    [
+     "Active",
+     11200
+    ],
+    [
+     "Ambition",
+     12200
+    ],
+    [
+     "Like",
+     12300
+    ],
+    [
+     "Style",
+     13000
+    ],
+    [
+     "Monte Carlo",
+     13900
+    ]
+   ]
+  }
+ ],
+ "brands": [
+  [
+   "Hyundai",
+   1535,
+   0.3818,
+   0.0593
+  ],
+  [
+   "Honda",
+   568,
+   0.3644,
+   0.0437
+  ],
+  [
+   "Land Rover",
+   1428,
+   0.3627,
+   0.0351
+  ],
+  [
+   "Skoda",
+   2099,
+   0.3611,
+   0.0693
+  ],
+  [
+   "Peugeot",
+   2402,
+   0.351,
+   0.0588
+  ],
+  [
+   "Kia",
+   1009,
+   0.3062,
+   0.0348
+  ],
+  [
+   "Citroën",
+   2105,
+   0.2903,
+   0.0345
+  ],
+  [
+   "Audi",
+   4641,
+   0.2864,
+   0.0467
+  ],
+  [
+   "SEAT",
+   1803,
+   0.2573,
+   0.0465
+  ],
+  [
+   "Ford",
+   1651,
+   0.2544,
+   0.0297
+  ],
+  [
+   "Fiat",
+   1102,
+   0.2414,
+   0.0299
+  ],
+  [
+   "Renault",
+   3276,
+   0.2399,
+   0.0353
+  ],
+  [
+   "Mercedes-Benz",
+   4885,
+   0.1468,
+   0.0229
+  ],
+  [
+   "Toyota",
+   1707,
+   0.1435,
+   0.0171
+  ],
+  [
+   "Volkswagen",
+   4185,
+   0.1073,
+   0.0228
+  ],
+  [
+   "BMW",
+   1129,
+   0.0859,
+   0.0207
+  ],
+  [
+   "Mazda",
+   2917,
+   0.0857,
+   0.0313
+  ],
+  [
+   "Nissan",
+   2275,
+   0.0554,
+   0.0182
+  ],
+  [
+   "Opel",
+   2734,
+   0.0541,
+   0.0158
+  ],
+  [
+   "Volvo",
+   2617,
+   0.0222,
+   0.0161
+  ]
+ ]
+}

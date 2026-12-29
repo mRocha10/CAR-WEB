@@ -124,6 +124,7 @@ ${section(t("Motorcycles have one price for each size.", "Las motos, un precio p
             { label: t("Change the name", "Cambia el titular"), text: t("The DGT asks for the proof of the tax, and gives you 30 days from the contract.", "La DGT te pide el justificante del impuesto y te da 30 días desde el contrato.") }
         ])}<p class="mores">${more(DGT, t("The transfer, at the DGT", "La transferencia, en la DGT"))}</p></div></section>
 ${questions(faq)}
+${section(t("What changes in 2027.", "Qué cambia en 2027."), `<p class="mores" style="margin-top:0">${more(`${PATH}study-2027/`, t("See the study", "Ver el estudio"))}</p>`, { lead: t("Many trims now share one price, and it is almost always that of the dearest.", "Muchos acabados comparten ahora un solo precio, y casi siempre es el del más caro.") })}
 ${section(t("Before you pay.", "Antes de pagar."), linkCards([
             { href: "/used/checklist/", label: t("Inspection list", "Lista de revisión"), note: t("Point by point, on your phone.", "Punto por punto, en el móvil.") }, { href: "/used/recalls/", label: t("Recalls", "Llamadas a revisión"), note: t("What has failed in that model.", "Qué ha fallado en ese modelo.") }, { href: "/guides/what-a-car-really-costs-per-month/", label: t("What it costs a month", "Lo que cuesta al mes"), note: t("With loan, fuel and insurance.", "Con préstamo, combustible y seguro.") }
         ], PATH), { cls: "surface" })}
