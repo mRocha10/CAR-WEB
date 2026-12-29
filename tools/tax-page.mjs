@@ -23,9 +23,12 @@ const SAME = {
     "mercedes.gls": "GLS", "mercedes.sl": "SL", "mercedes.maybach": "Clase S", "mini.cooper": "3 y 5 puertas", "mini.john_cooper_works": "3 y 5 puertas", "mini.electric": "3 y 5 puertas", "mitsubishi.mirage": "Space Star / Space", "mitsubishi.pajero": "Montero", "toyota.gr86": "GT86 / GR86", "toyota.gryaris": "Yaris"
 };
 const files = {};
+// The cars of the site that are not in the table, even if it has something with a similar name.
+const ABSENT = json("content/spain-used.json");
 const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 // The model of the table a car of the site belongs to: the longest of its names that starts the name of the car. null when the table does not have it.
 export function familyOf(car) {
+    if (ABSENT[car.id] === null) return null;
     const slug = SLUGS[car.slug] || car.slug;
     if (!index.cars.some(([known]) => known === slug)) return null;
     const names = Object.keys(files[slug] ||= json(`data/values/cars/${slug}.json`));
@@ -37,6 +40,7 @@ export function familyOf(car) {
     const found = names.filter((name) => own.startsWith(` ${plain(name)} `) || own.replaceAll(" ", "") === plain(name).replaceAll(" ", "")).sort((a, b) => plain(b).length - plain(a).length || a.length - b.length)[0];
     return found ? { slug, name: found } : null;
 }
+export const versionsOf = ({ slug, name }) => files[slug][name];
 export function taxUrl(entry) {
     if (entry.kind === "bike") return entry.ev ? `${PATH}?kind=bike&amp;kw=0` : entry.cc ? `${PATH}?kind=bike&amp;cc=${Math.round(entry.cc)}` : null;
     const family = familyOf(entry);
