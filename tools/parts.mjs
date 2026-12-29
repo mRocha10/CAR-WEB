@@ -87,6 +87,10 @@ const known = (main) => {
     return ids.length && ids.length <= 60 ? `<script type="application/json" data-models>${JSON.stringify(Object.fromEntries(ids.map((id) => [id, sent[id]]))).replaceAll("<", "\\u003c")}</script>\n` : "";
 };
 
+// How many people visit, with Cloudflare Web Analytics: no cookies. The code is public, it goes in every page. Without one nothing is counted, and local previews never are. It is asked for last, once the page has loaded.
+const COUNTER = "f8fffadd34f9413aa41bd5ca5a0ef5b5";
+const counter = COUNTER ? `<script>if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.dataset.cfBeacon='${JSON.stringify({ token: COUNTER })}';document.head.append(s)}))</script>\n` : "";
+
 export function page({ path, title, description, main, trail, data = [], image = t("/images/share.jpg", "/images/share-es.jpg"), ads = false, scripts = [], noindex = false, dark = false, cls = "", head = "" }) {
     const bodyClass = [dark && "on-dark", main.includes('<nav class="local"') && "has-local", cls].filter(Boolean).join(" ");
     const graph = [...(trail ? [crumbData(trail, path)] : []), ...data];
@@ -126,7 +130,7 @@ ${main}
 </main>
 ${footer(path)}
 ${dock(path, dark)}
-${known(main)}${later}</body>
+${known(main)}${later}${counter}</body>
 </html>
 `;
     // Every address in the templates is the English one (js/paths.js).

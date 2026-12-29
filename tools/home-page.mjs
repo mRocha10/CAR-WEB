@@ -79,6 +79,8 @@ export function homePage({ guides, guideCard, types, turned }) {
     const mixed = [ride("vespa.primavera"), byId["fiat.500e"]];
     publish({
         path: "/", ads: true, scripts: ["/js/front.js"], cls: "front",
+        // Proves to Google Search Console that the site is ours. Without it, access to its figures is lost.
+        head: t(`<meta name="google-site-verification" content="NADp7W_GZyq57ykEMIaBbXn1TSsVhzPMKhYLyHlK5n4">\n`, ""),
         title: t("Engine Starters: The Encyclopedia of Vehicles", "Engine Starters: la enciclopedia de los vehículos"),
         description: t(`Cars, motorcycles and e-scooters, new and used: ${cars.length + rides.length} models with sourced figures, 3D views, comparisons, guides and recall checks. Free.`, `Coches, motos y patinetes, nuevos y de segunda mano: ${cars.length + rides.length} modelos con cifras y fuentes, vistas en 3D, comparador, guías y normativa.`),
         data: [{ "@type": "WebSite", name: "Engine Starters", url: full("/") }, { "@type": "Organization", name: "Engine Starters", url: full("/"), logo: `${SITE}/images/logo/touch.png`, email: MAIL }, faqData(faq)],
