@@ -68,7 +68,7 @@ export function studyPage() {
     publish({
         path: PATH, trail: [HOME, HUB, TAX, [NAME, ""]], title: `${title} | Engine Starters`, description: summary, image: "/images/photos/dash-keys-1216.webp",
         data: [faqData(faq), {
-            "@type": "Dataset", name: t("Official values of used cars in Spain, 2026 and 2027, version by version", "Valores de Hacienda de los coches usados, 2026 y 2027, versión a versión"), description: summary, url: full(PATH), datePublished: "2026-12-29", inLanguage: "es", isAccessibleForFree: true, spatialCoverage: t("Spain", "España"), temporalCoverage: "2026/2027",
+            "@type": "Dataset", name: t("Official values of used cars in Spain, 2026 and 2027, version by version", "Valores de Hacienda de los coches usados, 2026 y 2027, versión a versión"), description: summary, url: full(PATH), datePublished: "2026-12-29", inLanguage: "es", isAccessibleForFree: true, license: `${full(PATH)}#data`, spatialCoverage: t("Spain", "España"), temporalCoverage: "2026/2027",
             creator: { "@type": "Organization", name: "Engine Starters", url: full("/") }, isBasedOn: [BEFORE.url, ORDER.url], distribution: { "@type": "DataDownload", encodingFormat: "application/zip", contentUrl: `https://enginestarters.org${FILE}` }
         }],
         main: `${crumbs([HOME, HUB, TAX, [NAME]])}

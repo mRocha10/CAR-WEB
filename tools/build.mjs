@@ -744,7 +744,7 @@ write(t("data/menu.json", "data/menu-es.json"), JSON.stringify({
         way("/used/spain-tax/", small("dash-keys"), t("Tax in Spain", "Hacienda e ITP"), t("Its official value and what you pay in each region.", "Su valor oficial y lo que pagas en tu comunidad.")),
         way("/used/", small("odometer"), t("Papers and scams", "Papeles y timos"), t("What to ask for before you pay.", "Qué pedir antes de pagar."))
     ],
-    pairs: MENU_PAIRS.map((pair) => ({ url: place(pair[0].kind ? compareUrl(pair).replace(/&amp;/g, "&") : pairUrl(pair)), name: or(pair[0].name, pair[1].name), images: pair.map((entry, index) => snap(entry, index)) })),
+    pairs: MENU_PAIRS.map((pair) => ({ url: place(pair[0].kind ? compareUrl(pair).replace(/&amp;/g, "&").replace("?", "#") : pairUrl(pair)), name: or(pair[0].name, pair[1].name), images: pair.map((entry, index) => snap(entry, index)) })),
     guides: guides.map((guide) => ({ url: place(`/guides/${guide.slug}/`), name: GUIDE_NAME[guide.slug], image: guide.image })),
     parts: PARTS.map(([slug, name, image]) => ({ url: place(`/parts/${slug}/`), name, image }))
 }));

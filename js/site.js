@@ -24,6 +24,8 @@ let allPromise;
 const getAll = () => (allPromise ||= Promise.all([getCars(), load(t("/data/rides.json", "/data/rides-es.json"))]).then(([cars, rides]) => [...cars, ...rides]).catch((error) => { allPromise = null; throw error; }));
 const getPages = () => (pagesPromise ||= load(t("/data/pages.json", "/data/pages-es.json")).catch((error) => { pagesPromise = null; throw error; }));
 const compareUrl = (cars) => `${place("/compare/")}?${cars.map((car, index) => `c${index + 1}b=${car.b}&c${index + 1}m=${car.m}`).join("&")}`;
+// The same for a link in the page: after a "#", so it is not one more page for a search engine (js/glide.js).
+const compareLink = (cars) => compareUrl(cars).replace("?", "#");
 
 // While a panel is open the page behind stays still, and it does not get wider when the scrollbar goes.
 function hold(on) {
@@ -243,7 +245,7 @@ async function drawTray(message = "") {
         tray.setAttribute("aria-label", t("Your shortlist", "Tu lista corta"));
         document.body.append(tray);
     }
-    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li>${thumb(car)}<span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="${t("Remove", "Quitar")} ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? t("Add one more to compare.", "Añade otro para comparar.") : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareUrl(cars)}">${t(`Compare<span> the ${cars.length}</span>`, `Comparar<span> los ${cars.length}</span>`)}${icon.arrow}</a>` : ""}</div>`;
+    tray.innerHTML = `<div class="wrap tray__in"><ul>${cars.map((car) => `<li>${thumb(car)}<span><i>${car.brand} </i>${car.model}</span><button type="button" data-untray="${car.id}" aria-label="${t("Remove", "Quitar")} ${car.name}">${icon.close}</button></li>`).join("")}</ul><p class="tray__say" role="status">${message || (cars.length === 1 ? t("Add one more to compare.", "Añade otro para comparar.") : "")}</p>${cars.length > 1 ? `<a class="btn" href="${compareLink(cars)}">${t(`Compare<span> the ${cars.length}</span>`, `Comparar<span> los ${cars.length}</span>`)}${icon.arrow}</a>` : ""}</div>`;
 }
 function toggle(id) {
     const ids = readList();
@@ -474,4 +476,4 @@ form?.addEventListener("submit", (event) => {
 // The charts wait for you to get to them.
 watch();
 
-export { $, $$, load, hold, getCars, getAll, openSheet, compareUrl, readList, readSeen, toggle };
+export { $, $$, load, hold, getCars, getAll, openSheet, compareUrl, compareLink, readList, readSeen, toggle };

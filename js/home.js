@@ -1,5 +1,5 @@
 // Home page: the two cars you can change, and the chart of every model.
-import { $, $$, getCars, openSheet, compareUrl, readList, toggle } from "./site.js";
+import { $, $$, getCars, openSheet, compareLink, readList, toggle } from "./site.js";
 import { createStage } from "./stage.js";
 import { cut, carUrl } from "./photo.js";
 import { headline, show, economy, economyLabel, metric, SPRINT } from "./specs.js";
@@ -24,7 +24,7 @@ function verdict(pair) {
 }
 function swap(next) {
     stage.change(next);
-    $("[data-stage-link]").href = compareUrl(next);
+    $("[data-stage-link]").href = compareLink(next);
     $("[data-stage-note]").textContent = verdict(next);
     $$("[data-try]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.try === next.map((car) => car.id).join(","))));
 }

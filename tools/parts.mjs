@@ -137,7 +137,8 @@ ${known(main)}${later}${counter}</body>
 </html>
 `;
     // Every address in the templates is the English one (js/paths.js).
-    return (es ? html.replace(/ href="(\/(?!images\/|css\/|js\/|fonts\/|data\/)[^"]*)"/g, (_, href) => ` href="${place(href)}"`).replace(/(\d) \$/g, "$1\u00a0$$") : html).replaceAll('href="@other"', `href="${es ? path : inSpanish(path)}"`);
+    // What a link chooses on a page goes after a "#", or each choice would be one more page for a search engine to visit (js/glide.js puts it back).
+    return (es ? html.replace(/ href="(\/(?!images\/|css\/|js\/|fonts\/|data\/)[^"]*)"/g, (_, href) => ` href="${place(href)}"`).replace(/(\d) \$/g, "$1\u00a0$$") : html).replaceAll('href="@other"', `href="${es ? path : inSpanish(path)}"`).replace(/ href="(\/[^"?#.]*)\?([^"#]*)"/g, ' href="$1#$2"');
 }
 
 // A motorcycle on its own, with no street behind it, where its platform will be: what is there while it loads. In the showroom a photo by daylight would be a flash of white.

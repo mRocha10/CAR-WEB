@@ -38,7 +38,8 @@ for (const file of pages) {
         const clean = address.split("?")[0];
         const target = !clean ? file : path.join(root, clean.endsWith("/") ? `${clean}index.html` : clean);
         if (!fs.existsSync(target)) say(`broken link ${value}`);
-        else if (hash && html[target] && !html[target].includes(`id="${hash}"`)) say(`missing anchor ${value}`);
+        else if (/\?/.test(address) && !clean.includes(".") && !hash) say(`${value} would be one more page for a search engine: what it chooses goes after a "#"`);
+        else if (hash && !hash.includes("=") && html[target] && !html[target].includes(`id="${hash}"`)) say(`missing anchor ${value}`);
         linked.add(target);
     }
     for (const [, list] of text.matchAll(/srcset="([^"]*)"/g)) {

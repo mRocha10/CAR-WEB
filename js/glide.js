@@ -1,6 +1,17 @@
 // Going from one page to another: the photo you click grows until it is the opening of the next page, and shrinks back when you return.
 // It has to be ready before the page is drawn, so it is a plain script in the head. Browsers without it change page as always.
 (function () {
+    // Links carry what is chosen after a "#" (/compare/#c1b=seat&c1m=ibiza), so a search engine sees one page and not thousands. Here it goes back to the "?" the page reads and people share.
+    var CHOSEN = /^#[a-z0-9]+=/i;
+    var chosen = function (hash) { history.replaceState(history.state, "", location.pathname + "?" + hash.slice(1)); };
+    if (CHOSEN.test(location.hash)) chosen(location.hash);
+    addEventListener("hashchange", function (event) {
+        var hash = new URL(event.newURL).hash;
+        if (!CHOSEN.test(hash)) return;
+        chosen(hash);
+        location.reload();
+    });
+
     var NAME = "opening";
     var clicked = null;
     var path = function (address) { return address ? new URL(address, location.href).pathname.replace(/index\.html$/, "") : ""; };
